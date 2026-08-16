@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Real Estate Management System
 
-## Getting Started
+Internal management system for a small real-estate company in Bangladesh.
+Manages customers, BMR accounts, properties/plots, booking money, 50 monthly
+installments, development charges, payments, payment allocations, bounced
+cheques, ownership transfers, customer/BMR documents, the project map, audit
+history, and 90-day deleted-record recovery.
 
-First, run the development server:
+## Status
+
+**Foundation stage.** The development environment, project structure, and
+planning documentation are complete. No business features have been built yet.
+
+## Tech stack
+
+- **Next.js** (App Router) + **TypeScript** + **React**
+- **Tailwind CSS**
+- **Supabase**: PostgreSQL, Supabase Auth, Supabase Storage
+- Hosting: Vercel-compatible
+- Package manager: **npm**
+
+## Getting started
+
+Prerequisites: Node.js 20.9+ (this project was generated with Node 24) and npm.
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env.local   # then fill in Supabase values when available
+
+# 3. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                                    |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | Start the development server (Turbopack).      |
+| `npm run build` | Create a production build.                      |
+| `npm run start` | Start the production server.                    |
+| `npm run lint`  | Run ESLint.                                     |
 
-## Learn More
+TypeScript checking: run `npx tsc --noEmit`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/             Next.js App Router routes and layouts
+components/      Reusable UI components (empty at foundation stage)
+lib/             Shared library code: Supabase clients, services (planned)
+types/           Shared TypeScript types (planned)
+hooks/           Shared React hooks (planned)
+utils/           Pure helper functions (planned)
+public/          Static assets
+supabase/
+  migrations/    SQL migrations (planned)
+  seed/          Seed data (planned)
+  functions/     Database/edge functions (planned)
+docs/            Planning documentation (project plan, business rules)
+tests/           Test suite (planned)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The `@/*` import alias maps to the project root (see `tsconfig.json`).
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `docs/PROJECT_OVERVIEW.md` — purpose of the system
+- `docs/ARCHITECTURE.md` — system architecture
+- `docs/DATABASE_PLAN.md` — planned entities (no tables created yet)
+- `docs/BUSINESS_RULES.md` — confirmed business rules
+- `docs/SECURITY_PRINCIPLES.md` — security principles
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment variables
+
+See `.env.example`. Real credentials belong in `.env.local`, which is git
+ignored. Never commit secrets.
