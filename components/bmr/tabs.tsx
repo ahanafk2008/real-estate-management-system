@@ -18,7 +18,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { BmrDocumentButton } from "./document-button";
 import { DevChargeAddButton } from "./dev-charge-button";
-import { DocumentArchiveButton } from "@/components/lifecycle/archive-buttons";
+import { DocumentRemoveButton } from "@/components/lifecycle/remove-button";
 
 function Amount({ value }: { value: number }) {
   return (
@@ -483,7 +483,7 @@ export function DocumentsTab({
                       <a href={`/api/documents/download?type=bmr&id=${d.id}`} className="text-xs font-medium text-muted hover:text-foreground">
                         Download
                       </a>
-                      {isAdmin ? <DocumentArchiveButton kind="bmr" documentId={d.id} /> : null}
+                      {isAdmin ? <DocumentRemoveButton kind="bmr" documentId={d.id} /> : null}
                     </div>
                   </td>
                 </tr>

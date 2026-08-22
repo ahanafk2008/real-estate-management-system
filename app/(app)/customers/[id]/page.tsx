@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
 import { CustomerEditButton } from "@/components/customer/customer-edit-button";
 import { CustomerDocumentButton } from "@/components/customer/customer-document-button";
-import { CustomerArchiveButton, DocumentArchiveButton } from "@/components/lifecycle/archive-buttons";
+import { CustomerRemoveButton, DocumentRemoveButton } from "@/components/lifecycle/remove-button";
 import { formatDate, titleCase } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -59,7 +59,9 @@ export default async function CustomerDetailPage({
         actions={
           <div className="flex items-center gap-2">
             <StatusBadge status={customer.status} />
-            {isAdmin && !customer.deleted_at && customer.status === "ACTIVE" ? <CustomerArchiveButton customerId={customer.id} /> : null}
+            {isAdmin && !customer.deleted_at && customer.status === "ACTIVE" ? (
+              <CustomerRemoveButton customerId={customer.id} name={customer.full_name} />
+            ) : null}
           </div>
         }
       />
@@ -156,7 +158,7 @@ export default async function CustomerDetailPage({
                       >
                         Download
                       </a>
-                      {isAdmin ? <DocumentArchiveButton kind="customer" documentId={d.id} /> : null}
+                      {isAdmin ? <DocumentRemoveButton kind="customer" documentId={d.id} /> : null}
                     </div>
                   </li>
                 ))}

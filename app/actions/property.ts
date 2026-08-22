@@ -1,6 +1,6 @@
 "use server";
 
-import { archive, update } from "@/lib/services/property.service";
+import { remove, update } from "@/lib/services/property.service";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 
@@ -30,16 +30,16 @@ export async function propertyUpdateAction(
   }
 }
 
-export async function propertyArchiveAction(input: { propertyId: string }): Promise<ActionResult<{ propertyId: string }>> {
+export async function propertyRemoveAction(input: { propertyId: string }): Promise<ActionResult<{ propertyId: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await archive({ id: input.propertyId });
-    logger.info("property-archive", { propertyId: input.propertyId });
+    await remove({ id: input.propertyId });
+    logger.info("property-remove", { propertyId: input.propertyId });
     return ok({ propertyId: input.propertyId });
   } catch (error) {
     const mapped = mapError(error);
-    logger.error("property-archive", mapped, { propertyId: input.propertyId });
+    logger.error("property-remove", mapped, { propertyId: input.propertyId });
     return fail(error);
   }
 }

@@ -11,7 +11,7 @@ import { Money } from "@/components/ui/money";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
 import { PropertyEditButton } from "@/components/property/property-edit-button";
-import { PropertyArchiveButton } from "@/components/lifecycle/archive-buttons";
+import { PropertyRemoveButton } from "@/components/lifecycle/remove-button";
 import { GeneratePropertyPdfButton } from "@/components/pdf/generate-pdf-button";
 import { formatDate } from "@/utils/format";
 
@@ -65,7 +65,7 @@ export default async function PropertyDetailPage({
               isAdmin ? (
                 <div className="flex items-center gap-2">
                   <PropertyEditButton property={property} />
-                  {property.status === "AVAILABLE" && !property.deleted_at ? <PropertyArchiveButton propertyId={property.id} /> : null}
+                  {property.status === "AVAILABLE" && !property.deleted_at ? <PropertyRemoveButton propertyId={property.id} /> : null}
                 </div>
               ) : null
             }

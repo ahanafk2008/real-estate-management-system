@@ -1,8 +1,9 @@
 "use server";
 
-import { archive, create, update } from "@/lib/services/project.service";
+import { create, getProjectDependencies, remove, update } from "@/lib/services/project.service";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
+import type { ProjectDependencyCounts } from "@/lib/repositories/project.repository";
 
 export async function projectCreateAction(
   prevState: ActionResult<{ projectId: string }> | null,
@@ -52,16 +53,30 @@ export async function projectUpdateAction(
   }
 }
 
-export async function projectArchiveAction(input: { projectId: string }): Promise<ActionResult<{ projectId: string }>> {
+export async function projectRemoveAction(input: { projectId: string }): Promise<ActionResult<{ projectId: string; dependencyCounts: ProjectDependencyCounts }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await archive({ id: input.projectId });
-    logger.info("project-archive", { projectId: input.projectId });
-    return ok({ projectId: input.projectId });
+    const result = await remove({ id: input.projectId });
+    logger.info("project-remove", { projectId: input.projectId });
+    return ok({ projectId: input.projectId, dependencyCounts: result.dependencyCounts });
   } catch (error) {
     const mapped = mapError(error);
-    logger.error("project-archive", mapped, { projectId: input.projectId });
+    logger.error("project-remove", mapped, { projectId: input.projectId });
+    return fail(error);
+  }
+}
+
+export async function projectGetDependenciesAction(input: { projectId: string }): Promise<ActionResult<{ dependencyCounts: ProjectDependencyCounts }>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const dependencyCounts = await getProjectDependencies(input.projectId);
+    logger.info("project-get-dependencies", { projectId: input.projectId });
+    return ok({ dependencyCounts });
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("project-get-dependencies", mapped, { projectId: input.projectId });
     return fail(error);
   }
 }

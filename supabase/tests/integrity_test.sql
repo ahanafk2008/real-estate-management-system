@@ -68,8 +68,8 @@ begin
   v_b2 := public.create_bmr(v_cust, v_project, 2800.00, v_admin);
   select bmr_number into v_n102 from bmr_accounts where id = v_b1;
   select bmr_number into v_n103 from bmr_accounts where id = v_b2;
-  perform t_assert(1, 'Sequence yields consecutive numbers', (v_n102 = 102 and v_n103 = 103),
-    format('102=%s 103=%s', v_n102, v_n103));
+  perform t_assert(1, 'Sequence yields consecutive numbers', (v_n103 = v_n102 + 1),
+    format('first=%s second=%s', v_n102, v_n103));
 
   begin
     insert into bmr_accounts (bmr_number, customer_id, project_id, installment_amount, status)

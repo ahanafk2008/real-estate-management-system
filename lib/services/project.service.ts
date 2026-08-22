@@ -1,15 +1,14 @@
 import { requireAdmin } from "@/lib/server/auth";
 import {
-  archiveProject,
   createProject,
   getProject,
-  updateProject,
+  getProjectDependencyCounts,
+  type ProjectDependencyCounts,
   type ProjectStatus,
+  updateProject,
 } from "@/lib/repositories/project.repository";
-import { writeAudit } from "@/lib/repositories/audit.repository";
-import { addDeletedRecord } from "@/lib/repositories/trash.repository";
 import { requireOneOf, requireOptionalString, requireString, requireUuid } from "@/lib/server/validation";
-import { NotFoundError } from "@/lib/server/errors";
+import { ConflictError, NotFoundError } from "@/lib/server/errors";
 
 const PROJECT_STATUSES: readonly ProjectStatus[] = ["ACTIVE", "ARCHIVED"];
 
@@ -47,26 +46,20 @@ export async function update(input: UpdateProjectInput): Promise<void> {
   await updateProject(id, { name, location, status });
 }
 
-export async function archive(input: { id: string }): Promise<void> {
-  const session = await requireAdmin();
+export async function getProjectDependencies(id: string): Promise<ProjectDependencyCounts> {
+  await requireAdmin();
+  return getProjectDependencyCounts(id);
+}
+
+export async function remove(input: { id: string }): Promise<{ dependencyCounts: ProjectDependencyCounts }> {
+  await requireAdmin();
   const id = requireUuid(input.id, "Project id");
   const existing = await getProject(id);
   if (!existing || existing.deleted_at) throw new NotFoundError("Project not found.");
-  if (existing.status === "ARCHIVED") return;
-  const archived = await archiveProject(id);
-  await addDeletedRecord({
-    entityType: "projects",
-    entityId: id,
-    restorePayload: existing,
-    deletedBy: session.user.id,
-  });
-  await writeAudit({
-    actorId: session.user.id,
-    action: "ARCHIVE",
-    entityType: "projects",
-    entityId: id,
-    summary: `project ${existing.name} archived`,
-    oldValues: existing,
-    newValues: archived,
-  });
+  if (existing.status === "ARCHIVED") throw new ConflictError("Project is already archived.");
+  const dependencyCounts = await getProjectDependencyCounts(id);
+  if (dependencyCounts.bmrAccounts.active > 0 || dependencyCounts.properties.booked > 0 || dependencyCounts.properties.sold > 0) {
+    throw new ConflictError("Project has active BMRs or booked/sold properties. Cannot remove until resolved.");
+  }
+  return { dependencyCounts };
 }

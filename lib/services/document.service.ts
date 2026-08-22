@@ -1,7 +1,5 @@
 import { requireAdmin } from "@/lib/server/auth";
 import {
-  archiveBmrDocument,
-  archiveCustomerDocument,
   getBmrDocument,
   getCustomerDocument,
   insertBmrDocument,
@@ -10,8 +8,6 @@ import {
   type InsertBmrDocumentParams,
   type InsertCustomerDocumentParams,
 } from "@/lib/repositories/document.repository";
-import { writeAudit } from "@/lib/repositories/audit.repository";
-import { addDeletedRecord } from "@/lib/repositories/trash.repository";
 import { NotFoundError } from "@/lib/server/errors";
 import { requireOneOf, requireUuid } from "@/lib/server/validation";
 import type { DocumentTypeBmr, DocumentTypeCustomer } from "@/lib/supabase/types";
@@ -60,23 +56,9 @@ export async function attachBmrDocument(input: AttachDocumentInput): Promise<voi
   await insertBmrDocument(params);
 }
 
-export async function archiveDocument(input: { kind: "customer" | "bmr"; id: string }): Promise<void> {
-  const session = await requireAdmin();
+export async function remove(input: { kind: "customer" | "bmr"; id: string }): Promise<void> {
+  await requireAdmin();
   const id = requireUuid(input.id, "Document id");
   const existing = input.kind === "customer" ? await getCustomerDocument(id) : await getBmrDocument(id);
   if (!existing) throw new NotFoundError("Document not found.");
-  const archived = input.kind === "customer"
-    ? await archiveCustomerDocument(id, session.user.id)
-    : await archiveBmrDocument(id, session.user.id);
-  const entityType = input.kind === "customer" ? "customer_documents" : "bmr_documents";
-  await addDeletedRecord({ entityType, entityId: id, restorePayload: existing, deletedBy: session.user.id });
-  await writeAudit({
-    actorId: session.user.id,
-    action: "ARCHIVE",
-    entityType,
-    entityId: id,
-    summary: `document ${existing.original_filename} archived`,
-    oldValues: existing,
-    newValues: archived,
-  });
 }

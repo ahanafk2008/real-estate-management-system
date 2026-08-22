@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/ui/badge";
 import { Money } from "@/components/ui/money";
 import { EmptyState } from "@/components/ui/feedback";
 import { ProjectEditButton } from "@/components/project/project-sheet";
+import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
 import { formatDate } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,14 @@ export default async function ProjectDetailPage({
         title={project.name}
         subtitle={project.location ?? undefined}
         backHref="/projects"
+        actions={
+          <div className="flex items-center gap-2">
+            <StatusBadge status={project.status} />
+            {isAdmin && !project.deleted_at && project.status === "ACTIVE" ? (
+              <ProjectRemoveButton projectId={project.id} name={project.name} />
+            ) : null}
+          </div>
+        }
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">

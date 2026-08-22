@@ -80,20 +80,6 @@ export async function propertyHasBmrLinks(id: string): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
-export async function archiveProperty(id: string, actorId: string): Promise<PropertyRow> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("properties")
-    .update({ deleted_at: new Date().toISOString(), deleted_by: actorId })
-    .eq("id", id)
-    .eq("status", "AVAILABLE")
-    .is("deleted_at", null)
-    .select("*")
-    .single();
-  if (error) throwOnError(error);
-  return data;
-}
-
 export interface SearchPropertiesOptions extends PageOptions {
   projectId?: string;
   status?: PropertyStatus;

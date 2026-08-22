@@ -7,7 +7,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
 import { ProjectCreateButton, ProjectEditButton } from "@/components/project/project-sheet";
-import { ProjectArchiveButton } from "@/components/lifecycle/archive-buttons";
+import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +76,7 @@ export default async function ProjectsPage() {
                       View plots
                     </Link>
                     {isAdmin ? <ProjectEditButton project={p} /> : null}
-                    {isAdmin && p.status === "ACTIVE" ? <ProjectArchiveButton projectId={p.id} /> : null}
+                    {isAdmin && p.status === "ACTIVE" ? <ProjectRemoveButton projectId={p.id} name={p.name} /> : null}
                   </div>
                 </div>
               </Card>

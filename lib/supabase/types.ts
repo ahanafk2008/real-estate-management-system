@@ -223,6 +223,11 @@ export type Database = {
       rebuild_bmr_caches: { Args: { p_bmr_id: string; p_actor_id?: string }; Returns: undefined };
       is_staff: { Args: Record<string, never>; Returns: boolean };
       is_admin: { Args: Record<string, never>; Returns: boolean };
+      remove_customer: { Args: { p_customer_id: string; p_actor_id: string }; Returns: undefined };
+      remove_project: { Args: { p_project_id: string; p_actor_id: string }; Returns: undefined };
+      remove_property: { Args: { p_property_id: string; p_actor_id: string }; Returns: undefined };
+      remove_customer_document: { Args: { p_document_id: string; p_actor_id: string }; Returns: undefined };
+      remove_bmr_document: { Args: { p_document_id: string; p_actor_id: string }; Returns: undefined };
     };
     Enums: {
       user_role: UserRole;

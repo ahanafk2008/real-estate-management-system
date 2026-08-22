@@ -1,14 +1,12 @@
 import { requireAdmin } from "@/lib/server/auth";
 import {
-  archiveCustomer,
-  customerHasActiveDependencies,
   createCustomer,
   getCustomer,
-  updateCustomer,
+  getCustomerDependencyCounts,
   type CreateCustomerParams,
+  type CustomerDependencyCounts,
+  updateCustomer,
 } from "@/lib/repositories/customer.repository";
-import { writeAudit } from "@/lib/repositories/audit.repository";
-import { addDeletedRecord } from "@/lib/repositories/trash.repository";
 import { ConflictError, NotFoundError } from "@/lib/server/errors";
 import {
   requireOptionalString,
@@ -67,28 +65,19 @@ export async function update(input: CreateCustomerInput & { id: string }): Promi
   await updateCustomer(id, params);
 }
 
-export async function archive(input: { id: string }): Promise<void> {
-  const session = await requireAdmin();
+export async function getCustomerDependencies(id: string): Promise<CustomerDependencyCounts> {
+  await requireAdmin();
+  return getCustomerDependencyCounts(id);
+}
+
+export async function remove(input: { id: string }): Promise<{ dependencyCounts: CustomerDependencyCounts }> {
+  await requireAdmin();
   const id = requireUuid(input.id, "Customer id");
   const existing = await getCustomer(id);
   if (!existing || existing.deleted_at) throw new NotFoundError("Customer not found.");
-  if (await customerHasActiveDependencies(id)) {
-    throw new ConflictError("Customer has an active BMR or current ownership record.");
+  const dependencyCounts = await getCustomerDependencyCounts(id);
+  if (dependencyCounts.bmrAccounts.active > 0 || dependencyCounts.ownershipHistory.current > 0) {
+    throw new ConflictError("Customer has active BMR accounts or current ownership. Cannot remove until resolved.");
   }
-  const archived = await archiveCustomer(id, session.user.id);
-  await addDeletedRecord({
-    entityType: "customers",
-    entityId: id,
-    restorePayload: existing,
-    deletedBy: session.user.id,
-  });
-  await writeAudit({
-    actorId: session.user.id,
-    action: "ARCHIVE",
-    entityType: "customers",
-    entityId: id,
-    summary: `customer ${existing.full_name} archived`,
-    oldValues: existing,
-    newValues: archived,
-  });
+  return { dependencyCounts };
 }

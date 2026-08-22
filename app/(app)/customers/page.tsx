@@ -8,6 +8,7 @@ import { StatusBadge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
+import { CustomerRemoveButton } from "@/components/lifecycle/remove-button";
 
 export const dynamic = "force-dynamic";
 
@@ -89,9 +90,14 @@ export default async function CustomersPage({
                     </td>
                     <td className="px-3 py-2.5 text-muted max-lg:hidden">{formatDate(c.created_at)}</td>
                     <td className="px-3 py-2.5 text-right">
-                      <Link href={`/customers/${c.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                        Open
-                      </Link>
+                      <div className="flex items-center justify-end gap-2">
+                        <Link href={`/customers/${c.id}`} className="text-xs font-medium text-muted hover:text-foreground">
+                          Open
+                        </Link>
+                        {isAdmin && !c.deleted_at && c.status === "ACTIVE" ? (
+                          <CustomerRemoveButton customerId={c.id} name={c.full_name} />
+                        ) : null}
+                      </div>
                     </td>
                   </tr>
                 ))}

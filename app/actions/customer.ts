@@ -1,8 +1,9 @@
 "use server";
 
-import { archive, create, update } from "@/lib/services/customer.service";
+import { create, getCustomerDependencies, remove, update } from "@/lib/services/customer.service";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
+import type { CustomerDependencyCounts } from "@/lib/repositories/customer.repository";
 
 export async function customerCreateAction(
   prevState: ActionResult<{ customerId: string }> | null,
@@ -66,16 +67,30 @@ export async function customerUpdateAction(
   }
 }
 
-export async function customerArchiveAction(input: { customerId: string }): Promise<ActionResult<{ customerId: string }>> {
+export async function customerRemoveAction(input: { customerId: string }): Promise<ActionResult<{ customerId: string; dependencyCounts: CustomerDependencyCounts }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await archive({ id: input.customerId });
-    logger.info("customer-archive", { customerId: input.customerId });
-    return ok({ customerId: input.customerId });
+    const result = await remove({ id: input.customerId });
+    logger.info("customer-remove", { customerId: input.customerId });
+    return ok({ customerId: input.customerId, dependencyCounts: result.dependencyCounts });
   } catch (error) {
     const mapped = mapError(error);
-    logger.error("customer-archive", mapped, { customerId: input.customerId });
+    logger.error("customer-remove", mapped, { customerId: input.customerId });
+    return fail(error);
+  }
+}
+
+export async function customerGetDependenciesAction(input: { customerId: string }): Promise<ActionResult<{ dependencyCounts: CustomerDependencyCounts }>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const dependencyCounts = await getCustomerDependencies(input.customerId);
+    logger.info("customer-get-dependencies", { customerId: input.customerId });
+    return ok({ dependencyCounts });
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("customer-get-dependencies", mapped, { customerId: input.customerId });
     return fail(error);
   }
 }

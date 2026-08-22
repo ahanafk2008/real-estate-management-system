@@ -101,17 +101,43 @@ export async function customerHasActiveDependencies(id: string): Promise<boolean
   return (count ?? 0) > 0;
 }
 
-export async function archiveCustomer(id: string, actorId: string): Promise<CustomerRow> {
+export interface CustomerDependencyCounts {
+  bmrAccounts: { active: number; total: number };
+  ownershipHistory: { current: number; total: number };
+  documents: { current: number; total: number };
+  nominees: { current: number; total: number };
+}
+
+export async function getCustomerDependencyCounts(id: string): Promise<CustomerDependencyCounts> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("customers")
-    .update({ status: "ARCHIVED", deleted_at: new Date().toISOString(), deleted_by: actorId })
-    .eq("id", id)
-    .is("deleted_at", null)
-    .select("*")
-    .single();
-  if (error) throwOnError(error);
-  return data;
+  const results = await Promise.all([
+    supabase.from("bmr_accounts").select("id", { count: "exact", head: true }).eq("customer_id", id).eq("status", "ACTIVE"),
+    supabase.from("bmr_accounts").select("id", { count: "exact", head: true }).eq("customer_id", id),
+    supabase.from("ownership_history").select("id", { count: "exact", head: true }).eq("owner_customer_id", id).is("valid_to", null),
+    supabase.from("ownership_history").select("id", { count: "exact", head: true }).eq("owner_customer_id", id),
+    supabase.from("customer_documents").select("id", { count: "exact", head: true }).eq("customer_id", id).eq("is_current", true),
+    supabase.from("customer_documents").select("id", { count: "exact", head: true }).eq("customer_id", id),
+    supabase.from("nominees").select("id", { count: "exact", head: true }).eq("customer_id", id).is("deleted_at", null),
+    supabase.from("nominees").select("id", { count: "exact", head: true }).eq("customer_id", id),
+  ]);
+
+  const [bmrActive, bmrTotal, ownershipCurrent, ownershipTotal, docsCurrent, docsTotal, nomineesCurrent, nomineesTotal] = results;
+
+  if (bmrActive.error) throwOnError(bmrActive.error);
+  if (bmrTotal.error) throwOnError(bmrTotal.error);
+  if (ownershipCurrent.error) throwOnError(ownershipCurrent.error);
+  if (ownershipTotal.error) throwOnError(ownershipTotal.error);
+  if (docsCurrent.error) throwOnError(docsCurrent.error);
+  if (docsTotal.error) throwOnError(docsTotal.error);
+  if (nomineesCurrent.error) throwOnError(nomineesCurrent.error);
+  if (nomineesTotal.error) throwOnError(nomineesTotal.error);
+
+  return {
+    bmrAccounts: { active: bmrActive.count ?? 0, total: bmrTotal.count ?? 0 },
+    ownershipHistory: { current: ownershipCurrent.count ?? 0, total: ownershipTotal.count ?? 0 },
+    documents: { current: docsCurrent.count ?? 0, total: docsTotal.count ?? 0 },
+    nominees: { current: nomineesCurrent.count ?? 0, total: nomineesTotal.count ?? 0 },
+  };
 }
 
 export async function searchCustomers(query: string, options: PageOptions = {}): Promise<PageResult<CustomerRow>> {

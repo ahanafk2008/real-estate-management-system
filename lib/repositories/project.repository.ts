@@ -61,16 +61,38 @@ export async function updateProject(id: string, params: UpdateProjectParams): Pr
   if (error) throwOnError(error);
 }
 
-export async function archiveProject(id: string): Promise<ProjectRow> {
+export interface ProjectDependencyCounts {
+  bmrAccounts: { active: number; total: number };
+  properties: { available: number; booked: number; sold: number; total: number };
+}
+
+export async function getProjectDependencyCounts(id: string): Promise<ProjectDependencyCounts> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("projects")
-    .update({ status: "ARCHIVED" })
-    .eq("id", id)
-    .eq("status", "ACTIVE")
-    .is("deleted_at", null)
-    .select("*")
-    .single();
-  if (error) throwOnError(error);
-  return data;
+  const results = await Promise.all([
+    supabase.from("bmr_accounts").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "ACTIVE"),
+    supabase.from("bmr_accounts").select("id", { count: "exact", head: true }).eq("project_id", id),
+    supabase.from("properties").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "AVAILABLE").is("deleted_at", null),
+    supabase.from("properties").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "BOOKED").is("deleted_at", null),
+    supabase.from("properties").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "SOLD").is("deleted_at", null),
+    supabase.from("properties").select("id", { count: "exact", head: true }).eq("project_id", id).is("deleted_at", null),
+  ]);
+
+  const [bmrActive, bmrTotal, propsAvailable, propsBooked, propsSold, propsTotal] = results;
+
+  if (bmrActive.error) throwOnError(bmrActive.error);
+  if (bmrTotal.error) throwOnError(bmrTotal.error);
+  if (propsAvailable.error) throwOnError(propsAvailable.error);
+  if (propsBooked.error) throwOnError(propsBooked.error);
+  if (propsSold.error) throwOnError(propsSold.error);
+  if (propsTotal.error) throwOnError(propsTotal.error);
+
+  return {
+    bmrAccounts: { active: bmrActive.count ?? 0, total: bmrTotal.count ?? 0 },
+    properties: {
+      available: propsAvailable.count ?? 0,
+      booked: propsBooked.count ?? 0,
+      sold: propsSold.count ?? 0,
+      total: propsTotal.count ?? 0,
+    },
+  };
 }
