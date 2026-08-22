@@ -1,0 +1,387 @@
+-- payment_test.sql — STAGE 6A: payment-recording database tests.
+--
+-- Exercises record_payment through the same path the app uses (one SECURITY
+-- DEFINER function, admin bound to auth.uid(), admin-chosen plan). Runs in a
+-- single transaction that ROLLS BACK at the end. Expected-error cases are
+-- caught inside DO blocks.
+--
+-- Run AFTER seed.sql against a throwaway database:
+--   psql -v ON_ERROR_STOP=1 -f payment_test.sql
+
+\set ON_ERROR_STOP on
+\pset pager off
+
+\c postgres
+
+begin;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+
+create temp table test_results (
+  id      serial primary key,
+  test_no int,
+  name    text,
+  passed  boolean,
+  detail  text
+);
+
+create or replace function public.t_assert(p_test_no int, p_name text, p_condition boolean, p_detail text default '')
+returns void language plpgsql as $$
+begin
+  insert into test_results (test_no, name, passed, detail)
+  values (p_test_no, p_name, coalesce(p_condition, false), coalesce(p_detail, ''));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 1. Valid CASH payment: ACTIVE payment + allocation + cache update
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i5 uuid; v_pay uuid;
+  v_status text; v_alloc int; v_paid numeric;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i5 from installments where bmr_id = v_bmr and installment_no = 5;
+  v_pay := public.record_payment(
+    v_bmr, 2800.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i5,'amount',2800.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: valid installment');
+  select status into v_status from payments where id = v_pay;
+  select count(*) into v_alloc from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select paid_amount into v_paid from installments where id = v_i5;
+  perform t_assert(1, 'Valid payment records ACTIVE payment + allocation + cache',
+    (v_status = 'ACTIVE' and v_alloc = 1 and v_paid = 2800.00),
+    format('status=%s allocs=%s paid=%s', v_status, v_alloc, v_paid));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 2. Invalid amount (non-positive) rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i6 uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
+  begin
+    perform public.record_payment(
+      v_bmr, 0.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: zero amount');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(2, 'Non-positive amount rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 3. Unauthorized (no authenticated session) rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_bmr uuid; v_i6 uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
+  perform set_config('request.jwt.claim.sub', '', true);
+  begin
+    perform public.record_payment(
+      v_bmr, 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',2800.00,'bmr_property_id',null)),
+      '00000000-0000-0000-0000-000000000001', p_notes => 'payment-test: no session');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(3, 'No authenticated session rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 4. STAFF attempting payment rejected (ADMIN required)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_staff uuid := '00000000-0000-0000-0000-000000000002';
+  v_bmr uuid; v_i6 uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
+  perform set_config('request.jwt.claim.sub', v_staff::text, true);
+  begin
+    perform public.record_payment(
+      v_bmr, 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',2800.00,'bmr_property_id',null)),
+      v_staff, p_notes => 'payment-test: staff attempt');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
+  perform t_assert(4, 'STAFF payment attempt rejected (ADMIN required)', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 5. Nonexistent BMR rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_blocked boolean := false;
+begin
+  begin
+    perform public.record_payment(
+      '11111111-1111-1111-1111-111111111111', 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id','22222222-2222-2222-2222-222222222222','amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: nonexistent bmr');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(5, 'Nonexistent BMR rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 6. Invalid allocation target (partial installment) rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i6 uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
+  begin
+    perform public.record_payment(
+      v_bmr, 1000.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',1000.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: partial installment');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(6, 'Invalid allocation target rejected (partial installment)', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 7. Allocation total > payment amount rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i7 uuid; v_i8 uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i7 from installments where bmr_id = v_bmr and installment_no = 7;
+  select id into v_i8 from installments where bmr_id = v_bmr and installment_no = 8;
+  begin
+    perform public.record_payment(
+      v_bmr, 2800.00, current_date, 'CASH',
+      jsonb_build_array(
+        jsonb_build_object('type','INSTALLMENT','target_id',v_i7,'amount',2800.00,'bmr_property_id',null),
+        jsonb_build_object('type','INSTALLMENT','target_id',v_i8,'amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: plan exceeds amount');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(7, 'Plan total exceeding payment amount rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 8. Cross-BMR allocation rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr100 uuid; v_bmr101 uuid; v_i_other uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr100 from bmr_accounts where bmr_number = 100;
+  select id into v_bmr101 from bmr_accounts where bmr_number = 101;
+  select id into v_i_other from installments where bmr_id = v_bmr101 and installment_no = 1;
+  begin
+    perform public.record_payment(
+      v_bmr100, 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i_other,'amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: cross-bmr allocation');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(8, 'Cross-BMR allocation rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 9. Multi-purpose allocation (installment + dev charge) in one payment
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i6 uuid; v_d2 uuid; v_pay uuid;
+  v_i6_paid numeric; v_d2_paid numeric; v_alloc int;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
+  select id into v_d2 from development_charges where bmr_id = v_bmr and label like 'WASA%';
+  v_pay := public.record_payment(
+    v_bmr, 10000.00, current_date, 'CASH',
+    jsonb_build_array(
+      jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',2800.00,'bmr_property_id',null),
+      jsonb_build_object('type','DEV_CHARGE','target_id',v_d2,'amount',7200.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: multi-purpose');
+  select paid_amount into v_i6_paid from installments where id = v_i6;
+  select paid_amount into v_d2_paid from development_charges where id = v_d2;
+  select count(*) into v_alloc from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  perform t_assert(9, 'Multi-purpose payment allocates correctly',
+    (v_i6_paid = 2800.00 and v_d2_paid = 7200.00 and v_alloc = 2),
+    format('inst6=%s devcharge=%s allocs=%s', v_i6_paid, v_d2_paid, v_alloc));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 10. Multi-plot allocation (booking money for two plots in one payment)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_bp101 uuid; v_bp102 uuid; v_pay uuid;
+  v_r1 numeric; v_r2 numeric;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bp101 from bmr_properties where bmr_id = v_bmr
+    and property_id = '00000000-0000-0000-0000-000000000300';
+  select id into v_bp102 from bmr_properties where bmr_id = v_bmr
+    and property_id = '00000000-0000-0000-0000-000000000301';
+  v_pay := public.record_payment(
+    v_bmr, 30000.00, current_date, 'CASH',
+    jsonb_build_array(
+      jsonb_build_object('type','BOOKING','target_id',v_bp101,'amount',15000.00,'bmr_property_id',v_bp101),
+      jsonb_build_object('type','BOOKING','target_id',v_bp102,'amount',15000.00,'bmr_property_id',v_bp102)),
+    v_admin, p_notes => 'payment-test: multi-plot booking');
+  select booking_money_received into v_r1 from bmr_properties where id = v_bp101;
+  select booking_money_received into v_r2 from bmr_properties where id = v_bp102;
+  perform t_assert(10, 'One payment may fund two plots (REQ 9)',
+    (v_r1 = 35000.00 and v_r2 = 35000.00),
+    format('plot101=%s plot102=%s', v_r1, v_r2));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 11. Duplicate allocation of an already-funded installment rejected
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i7 uuid; v_pay uuid;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i7 from installments where bmr_id = v_bmr and installment_no = 7;
+  v_pay := public.record_payment(
+    v_bmr, 2800.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i7,'amount',2800.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: duplicate source');
+  begin
+    perform public.record_payment(
+      v_bmr, 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i7,'amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: duplicate attempt');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(11, 'Double-funding an installment rejected', v_blocked, '');
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 12. Failed payment leaves no partial rows (transaction rollback)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_bp101 uuid;
+  v_pay_before int; v_alloc_before int;
+  v_pay_after int; v_alloc_after int;
+  v_blocked boolean := false;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bp101 from bmr_properties where bmr_id = v_bmr
+    and property_id = '00000000-0000-0000-0000-000000000300';
+  select count(*) into v_pay_before from payments where bmr_id = v_bmr;
+  select count(*) into v_alloc_before from payment_allocations where bmr_id = v_bmr;
+  begin
+    -- plot 101 already received 35,000; +40,000 overflows the 50,000 cap
+    perform public.record_payment(
+      v_bmr, 40000.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','BOOKING','target_id',v_bp101,'amount',40000.00,'bmr_property_id',v_bp101)),
+      v_admin, p_notes => 'payment-test: over-allocation');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  select count(*) into v_pay_after from payments where bmr_id = v_bmr;
+  select count(*) into v_alloc_after from payment_allocations where bmr_id = v_bmr;
+  perform t_assert(12, 'Failed payment rolls back fully (no partial rows)',
+    (v_blocked and v_pay_after = v_pay_before and v_alloc_after = v_alloc_before),
+    format('blocked=%s payments %s->%s allocations %s->%s',
+      v_blocked, v_pay_before, v_pay_after, v_alloc_before, v_alloc_after));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 13. Ledger view reflects successful payments (matches ACTIVE allocations)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_bmr uuid;
+  v_view_paid numeric;
+  v_direct_paid numeric;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select total_paid into v_view_paid from public.v_bmr_ledger where bmr_id = v_bmr;
+  select coalesce(sum(amount), 0) into v_direct_paid
+    from payment_allocations where bmr_id = v_bmr and status = 'ACTIVE';
+  perform t_assert(13, 'Ledger total_paid matches active allocations after payments',
+    (v_view_paid = v_direct_paid and v_view_paid > 51200.00),
+    format('view=%s direct=%s', v_view_paid, v_direct_paid));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 14. Audit entry written for each recorded payment (in the same transaction)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_bmr uuid; v_pay uuid;
+  v_audits int;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_pay from payments where bmr_id = v_bmr and notes = 'payment-test: valid installment';
+  select count(*) into v_audits from audit_logs
+    where action = 'CREATE' and entity_type = 'payments' and entity_id = v_pay;
+  perform t_assert(14, 'Audit entry written for recorded payment', (v_audits = 1),
+    format('audits=%s', v_audits));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Report + gate
+-- ---------------------------------------------------------------------------
+select test_no, name, case when passed then 'PASS' else 'FAIL' end as result, detail
+  from test_results order by test_no;
+do $$
+declare v_fail int; v_total int;
+begin
+  select count(*) into v_total from test_results;
+  select count(*) into v_fail from test_results where not passed;
+  if v_fail > 0 then
+    raise exception 'PAYMENT TESTS FAILED: % of %', v_fail, v_total;
+  end if;
+  raise notice 'ALL % PAYMENT TESTS PASSED', v_total;
+end $$;
+
+rollback;

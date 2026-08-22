@@ -1,0 +1,137 @@
+import Link from "next/link";
+import { requireStaff } from "@/lib/server/auth";
+import { listPayments, searchPayments } from "@/lib/repositories/payment.repository";
+import { getLedger } from "@/lib/repositories/ledger.repository";
+import { getCustomersByIds } from "@/lib/repositories/customer.repository";
+import { PageHeader, SearchBar } from "@/components/ui/page-header";
+import { Button } from "@/components/ui/button";
+import { Money } from "@/components/ui/money";
+import { StatusBadge } from "@/components/ui/badge";
+import { Pagination } from "@/components/ui/pagination";
+import { EmptyState } from "@/components/ui/feedback";
+import { formatDate, titleCase } from "@/utils/format";
+import type { PaymentStatus } from "@/lib/supabase/types";
+
+export const dynamic = "force-dynamic";
+
+const PAGE_SIZE = 50;
+
+export default async function PaymentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+}) {
+  const { profile } = await requireStaff();
+  const isAdmin = profile.role === "ADMIN";
+  const { q, status, page } = await searchParams;
+  const pageNum = Math.max(1, Number(page) || 1);
+  const statusFilter: PaymentStatus | undefined =
+    status === "ACTIVE" || status === "CANCELLED" || status === "BOUNCED" ? status : undefined;
+
+  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
+  const result = q?.trim() ? await searchPayments(q.trim(), opts) : await listPayments(opts);
+
+  const ledgers = await Promise.all(result.rows.map((p) => getLedger(p.bmr_id)));
+  const customers = await getCustomersByIds([...new Set(ledgers.filter(Boolean).map((l) => l!.customer_id))]);
+  const customerMap = new Map(customers.map((c) => [c.id, c]));
+
+  const base = `/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${statusFilter ?? ""}`;
+
+  return (
+    <div className="space-y-4">
+      <PageHeader
+        title="Payments"
+        subtitle={`${result.total} payment${result.total === 1 ? "" : "s"}`}
+        actions={
+          isAdmin ? (
+            <Link href="/financial/payments/new">
+              <Button size="sm">Record Payment</Button>
+            </Link>
+          ) : null
+        }
+      />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchBar defaultValue={q} placeholder="Search receipt, cheque or reference…" />
+        <div className="flex gap-1 rounded-md border border-edge p-0.5">
+          {[
+            { label: "All", value: "" },
+            { label: "Active", value: "ACTIVE" },
+            { label: "Cancelled", value: "CANCELLED" },
+            { label: "Bounced", value: "BOUNCED" },
+          ].map((f) => (
+            <Link
+              key={f.value}
+              href={`/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
+              className={
+                "rounded px-3 py-1 text-xs font-medium transition-colors " +
+                ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
+              }
+            >
+              {f.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-lg border border-edge bg-surface">
+        {result.rows.length === 0 ? (
+          <EmptyState title="No payments found" />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-edge bg-surface-muted">
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Receipt</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-md:hidden">BMR</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Customer</th>
+                  <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted">Amount</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Method</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">Date</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Status</th>
+                  <th className="px-3 py-2" />
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-edge">
+                {result.rows.map((p, i) => {
+                  const ledger = ledgers[i];
+                  return (
+                    <tr key={p.id} className="hover:bg-surface-muted">
+                      <td className="px-3 py-2.5 font-medium">
+                        <Link href={`/financial/payments/${p.id}`} className="text-foreground hover:underline">
+                          {p.receipt_number ?? "—"}
+                        </Link>
+                      </td>
+                      <td className="px-3 py-2.5 max-md:hidden">
+                        <Link href={`/bmrs/${p.bmr_id}`} className="text-foreground hover:underline">
+                          BMR {ledger?.bmr_number ?? "—"}
+                        </Link>
+                      </td>
+                      <td className="px-3 py-2.5 text-muted max-lg:hidden">
+                        {ledger ? (customerMap.get(ledger.customer_id)?.full_name ?? "—") : "—"}
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-medium tabular-nums text-foreground">
+                        <Money value={p.amount} />
+                      </td>
+                      <td className="px-3 py-2.5 text-muted max-lg:hidden">{titleCase(p.method)}</td>
+                      <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
+                      <td className="px-3 py-2.5">
+                        <StatusBadge status={p.status} />
+                      </td>
+                      <td className="px-3 py-2.5 text-right">
+                        <Link href={`/financial/payments/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
+                          Open
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,366 @@
+import "server-only";
+import { requireStaff } from "@/lib/server/auth";
+import { NotFoundError } from "@/lib/server/errors";
+import { getBmr, listBmrProperties, listBmrPropertiesByProperties, getBmrsByIds } from "@/lib/repositories/bmr.repository";
+import { getLedger } from "@/lib/repositories/ledger.repository";
+import { getCustomer, getCustomersByIds } from "@/lib/repositories/customer.repository";
+import { getProject } from "@/lib/repositories/project.repository";
+import { getProperty, getPropertiesByIds } from "@/lib/repositories/property.repository";
+import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
+import { listPayments, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
+import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
+import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
+import { listBmrDocuments } from "@/lib/repositories/document.repository";
+import { getBmrRefundSummary } from "@/lib/repositories/refund.repository";
+import { formatDate, formatDateTime, formatFileSize, titleCase } from "@/utils/format";
+import { PdfBuilder } from "./pdf/generator";
+import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PdfResult } from "./pdf/sections";
+
+export { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS };
+export type { BmrPdfSection, PropertyPdfSection, PdfResult };
+
+const SYSTEM = "Real Estate Management System";
+
+function money(amount: number | null | undefined): string {
+  if (amount == null || Number.isNaN(amount)) return "-";
+  return `BDT ${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(amount)}`;
+}
+
+function sizeText(p: { size: number | null; size_unit: string | null }): string {
+  return p.size != null ? `${p.size} ${p.size_unit ?? ""}`.trim() : "-";
+}
+
+export async function generateBmrPdf(bmrId: string, sections: BmrPdfSection[]): Promise<PdfResult> {
+  await requireStaff();
+  const bmr = await getBmr(bmrId);
+  if (!bmr) throw new NotFoundError("BMR not found.");
+
+  const [ledger, links, installments, payments, devCharges, ownership, documents, refundSummary] = await Promise.all([
+    getLedger(bmrId),
+    listBmrProperties(bmrId),
+    getInstallmentSchedule(bmrId),
+    listPayments({ bmrId, pageSize: 500 }),
+    listDevelopmentCharges(bmrId),
+    getOwnershipHistory(bmrId),
+    listBmrDocuments(bmrId),
+    getBmrRefundSummary(bmrId),
+  ]);
+  if (!ledger) throw new NotFoundError("BMR ledger not found.");
+
+  const [customer, project, properties] = await Promise.all([
+    getCustomer(ledger.customer_id),
+    getProject(bmr.project_id),
+    getPropertiesByIds(links.map((l) => l.property_id)),
+  ]);
+  const propertyMap = new Map(properties.map((p) => [p.id, p]));
+  const ownerIds = [...new Set(ownership.map((o) => o.owner_customer_id))];
+  const ownerMap = new Map((await getCustomersByIds(ownerIds)).map((c) => [c.id, c]));
+
+  const activeInstallments = installments.filter((i) => i.status === "ACTIVE");
+  const paidCount = activeInstallments.filter((i) => i.paid_amount >= i.amount).length;
+  const next = activeInstallments.find((i) => i.paid_amount < i.amount);
+
+  const pdf = await PdfBuilder.create();
+  pdf.titleBlock({
+    system: SYSTEM,
+    title: `BMR Account Statement`,
+    subtitle: `BMR ${bmr.bmr_number} · ${titleCase(bmr.status)}`,
+    meta: [`Generated ${formatDateTime(new Date().toISOString())} UTC`, `BMR date ${formatDate(bmr.generated_at)}`],
+  });
+
+  if (sections.includes("customer")) {
+    pdf.heading("Customer Information");
+    pdf.kv([
+      ["Name", customer?.full_name ?? "-"],
+      ["NID", customer?.nid ?? "-"],
+      ["Phone", customer ? [customer.phone, customer.alternate_phone].filter(Boolean).join(", ") : "-"],
+      ["Email", customer?.email ?? "-"],
+      ["Address", customer?.address ?? "-"],
+    ]);
+  }
+
+  if (sections.includes("bmr")) {
+    pdf.heading("BMR Information");
+    pdf.kv([
+      ["BMR number", String(bmr.bmr_number)],
+      ["Status", titleCase(bmr.status)],
+      ["BMR date", formatDate(bmr.generated_at)],
+      ["Project", project?.name ?? "-"],
+      ["Project location", project?.location ?? "-"],
+      ["Installment plan", `${bmr.installment_count} x ${money(bmr.installment_amount)}`],
+      ...(bmr.cancelled_at
+        ? ([["Cancelled on", `${formatDate(bmr.cancelled_at)}`]] as Array<[string, string]>)
+        : []),
+    ]);
+  }
+
+  if (sections.includes("properties")) {
+    pdf.heading("Property Information");
+    if (links.length === 0) {
+      pdf.note("No properties are linked to this BMR.");
+    } else {
+      pdf.table({
+        headers: ["Plot no.", "Size", "Price", "Booking money", "Received", "Booking date", "Status"],
+        aligns: [undefined, "right", "right", "right", "right", undefined, undefined],
+        widths: [1.1, 1, 1.3, 1.3, 1.2, 1.2, 1],
+        rows: links.map((l) => {
+          const p = propertyMap.get(l.property_id);
+          return [
+            p?.plot_number ?? "-",
+            p ? sizeText(p) : "-",
+            money(p?.price ?? null),
+            money(l.booking_money_amount),
+            money(l.booking_money_received),
+            formatDate(l.booking_date),
+            titleCase(l.status),
+          ];
+        }),
+      });
+    }
+  }
+
+  if (sections.includes("financial")) {
+    pdf.heading("Financial Summary");
+    pdf.kv([
+      ["Total payable", money(ledger.total_payable)],
+      ["Booking money payable", money(ledger.booking_money_payable)],
+      ["Booking money paid", money(ledger.booking_money_paid)],
+      ["Installments payable", money(ledger.installments_payable)],
+      ["Development charges payable", money(ledger.dev_charges_payable)],
+      ["Development charges paid", money(ledger.dev_charges_paid)],
+      ["Total paid", money(ledger.total_paid)],
+      ["Refunded", refundSummary?.refunded_amount != null ? money(refundSummary.refunded_amount) : "BDT 0"],
+      ["Remaining balance", money(ledger.remaining)],
+    ]);
+  }
+
+  if (sections.includes("installments")) {
+    pdf.heading("Installment Summary");
+    pdf.kv([
+      ["Total installments", String(activeInstallments.length)],
+      ["Paid installments", String(paidCount)],
+      ["Remaining installments", String(Math.max(activeInstallments.length - paidCount, 0))],
+      ["Next installment", next ? `#${next.installment_no} · ${money(next.amount)} (${money(next.amount - next.paid_amount)} remaining)` : "None pending"],
+    ]);
+    if (activeInstallments.length > 0) {
+      pdf.table({
+        headers: ["No.", "Amount", "Paid", "Remaining", "Status"],
+        aligns: [undefined, "right", "right", "right", undefined],
+        widths: [0.6, 1.4, 1.4, 1.4, 1.2],
+        rows: activeInstallments.map((i) => [
+          String(i.installment_no),
+          money(i.amount),
+          money(i.paid_amount),
+          money(Math.max(i.amount - i.paid_amount, 0)),
+          i.paid_amount >= i.amount ? "PAID" : "PENDING",
+        ]),
+      });
+    }
+  }
+
+  if (sections.includes("ownership")) {
+    pdf.heading("Ownership Information");
+    const current = ownership.find((o) => o.valid_to == null);
+    pdf.kv([["Current owner", current ? ownerMap.get(current.owner_customer_id)?.full_name ?? "-" : ownerMap.get(ownership[0]?.owner_customer_id ?? "")?.full_name ?? "-"]]);
+    if (ownership.length > 0) {
+      pdf.table({
+        headers: ["Owner", "From", "To", "Reason"],
+        widths: [1.6, 1.1, 1.1, 1.8],
+        rows: ownership.map((o) => [
+          ownerMap.get(o.owner_customer_id)?.full_name ?? "-",
+          formatDate(o.valid_from),
+          o.valid_to ? formatDate(o.valid_to) : "Current",
+          o.reason ?? "-",
+        ]),
+      });
+    } else {
+      pdf.note("No ownership history recorded.");
+    }
+  }
+
+  if (sections.includes("devCharges")) {
+    pdf.heading("Development Charges");
+    if (devCharges.filter((c) => c.status === "ACTIVE").length === 0) {
+      pdf.note("No development charges recorded.");
+    } else {
+      pdf.table({
+        headers: ["Description", "Due", "Paid", "Remaining", "Status", "Date"],
+        aligns: [undefined, "right", "right", "right", undefined, undefined],
+        widths: [2, 1.2, 1.2, 1.2, 1, 1.1],
+        rows: devCharges
+          .filter((c) => c.status === "ACTIVE")
+          .map((c) => [
+            c.label ?? "Development charge",
+            money(c.amount_due),
+            money(c.paid_amount),
+            money(Math.max(c.amount_due - c.paid_amount, 0)),
+            c.paid_amount >= c.amount_due ? "PAID" : "PENDING",
+            formatDate(c.created_at),
+          ]),
+      });
+    }
+  }
+
+  if (sections.includes("payments")) {
+    pdf.heading("Payment History");
+    if (payments.rows.length === 0) {
+      pdf.note("No payments recorded.");
+    } else {
+      const refunds = await Promise.all(payments.rows.map((p) => getPaymentRefundSummary(p.id)));
+      pdf.table({
+        headers: ["Receipt / Ref", "Date", "Method", "Status", "Amount", "Refunded"],
+        aligns: [undefined, undefined, undefined, undefined, "right", "right"],
+        widths: [1.9, 1.1, 1.7, 1, 1.2, 1.2],
+        rows: payments.rows.map((p, i) => {
+          const detail = [p.cheque_number && `Cheque ${p.cheque_number}`, p.bank_name, p.mobile_banking_provider, p.transaction_reference]
+            .filter(Boolean)
+            .join(", ");
+          return [
+            [p.receipt_number, detail].filter(Boolean).join(" · ") || "(no receipt)",
+            formatDate(p.payment_date),
+            titleCase(p.method),
+            titleCase(p.status),
+            money(p.amount),
+            refunds[i]?.refunded_amount ? money(refunds[i].refunded_amount) : "-",
+          ];
+        }),
+      });
+    }
+  }
+
+  if (sections.includes("documents")) {
+    pdf.heading("Document References");
+    if (documents.length === 0) {
+      pdf.note("No documents uploaded.");
+    } else {
+      pdf.note("File contents are not embedded; references only.");
+      pdf.table({
+        headers: ["Type", "Filename", "Size", "Version", "Uploaded"],
+        widths: [1.4, 2.6, 0.9, 0.8, 1.2],
+        rows: documents.map((d) => [
+          titleCase(d.document_type),
+          d.original_filename,
+          formatFileSize(d.file_size_bytes),
+          `v${d.version}`,
+          formatDate(d.created_at),
+        ]),
+      });
+    }
+  }
+
+  const bytes = await pdf.finish(`${SYSTEM} · BMR ${bmr.bmr_number}`);
+  return { filename: `BMR-${bmr.bmr_number}.pdf`, base64: Buffer.from(bytes).toString("base64") };
+}
+
+export async function generatePropertyPdf(propertyId: string, sections: PropertyPdfSection[]): Promise<PdfResult> {
+  await requireStaff();
+  const property = await getProperty(propertyId);
+  if (!property) throw new NotFoundError("Property not found.");
+
+  const project = await getProject(property.project_id);
+  const allLinks = await listBmrPropertiesByProperties([propertyId]);
+  const sorted = allLinks.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  const current = sorted.find((l) => l.status === "ACTIVE") ?? sorted.find((l) => l.status === "COMPLETED") ?? null;
+  const bmrs = current ? await getBmrsByIds([current.bmr_id]) : [];
+  const bmr = bmrs[0] ?? null;
+  const ledger = bmr ? await getLedger(bmr.id) : null;
+  const customer = bmr ? await getCustomer(bmr.customer_id) : null;
+  const devCharges =
+    current && bmr
+      ? (await listDevelopmentCharges(bmr.id)).filter((c) => c.status === "ACTIVE" && c.bmr_property_id === current.id)
+      : [];
+
+  const pdf = await PdfBuilder.create();
+  pdf.titleBlock({
+    system: SYSTEM,
+    title: "Property Report",
+    subtitle: `Plot ${property.plot_number} · ${project?.name ?? "-"}`,
+    meta: [
+      `Generated ${formatDateTime(new Date().toISOString())} UTC`,
+      `Status ${titleCase(property.status)}`,
+    ],
+  });
+
+  if (sections.includes("properties")) {
+    pdf.heading("Property Information");
+    pdf.kv([
+      ["Project", project?.name ?? "-"],
+      ["Project location", project?.location ?? "-"],
+      ["Plot number", property.plot_number],
+      ["Size", sizeText(property)],
+      ["Price", money(property.price)],
+      ["Status", titleCase(property.status)],
+      ["Notes", property.notes ?? "-"],
+    ]);
+  }
+
+  if (sections.includes("customer")) {
+    pdf.heading("Current Customer / BMR");
+    if (current && bmr) {
+      pdf.kv([
+        ["Customer", customer?.full_name ?? "-"],
+        ["NID", customer?.nid ?? "-"],
+        ["Phone", customer ? [customer.phone, customer.alternate_phone].filter(Boolean).join(", ") : "-"],
+        ["BMR number", String(bmr.bmr_number)],
+        ["BMR status", titleCase(bmr.status)],
+        ["Booking date", formatDate(current.booking_date)],
+        ["Link status", titleCase(current.status)],
+      ]);
+    } else {
+      pdf.note("This property is currently unbooked / not assigned to any BMR.");
+    }
+  }
+
+  if (sections.includes("financial")) {
+    pdf.heading("Financial Summary");
+    if (!current || !bmr || !ledger) {
+      pdf.kv([["Total property price", money(property.price)]]);
+      pdf.note("No booking exists; no further financial values can be determined.");
+    } else {
+      pdf.kv([
+        ["Total property price", money(property.price)],
+        ["Booking money amount", money(current.booking_money_amount)],
+        ["Booking money received", money(current.booking_money_received)],
+        ...devCharges.map(
+          (c) =>
+            [
+              `Dev charge: ${c.label ?? "Unlabeled"}`,
+              `${money(c.amount_due)} due · ${money(c.paid_amount)} paid · ${money(Math.max(c.amount_due - c.paid_amount, 0))} remaining`,
+            ] as [string, string]
+        ),
+        ["Linked BMR totals", `Payable ${money(ledger.total_payable)} · Paid ${money(ledger.total_paid)} · Remaining ${money(ledger.remaining)}`],
+      ]);
+      pdf.note("Amounts under 'Linked BMR totals' are tracked at BMR level and may cover multiple plots.");
+    }
+  }
+
+  if (sections.includes("ownership")) {
+    pdf.heading("Ownership / Booking History");
+    if (sorted.length === 0) {
+      pdf.note("This property has never been booked.");
+    } else {
+      const bmrsAll = await getBmrsByIds([...new Set(sorted.map((l) => l.bmr_id))]);
+      const customers = await getCustomersByIds([...new Set(bmrsAll.map((b) => b.customer_id))]);
+      const bmrMap = new Map(bmrsAll.map((b) => [b.id, b]));
+      const customerMap = new Map(customers.map((c) => [c.id, c]));
+      pdf.table({
+        headers: ["BMR", "Customer", "Booked", "Booking money", "Status"],
+        aligns: [undefined, undefined, undefined, "right", undefined],
+        widths: [0.9, 1.8, 1.1, 1.3, 1],
+        rows: sorted.map((l) => {
+          const lb = bmrMap.get(l.bmr_id);
+          return [
+            lb ? `BMR ${lb.bmr_number}` : "-",
+            customerMap.get(lb?.customer_id ?? "")?.full_name ?? "-",
+            formatDate(l.booking_date),
+            money(l.booking_money_amount),
+            titleCase(l.status),
+          ];
+        }),
+      });
+    }
+  }
+
+  const bytes = await pdf.finish(`${SYSTEM} · Plot ${property.plot_number}`);
+  return { filename: `Property-${property.plot_number}.pdf`, base64: Buffer.from(bytes).toString("base64") };
+}

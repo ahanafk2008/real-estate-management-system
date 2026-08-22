@@ -1,0 +1,112 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import type { BmrRow } from "@/lib/repositories/bmr.repository";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/utils/format";
+
+export function BmrActions({
+  bmr,
+  isAdmin,
+}: {
+  bmr: BmrRow;
+  isAdmin: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  const canAct = isAdmin && bmr.status === "ACTIVE";
+  const href = `/bmrs/${bmr.id}`;
+
+  return (
+    <div className="flex shrink-0 items-center gap-2">
+      {canAct ? (
+        <>
+          <Link href={`/financial/payments/new?bmr=${bmr.id}`}>
+            <Button size="sm">Record Payment</Button>
+          </Link>
+          <Link href={`/financial/settlements/new?bmr=${bmr.id}`}>
+            <Button size="sm" variant="secondary">
+              Settlement
+            </Button>
+          </Link>
+        </>
+      ) : null}
+      <div className="relative" ref={ref}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          More
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden>
+            <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+          </svg>
+        </Button>
+        {open ? (
+          <div className="absolute right-0 z-30 mt-1 w-56 overflow-hidden rounded-md border border-edge bg-surface py-1 shadow-lg">
+            <MenuItem href={`${href}?tab=properties`} onClick={() => setOpen(false)}>
+              View properties
+            </MenuItem>
+            <MenuItem href={`${href}?tab=payments`} onClick={() => setOpen(false)}>
+              View payments
+            </MenuItem>
+            {canAct ? (
+              <>
+                <div className="my-1 border-t border-edge" />
+                <MenuItem href={`${href}/link-plot`} onClick={() => setOpen(false)}>
+                  Link plot
+                </MenuItem>
+                <MenuItem href={`/ownership/transfers/new?bmr=${bmr.id}`} onClick={() => setOpen(false)}>
+                  Transfer ownership
+                </MenuItem>
+                <div className="my-1 border-t border-edge" />
+                <MenuItem href={`${href}/cancel`} onClick={() => setOpen(false)} danger>
+                  Cancel BMR…
+                </MenuItem>
+              </>
+            ) : null}
+            {!isAdmin ? (
+              <p className="px-3 py-1.5 text-[11px] text-subtle">Staff: read-only</p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function MenuItem({
+  href,
+  children,
+  onClick,
+  danger,
+}: {
+  href: string;
+  children: React.ReactNode;
+  onClick: () => void;
+  danger?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={cn(
+        "block px-3 py-2 text-sm transition-colors",
+        danger ? "text-danger hover:bg-danger-soft" : "text-foreground hover:bg-surface-muted"
+      )}
+    >
+      {children}
+    </Link>
+  );
+}

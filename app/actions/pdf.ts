@@ -1,0 +1,36 @@
+"use server";
+
+import { generateBmrPdf, generatePropertyPdf, type BmrPdfSection, type PropertyPdfSection, type PdfResult } from "@/lib/services/pdf.service";
+import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
+import { createLogger, newRequestId } from "@/lib/server/logger";
+import { requireUuid } from "@/lib/server/validation";
+
+export async function bmrPdfAction(input: { bmrId: string; sections: BmrPdfSection[] }): Promise<ActionResult<PdfResult>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const result = await generateBmrPdf(requireUuid(input.bmrId, "BMR id"), input.sections);
+    logger.info("bmr-pdf-generate", { bmrId: input.bmrId });
+    return ok(result);
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("bmr-pdf-generate", mapped, { bmrId: input.bmrId });
+    return fail(error);
+  }
+}
+
+export async function propertyPdfAction(
+  input: { propertyId: string; sections: PropertyPdfSection[] }
+): Promise<ActionResult<PdfResult>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const result = await generatePropertyPdf(requireUuid(input.propertyId, "Property id"), input.sections);
+    logger.info("property-pdf-generate", { propertyId: input.propertyId });
+    return ok(result);
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("property-pdf-generate", mapped, { propertyId: input.propertyId });
+    return fail(error);
+  }
+}

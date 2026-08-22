@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { InlineScript } from "@/components/theme/inline-script";
+import { themeInitScript } from "@/utils/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,18 +16,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Real Estate Management System",
-  description:
-    "Internal management system for a small real-estate company in Bangladesh.",
+  title: {
+    default: "Real Estate ERP",
+    template: "%s · Real Estate ERP",
+  },
+  description: "Internal management system for a small real-estate company in Bangladesh.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <InlineScript html={themeInitScript()} />
+      </head>
+      <body className="min-h-full bg-background text-foreground">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

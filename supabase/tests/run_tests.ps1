@@ -1,0 +1,292 @@
+# run_tests.ps1 - applies the schema + seed into a throwaway postgres:15
+# container and runs the integrity + concurrency suites.
+#
+# Requires: Docker Desktop running.
+#
+# Usage:   ./supabase/tests/run_tests.ps1
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot          # ...\supabase
+$mig  = Join-Path $root 'migrations'
+$container = 'rems-db-test'
+$pass = $true
+
+Write-Host '== Checking Docker daemon =='
+docker info *> $null
+if ($LASTEXITCODE -ne 0) { throw 'Docker daemon is not running. Start Docker Desktop first.' }
+
+Write-Host '== Starting throwaway postgres:15 container =='
+docker rm -f $container *> $null 2>&1
+docker run -d --name $container -e POSTGRES_PASSWORD=postgres postgres:15 *> $null
+if ($LASTEXITCODE -ne 0) { throw 'Failed to start postgres:15 container' }
+
+$ready = $false
+for ($i = 0; $i -lt 60; $i++) {
+  docker exec $container pg_isready -U postgres *> $null
+  if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+  Start-Sleep -Seconds 1
+}
+if (-not $ready) { throw 'postgres:15 did not become ready in time' }
+
+Write-Host '== Copying schema + tests into container =='
+$schemaFiles = @((Get-ChildItem (Join-Path $root 'tests') -Filter '00_harness.sql')) +
+               @(Get-ChildItem $mig -Filter '*.sql' | Sort-Object Name)
+foreach ($f in $schemaFiles) {
+  docker cp $f.FullName "${container}:/tmp/$($f.Name)" | Out-Null
+}
+docker cp (Join-Path $root 'seed\seed.sql')            "${container}:/tmp/seed.sql"            | Out-Null
+docker cp (Join-Path $root 'tests\integrity_test.sql') "${container}:/tmp/integrity_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\payment_test.sql') "${container}:/tmp/payment_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\payment_edit_test.sql') "${container}:/tmp/payment_edit_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\payment_cancel_test.sql') "${container}:/tmp/payment_cancel_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\payment_bounce_test.sql') "${container}:/tmp/payment_bounce_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\security_rls_test.sql') "${container}:/tmp/security_rls_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_test.sql') "${container}:/tmp/concurrency_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_edit_test.sql') "${container}:/tmp/concurrency_edit_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\refund_test.sql') "${container}:/tmp/refund_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_refund_test.sql') "${container}:/tmp/concurrency_refund_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\settlement_test.sql') "${container}:/tmp/settlement_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_settlement_test.sql') "${container}:/tmp/concurrency_settlement_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\bmr_test.sql') "${container}:/tmp/bmr_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_bmr_test.sql') "${container}:/tmp/concurrency_bmr_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\bmr_cancel_test.sql') "${container}:/tmp/bmr_cancel_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_bmr_cancel_test.sql') "${container}:/tmp/concurrency_bmr_cancel_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tmp/land_registration_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
+
+Write-Host '== Applying schema (harness + all migrations) + seed =='
+foreach ($f in $schemaFiles) {
+  docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -f "/tmp/$($f.Name)" | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "Migration failed: $($f.Name)" }
+}
+docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -f /tmp/seed.sql | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Seed failed' }
+Write-Host 'Schema + seed applied OK.'
+
+Write-Host '== Running integrity tests =='
+$out = docker exec $container psql -U postgres -d postgres -f /tmp/integrity_test.sql 2>&1
+$out | Out-String | Write-Host
+if (($out -join "`n") -match 'ALL .* INTEGRITY TESTS PASSED') {
+  Write-Host 'INTEGRITY TESTS: PASS'
+} else {
+  Write-Host 'INTEGRITY TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running payment recording tests =='
+$pay = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/payment_test.sql 2>&1
+$pay | Out-String | Write-Host
+if (($pay -join "`n") -match 'ALL .* PAYMENT TESTS PASSED') {
+  Write-Host 'PAYMENT TESTS: PASS'
+} else {
+  Write-Host 'PAYMENT TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running payment editing tests =='
+$pedit = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/payment_edit_test.sql 2>&1
+$pedit | Out-String | Write-Host
+if (($pedit -join "`n") -match 'ALL .* PAYMENT EDIT TESTS PASSED') {
+  Write-Host 'PAYMENT EDIT TESTS: PASS'
+} else {
+  Write-Host 'PAYMENT EDIT TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running payment cancellation tests =='
+$pcan = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/payment_cancel_test.sql 2>&1
+$pcan | Out-String | Write-Host
+if (($pcan -join "`n") -match 'ALL .* PAYMENT CANCEL TESTS PASSED') {
+  Write-Host 'PAYMENT CANCEL TESTS: PASS'
+} else {
+  Write-Host 'PAYMENT CANCEL TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running cheque bounce tests =='
+$pboun = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/payment_bounce_test.sql 2>&1
+$pboun | Out-String | Write-Host
+if (($pboun -join "`n") -match 'ALL .* PAYMENT BOUNCE TESTS PASSED') {
+  Write-Host 'PAYMENT BOUNCE TESTS: PASS'
+} else {
+  Write-Host 'PAYMENT BOUNCE TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running refund tests =='
+$refund = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/refund_test.sql 2>&1
+$refund | Out-String | Write-Host
+if (($refund -join "`n") -match 'ALL .* REFUND TESTS PASSED') {
+  Write-Host 'REFUND TESTS: PASS'
+} else {
+  Write-Host 'REFUND TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running settlement tests =='
+$settle = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/settlement_test.sql 2>&1
+$settle | Out-String | Write-Host
+if (($settle -join "`n") -match 'ALL .* SETTLEMENT TESTS PASSED') {
+  Write-Host 'SETTLEMENT TESTS: PASS'
+} else {
+  Write-Host 'SETTLEMENT TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running BMR creation / property linking tests =='
+$bmr = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/bmr_test.sql 2>&1
+$bmr | Out-String | Write-Host
+if (($bmr -join "`n") -match 'ALL .* BMR TESTS PASSED') {
+  Write-Host 'BMR TESTS: PASS'
+} else {
+  Write-Host 'BMR TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running BMR cancellation tests =='
+$bcan = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/bmr_cancel_test.sql 2>&1
+$bcan | Out-String | Write-Host
+if (($bcan -join "`n") -match 'ALL .* BMR CANCEL TESTS PASSED') {
+  Write-Host 'BMR CANCEL TESTS: PASS'
+} else {
+  Write-Host 'BMR CANCEL TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running land registration tests =='
+$lr = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/land_registration_test.sql 2>&1
+$lr | Out-String | Write-Host
+if (($lr -join "`n") -match 'ALL .* LAND REGISTRATION TESTS PASSED') {
+  Write-Host 'LAND REGISTRATION TESTS: PASS'
+} else {
+  Write-Host 'LAND REGISTRATION TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running notification tests =='
+$notif = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/notification_test.sql 2>&1
+$notif | Out-String | Write-Host
+if (($notif -join "`n") -match 'ALL .* NOTIFICATION TESTS PASSED') {
+  Write-Host 'NOTIFICATION TESTS: PASS'
+} else {
+  Write-Host 'NOTIFICATION TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running RLS / role authorization tests =='
+$rls = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/security_rls_test.sql 2>&1
+$rls | Out-String | Write-Host
+if (($rls -join "`n") -match 'ALL .* SECURITY RLS TESTS PASSED') {
+  Write-Host 'SECURITY RLS TESTS: PASS'
+} else {
+  Write-Host 'SECURITY RLS TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running concurrency test (2 sessions racing on installment 5) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_test.sql -U postgres postgres
+$state = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from payment_allocations pa join installments i on i.id = pa.installment_id where i.installment_no = 5 and pa.status = 'ACTIVE'; select count(*) from payments where notes = 'concurrency test';"
+$rows = @($state | Where-Object { $_ -ne '' })
+if ($rows.Count -ge 2) {
+  Write-Host "Active allocations for installment 5: $($rows[0]) ; concurrency-test payments: $($rows[1])"
+  if ($rows[0] -eq '1' -and $rows[1] -eq '1') {
+    Write-Host 'CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Running edit/allocation concurrency test (edit vs record racing installment 6) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_edit_test.sql -U postgres postgres
+$estate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from payment_allocations pa join installments i on i.id = pa.installment_id where i.installment_no = 6 and pa.status = 'ACTIVE';"
+$erows = @($estate | Where-Object { $_ -ne '' })
+if ($erows.Count -ge 1) {
+  Write-Host "Active allocations for installment 6: $($erows[0])"
+  if ($erows[0] -eq '1') {
+    Write-Host 'EDIT/ALLOCATION CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'EDIT/ALLOCATION CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'EDIT/ALLOCATION CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Running refund concurrency test (2 sessions racing the same allocation) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_refund_test.sql -U postgres postgres
+$rstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from refunds where payment_id = (select id from payments where notes = 'fake cheque') and status = 'ACTIVE'; select count(*) from refund_allocations ra join refunds r on r.id = ra.refund_id where r.payment_id = (select id from payments where notes = 'fake cheque') and ra.status = 'ACTIVE';"
+$rrows = @($rstate | Where-Object { $_ -ne '' })
+if ($rrows.Count -ge 2) {
+  Write-Host "Active refunds: $($rrows[0]) ; active refund-allocation lines: $($rrows[1])"
+  if ($rrows[0] -eq '1' -and $rrows[1] -eq '1') {
+    Write-Host 'REFUND CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'REFUND CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'REFUND CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Running BMR link concurrency test (2 sessions racing to link the same plot) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_bmr_test.sql -U postgres postgres
+$bstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from bmr_properties where property_id = '00000000-0000-0000-0000-000000000303' and status = 'ACTIVE'; select status from properties where id = '00000000-0000-0000-0000-000000000303';"
+$brows = @($bstate | Where-Object { $_ -ne '' })
+if ($brows.Count -ge 2) {
+  Write-Host "Active links for plot 104: $($brows[0]) ; plot status: $($brows[1])"
+  if ($brows[0] -eq '1' -and $brows[1] -eq 'BOOKED') {
+    Write-Host 'BMR LINK CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'BMR LINK CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'BMR LINK CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Running BMR cancellation concurrency test (2 sessions cancelling the same BMR) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_bmr_cancel_test.sql -U postgres postgres
+$cstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'CANCEL' and entity_type = 'bmr_accounts' and entity_id = (select id from bmr_accounts where bmr_number = 100); select status from bmr_accounts where bmr_number = 100;"
+$crows = @($cstate | Where-Object { $_ -ne '' })
+if ($crows.Count -ge 2) {
+  Write-Host "Cancel audits for BMR 100: $($crows[0]) ; BMR status: $($crows[1])"
+  if ($crows[0] -eq '1' -and $crows[1] -eq 'CANCELLED') {
+    Write-Host 'BMR CANCEL CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Running settlement concurrency test (2 sessions settling the same BMR) =='
+docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_settlement_test.sql -U postgres postgres
+$sstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from payments where notes = 'settlement concurrency test'; select p.status from properties p join bmr_properties bp on bp.property_id = p.id join bmr_accounts b on b.id = bp.bmr_id where b.bmr_number = 101;"
+$srows = @($sstate | Where-Object { $_ -ne '' })
+if ($srows.Count -ge 2) {
+  Write-Host "Settlement payments: $($srows[0]) ; plot status: $($srows[1])"
+  if ($srows[0] -eq '1' -and $srows[1] -eq 'SOLD') {
+    Write-Host 'SETTLEMENT CONCURRENCY TEST: PASS'
+  } else {
+    Write-Host 'SETTLEMENT CONCURRENCY TEST: FAIL'
+    $pass = $false
+  }
+} else {
+  Write-Host 'SETTLEMENT CONCURRENCY TEST: FAIL (could not read state)'
+  $pass = $false
+}
+
+Write-Host '== Cleaning up =='
+docker rm -f $container | Out-Null
+
+if ($pass) { Write-Host 'ALL DATABASE TESTS PASSED.'; exit 0 }
+else       { Write-Host 'DATABASE TESTS FAILED.';    exit 1 }

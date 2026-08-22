@@ -1,0 +1,64 @@
+import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { requireAdmin } from "@/lib/server/auth";
+import { createClient } from "@/lib/supabase/server";
+import { attachDocument } from "@/lib/services/landRegistration.service";
+
+export const runtime = "nodejs";
+
+const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "application/pdf"]);
+const MAX_SIZE = 5 * 1024 * 1024;
+
+export async function POST(request: Request) {
+  await requireAdmin();
+
+  const formData = await request.formData();
+  const registrationId = formData.get("registrationId");
+  const file = formData.get("file");
+
+  if (typeof registrationId !== "string" || !registrationId) {
+    return NextResponse.json({ error: "Missing registration id" }, { status: 400 });
+  }
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: "Missing document file" }, { status: 400 });
+  }
+  if (!ALLOWED_MIME.has(file.type)) {
+    return NextResponse.json({ error: "Only JPG, PNG or PDF files are allowed." }, { status: 400 });
+  }
+  if (file.size <= 0) {
+    return NextResponse.json({ error: "The uploaded file is empty." }, { status: 400 });
+  }
+  if (file.size > MAX_SIZE) {
+    return NextResponse.json({ error: "File must be 5 MB or smaller." }, { status: 400 });
+  }
+
+  const ext = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
+  const storageKey = `${registrationId}/${randomUUID()}.${ext}`;
+
+  const supabase = await createClient();
+  const { error: uploadError } = await supabase.storage
+    .from("land-registration-documents")
+    .upload(storageKey, file, {
+      contentType: file.type,
+      cacheControl: "3600",
+      upsert: false,
+    });
+  if (uploadError) {
+    return NextResponse.json({ error: `Upload failed: ${uploadError.message}` }, { status: 500 });
+  }
+
+  try {
+    await attachDocument({
+      registrationId,
+      storageKey,
+      fileName: file.name,
+      fileSize: file.size,
+      mimeType: file.type,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to save document metadata.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+
+  return NextResponse.json({ ok: true });
+}

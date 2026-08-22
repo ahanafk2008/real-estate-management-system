@@ -47,3 +47,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python test harness artifacts
+__pycache__/
+*.pyc
+tests/*-results.json
+
+# local tool state / scratch dumps
+.freebuff/
+supabase/.temp/
+/current-state.txt
+/opencode-login.html
+/opencode-trash.html

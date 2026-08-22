@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { requireStaff } from "@/lib/server/auth";
+import { listProjects } from "@/lib/repositories/project.repository";
+import { listProperties } from "@/lib/repositories/property.repository";
+import { PageHeader } from "@/components/ui/page-header";
+import { Card, CardHeader } from "@/components/ui/card";
+import { StatusBadge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/feedback";
+import { ProjectCreateButton, ProjectEditButton } from "@/components/project/project-sheet";
+import { ProjectArchiveButton } from "@/components/lifecycle/archive-buttons";
+
+export const dynamic = "force-dynamic";
+
+export default async function ProjectsPage() {
+  const session = await requireStaff();
+  const isAdmin = session.profile.role === "ADMIN";
+  const [projects, allProps] = await Promise.all([
+    listProjects(),
+    listProperties({ pageSize: 200 }),
+  ]);
+
+  const counts = new Map<string, { total: number; available: number; booked: number; sold: number }>();
+  for (const p of allProps.rows) {
+    const c = counts.get(p.project_id) ?? { total: 0, available: 0, booked: 0, sold: 0 };
+    c.total++;
+    if (p.status === "AVAILABLE") c.available++;
+    if (p.status === "BOOKED") c.booked++;
+    if (p.status === "SOLD") c.sold++;
+    counts.set(p.project_id, c);
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader
+        title="Projects"
+        subtitle={`${projects.length} project${projects.length === 1 ? "" : "s"}`}
+        actions={isAdmin ? <ProjectCreateButton /> : null}
+      />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {projects.length === 0 ? (
+          <EmptyState title="No projects" />
+        ) : (
+          projects.map((p) => {
+            const c = counts.get(p.id) ?? { total: 0, available: 0, booked: 0, sold: 0 };
+            return (
+              <Card key={p.id}>
+                <CardHeader
+                  title={p.name}
+                  description={p.location ?? undefined}
+                  actions={<StatusBadge status={p.status} />}
+                />
+                <div className="grid grid-cols-2 gap-3 px-4 py-3 text-sm sm:grid-cols-4">
+                  <div>
+                    <p className="text-xs text-muted">Plots</p>
+                    <p className="font-semibold text-foreground">{c.total}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted">Available</p>
+                    <p className="font-semibold text-info">{c.available}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted">Booked</p>
+                    <p className="font-semibold text-warning">{c.booked}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted">Sold</p>
+                    <p className="font-semibold text-success">{c.sold}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-edge px-4 py-2.5">
+                  <Link href={`/projects/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
+                    Open
+                  </Link>
+                  <div className="flex items-center gap-2">
+                    <Link href={`/properties?status=AVAILABLE`} className="text-xs font-medium text-muted hover:text-foreground">
+                      View plots
+                    </Link>
+                    {isAdmin ? <ProjectEditButton project={p} /> : null}
+                    {isAdmin && p.status === "ACTIVE" ? <ProjectArchiveButton projectId={p.id} /> : null}
+                  </div>
+                </div>
+              </Card>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
