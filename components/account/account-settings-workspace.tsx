@@ -95,7 +95,7 @@ export function AccountSettingsWorkspace({
   const createdAt = profile.created_at ?? user.created_at ?? null;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 pb-16">
+    <div className="w-full space-y-6 pb-16">
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-foreground">

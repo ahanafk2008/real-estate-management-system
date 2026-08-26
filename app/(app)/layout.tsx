@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { profile } = await requireStaff();
   return (
     <AppShell profile={profile}>
-      <div className="mx-auto w-full max-w-7xl pb-16 md:pb-8">{children}</div>
+      <div className="pb-16 md:pb-8">{children}</div>
     </AppShell>
   );
 }
