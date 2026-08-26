@@ -3,6 +3,7 @@ import { requireStaff } from "@/lib/server/auth";
 import { listProperties, searchProperties } from "@/lib/repositories/property.repository";
 import { listBmrPropertiesByProperties, getBmrsByIds } from "@/lib/repositories/bmr.repository";
 import { getProjectsByIds } from "@/lib/repositories/project.repository";
+import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Money } from "@/components/ui/money";
 import { StatusBadge } from "@/components/ui/badge";
@@ -50,6 +51,10 @@ export default async function PropertiesPage({
   const bmrs = await getBmrsByIds(relevantBmrIds);
   const bmrNumberMap = new Map(bmrs.map((b) => [b.id, b.bmr_number]));
 
+  const customerIds = [...new Set(bmrs.map((b) => b.customer_id))];
+  const customers = await getCustomersByIds(customerIds);
+  const customerMap = new Map(customers.map((c) => [c.id, c]));
+
   const base = `/properties?q=${encodeURIComponent(q ?? "")}&status=${statusFilter ?? ""}`;
 
   return (
@@ -89,6 +94,7 @@ export default async function PropertiesPage({
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
                   <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">BMR</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-md:hidden">Customer</th>
                   <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Project</th>
                   <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted">Price</th>
                   <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">Status</th>
@@ -98,6 +104,9 @@ export default async function PropertiesPage({
               <tbody className="divide-y divide-edge">
                 {result.rows.map((p) => {
                   const link = latestByProperty.get(p.id);
+                  const bmr = link ? bmrs.find((b) => b.id === link.bmr_id) : undefined;
+                  const customer = bmr ? customerMap.get(bmr.customer_id) : undefined;
+                  const customerName = customer?.full_name ?? "—";
                   return (
                     <tr key={p.id} className="hover:bg-surface-muted">
                       <td className="px-3 py-2.5">
@@ -108,7 +117,9 @@ export default async function PropertiesPage({
                         ) : (
                           "—"
                         )}
+                        <p className="text-xs text-muted max-md:block md:hidden">{customerName}</p>
                       </td>
+                      <td className="px-3 py-2.5 text-foreground max-md:hidden">{customerName}</td>
                       <td className="px-3 py-2.5 text-muted max-lg:hidden">{projectMap.get(p.project_id)?.name ?? "—"}</td>
                       <td className="px-3 py-2.5 text-right tabular-nums text-foreground">
                         <Money value={p.price} />
