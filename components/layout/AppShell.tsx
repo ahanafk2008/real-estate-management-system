@@ -119,15 +119,25 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   const Footer = (
     <div className="shrink-0 border-t border-edge p-3">
       <div className="flex items-center gap-2.5">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground">
-          {profile.full_name.slice(0, 2).toUpperCase()}
-        </div>
-        {!collapsed ? (
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium text-foreground">{profile.full_name}</p>
-            <p className="text-[11px] text-muted">{profile.role === "ADMIN" ? "Administrator" : "Staff"}</p>
+        <Link
+          href="/account"
+          onClick={() => setDrawerOpen(false)}
+          aria-label="Open account page"
+          className={cn(
+            "flex min-w-0 flex-1 items-center gap-2.5 rounded-md p-1 text-left transition-colors hover:bg-surface-muted",
+            collapsed && "justify-center"
+          )}
+        >
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground">
+            {profile.full_name.slice(0, 2).toUpperCase()}
           </div>
-        ) : null}
+          {!collapsed ? (
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium text-foreground">{profile.full_name}</p>
+              <p className="text-[11px] text-muted">{profile.role === "ADMIN" ? "Administrator" : "Staff"}</p>
+            </div>
+          ) : null}
+        </Link>
         {!collapsed ? (
           <button type="button" onClick={handleSignOut} aria-label="Sign out" className="rounded-md p-1.5 text-muted hover:bg-surface-muted hover:text-foreground">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4" aria-hidden>
