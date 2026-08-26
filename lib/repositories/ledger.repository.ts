@@ -36,12 +36,43 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
-  let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" });
-  if (/^\d+$/.test(query.trim())) {
-    builder = builder.eq("bmr_number", Number(query.trim()));
-  } else {
-    builder = builder.ilike("bmr_number", `%${query.trim()}%`);
+
+  const trimmedQuery = query.trim();
+
+  if (/^\d+$/.test(trimmedQuery)) {
+    let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" });
+    builder = builder.eq("bmr_number", Number(trimmedQuery));
+    if (options.projectId) builder = builder.eq("project_id", options.projectId);
+    if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
+    const { data, count, error } = await builder.order("bmr_number", { ascending: false }).range(from, to);
+    if (error) throwOnError(error);
+    return { rows: data ?? [], total: count ?? 0, page, pageSize };
   }
+
+  const pattern = `%${trimmedQuery}%`;
+  const { data: matchingCustomers, error: custError } = await supabase
+    .from("customers")
+    .select("id")
+    .ilike("full_name", pattern);
+  if (custError) throwOnError(custError);
+
+  const customerIds = matchingCustomers?.map((r) => r.id) ?? [];
+  if (customerIds.length === 0) {
+    return { rows: [], total: 0, page, pageSize };
+  }
+
+  const { data: bmrAccounts, error: bmrError } = await supabase
+    .from("bmr_accounts")
+    .select("id")
+    .in("customer_id", customerIds);
+  if (bmrError) throwOnError(bmrError);
+
+  const bmrIds = bmrAccounts?.map((r) => r.id) ?? [];
+  if (bmrIds.length === 0) {
+    return { rows: [], total: 0, page, pageSize };
+  }
+
+  let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" }).in("bmr_id", bmrIds);
   if (options.projectId) builder = builder.eq("project_id", options.projectId);
   if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
   const { data, count, error } = await builder.order("bmr_number", { ascending: false }).range(from, to);
