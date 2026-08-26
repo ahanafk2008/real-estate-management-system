@@ -1,9 +1,11 @@
 import { requireStaff } from "@/lib/server/auth";
 import { PageHeader } from "@/components/ui/page-header";
-import { Card, CardHeader } from "@/components/ui/card";
 import { listAuditLogs } from "@/lib/repositories/audit.repository";
-import { ChangePasswordForm, SignOutOtherSessionsButton } from "./SecurityForms";
-import { PreferencesPanel } from "./PreferencesPanel";
+import { ChangePasswordForm, SignOutOtherSessionsButton } from "@/components/account/security-forms";
+import { PreferencesPanel } from "@/components/account/preferences-panel";
+import { ProfileFacts } from "@/components/account/profile-facts";
+import { ActivityTimeline } from "@/components/account/activity-timeline";
+import { AccountPreferencesProvider } from "@/components/account/account-preferences-provider";
 
 export const dynamic = "force-dynamic";
 
@@ -18,151 +20,114 @@ function initials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function formatDate(value: string | null | undefined): string {
-  if (!value) return "—";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString();
+interface SectionProps {
+  id: string;
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+}
+
+function Section({ id, title, description, children }: SectionProps) {
+  return (
+    <section aria-labelledby={id} className="border-b border-edge py-6 first:pt-0 last:border-b-0">
+      <header className="mb-4 flex flex-col gap-0.5">
+        <h2 id={id} className="text-sm font-semibold text-foreground">
+          {title}
+        </h2>
+        {description ? <p className="text-xs text-muted">{description}</p> : null}
+      </header>
+      {children}
+    </section>
+  );
 }
 
 export default async function AccountPage() {
   const { user, profile } = await requireStaff();
 
-  // RLS scopes audit_logs to the current owner, so this query only ever
-  // returns rows belonging to the signed-in user.
-  const { rows: recentActivity } = await listAuditLogs({ page: 1, pageSize: 10 });
+  // RLS scopes audit_logs to the current owner; the query is safe by
+  // construction. We only read the last 15 rows for the timeline preview.
+  const { rows: recentActivity } = await listAuditLogs({ page: 1, pageSize: 15 });
 
   const lastLogin = user.last_sign_in_at ?? null;
   const createdAt = profile.created_at ?? user.created_at ?? null;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title="Account"
-        subtitle="Your profile, security, preferences, and activity"
-        backHref="/dashboard"
-      />
-
-      {/* PROFILE */}
-      <Card>
-        <CardHeader
-          title="Profile"
-          description="Your basic information."
+    <AccountPreferencesProvider>
+      <div className="mx-auto w-full max-w-3xl space-y-6 pb-16">
+        <PageHeader
+          title="Account"
+          subtitle="Your personal workspace and application preferences."
+          backHref="/dashboard"
         />
-        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface-muted text-lg font-semibold text-foreground">
-            {initials(profile.full_name)}
+
+        {/* PROFILE */}
+        <div className="rounded-lg border border-edge bg-surface p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-muted text-base font-semibold text-foreground ring-1 ring-edge">
+              {initials(profile.full_name)}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-lg font-semibold text-foreground">{profile.full_name}</p>
+              <p className="text-sm text-muted">{user.email ?? "—"}</p>
+              <span className="mt-2 inline-flex items-center rounded-md border border-edge-strong bg-surface-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted">
+                {roleLabel(profile.role)}
+              </span>
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-base font-semibold text-foreground">{profile.full_name}</p>
-            <p className="mt-0.5 text-sm text-muted">{roleLabel(profile.role)}</p>
+
+          <div className="mt-6 border-t border-edge pt-4">
+            <ProfileFacts
+              name={profile.full_name}
+              email={user.email}
+              phone={profile.phone}
+              accountId={profile.id}
+              createdAt={createdAt}
+              lastLogin={lastLogin}
+            />
           </div>
         </div>
-        <dl className="divide-y divide-edge border-t border-edge">
-          <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-            <dt className="text-muted">Name</dt>
-            <dd className="font-medium text-foreground">{profile.full_name}</dd>
-          </div>
-          <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-            <dt className="text-muted">Email</dt>
-            <dd className="font-medium text-foreground">{user.email ?? "—"}</dd>
-          </div>
-          <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-            <dt className="text-muted">Phone</dt>
-            <dd className="font-medium text-foreground">{profile.phone ?? "—"}</dd>
-          </div>
-          <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-            <dt className="text-muted">Account ID</dt>
-            <dd className="font-mono text-[12px] text-foreground">{profile.id}</dd>
-          </div>
-          <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-            <dt className="text-muted">Created</dt>
-            <dd className="font-medium text-foreground">{formatDate(createdAt)}</dd>
-          </div>
-        </dl>
-      </Card>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* SECURITY */}
-        <Card>
-          <CardHeader
-            title="Security"
-            description="Manage your password and active sessions."
-          />
-          <div className="space-y-5 p-4">
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Change password</h3>
-              <div className="mt-2">
-                {/* imported in client wrapper below */}
-                <ClientSecurityForms />
+        {/* SETTINGS */}
+        <div className="rounded-lg border border-edge bg-surface p-5 sm:p-6">
+          <Section id="security" title="Security" description="Password and active sessions.">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Password</h3>
+                <p className="mt-1 text-xs text-muted">Use at least 8 characters. Supabase Auth handles the hashing.</p>
+                <div className="mt-3">
+                  <ChangePasswordForm />
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Sessions</h3>
+                <p className="mt-1 text-xs text-muted">Sign out everywhere else. This device stays signed in.</p>
+                <div className="mt-3">
+                  <SignOutOtherSessionsButton />
+                </div>
               </div>
             </div>
-            <div className="border-t border-edge pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Sign out other devices</h3>
-              <p className="mt-1 text-xs text-muted">End every other active session. You stay signed in here.</p>
-              <div className="mt-2">
-                <ClientSignOutOtherButton />
-              </div>
-            </div>
-            <div className="border-t border-edge pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Last login</h3>
-              <p className="mt-1 text-sm text-foreground">{formatDate(lastLogin)}</p>
-            </div>
-          </div>
-        </Card>
+          </Section>
 
-        {/* PREFERENCES */}
-        <Card>
-          <CardHeader
+          <Section
+            id="preferences"
             title="Preferences"
             description="Theme, timezone, and date format. Saved on this device."
-          />
-          <div className="p-4">
-            <ClientPreferencesPanel />
-          </div>
-        </Card>
+          >
+            <PreferencesPanel />
+          </Section>
+        </div>
+
+        {/* ACTIVITY */}
+        <div className="rounded-lg border border-edge bg-surface p-5 sm:p-6">
+          <Section
+            id="activity"
+            title="Activity"
+            description="Your most recent actions in this ERP."
+          >
+            <ActivityTimeline rows={recentActivity} />
+          </Section>
+        </div>
       </div>
-
-      {/* ACTIVITY */}
-      <Card>
-        <CardHeader
-          title="Activity"
-          description="Your most recent actions in this ERP."
-        />
-        {recentActivity.length === 0 ? (
-          <p className="px-4 py-4 text-sm text-muted">No activity yet.</p>
-        ) : (
-          <ul className="divide-y divide-edge">
-            {recentActivity.map((row) => (
-              <li key={row.id} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-                <div className="min-w-0">
-                  <p className="font-medium text-foreground">
-                    {row.summary ?? `${row.action} ${row.entity_type}`}
-                  </p>
-                  <p className="text-xs text-muted">
-                    {row.action} · {row.entity_type}
-                  </p>
-                </div>
-                <span className="shrink-0 text-xs text-muted">{formatDate(row.created_at)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-    </div>
+    </AccountPreferencesProvider>
   );
-}
-
-// These wrappers exist so the server component can render the client form
-// components without an extra file in the route segment.
-function ClientSecurityForms() {
-  return <ChangePasswordForm />;
-}
-
-function ClientSignOutOtherButton() {
-  return <SignOutOtherSessionsButton />;
-}
-
-function ClientPreferencesPanel() {
-  return <PreferencesPanel />;
 }
