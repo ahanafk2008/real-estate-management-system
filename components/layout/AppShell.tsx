@@ -211,9 +211,13 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
             <NotificationBell userId={profile.id} />
             <div className="flex shrink-0 items-center gap-2 lg:hidden">
               <ThemeSwitcher compact />
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground">
+              <Link
+                href="/account"
+                aria-label="Open account settings"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground"
+              >
                 {profile.full_name.slice(0, 2).toUpperCase()}
-              </div>
+              </Link>
             </div>
           </div>
         </header>
