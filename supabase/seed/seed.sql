@@ -4,6 +4,17 @@
 -- bmr_number_seq (100, 101, ...). Idempotent: safe to re-run.
 --
 -- Note: crypt()/gen_salt() come from the pgcrypto extension (migration 00001).
+--
+-- Safety gate: this seed only runs when the database GUC `app.environment`
+-- is set to `development`. Production deploys must NOT set it. The guard
+-- is a DO block that raises immediately and aborts the transaction; no
+-- fake data is written.
+do $$
+begin
+  if coalesce(current_setting('app.environment', true), 'production') <> 'development' then
+    raise exception 'seed blocked: app.environment is not ''development'' (current=%)', current_setting('app.environment', true);
+  end if;
+end $$;
 
 begin;
 
@@ -39,29 +50,29 @@ on conflict (id) do nothing;
 -- ---------------------------------------------------------------------------
 -- Fake project
 -- ---------------------------------------------------------------------------
-insert into public.projects (id, name, location, status)
-values ('00000000-0000-0000-0000-000000000100', 'Fake Alpha Residential', 'Dhaka (fake)', 'ACTIVE')
+insert into public.projects (id, name, location, status, owner_id)
+values ('00000000-0000-0000-0000-000000000100', 'Fake Alpha Residential', 'Dhaka (fake)', 'ACTIVE', '00000000-0000-0000-0000-000000000001')
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Fake customers
 -- ---------------------------------------------------------------------------
-insert into public.customers (id, full_name, father_name, phone, email, nid, address, status)
+insert into public.customers (id, full_name, father_name, phone, email, nid, address, status, owner_id)
 values
-  ('00000000-0000-0000-0000-000000000200', 'Asif Rahman (fake)', 'Kamal Rahman', '01710000001', 'asif.fake@example.test', '19901234567', 'Dhanmondi (fake)', 'ACTIVE'),
-  ('00000000-0000-0000-0000-000000000201', 'Fatema Begum (fake)', 'Abdul Karim', '01820000001', 'fatema.fake@example.test', '19919876543', 'Mirpur (fake)', 'ACTIVE'),
-  ('00000000-0000-0000-0000-000000000202', 'Rahim Uddin (fake)', 'Mofiz Uddin', '01930000001', 'rahim.fake@example.test', '19861234599', 'Uttara (fake)', 'ACTIVE')
+  ('00000000-0000-0000-0000-000000000200', 'Asif Rahman (fake)', 'Kamal Rahman', '01710000001', 'asif.fake@example.test', '19901234567', 'Dhanmondi (fake)', 'ACTIVE', '00000000-0000-0000-0000-000000000001'),
+  ('00000000-0000-0000-0000-000000000201', 'Fatema Begum (fake)', 'Abdul Karim', '01820000001', 'fatema.fake@example.test', '19919876543', 'Mirpur (fake)', 'ACTIVE', '00000000-0000-0000-0000-000000000001'),
+  ('00000000-0000-0000-0000-000000000202', 'Rahim Uddin (fake)', 'Mofiz Uddin', '01930000001', 'rahim.fake@example.test', '19861234599', 'Uttara (fake)', 'ACTIVE', '00000000-0000-0000-0000-000000000001')
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Fake plots
 -- ---------------------------------------------------------------------------
-insert into public.properties (id, project_id, plot_number, size, size_unit, price, status)
+insert into public.properties (id, project_id, plot_number, size, size_unit, price, status, owner_id)
 values
-  ('00000000-0000-0000-0000-000000000300', '00000000-0000-0000-0000-000000000100', '101', 5, 'katha', 500000, 'AVAILABLE'),
-  ('00000000-0000-0000-0000-000000000301', '00000000-0000-0000-0000-000000000100', '102', 5, 'katha', 500000, 'AVAILABLE'),
-  ('00000000-0000-0000-0000-000000000302', '00000000-0000-0000-0000-000000000100', '103', 4, 'katha', 420000, 'AVAILABLE'),
-  ('00000000-0000-0000-0000-000000000303', '00000000-0000-0000-0000-000000000100', '104', 4, 'katha', 420000, 'AVAILABLE')
+  ('00000000-0000-0000-0000-000000000300', '00000000-0000-0000-0000-000000000100', '101', 5, 'katha', 500000, 'AVAILABLE', '00000000-0000-0000-0000-000000000001'),
+  ('00000000-0000-0000-0000-000000000301', '00000000-0000-0000-0000-000000000100', '102', 5, 'katha', 500000, 'AVAILABLE', '00000000-0000-0000-0000-000000000001'),
+  ('00000000-0000-0000-0000-000000000302', '00000000-0000-0000-0000-000000000100', '103', 4, 'katha', 420000, 'AVAILABLE', '00000000-0000-0000-0000-000000000001'),
+  ('00000000-0000-0000-0000-000000000303', '00000000-0000-0000-0000-000000000100', '104', 4, 'katha', 420000, 'AVAILABLE', '00000000-0000-0000-0000-000000000001')
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------

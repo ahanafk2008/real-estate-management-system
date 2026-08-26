@@ -48,7 +48,13 @@ export async function POST(request: Request) {
   const bucket = kind === "customer" ? "customer-documents" : "bmr-documents";
 
   const supabase = await createClient();
-  const { error: uploadError } = await supabase.storage.from(bucket).upload(storageKey, file, {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+  // Per-user prefix so storage RLS scopes files to the authenticated user.
+  const prefixedKey = `${user.id}/${storageKey}`;
+  const { error: uploadError } = await supabase.storage.from(bucket).upload(prefixedKey, file, {
     contentType: file.type,
     cacheControl: "3600",
     upsert: false,
@@ -58,7 +64,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const input = { entityId: id, documentType, storageKey, fileName: file.name, fileSize: file.size, mimeType: file.type as DocumentMimeType };
+    const input = { entityId: id, documentType, storageKey: prefixedKey, fileName: file.name, fileSize: file.size, mimeType: file.type as DocumentMimeType };
     if (kind === "customer") await attachCustomerDocument(input);
     else await attachBmrDocument(input);
   } catch (error) {

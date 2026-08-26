@@ -1,4 +1,4 @@
-import { requireAdmin, requireStaff } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { NotFoundError, ValidationError } from "@/lib/server/errors";
 import { requireString, requireUuid } from "@/lib/server/validation";
 import type { Json } from "@/lib/supabase/types";
@@ -68,7 +68,13 @@ export async function createNotificationForRecipient(params: {
   entityId?: string | null;
   metadata?: Json | null;
 }): Promise<NotificationRow> {
-  await requireAdmin();
+  const session = await requireStaff();
+  if (params.recipientId !== session.user.id) {
+    // In the per-user model, notifications are personal; the recipient is
+    // always the signed-in user. Cross-user creation is not a supported
+    // workflow.
+    throw new ValidationError("Notifications can only be created for the signed-in user.");
+  }
   const recipientId = requireUuid(params.recipientId, "Recipient id");
   if (!(NOTIFICATION_TYPES as readonly string[]).includes(params.type)) {
     throw new ValidationError(`Notification type must be one of: ${NOTIFICATION_TYPES.join(", ")}.`);

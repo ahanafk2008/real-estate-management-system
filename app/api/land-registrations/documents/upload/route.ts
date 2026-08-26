@@ -36,9 +36,14 @@ export async function POST(request: Request) {
   const storageKey = `${registrationId}/${randomUUID()}.${ext}`;
 
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+  const prefixedKey = `${user.id}/${storageKey}`;
   const { error: uploadError } = await supabase.storage
     .from("land-registration-documents")
-    .upload(storageKey, file, {
+    .upload(prefixedKey, file, {
       contentType: file.type,
       cacheControl: "3600",
       upsert: false,
@@ -50,7 +55,7 @@ export async function POST(request: Request) {
   try {
     await attachDocument({
       registrationId,
-      storageKey,
+      storageKey: prefixedKey,
       fileName: file.name,
       fileSize: file.size,
       mimeType: file.type,

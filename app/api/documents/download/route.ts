@@ -24,6 +24,14 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
 
+  // Defense in depth: the metadata row is RLS-scoped to the owner, so this
+  // lookup returns null for a non-owner. We additionally verify that the
+  // stored key actually starts with the caller's user id before issuing a
+  // signed URL, so a future storage-key format change cannot leak files.
+  if (!doc.storage_key.startsWith(`${profile.id}/`)) {
+    return NextResponse.json({ error: "Document not found" }, { status: 404 });
+  }
+
   const bucket = kind === "customer" ? "customer-documents" : "bmr-documents";
   const supabase = await createClient();
   const { data, error } = await supabase.storage.from(bucket).createSignedUrl(doc.storage_key, 60);

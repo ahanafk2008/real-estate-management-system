@@ -13,10 +13,13 @@ export async function GET(request: Request) {
   }
 
   const { profile } = await requireStaff();
-  void profile;
 
   const registration = await getLandRegistration(id);
   if (!registration || !registration.document_storage_key) {
+    return NextResponse.json({ error: "Document not found" }, { status: 404 });
+  }
+
+  if (!registration.document_storage_key.startsWith(`${profile.id}/`)) {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
 

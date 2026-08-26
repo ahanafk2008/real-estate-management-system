@@ -39,6 +39,7 @@ export async function proxy(request: NextRequest) {
 
   if (!user) {
     if (isLoginPage) return response;
+    if (pathname === "/signup" || pathname === "/auth/callback") return response;
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
@@ -57,7 +58,7 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
-  if (isLoginPage) {
+  if (isLoginPage || pathname === "/signup") {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
