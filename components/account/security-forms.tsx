@@ -1,51 +1,71 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
-import { changePasswordAction, signOutOtherSessionsAction } from "@/app/actions/account";
+import { useActionState, useCallback, useEffect, useState, useTransition } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  requestPasswordChangeAction,
+  resendPasswordVerificationAction,
+  signOutOtherSessionsAction,
+} from "@/app/actions/account";
 import type { ActionResult } from "@/lib/server/errors";
-import { cn } from "@/utils/format";
+import { cn, maskEmail } from "@/utils/format";
 
-function Field({
-  id,
-  label,
-  type = "text",
-  value,
-  onChange,
-  minLength,
-  autoComplete,
-  required,
-  hint,
-  disabled,
-}: {
+/** How long the resend option stays disabled after each verification email. */
+const RESEND_COOLDOWN_SECONDS = 60;
+
+interface PasswordFieldProps {
   id: string;
   label: string;
-  type?: string;
+  autoComplete: "current-password" | "new-password";
   value: string;
   onChange: (v: string) => void;
   minLength?: number;
-  autoComplete?: string;
-  required?: boolean;
   hint?: string;
+  error?: string | null;
   disabled?: boolean;
-}) {
+}
+
+function PasswordField({
+  id,
+  label,
+  autoComplete,
+  value,
+  onChange,
+  minLength,
+  hint,
+  error,
+  disabled,
+}: PasswordFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-medium text-muted">
+      <label htmlFor={id} className="block font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
         {label}
       </label>
       <input
         id={id}
         name={id}
-        type={type}
+        type="password"
         autoComplete={autoComplete}
         minLength={minLength}
-        required={required}
+        required
         disabled={disabled}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-md border border-edge-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-subtle focus:border-muted focus:outline-none focus:ring-2 focus:ring-focus disabled:opacity-60"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={cn(
+          "mt-1 w-full rounded-md border bg-surface px-3 py-2 text-sm text-foreground transition-colors",
+          "placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-focus disabled:cursor-not-allowed disabled:opacity-60",
+          error ? "border-danger focus:border-danger" : "border-edge-strong focus:border-muted"
+        )}
       />
-      {hint ? <p className="mt-1 text-[11px] text-muted">{hint}</p> : null}
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-1 text-[11px] text-danger">
+          {error}
+        </p>
+      ) : hint ? (
+        <p className="mt-1 text-[11px] text-muted">{hint}</p>
+      ) : null}
     </div>
   );
 }
@@ -57,63 +77,273 @@ function Alert({ tone, children }: { tone: "success" | "danger" | "info"; childr
     info: "border-edge bg-surface-muted text-muted",
   } as const;
   return (
-    <div role="alert" className={cn("rounded-md border px-3 py-2 text-sm", tones[tone])}>
+    <div role="alert" aria-live="polite" className={cn("rounded-md border px-3 py-2 text-sm", tones[tone])}>
       {children}
     </div>
   );
 }
 
-export function ChangePasswordForm() {
-  const [state, formAction, pending] = useActionState<ActionResult<undefined> | null, FormData>(
-    changePasswordAction,
-    null,
-  );
+const PRIMARY_BUTTON =
+  "rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60";
+const SECONDARY_BUTTON =
+  "rounded-md border border-edge-strong bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60";
+
+/** Friendly copy for the pwr=<status> flag written by /auth/password-verify. */
+const PWR_MESSAGES: Record<string, string> = {
+  invalid: "That verification link is invalid or has expired. Please request a new one.",
+  expired: "That verification link has expired. Please request a new verification email.",
+  used: "That verification link has already been used.",
+  failed:
+    "We couldn't complete your password change. Please try again or request a new verification email.",
+  weak: "The requested new password was rejected. Please choose a different password and submit the change-password form again.",
+};
+
+/**
+ * Account Settings → Privacy & Security → Change Password.
+ *
+ * Phases:
+ *   1. FORM   — current / new / confirm passwords; client validation first;
+ *               server verifies the current password then emails a single-use
+ *               verification link (email-link flow; there is NO OTP anywhere).
+ *   2. SENT   — confirmation panel with a masked destination address and a
+ *               rate-limited resend option.
+ *   3. RESULT — back here via redirects from /auth/password-verify:
+ *               ?pwr=ok renders the success state; other values render an
+ *               explanatory banner above the untouched form.
+ *
+ * The `pwr` query parameter is display-only; it never grants authorization.
+ */
+export function ChangePasswordForm({ email }: { email?: string | null }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pwr = searchParams.get("pwr");
+
+  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [resending, setResending] = useState(false);
+  const [resendError, setResendError] = useState<string | null>(null);
+  /** Remaining resend-cooldown seconds; purely derived via its own interval. */
+  const [secondsLeft, setSecondsLeft] = useState(0);
 
-  const showSuccess = state && state.ok;
-  // Clear the inputs on a successful change so the password is not left in
-  // the DOM. The action only completes after a server round trip.
-  if (showSuccess && (newPassword !== "" || confirmPassword !== "")) {
-    setNewPassword("");
-    setConfirmPassword("");
+  // Self-decrementing countdown; setState happens only inside the interval
+  // callback (an external-system update, allowed by the purity rules).
+  useEffect(() => {
+    if (secondsLeft <= 0) return;
+    const id = window.setInterval(
+      () => setSecondsLeft((s) => Math.max(0, s - 1)),
+      1000,
+    );
+    return () => window.clearInterval(id);
+  }, [secondsLeft]);
+
+  /**
+   * Server-action adapter: after a successful request completes, wipe every
+   * password input immediately so no plaintext lingers anywhere, and arm the
+   * resend cooldown. Runs inside the submit transition (event context), never
+   * during render.
+   */
+  const submitChangeRequest = useCallback(
+    async (
+      prevState: ActionResult<{ sentToEmail: string }> | null,
+      formData: FormData
+    ): Promise<ActionResult<{ sentToEmail: string }> | null> => {
+      const result = await requestPasswordChangeAction(prevState, formData);
+      if (result.ok) {
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirmPassword("");
+        setFieldErrors({});
+        setResendError(null);
+        setSecondsLeft(RESEND_COOLDOWN_SECONDS);
+      }
+      return result;
+    },
+    []
+  );
+
+  const handleResend = useCallback(async () => {
+    setResending(true);
+    setResendError(null);
+    const result = await resendPasswordVerificationAction();
+    if (result.ok) {
+      setResendError(null);
+      setSecondsLeft(RESEND_COOLDOWN_SECONDS);
+    } else {
+      setResendError(result.error.message);
+    }
+    setResending(false);
+  }, []);
+
+  const [state, formAction, pending] = useActionState<
+    ActionResult<{ sentToEmail: string }> | null,
+    FormData
+  >(submitChangeRequest, null);
+
+  const showConfirmation = !!state?.ok;
+
+  const validateAndSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const errors: Record<string, string> = {};
+    if (!currentPassword) errors.current = "Current password is required.";
+    if (!newPassword) {
+      errors.new = "New password is required.";
+    } else if (newPassword.length < 8) {
+      errors.new = "New password must be at least 8 characters.";
+    }
+    if (!confirmPassword) {
+      errors.confirm = "Please confirm your new password.";
+    } else if (newPassword !== confirmPassword) {
+      errors.confirm = "Passwords do not match.";
+    }
+    if (Object.keys(errors).length > 0) {
+      event.preventDefault();
+      setFieldErrors(errors);
+    }
+  };
+
+  /* ------------------------------------------------------------------ */
+  /*  Result state: verified successfully through the emailed link       */
+  /* ------------------------------------------------------------------ */
+  if (pwr === "ok") {
+    return (
+      <div className="space-y-3">
+        <div role="status" aria-live="polite" className="space-y-1 rounded-md border border-success/30 bg-success-soft px-3 py-2.5">
+          <h4 className="font-serif text-[15px] text-success">Password updated</h4>
+          <p className="text-xs text-muted">
+            Your password has been successfully changed. Use it the next time you sign in.
+          </p>
+        </div>
+        <button type="button" onClick={() => router.replace("/account?section=security")} className={PRIMARY_BUTTON}>
+          Back to Privacy &amp; Security
+        </button>
+      </div>
+    );
   }
 
+  const linkBannerMessage = pwr ? PWR_MESSAGES[pwr] ?? PWR_MESSAGES.invalid : null;
+  const canOfferNewLink =
+    !showConfirmation && !!linkBannerMessage && pwr !== "weak" && pwr !== "failed";
+
+  /* ------------------------------------------------------------------ */
+  /*  Confirmation state: verification email is out                     */
+  /* ------------------------------------------------------------------ */
+  if (showConfirmation) {
+    const masked = maskEmail(state?.ok ? state.data.sentToEmail : email);
+    const resendDisabled = resending || secondsLeft > 0 || !!linkBannerMessage;
+    return (
+      <div className="page-enter space-y-3" aria-live="polite">
+        <Alert tone="success">
+          Check your email — we&apos;ve sent a password-change verification link to{" "}
+          <span className="font-mono">{masked}</span>.
+        </Alert>
+        <p className="text-xs text-muted">
+          Click &quot;Verify Password Change&quot; in that email to complete the process. The link expires after a short period and can only be used once.
+        </p>
+        {!linkBannerMessage ? (
+          <>
+            {resendError ? <Alert tone="danger">{resendError}</Alert> : null}
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={resendDisabled}
+              className={SECONDARY_BUTTON}
+              aria-label={
+                secondsLeft > 0
+                  ? `Resend available in ${secondsLeft} seconds`
+                  : "Resend verification email"
+              }
+            >
+              {resending
+                ? "Resending…"
+                : secondsLeft > 0
+                  ? `Resend verification email (${secondsLeft}s)`
+                  : "Resend verification email"}
+            </button>
+          </>
+        ) : null}
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Form state                                                        */
+  /* ------------------------------------------------------------------ */
   return (
-    <form action={formAction} className="space-y-3">
-      <Field
-        id="newPassword"
-        label="New password"
-        type="password"
-        autoComplete="new-password"
-        required
-        minLength={8}
-        value={newPassword}
-        onChange={setNewPassword}
-        disabled={pending}
-        hint="At least 8 characters."
-      />
-      <Field
-        id="confirmPassword"
-        label="Confirm new password"
-        type="password"
-        autoComplete="new-password"
-        required
-        minLength={8}
-        value={confirmPassword}
-        onChange={setConfirmPassword}
-        disabled={pending}
-      />
-      {state && !state.ok ? <Alert tone="danger">{state.error.message}</Alert> : null}
-      {state && state.ok ? <Alert tone="success">Password updated. Use it the next time you sign in.</Alert> : null}
-      <button
-        type="submit"
-        disabled={pending || newPassword.length < 8 || newPassword !== confirmPassword}
-        className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {pending ? "Updating…" : "Update password"}
-      </button>
-    </form>
+    <div className="space-y-3">
+      {linkBannerMessage ? (
+        <div className="space-y-2">
+          <Alert tone="danger">{linkBannerMessage}</Alert>
+          {canOfferNewLink ? (
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={resending || secondsLeft > 0}
+              className={SECONDARY_BUTTON}
+            >
+              {resending
+                ? "Resending…"
+                : secondsLeft > 0
+                  ? `Request a new verification email (${secondsLeft}s)`
+                  : "Request a new verification email"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <p className="text-xs text-muted">
+        Update your password securely. A verification link will be sent to your current email
+        address before the new password takes effect.
+      </p>
+
+      <form action={formAction} onSubmit={validateAndSubmit} noValidate className="space-y-3">
+        <PasswordField
+          id="currentPassword"
+          label="Current password"
+          autoComplete="current-password"
+          value={currentPassword}
+          onChange={(v) => {
+            setCurrentPassword(v);
+            if (fieldErrors.current) setFieldErrors((e) => ({ ...e, current: "" }));
+          }}
+          disabled={pending}
+          error={fieldErrors.current || null}
+        />
+        <PasswordField
+          id="newPassword"
+          label="New password"
+          autoComplete="new-password"
+          value={newPassword}
+          onChange={(v) => {
+            setNewPassword(v);
+            if (fieldErrors.new) setFieldErrors((e) => ({ ...e, new: "" }));
+          }}
+          minLength={8}
+          disabled={pending}
+          hint="At least 8 characters."
+          error={fieldErrors.new || null}
+        />
+        <PasswordField
+          id="confirmPassword"
+          label="Confirm new password"
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(v) => {
+            setConfirmPassword(v);
+            if (fieldErrors.confirm) setFieldErrors((e) => ({ ...e, confirm: "" }));
+          }}
+          minLength={8}
+          disabled={pending}
+          error={fieldErrors.confirm || null}
+        />
+
+        {state && !state.ok ? <Alert tone="danger">{state.error.message}</Alert> : null}
+
+        <button type="submit" disabled={pending} aria-busy={pending} className={PRIMARY_BUTTON}>
+          {pending ? "Changing Password…" : "Change Password"}
+        </button>
+      </form>
+    </div>
   );
 }
 

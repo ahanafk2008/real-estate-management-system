@@ -1,50 +1,216 @@
 "use server";
 
+import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { requireString } from "@/lib/server/validation";
-import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
+import {
+  AuthError,
+  fail,
+  LimitExceededError,
+  mapError,
+  ok,
+  type ActionResult,
+} from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { requireStaff } from "@/lib/server/auth";
+import { requireString } from "@/lib/server/validation";
+import { updateOwnProfile } from "@/lib/repositories/profile.repository";
+import {
+  findResendEligibleRequest,
+  rotatePendingToken,
+  upsertPendingPasswordChange,
+  verifyCurrentPassword,
+} from "@/lib/server/pending-password";
 
 /**
- * Change the current user's password. Supabase Auth handles the password
- * hashing server-side; this only forwards the new password to it. The user
- * must be signed in.
- *
- * Supabase may reject the change with "Auth session missing" or
- * "Auth session expired" if the session is older than ~5 minutes (the
- * "recently authenticated" guard for sensitive operations). We surface a
- * clearer message in that case so the user knows to sign out and back in.
+ * Absolute origin used in verification emails. Prefers the canonical deployed
+ * URL, falls back to the incoming request headers.
  */
-export async function changePasswordAction(
+async function getAppOrigin(): Promise<string> {
+  const configured = process.env.NEXT_PUBLIC_APP_URL;
+  if (configured) return configured.replace(/\/+$/, "");
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  const proto = h.get("x-forwarded-proto") ?? "http";
+  return `${proto}://${host}`;
+}
+
+/** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
+const PASSWORD_VERIFY_PATH = "/auth/password-verify";
+
+/**
+ * Build the email redirect target. The opaque pending-request token (`pt`)
+ * travels as a query parameter of the emailed link — it is a single-use,
+ * short-lived random secret designed to live in the URL (like Supabase's own
+ * recovery token); its SHA-256 hash is what is stored server-side. No
+ * password material ever enters any URL.
+ */
+function buildVerifyRedirectUrl(origin: string, token: string): string {
+  return `${origin}${PASSWORD_VERIFY_PATH}?pt=${encodeURIComponent(token)}`;
+}
+
+/**
+ * Read a password-like form field without trimming (passwords may contain
+ * leading/trailing spaces) and without ever exposing its value in logs.
+ */
+function readSecret(value: FormDataEntryValue | null): string | null {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+function isAuthSessionMissing(message: string): boolean {
+  const lower = message.toLowerCase();
+  return (
+    lower.includes("auth session missing") ||
+    lower.includes("auth session expired") ||
+    lower.includes("refresh_token")
+  );
+}
+
+/**
+ * Begin an EMAIL-LINK VERIFIED password change:
+ *
+ *  1. Require an authenticated staff session.
+ *  2. Validate current/new/confirm passwords.
+ *  3. Verify the CURRENT password with Supabase Auth (no OTP).
+ *  4. Store ONLY an encrypted copy of the NEW password as a pending request
+ *     bound to the account (recipient derived server-side: session.user.email).
+ *  5. Send the short-lived single-use verification link via
+ *     supabase.auth.resetPasswordForEmail (official mechanism, PKCE).
+ *
+ * The plaintext current/new passwords exist only inside this function call and
+ * are never logged, stored in plaintext, or reflected anywhere else.
+ */
+export async function requestPasswordChangeAction(
   _prevState: unknown,
   formData: FormData
-): Promise<ActionResult<undefined>> {
+): Promise<ActionResult<{ sentToEmail: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
     const session = await requireStaff();
-    const newPassword = requireString(formData.get("newPassword"), "New password", 256);
-    const confirmPassword = requireString(formData.get("confirmPassword"), "Confirm password", 256);
+
+    const currentPassword = readSecret(formData.get("currentPassword"));
+    const newPassword = readSecret(formData.get("newPassword"));
+    const confirmPassword = readSecret(formData.get("confirmPassword"));
+
+    if (!currentPassword) throw new AuthError("Current password is required.");
+    if (!newPassword) throw new AuthError("New password is required.");
+    if (currentPassword.length > 256 || newPassword.length > 256) {
+      throw new AuthError("Passwords must be at most 256 characters.");
+    }
     if (newPassword.length < 8) {
-      return fail(new Error("Password must be at least 8 characters."));
+      throw new AuthError("New password must be at least 8 characters.");
     }
-    if (newPassword !== confirmPassword) {
-      return fail(new Error("Passwords do not match."));
+    if (!confirmPassword) throw new AuthError("Please confirm your new password.");
+    if (newPassword !== confirmPassword) throw new AuthError("Passwords do not match.");
+
+    // The destination email always comes from the authenticated user itself —
+    // never from the browser request.
+    const userEmail = session.user.email;
+    if (!userEmail) {
+      throw new AuthError(
+        "Your account has no verified email address, so a verification link cannot be sent."
+      );
     }
+
+    // Step 1: prove knowledge of the current password. A wrong password aborts
+    // before any pending state or email exists.
+    const currentPasswordOk = await verifyCurrentPassword(userEmail, currentPassword);
+    if (!currentPasswordOk) {
+      throw new AuthError("Incorrect current password.");
+    }
+
+    // Step 2: persist the pending request (encrypted payload + hashed token),
+    // then immediately drop our references to the plaintext secrets.
+    let pending;
+    try {
+      pending = await upsertPendingPasswordChange(session.user.id, userEmail, newPassword);
+    } finally {
+      formData.set("currentPassword", "");
+      formData.set("newPassword", "");
+      formData.set("confirmPassword", "");
+    }
+    if (!pending.ok) {
+      throw new LimitExceededError(
+        "A verification email was just sent. Please wait a moment before requesting another."
+      );
+    }
+    if (!pending.token) {
+      throw new AuthError("Could not start the verification flow. Please try again.");
+    }
+
+    // Step 3: email the single-use link via Supabase Auth's official recovery
+    // mechanism (cryptographically random, short-lived, single-use).
     const supabase = await createClient();
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    const { error } = await supabase.auth.resetPasswordForEmail(userEmail, {
+      redirectTo: buildVerifyRedirectUrl(await getAppOrigin(), pending.token),
+    });
     if (error) {
-      const msg = error.message.toLowerCase();
-      if (msg.includes("auth session missing") || msg.includes("auth session expired") || msg.includes("refresh_token")) {
-        return fail(new Error("Your sign-in session has expired. Please sign out and sign in again, then change your password."));
+      if (error.message.toLowerCase().includes("rate limit")) {
+        throw new LimitExceededError(
+          "Too many attempts. Please wait a few minutes and try again."
+        );
       }
-      return fail(error);
+      throw error;
     }
-    logger.info("change-password", { actorId: session.user.id });
+
+    logger.info("password-change-requested", { actorId: session.user.id });
+    return ok({ sentToEmail: userEmail });
+  } catch (error) {
+    logger.error("password-change-requested", mapError(error));
+    return fail(error);
+  }
+}
+
+
+/**
+ * Resend the pending password-change verification email. Rotates the link
+ * token so earlier links stop working, preserving the (encrypted) pending
+ * payload whose creation already required the correct current password.
+ */
+export async function resendPasswordVerificationAction(): Promise<ActionResult<undefined>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const session = await requireStaff();
+    const userEmail = session.user.email;
+
+    const eligibility = await findResendEligibleRequest(session.user.id);
+    if (!eligibility.eligible) {
+      throw new AuthError(
+        "This verification request has expired or was already completed. Please submit the change-password form again."
+      );
+    }
+    if (eligibility.cooldownActiveForMs > 0) {
+      throw new LimitExceededError(
+        "Please wait a moment before requesting another verification email."
+      );
+    }
+
+    const rotated = await rotatePendingToken(session.user.id);
+    if (!rotated.ok || !rotated.token) {
+      throw new AuthError(
+        "This verification request has expired or was already completed. Please submit the change-password form again."
+      );
+    }
+
+    const supabase = await createClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(userEmail ?? "", {
+      redirectTo: buildVerifyRedirectUrl(await getAppOrigin(), rotated.token),
+    });
+    if (error) {
+      if (isAuthSessionMissing(error.message)) {
+        throw new AuthError("Your sign-in session has expired. Please sign in again.");
+      }
+      if (error.message.toLowerCase().includes("rate limit")) {
+        throw new LimitExceededError("Too many attempts. Please wait a few minutes and try again.");
+      }
+      throw error;
+    }
+
+    logger.info("password-change-verification-resent", { actorId: session.user.id });
     return ok(undefined);
   } catch (error) {
-    logger.error("change-password", mapError(error));
+    logger.error("password-change-verification-resent", mapError(error));
     return fail(error);
   }
 }
@@ -67,6 +233,38 @@ export async function signOutOtherSessionsAction(): Promise<ActionResult<{ signe
     return ok({ signedOut: true });
   } catch (error) {
     logger.error("sign-out-other-sessions", mapError(error));
+    return fail(error);
+  }
+}
+
+/**
+ * Update the authenticated user's OWN account profile (name + phone only).
+ *
+ * The identity is resolved server-side from the session via `requireStaff()` —
+ * the browser never supplies a user id, so the caller can only ever edit their
+ * own profile. Only the editable fields are accepted; email, role, id, and all
+ * timestamps are non-editable. Persisting relies on the existing
+ * `profiles_update_self` RLS policy; no service-role key is ever used.
+ */
+export async function updateProfileAction(input: {
+  fullName: string;
+  phone: string;
+}): Promise<ActionResult<{ fullName: string; phone: string }>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const session = await requireStaff();
+
+    // Validate + trim on the server (primary source of truth).
+    const fullName = requireString(input.fullName, "Name", 200);
+    const phone = requireString(input.phone, "Phone", 30);
+
+    await updateOwnProfile({ id: session.user.id, fullName, phone });
+
+    logger.info("profile-update", { actorId: session.user.id });
+    return ok({ fullName, phone });
+  } catch (error) {
+    logger.error("profile-update", mapError(error), { actorId: undefined });
     return fail(error);
   }
 }

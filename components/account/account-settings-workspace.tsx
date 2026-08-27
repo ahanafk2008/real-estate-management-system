@@ -1,11 +1,14 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useCallback, useId } from "react";
+import { useCallback, useId, useState, useTransition } from "react";
 import { cn } from "@/utils/format";
 import { useUserDateFormatter } from "@/utils/user-format";
 import type { Profile } from "@/lib/server/auth";
 import type { User } from "@supabase/supabase-js";
+import { Button } from "@/components/ui/button";
+import { Input, Field } from "@/components/ui/input";
+import { updateProfileAction } from "@/app/actions/account";
 import { PreferencesPanel } from "./preferences-panel";
 import { ChangePasswordForm, SignOutOtherSessionsButton } from "./security-forms";
 import { ActivityTimeline } from "./activity-timeline";
@@ -158,7 +161,7 @@ export function AccountSettingsWorkspace({
               lastLogin={lastLogin}
             />
           )}
-          {section === "security" && <SecuritySection />}
+          {section === "security" && <SecuritySection email={user.email} />}
           {section === "activity" && <ActivitySection rows={activity} />}
           {section === "preferences" && <PreferencesSection />}
         </div>
@@ -182,22 +185,104 @@ function AccountSection({
   createdAt: string | null;
   lastLogin: string | null;
 }) {
+  const [editing, setEditing] = useState(false);
+  const [displayName, setDisplayName] = useState(profile.full_name);
+  const [displayPhone, setDisplayPhone] = useState(profile.phone ?? "");
+  const [draftName, setDraftName] = useState(profile.full_name);
+  const [draftPhone, setDraftPhone] = useState(profile.phone ?? "");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string }>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  function openEdit() {
+    setDraftName(displayName);
+    setDraftPhone(displayPhone);
+    setFieldErrors({});
+    setSubmitError(null);
+    setNotice(null);
+    setEditing(true);
+  }
+
+  function cancelEdit() {
+    setEditing(false);
+    setFieldErrors({});
+    setSubmitError(null);
+    setNotice(null);
+  }
+
+  function handleSave() {
+    // Client-side validation happens BEFORE the request is sent; the server
+    // action re-validates as the authoritative check.
+    const nameError = !draftName.trim()
+      ? "Name is required."
+      : draftName.trim().length > 200
+        ? "Name must be at most 200 characters."
+        : "";
+    const phoneError = !draftPhone.trim()
+      ? "Phone number is required."
+      : draftPhone.trim().length > 30
+        ? "Phone must be at most 30 characters."
+        : "";
+    const next = { name: nameError || undefined, phone: phoneError || undefined };
+    setFieldErrors(next);
+    if (nameError || phoneError) return;
+
+    setSubmitError(null);
+    setNotice(null);
+    startTransition(async () => {
+      const result = await updateProfileAction({ fullName: draftName, phone: draftPhone });
+      if (result.ok) {
+        setDisplayName(result.data.fullName);
+        setDisplayPhone(result.data.phone);
+        setEditing(false);
+        setFieldErrors({});
+        setNotice("Your profile has been updated.");
+      } else {
+        setSubmitError(result.error.message);
+      }
+    });
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-sm font-semibold text-foreground">Account</h2>
-        <p className="mt-0.5 text-xs text-muted">
-          Your personal account information.
-        </p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Account</h2>
+          <p className="mt-0.5 text-xs text-muted">
+            Your personal account information.
+          </p>
+        </div>
+        {editing ? (
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <Button type="button" variant="secondary" size="sm" onClick={cancelEdit} disabled={pending}>
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={handleSave}
+              disabled={pending}
+              aria-busy={pending}
+            >
+              {pending ? "Saving…" : "Save changes"}
+            </Button>
+          </div>
+        ) : (
+          <Button type="button" variant="secondary" size="sm" onClick={openEdit}>
+            Edit
+          </Button>
+        )}
       </div>
 
       <div className="flex items-center gap-4 border-t border-edge pt-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-muted text-sm font-semibold text-foreground ring-1 ring-edge">
-          {initials(profile.full_name)}
+          {initials(displayName)}
         </div>
         <div className="min-w-0">
           <p className="truncate text-base font-semibold text-foreground">
-            {profile.full_name}
+            {displayName}
           </p>
           <p className="text-sm text-muted">{user.email ?? "\u2014"}</p>
           <span className="mt-1 inline-flex items-center rounded-md border border-edge-strong bg-surface-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted">
@@ -207,13 +292,43 @@ function AccountSection({
       </div>
 
       <AccountDetails
-        name={profile.full_name}
+        name={editing ? draftName : displayName}
         email={user.email}
-        phone={profile.phone}
+        phone={editing ? draftPhone : displayPhone}
         accountId={profile.id}
         createdAt={createdAt}
         lastLogin={lastLogin}
+        editing={editing}
+        disabled={pending}
+        fieldErrors={fieldErrors}
+        onNameChange={(v) => {
+          setDraftName(v);
+          if (fieldErrors.name) setFieldErrors((e) => ({ ...e, name: undefined }));
+        }}
+        onPhoneChange={(v) => {
+          setDraftPhone(v);
+          if (fieldErrors.phone) setFieldErrors((e) => ({ ...e, phone: undefined }));
+        }}
       />
+
+      {submitError ? (
+        <p
+          role="alert"
+          aria-live="polite"
+          className="rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
+        >
+          {submitError}
+        </p>
+      ) : null}
+      {notice ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className="rounded-md border border-success/30 bg-success-soft px-3 py-2 text-sm text-success"
+        >
+          {notice}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -225,20 +340,78 @@ function AccountDetails({
   accountId,
   createdAt,
   lastLogin,
+  editing,
+  disabled,
+  fieldErrors,
+  onNameChange,
+  onPhoneChange,
 }: {
   name: string;
   email: string | null | undefined;
-  phone: string | null | undefined;
+  phone: string;
   accountId: string;
   createdAt: string | null | undefined;
   lastLogin: string | null | undefined;
+  editing: boolean;
+  disabled: boolean;
+  fieldErrors: { name?: string; phone?: string };
+  onNameChange: (v: string) => void;
+  onPhoneChange: (v: string) => void;
 }) {
   const { formatDateTime } = useUserDateFormatter();
+
+  if (editing) {
+    return (
+      <div className="space-y-4">
+        <Field label="Name" htmlFor="account-name" error={fieldErrors.name}>
+          <Input
+            id="account-name"
+            name="fullName"
+            value={name}
+            onChange={(e) => onNameChange(e.target.value)}
+            disabled={disabled}
+            autoComplete="name"
+            maxLength={200}
+            aria-invalid={fieldErrors.name ? true : undefined}
+          />
+        </Field>
+        <Field label="Phone" htmlFor="account-phone" error={fieldErrors.phone}>
+          <Input
+            id="account-phone"
+            name="phone"
+            value={phone}
+            onChange={(e) => onPhoneChange(e.target.value)}
+            disabled={disabled}
+            autoComplete="tel"
+            maxLength={30}
+            aria-invalid={fieldErrors.phone ? true : undefined}
+          />
+        </Field>
+
+        {/* Read-only fields stay read-only in edit mode */}
+        <dl className="grid grid-cols-1 gap-y-0.5 pt-1 sm:grid-cols-2 sm:gap-x-8">
+          <AccountDetailRow label="Email" value={email ?? "\u2014"} />
+          <AccountDetailRow
+            label="Account ID"
+            value={<span className="font-mono text-[12px]">{accountId}</span>}
+          />
+          <AccountDetailRow
+            label="Created"
+            value={createdAt ? formatDateTime(createdAt) : "\u2014"}
+          />
+          <AccountDetailRow
+            label="Last login"
+            value={lastLogin ? formatDateTime(lastLogin) : "\u2014"}
+          />
+        </dl>
+      </div>
+    );
+  }
 
   const rows: { label: string; value: React.ReactNode }[] = [
     { label: "Name", value: name },
     { label: "Email", value: email ?? "\u2014" },
-    { label: "Phone", value: phone ?? "\u2014" },
+    { label: "Phone", value: phone || "\u2014" },
     {
       label: "Account ID",
       value: <span className="font-mono text-[12px]">{accountId}</span>,
@@ -256,17 +429,20 @@ function AccountDetails({
   return (
     <dl className="grid grid-cols-1 gap-y-0.5 sm:grid-cols-2 sm:gap-x-8">
       {rows.map((row) => (
-        <div
-          key={row.label}
-          className="flex items-baseline justify-between gap-3 border-t border-edge py-2.5 first:border-t-0 first:pt-0 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:border-t-0 sm:py-2.5"
-        >
-          <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-            {row.label}
-          </dt>
-          <dd className="text-sm text-foreground">{row.value}</dd>
-        </div>
+        <AccountDetailRow key={row.label} label={row.label} value={row.value} />
       ))}
     </dl>
+  );
+}
+
+function AccountDetailRow({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-t border-edge py-2.5 first:border-t-0 first:pt-0 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:border-t-0 sm:py-2.5">
+      <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+        {label}
+      </dt>
+      <dd className="text-sm text-foreground">{value}</dd>
+    </div>
   );
 }
 
@@ -274,42 +450,236 @@ function AccountDetails({
 /*  Section: Privacy & Security                                               */
 /* -------------------------------------------------------------------------- */
 
-function SecuritySection() {
+/* Local stroke-style icons matching the application's Meridian icon set. */
+function KeyIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className="h-[18px] w-[18px]"
+      aria-hidden
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"
+      />
+    </svg>
+  );
+}
+
+function DevicesIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className="h-[18px] w-[18px]"
+      aria-hidden
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"
+      />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className="h-[18px] w-[18px]"
+      aria-hidden
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+      />
+    </svg>
+  );
+}
+
+function ArrowIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className={className}
+      aria-hidden
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+      />
+    </svg>
+  );
+}
+
+/** Compact, visually distinct security option card used across Privacy & Security. */
+function SecurityCard({
+  icon,
+  title,
+  description,
+  action,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="overflow-hidden rounded-[10px] border border-edge-soft bg-surface-raised">
+      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-edge-soft bg-surface-muted text-accent">
+            {icon}
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted">{description}</p>
+          </div>
+        </div>
+        {action ? <div className="shrink-0 sm:justify-self-end">{action}</div> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * Recovery Email — UI/state shell only.
+ *
+ * The project has NO secure recovery-email mechanism: the `profiles` table has
+ * no recovery column, Supabase Auth is not configured with a recovery-email
+ * flow (only password recovery via `resetPasswordForEmail` exists), and there
+ * is no server action that could persist or verify one. Per the security
+ * rules, we must NOT invent an insecure implementation (no arbitrary profiles
+ * column, no unverified email treated as a recovery address, no fake
+ * persistence). So this option honestly reports that it is not configured.
+ */
+function RecoveryEmailNotConfigured() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="space-y-1.5 rounded-md border border-edge bg-surface px-3 py-3 text-xs text-muted"
+    >
+      <p className="font-medium text-foreground">Recovery email is not configured yet.</p>
+      <p>
+        This option is intended to let you connect a separate recovery email so you can regain
+        access if your primary email is ever lost. There is no secure recovery-email backend
+        available in this deployment yet, so no recovery email can be added at this time.
+      </p>
+    </div>
+  );
+}
+
+
+function SecuritySection({ email }: { email?: string | null }) {
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-sm font-semibold text-foreground">
-          Privacy & Security
-        </h2>
+        <h2 className="text-sm font-semibold text-foreground">Privacy &amp; Security</h2>
         <p className="mt-0.5 text-xs text-muted">
-          Manage your password and active sessions.
+          Manage your password, sessions, and account recovery.
         </p>
       </div>
 
-      <div className="space-y-6 border-t border-edge pt-4">
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Password
-          </h3>
-          <p className="mt-1 text-xs text-muted">
-            Use at least 8 characters. Supabase Auth handles the hashing.
-          </p>
-          <div className="mt-3">
-            <ChangePasswordForm />
-          </div>
-        </div>
+      <div className="space-y-3">
+        {/* Password */}
+        <SecurityCard
+          icon={<KeyIcon />}
+          title="Change password"
+          description="Update your password securely. A verification link will be sent to your current email address before the new password takes effect."
+          action={
+            !passwordOpen ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setPasswordOpen(true)}
+              >
+                Change password
+                <ArrowIcon />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setPasswordOpen(false)}
+              >
+                Cancel
+              </Button>
+            )
+          }
+        >
+          {passwordOpen ? (
+            <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
+              <ChangePasswordForm email={email} />
+            </div>
+          ) : null}
+        </SecurityCard>
 
-        <div className="border-t border-edge pt-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Sessions
-          </h3>
-          <p className="mt-1 text-xs text-muted">
-            Sign out everywhere else. This device stays signed in.
-          </p>
-          <div className="mt-3">
-            <SignOutOtherSessionsButton />
-          </div>
-        </div>
+        {/* Sessions */}
+        <SecurityCard
+          icon={<DevicesIcon />}
+          title="Active sessions"
+          description="Sign out of all other devices. This device stays signed in."
+          action={<SignOutOtherSessionsButton />}
+        />
+
+        {/* Recovery email */}
+        <SecurityCard
+          icon={<MailIcon />}
+          title="Recovery email"
+          description="Connect a recovery email to help recover your account if access to your primary email is lost."
+          action={
+            !recoveryOpen ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setRecoveryOpen(true)}
+              >
+                Add recovery email
+                <ArrowIcon />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setRecoveryOpen(false)}
+              >
+                Close
+              </Button>
+            )
+          }
+        >
+          {recoveryOpen ? (
+            <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
+              <RecoveryEmailNotConfigured />
+            </div>
+          ) : null}
+        </SecurityCard>
       </div>
     </div>
   );
