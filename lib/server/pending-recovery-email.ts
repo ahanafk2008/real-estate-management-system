@@ -12,10 +12,11 @@ import { createServiceClient } from "@/lib/supabase/service";
  *     sends a single-use verification link.
  *  2. A random opaque token is generated; its SHA-256 hash is stored. The
  *     RAW token appears ONLY inside the emailed verification link.
- *  3. /auth/recovery-email-verify exchanges Supabase's PKCE code for a fresh
- *     recovery-authenticated session, claims the pending row atomically
- *     (single-use), and promotes the pending email to the user's verified
- *     recovery_email in profiles.
+  *  3. /auth/recovery-email-verify resolves the account purely from the bearer
+ *     token (no session/PKCE code — the route is browser- and session
+ *     independent), claims the pending row atomically (single-use), and
+ *     promotes the pending email to the user's verified recovery_email in
+ *     profiles.
  *
  * The verification token exists only transiently: client → HTTPS POST body
  * → hash stored in DB → raw token only in email link. It is never logged,
@@ -216,6 +217,26 @@ export async function claimPendingRecoveryEmail(
   }
 
   return { outcome: "CLAIMED", email: data[0].email };
+}
+
+/**
+ * Resolve the account that owns a pending recovery-email token.
+ *
+ * The opaque raw `pt` token is bearer-only: control of the recovery inbox it
+ * was mailed to is the authorization. We therefore do NOT trust any session
+ * here — the account identity is derived solely from the pending row that maps
+ * the token's hash back to the `user_id` it was issued for. Returns null when no
+ * matching row exists; consumed/expired rows are intentionally NOT pre-filtered
+ * so `claimPendingRecoveryEmail` can still classify them as used vs expired.
+ */
+export async function findUserIdByPendingToken(rawToken: string): Promise<string | null> {
+  const client = createServiceClient();
+  const { data } = await client
+    .from("recovery_email_verifications")
+    .select("user_id")
+    .eq("token_hash", hashToken(rawToken))
+    .maybeSingle();
+  return (data as { user_id: string } | null)?.user_id ?? null;
 }
 
 /** Remove any remaining pending state for a user. */

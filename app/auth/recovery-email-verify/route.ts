@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
 import { mapError } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
-import { claimPendingRecoveryEmail, deletePendingRecoveryEmail, setVerifiedRecoveryEmail, type ClaimOutcome } from "@/lib/server/pending-recovery-email";
+import { createServiceClient } from "@/lib/supabase/service";
+import {
+  claimPendingRecoveryEmail,
+  deletePendingRecoveryEmail,
+  findUserIdByPendingToken,
+  setVerifiedRecoveryEmail,
+  type ClaimOutcome,
+} from "@/lib/server/pending-recovery-email";
 
 export const dynamic = "force-dynamic";
 
@@ -15,46 +21,48 @@ function redirectTo(origin: string, status: VerifyStatus): NextResponse {
 }
 
 /**
- * Email-link verification for recovery email.
+ * Email-link verification for the recovery email.
  *
- * The emailed link (issued by supabase.auth.resetPasswordForEmail with this
- * route as redirectTo) arrives as `{origin}/auth/recovery-email-verify?code=...&pt=...`:
+ * The verification email is sent by the application itself (see
+ * `requestRecoveryEmailAction`) to the *proposed recovery address* — an inbox
+ * that is deliberately NOT a Supabase Auth identity. The emailed link carries
+ * only our opaque, single-use, short-lived bearer token as `?pt=<token>` (its
+ * SHA-256 hash is what is persisted; no password material or PKCE code is ever
+ * placed in a URL or stored as plaintext).
  *
- *   - `code` — Supabase's own short-lived PKCE one-time code proving control
- *     of the email address (cryptographically validated below via
- *     exchangeCodeForSession; not a client-trustable token).
- *   - `pt`   — our opaque random pending-request token; only its SHA-256 hash
- *             is stored server-side. No password material ever appears here.
+ * The `pt` token is bearer-only: whoever holds the link — i.e. controls the
+ * recovery inbox it was mailed to — is the one authorized to promote that
+ * pending email. Because of this the route is intentionally **browser/session
+ * independent**: there is no GoTrue `code`, no `exchangeCodeForSession`, and no
+ * auth session cookie required. The account identity is resolved purely from
+ * the pending row that maps the token's hash back to the `user_id` it was
+ * issued for — that mapping is the proof of recovery-inbox ownership here.
  *
- * The status query parameter on the final redirect exists ONLY to let the UI
- * display the right message. It is never used for authorization: everything
- * above is decided server-side.
+ * The leading `rev=<status>` query parameter on the final redirect exists ONLY
+ * to let the UI show the right message; it carries no secrets and never grants
+ * authorization. Everything above is decided server-side.
  */
 export async function GET(request: Request) {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   const { searchParams, origin } = new URL(request.url);
 
-  const code = searchParams.get("code");
   const pt = searchParams.get("pt");
-  if (!code || !pt) return redirectTo(origin, "invalid");
+  if (!pt) return redirectTo(origin, "invalid");
 
-  // 1. Validate the verification result cryptographically and establish the
-  //    authenticated context (fresh recovery-authenticated session).
-  const supabase = await createClient();
-  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
-  if (exchangeError) return redirectTo(origin, "invalid");
-
-  const { data: userData } = await supabase.auth.getUser();
-  const user = userData.user;
-  if (!user) return redirectTo(origin, "invalid");
+  // 1. Resolve the account purely from the bearer token (no session required).
+  //    The pending row maps the token's hash to exactly the user that requested
+  //    the change — that binding is the proof of recovery-inbox ownership here.
+  const service = createServiceClient();
+  const userId = await findUserIdByPendingToken(pt);
+  if (!userId) return redirectTo(origin, "invalid");
 
   // Re-check the staff profile gate that proxy.ts applies everywhere else —
   // this route runs outside the authenticated path.
-  const { data: profile } = await supabase
+  const { data: profile } = await service
     .from("profiles")
     .select("is_active")
-    .eq("id", user.id)
+    .eq("id", userId)
     .maybeSingle();
   if (!profile || !profile.is_active) {
     const reason = profile ? "deactivated" : "no-profile";
@@ -67,7 +75,7 @@ export async function GET(request: Request) {
   let outcome: ClaimOutcome;
   let verifiedEmail: string | undefined;
   try {
-    const claimed = await claimPendingRecoveryEmail(user.id, pt);
+    const claimed = await claimPendingRecoveryEmail(userId, pt);
     outcome = claimed.outcome;
     verifiedEmail = claimed.email;
   } catch {
@@ -76,7 +84,7 @@ export async function GET(request: Request) {
   if (outcome !== "CLAIMED" || !verifiedEmail) {
     logger.info("recovery-email-verify-rejected", {
       requestId,
-      actorId: user.id,
+      actorId: userId,
       outcome,
     });
     if (outcome === "NOT_FOUND") return redirectTo(origin, "invalid");
@@ -86,18 +94,22 @@ export async function GET(request: Request) {
 
   // 3. Promote the verified recovery email on the user's profile.
   try {
-    await setVerifiedRecoveryEmail(user.id, verifiedEmail);
+    await setVerifiedRecoveryEmail(userId, verifiedEmail);
   } catch (error) {
     // Do NOT leave a consumed row behind on transient failure: the token is
     // already spent, so drop the ciphertext too and ask for a new request.
-    await deletePendingRecoveryEmail(user.id);
+    await deletePendingRecoveryEmail(userId);
     logger.error("recovery-email-verify-failed", mapError(error));
     return redirectTo(origin, "failed");
   }
 
-  // 4. Purge every trace of the pending payload immediately.
-  await deletePendingRecoveryEmail(user.id);
-
-  logger.info("recovery-email-verified", { requestId, actorId: user.id });
+  // 4. Retain the consumed pending row as a single-use audit record:
+  //    claimPendingRecoveryEmail already set consumed_at and rejected the
+  //    bearer token forevermore, so this row can never redeem again. A future
+  //    request simply upserts a fresh row on the (user_id, token_hash) conflict,
+  //    so keeping the spent record here is harmless and lets callers/auditors
+  //    confirm a successful claim happened. (deletePendingRecoveryEmail is still
+  //    used above on transient failure to clear a half-promoted row.)
+  logger.info("recovery-email-verified", { requestId, actorId: userId });
   return redirectTo(origin, "ok");
 }

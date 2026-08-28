@@ -21,13 +21,8 @@ import {
   verifyCurrentPassword,
 } from "@/lib/server/pending-password";
 import {
-  claimPendingRecoveryEmail,
-  deletePendingRecoveryEmail,
   findResendEligibleRequest as findResendEligibleRecoveryRequest,
-  PENDING_RECOVERY_EMAIL_COOLDOWN_MS,
-  PENDING_RECOVERY_EMAIL_TTL_MS,
   rotatePendingToken as rotatePendingRecoveryToken,
-  setVerifiedRecoveryEmail,
   upsertPendingRecoveryEmail,
 } from "@/lib/server/pending-recovery-email";
 import { buildRecoveryEmailVerificationHtml, sendEmail } from "@/lib/server/email";
@@ -48,7 +43,7 @@ async function getAppOrigin(): Promise<string> {
 /** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
 const PASSWORD_VERIFY_PATH = "/auth/password-verify";
 
-/** Route that completes a verified recovery email; must be allow-listed in the Supabase dashboard redirect list. */
+/** App route that consumes the `?pt` bearer token emailed during recovery-email setup (no GoTrue redirect-target needed). */
 const RECOVERY_EMAIL_VERIFY_PATH = "/auth/recovery-email-verify";
 
 /**
@@ -265,7 +260,7 @@ export async function signOutOtherSessionsAction(): Promise<ActionResult<{ signe
  *  1. Require an authenticated staff session.
  *  2. Validate the proposed recovery email (required, valid format, not equal to primary).
  *  3. Store the proposed recovery email as a pending request bound to the account.
- *  4. Send the short-lived single-use verification link via supabase.auth.resetPasswordForEmail.
+  *  4. Send the verification link (single-use, bearer `pt` token only) to the proposed recovery address via the application's SMTP layer.
  *
  * The proposed recovery email is NOT trusted until the verification link is clicked.
  */
