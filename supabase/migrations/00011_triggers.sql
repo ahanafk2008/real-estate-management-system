@@ -495,16 +495,16 @@ for each row execute function public.ownership_history_guard();
 -- the new period immediately corrects it.
 create or replace function public.sync_bmr_current_owner() returns trigger
 language plpgsql as $$
-declare owner_id uuid; v_bmr uuid;
+declare v_owner_id uuid; v_bmr uuid;
 begin
   v_bmr := coalesce(new.bmr_id, old.bmr_id);
-  select owner_customer_id into owner_id
+  select owner_customer_id into v_owner_id
     from public.ownership_history
    where bmr_id = v_bmr and valid_to is null
    order by valid_from desc
    limit 1;
-  if owner_id is not null then
-    update public.bmr_accounts set customer_id = owner_id where id = v_bmr;
+  if v_owner_id is not null then
+    update public.bmr_accounts set customer_id = v_owner_id where id = v_bmr;
   end if;
   return null;
 end $$;
