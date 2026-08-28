@@ -1,289 +1,458 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Profile } from "@/lib/server/auth";
 import { cn } from "@/utils/format";
 import { Icon } from "./icons";
-import { visibleNav, type NavItem } from "./nav";
+import { visibleNavSections, type NavItem } from "./nav";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { NotificationBell } from "@/components/notification/NotificationBell";
+import { Button } from "@/components/ui/button";
+import { GlobalSearch } from "@/components/ui/page-header";
+import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 
-const bottomTabs = [
-  { label: "Home", href: "/dashboard", icon: "grid" },
-  { label: "BMR", href: "/bmrs", icon: "account" },
-  { label: "Customers", href: "/customers", icon: "users" },
-  { label: "Payments", href: "/financial/payments", icon: "money" },
-  { label: "More", href: "#more", icon: "menu" },
-];
+function BrandMark({ size = 34 }: { size?: number }) {
+  return (
+    <div
+      className="flex shrink-0 items-center justify-center rounded-[4px] border border-dashed border-edge-strong font-serif text-[15px] font-semibold text-foreground"
+      style={{ width: size, height: size }}
+      aria-hidden
+    >
+      RE
+    </div>
+  );
+}
+
+function isItemActive(active: string, item: NavItem): boolean {
+  if (active === item.href) return true;
+  if (item.href === "/dashboard" && active === "/dashboard") return true;
+  if (item.href === "/financial/payments" && active.startsWith("/financial/")) return true;
+  if (item.href === "/ownership/transfers" && active.startsWith("/ownership/")) return true;
+  if (item.href === "/customers" && active.startsWith("/customers")) return true;
+  if (item.href === "/bmrs" && active.startsWith("/bmrs")) return true;
+  if (item.href === "/properties" && active.startsWith("/properties")) return true;
+  if (item.href === "/projects" && active.startsWith("/projects")) return true;
+  if (item.href === "/documents" && active.startsWith("/documents")) return true;
+  if (item.href === "/settings" && active.startsWith("/settings")) return true;
+  if (item.href === "/audit-logs" && active.startsWith("/audit-logs")) return true;
+  if (item.href === "/trash" && active.startsWith("/trash")) return true;
+  if (item.href === "/financial/installments" && active.startsWith("/financial/installments")) return true;
+  if (item.href === "/financial/dev-charges" && active.startsWith("/financial/dev-charges")) return true;
+  if (item.href === "/financial/refunds" && active.startsWith("/financial/refunds")) return true;
+  if (item.href === "/financial/settlements" && active.startsWith("/financial/settlements")) return true;
+  if (item.href === "/land-registration" && active.startsWith("/land-registration")) return true;
+  return false;
+}
 
 function NavLink({
   item,
-  collapsed,
   active,
   onClick,
 }: {
   item: NavItem;
-  collapsed?: boolean;
   active: string;
   onClick?: () => void;
 }) {
-  const isActive =
-    active === item.href ||
-    (item.children && active.startsWith(item.href)) ||
-    (item.children?.some((c) => active.startsWith(c.href)) ?? false);
-  const base = "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors";
+  const isActive = isItemActive(active, item);
   return (
-    <div>
-      <Link
-        href={item.href}
-        onClick={onClick}
-        title={collapsed ? item.label : undefined}
-        className={cn(
-          base,
-          isActive ? "bg-surface-muted text-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground",
-          collapsed && "justify-center px-2"
-        )}
-      >
-        <Icon name={item.icon} className="h-[18px] w-[18px] shrink-0" />
-        {!collapsed ? <span className="truncate">{item.label}</span> : null}
-      </Link>
-      {!collapsed && item.children?.length ? (
-        <div className="mt-0.5 ml-2 space-y-0.5 border-l border-edge pl-3">
-          {item.children.map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              onClick={onClick}
-              className={cn(
-                "block rounded-md px-2 py-1.5 text-[13px] font-medium",
-                active === c.href
-                  ? "bg-surface-muted text-foreground"
-                  : "text-muted hover:text-foreground"
-              )}
-            >
-              {c.label}
-            </Link>
-          ))}
-        </div>
+    <Link
+      href={item.href}
+      onClick={onClick}
+      className={cn(
+        "group relative flex items-center gap-2.5 rounded-[6px] px-2.5 py-1.5 text-[13px] leading-5 transition-colors",
+        isActive
+          ? "bg-accent-wash font-medium text-foreground"
+          : "text-muted hover:bg-surface-muted hover:text-foreground"
+      )}
+    >
+      {isActive ? (
+        <span
+          aria-hidden
+          className="absolute -left-3 top-1/2 h-5 w-[2.5px] -translate-y-1/2 rounded-r-full bg-accent-strong"
+        />
       ) : null}
+      <Icon
+        name={item.icon}
+        className={cn(
+          "h-4 w-4 shrink-0",
+          isActive ? "text-accent" : "text-muted group-hover:text-foreground"
+        )}
+      />
+      <span className="truncate">{item.label}</span>
+    </Link>
+  );
+}
+
+function SidebarNav({
+  pathname,
+  role,
+  onNavigate,
+}: {
+  pathname: string;
+  role: Profile["role"];
+  onNavigate?: () => void;
+}) {
+  const sections = visibleNavSections(role);
+  return (
+    <nav className="flex-1 overflow-y-auto px-4 pb-3 pt-2">
+      {sections.map((section) => (
+        <div key={section.id} className="mb-4 last:mb-0">
+          <p className="mb-1.5 px-2.5 font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
+            {section.label}
+          </p>
+          <div className="space-y-0.5">
+            {section.items.map((item) => (
+              <NavLink
+                key={item.href}
+                item={item}
+                active={pathname}
+                onClick={onNavigate}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent | TouchEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const initials = profile.full_name
+    .split(/\s+/)
+    .map((w) => w.charAt(0))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label="Account menu"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-surface font-mono text-[11px] font-semibold text-foreground transition-colors hover:bg-surface-muted"
+      >
+        {initials}
+      </button>
+      <div
+        role="menu"
+        aria-hidden={!open}
+        data-open={open}
+        className="popover absolute right-0 top-full z-50 mt-2 min-w-[230px] overflow-hidden rounded-[7px] border border-edge bg-surface-raised"
+        style={{ boxShadow: "var(--shadow-card)" }}
+      >
+          <div className="border-b border-edge-soft px-3 py-2.5">
+            <p className="truncate text-[13px] font-medium text-foreground">
+              {profile.full_name}
+            </p>
+            <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+              {profile.role === "ADMIN" ? "Administrator" : "Staff"}
+            </p>
+          </div>
+          <div className="py-1">
+            <Link
+              href="/account"
+              onClick={() => setOpen(false)}
+              className="block px-3 py-2 text-[13px] text-foreground hover:bg-surface-muted"
+              role="menuitem"
+            >
+              Account settings
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onSignOut();
+              }}
+              className="block w-full px-3 py-2 text-left text-[13px] text-brick hover:bg-surface-muted"
+              role="menuitem"
+            >
+              Sign out
+            </button>
+          </div>
+      </div>
     </div>
   );
+}
+
+const ROUTE_TITLES: { test: (p: string) => boolean; eyebrow: string; title: string; search: string }[] = [
+  { test: (p) => p === "/dashboard", eyebrow: "Overview", title: "Dashboard", search: "Search customers, BMRs, plots…" },
+  { test: (p) => p.startsWith("/customers"), eyebrow: "Workspace", title: "Customers", search: "Search customers…" },
+  { test: (p) => /^\/bmrs\/[^/]+/.test(p), eyebrow: "BMR File", title: "BMR Account", search: "Search BMRs…" },
+  { test: (p) => p.startsWith("/bmrs"), eyebrow: "Workspace", title: "BMR Accounts", search: "Search BMRs…" },
+  { test: (p) => /^\/properties\/[^/]+/.test(p), eyebrow: "Inventory", title: "Property", search: "Search properties…" },
+  { test: (p) => p.startsWith("/properties"), eyebrow: "Inventory", title: "Properties", search: "Search properties…" },
+  { test: (p) => /^\/projects\/[^/]+/.test(p), eyebrow: "Portfolio", title: "Project", search: "Search projects…" },
+  { test: (p) => p.startsWith("/projects"), eyebrow: "Portfolio", title: "Projects", search: "Search projects…" },
+  { test: (p) => p === "/financial/payments", eyebrow: "Financial", title: "Payments", search: "Search payments…" },
+  { test: (p) => p.startsWith("/financial/payments"), eyebrow: "Financial", title: "Payments", search: "Search payments…" },
+  { test: (p) => p.startsWith("/financial/installments"), eyebrow: "Financial", title: "Installments", search: "Search installments…" },
+  { test: (p) => p.startsWith("/financial/dev-charges"), eyebrow: "Financial", title: "Development Charges", search: "Search development charges…" },
+  { test: (p) => p.startsWith("/financial/refunds"), eyebrow: "Financial", title: "Refunds", search: "Search refunds…" },
+  { test: (p) => p.startsWith("/financial/settlements"), eyebrow: "Financial", title: "Settlements", search: "Search settlements…" },
+  { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership Transfers", search: "Search ownership…" },
+  { test: (p) => p.startsWith("/land-registration"), eyebrow: "Registration", title: "Land Registration", search: "Search registrations…" },
+  { test: (p) => p.startsWith("/documents"), eyebrow: "Records", title: "Documents", search: "Search documents…" },
+  { test: (p) => p.startsWith("/audit-logs"), eyebrow: "Records", title: "Audit Logs", search: "Search audit logs…" },
+  { test: (p) => p.startsWith("/trash"), eyebrow: "Records", title: "Trash", search: "Search trash…" },
+  { test: (p) => p.startsWith("/settings"), eyebrow: "System", title: "Settings", search: "Search settings…" },
+  { test: (p) => p.startsWith("/account"), eyebrow: "System", title: "Account", search: "Search account…" },
+];
+
+function getRouteMeta(pathname: string) {
+  return (
+    ROUTE_TITLES.find((r) => r.test(pathname)) ?? {
+      eyebrow: "Meridian",
+      title: "Real Estate OS",
+      search: "Search…",
+    }
+  );
+}
+
+function ContextAction({ pathname, isAdmin }: { pathname: string; isAdmin: boolean }) {
+  if (!isAdmin) return null;
+  if (pathname === "/dashboard") {
+    return (
+      <Link href="/bmrs/new">
+        <Button variant="primary" size="sm">
+          <Icon name="plus" className="h-3.5 w-3.5" />
+          New BMR
+        </Button>
+      </Link>
+    );
+  }
+  if (pathname === "/properties" || pathname.startsWith("/properties?")) {
+    return (
+      <Link href="/projects">
+        <Button variant="primary" size="sm">
+          <Icon name="plus" className="h-3.5 w-3.5" />
+          New Property
+        </Button>
+      </Link>
+    );
+  }
+  if (pathname === "/financial/payments" || pathname.startsWith("/financial/payments")) {
+    return (
+      <Link href="/financial/payments/new">
+        <Button variant="primary" size="sm">
+          <Icon name="plus" className="h-3.5 w-3.5" />
+          Record Payment
+        </Button>
+      </Link>
+    );
+  }
+  if (pathname === "/customers" || pathname.startsWith("/customers?")) {
+    return (
+      <Link href="/customers/new">
+        <Button variant="primary" size="sm">
+          <Icon name="plus" className="h-3.5 w-3.5" />
+          New Customer
+        </Button>
+      </Link>
+    );
+  }
+  return null;
 }
 
 export function AppShell({ profile, children }: { profile: Profile; children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const nav = visibleNav(profile.role);
   const isAdmin = profile.role === "ADMIN";
+  const meta = getRouteMeta(pathname);
+  // Reset transient UI state on navigation (e.g. close the mobile drawer).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setDrawerOpen(false);
+  }
 
-  async function handleSignOut() {
+  const handleSignOut = useCallback(async () => {
     const { signOutAction } = await import("@/app/actions/auth");
     await signOutAction();
     router.push("/login");
     router.refresh();
-  }
+  }, [router]);
 
-  const SidebarContent = (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-      {nav.map((item) => (
-        <NavLink
-          key={item.href}
-          item={item}
-          collapsed={collapsed}
-          active={pathname}
-          onClick={() => setDrawerOpen(false)}
-        />
-      ))}
-    </nav>
-  );
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
 
-  const Brand = (
-    <div className={cn("flex h-14 shrink-0 items-center gap-2.5 border-b border-edge px-4", collapsed && "justify-center px-2")}>
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent text-[11px] font-bold text-accent-foreground">
-        RE
-      </div>
-      {!collapsed ? (
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">Real Estate ERP</p>
-          <p className="truncate text-[11px] text-muted">Management System</p>
-        </div>
-      ) : null}
-    </div>
-  );
-
-  const Footer = (
-    <div className="shrink-0 border-t border-edge p-3">
-      <div className="flex items-center gap-2.5">
-        <Link
-          href="/account"
-          onClick={() => setDrawerOpen(false)}
-          aria-label="Open account page"
-          className={cn(
-            "flex min-w-0 flex-1 items-center gap-2.5 rounded-md p-1 text-left transition-colors hover:bg-surface-muted",
-            collapsed && "justify-center"
-          )}
-        >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground">
-            {profile.full_name.slice(0, 2).toUpperCase()}
-          </div>
-          {!collapsed ? (
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium text-foreground">{profile.full_name}</p>
-              <p className="text-[11px] text-muted">{profile.role === "ADMIN" ? "Administrator" : "Staff"}</p>
-            </div>
-          ) : null}
-        </Link>
-        {!collapsed ? (
-          <button type="button" onClick={handleSignOut} aria-label="Sign out" className="rounded-md p-1.5 text-muted hover:bg-surface-muted hover:text-foreground">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4" aria-hidden>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-            </svg>
-          </button>
-        ) : null}
-      </div>
-      <div className="mt-2 flex justify-center border-t border-edge pt-2">
-        <ThemeSwitcher compact />
-      </div>
-    </div>
-  );
+  const initials = profile.full_name
+    .split(/\s+/)
+    .map((w) => w.charAt(0))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   return (
     <>
       {/* Desktop sidebar */}
       <aside
-        className={cn(
-          "fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-edge bg-surface transition-[width] duration-150 lg:flex",
-          collapsed ? "w-16" : "w-60"
-        )}
+        className="fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border-r border-edge-soft bg-surface lg:flex"
+        aria-label="Primary"
       >
-        {Brand}
-        {SidebarContent}
-        {Footer}
-        <button
-          type="button"
-          onClick={() => setCollapsed((c) => !c)}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="absolute -right-3 top-14 hidden h-6 w-6 items-center justify-center rounded-full border border-edge bg-surface text-muted shadow-sm hover:text-foreground lg:flex"
-        >
-          <svg viewBox="0 0 20 20" fill="currentColor" className={cn("h-3.5 w-3.5 transition-transform", collapsed && "rotate-180")} aria-hidden>
-            <path fillRule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clipRule="evenodd" />
-          </svg>
-        </button>
+        <div className="flex h-[72px] shrink-0 items-center gap-2.5 border-b border-edge-soft px-4">
+          <BrandMark />
+          <div className="min-w-0 leading-tight">
+            <p className="truncate font-serif text-[15px] font-semibold text-foreground">
+              Meridian
+            </p>
+            <p className="truncate font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+              Real Estate OS
+            </p>
+          </div>
+        </div>
+        <SidebarNav pathname={pathname} role={profile.role} />
+        <div className="shrink-0 border-t border-edge-soft px-4 py-3">
+          <p className="truncate font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">
+            Internal Workspace
+          </p>
+          <p className="mt-0.5 truncate text-[12.5px] text-muted">
+            Signed in as <span className="text-foreground">{profile.full_name}</span>
+          </p>
+        </div>
       </aside>
 
       {/* Mobile drawer */}
-      {drawerOpen ? (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
-          <div className="fixed inset-0 bg-overlay" onClick={() => setDrawerOpen(false)} />
-          <aside className="fixed inset-y-0 left-0 z-10 flex w-72 flex-col bg-surface shadow-xl">
-            <div className="flex items-center justify-between pr-3">
-              {Brand}
-              <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close menu" className="rounded-md p-1.5 text-muted hover:bg-surface-muted">
-                <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden>
+      <div
+        className={`fixed inset-0 z-40 lg:hidden ${drawerOpen ? "" : "pointer-events-none"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation"
+        inert={!drawerOpen}
+      >
+        <div
+          className="backdrop-layer fixed inset-0"
+          data-open={drawerOpen}
+          style={{ background: "var(--overlay)" }}
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden
+        />
+          <aside
+            className="drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col border-r border-edge-soft bg-surface"
+            data-open={drawerOpen}
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-edge-soft px-4">
+              <div className="flex items-center gap-2.5">
+                <BrandMark />
+                <div className="leading-tight">
+                  <p className="font-serif text-[15px] font-semibold text-foreground">Meridian</p>
+                  <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+                    Real Estate OS
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close menu"
+                className="rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreground"
+              >
+                <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
                   <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
                 </svg>
               </button>
             </div>
-            <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-              {nav.map((item) => (
-                <NavLink key={item.href} item={item} active={pathname} onClick={() => setDrawerOpen(false)} />
-              ))}
-            </nav>
-            {Footer}
-          </aside>
-        </div>
-      ) : null}
+            <SidebarNav pathname={pathname} role={profile.role} onNavigate={() => setDrawerOpen(false)} />
+            <div className="shrink-0 border-t border-edge-soft px-4 py-3">
+              <p className="truncate text-[12.5px] text-muted">
+                Signed in as <span className="text-foreground">{profile.full_name}</span>
+              </p>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-brick hover:opacity-80"
+              >
+                <Icon name="signout" className="h-3.5 w-3.5" />
+                Sign out
+              </button>
+            </div>
+        </aside>
+      </div>
 
-      {/* Main */}
-      <div className={cn("flex min-h-screen flex-col", collapsed ? "lg:pl-16" : "lg:pl-60")}>
-        {/* Top bar (mobile/tablet; on desktop only the notification bell remains) */}
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-edge bg-surface/90 px-4 backdrop-blur">
-          <button type="button" onClick={() => setDrawerOpen(true)} aria-label="Open menu" className="rounded-md p-2 text-muted hover:bg-surface-muted lg:hidden">
+      {/* Main column */}
+      <div className="flex min-h-screen flex-col lg:pl-[254px]">
+        <header
+          className="sticky top-0 z-20 flex items-center gap-3 border-b border-edge-soft bg-background/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8"
+          style={{ paddingTop: "14px", paddingBottom: "14px" }}
+        >
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open menu"
+            className="rounded-[4px] border border-edge bg-surface p-2 text-muted hover:bg-surface-muted hover:text-foreground lg:hidden"
+          >
             <Icon name="menu" />
           </button>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground lg:hidden">Real Estate ERP</p>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <NotificationBell userId={profile.id} />
-            <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+              {meta.eyebrow}
+            </p>
+            <h1 className="truncate font-serif text-[19px] leading-tight text-foreground">
+              {meta.title}
+            </h1>
+          </div>
+
+          <div className="hidden max-w-[380px] flex-1 md:block">
+            <GlobalSearch placeholder={meta.search} />
+          </div>
+
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <ContextAction pathname={pathname} isAdmin={isAdmin} />
+            <div className="hidden sm:block">
               <ThemeSwitcher compact />
-              <Link
-                href="/account"
-                aria-label="Open account settings"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-foreground"
-              >
-                {profile.full_name.slice(0, 2).toUpperCase()}
-              </Link>
+            </div>
+            <NotificationBell userId={profile.id} />
+            <div className="lg:hidden">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-surface font-mono text-[11px] font-semibold text-foreground">
+                {initials}
+              </div>
+            </div>
+            <div className="hidden lg:block">
+              <UserMenu profile={profile} onSignOut={handleSignOut} />
             </div>
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8">{children}</main>
-
-        {/* Bottom navigation (phone only) */}
-        <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-edge bg-surface md:hidden" aria-label="Mobile">
-          {bottomTabs.slice(0, 4).map((tab) => {
-            const active = pathname === tab.href || (tab.href !== "/dashboard" && pathname.startsWith(tab.href));
-            return (
-              <Link
-                key={tab.label}
-                href={tab.href}
-                className={cn(
-                  "flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium",
-                  active ? "text-foreground" : "text-muted"
-                )}
-              >
-                <Icon name={tab.icon} className="h-5 w-5" />
-                {tab.label}
-              </Link>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setMoreOpen((o) => !o)}
-            className={cn("flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium", moreOpen ? "text-foreground" : "text-muted")}
-          >
-            <Icon name="menu" className="h-5 w-5" />
-            More
-          </button>
-        </nav>
-        <div className="h-14 md:hidden" aria-hidden />
+        <main className="flex-1 px-4 pb-16 pt-5 sm:px-6 sm:pt-6 lg:px-8 lg:pb-12 lg:pt-7">
+          <div key={pathname} className="page-enter">
+            {children}
+          </div>
+        </main>
       </div>
-
-      {/* More menu (phone) */}
-      {moreOpen ? (
-        <div className="fixed inset-x-0 bottom-14 z-30 rounded-t-xl border-t border-edge bg-surface p-2 shadow-lg md:hidden">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMoreOpen(false)}
-              className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-muted"
-            >
-              <Icon name={item.icon} className="h-[18px] w-[18px] text-muted" />
-              {item.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="mt-1 flex w-full items-center gap-2.5 rounded-md border-t border-edge px-3 py-2.5 text-left text-sm font-medium text-danger hover:bg-danger-soft"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-[18px] w-[18px]" aria-hidden>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-            </svg>
-            Sign out
-          </button>
-        </div>
-      ) : null}
-
-      {!isAdmin ? (
-        <p className="sr-only">Staff mode: read/operational access only</p>
-      ) : null}
     </>
   );
 }
+
+export { StatusPill, MethodTag };

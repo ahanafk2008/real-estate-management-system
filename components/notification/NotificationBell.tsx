@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn, formatDateTime } from "@/utils/format";
@@ -26,6 +26,16 @@ export function NotificationBell({ userId }: { userId: string }) {
   const pathname = usePathname();
   const { notifications, unreadCount, loading, error, markRead, markAllRead } = useNotifications(userId);
   const [open, setOpen] = useState(false);
+  // Browser-only APIs (Notification API / localStorage visibility) must not
+  // influence the initial SSR + hydration markup. React uses the
+  // getServerSnapshot value ("false") during hydration so the initial client
+  // render matches the server; after hydration the snapshot flips to "true" and
+  // the browser-notification toggle is rendered. No setState-in-effect needed.
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [browserStatus, setBrowserStatus] = useState<BrowserNotificationStatus>("default");
   const [browserEnabled, setBrowserEnabled] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,7 +86,7 @@ export function NotificationBell({ userId }: { userId: string }) {
     setBrowserStatus(browserNotificationStatus());
   }
 
-  const browserToggleLabel = !browserNotificationsSupported()
+  const browserToggleLabel = !isMounted || !browserNotificationsSupported()
     ? null
     : browserStatus === "denied"
       ? "Desktop alerts blocked in this browser"
@@ -92,31 +102,33 @@ export function NotificationBell({ userId }: { userId: string }) {
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
         aria-expanded={open}
         aria-haspopup="true"
-        className="relative rounded-md p-2 text-muted hover:bg-surface-muted hover:text-foreground"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-edge bg-transparent text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
       >
-        <Icon name="bell" className="h-5 w-5" />
+        <Icon name="bell" className="h-4 w-4" />
         {unreadCount > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-none text-danger-foreground">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brick px-1 font-mono text-[9.5px] font-semibold leading-none text-danger-foreground">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
       </button>
 
-      {open ? (
-        <div
-          className="fixed inset-x-3 top-14 z-50 max-h-[70vh] overflow-hidden rounded-md border border-edge bg-surface shadow-xl sm:absolute sm:inset-x-auto sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)]"
+      <div
+          aria-hidden={!open}
+          data-open={open}
+          className="popover fixed inset-x-3 top-[68px] z-50 max-h-[70vh] overflow-hidden rounded-[7px] border border-edge bg-surface-raised sm:absolute sm:inset-x-auto sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px] sm:max-w-[calc(100vw-2rem)]"
+          style={{ boxShadow: "var(--shadow-card)" }}
           role="dialog"
           aria-label="Notifications"
         >
-          <div className="flex items-center justify-between border-b border-edge px-3 py-2">
-            <p className="text-sm font-semibold text-foreground">
-              Notifications{unreadCount > 0 ? <span className="ml-1.5 text-xs font-normal text-muted">{unreadCount} unread</span> : null}
+          <div className="flex items-center justify-between border-b border-edge-soft px-4 py-2.5">
+            <p className="font-serif text-[15px] font-semibold text-foreground">
+              Notifications{unreadCount > 0 ? <span className="ml-1.5 font-mono text-[10.5px] font-normal uppercase tracking-[0.6px] text-subtle">{unreadCount} new</span> : null}
             </p>
             <button
               type="button"
               onClick={() => void markAllRead()}
               disabled={unreadCount === 0}
-              className="rounded px-1.5 py-1 text-xs font-medium text-muted hover:bg-surface-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              className="rounded px-1.5 py-1 text-[12px] font-medium text-muted hover:bg-surface-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
               Mark all read
             </button>
@@ -132,7 +144,7 @@ export function NotificationBell({ userId }: { userId: string }) {
             ) : (
               <ul>
                 {notifications.map((n) => (
-                  <li key={n.id} className="border-b border-edge last:border-b-0">
+                  <li key={n.id} className="border-b border-edge-soft last:border-b-0">
                     <Link
                       href={n.link_path ?? "#"}
                       onClick={(e) => {
@@ -141,7 +153,7 @@ export function NotificationBell({ userId }: { userId: string }) {
                       }}
                       className={cn(
                         "block px-3 py-2.5 transition-colors hover:bg-surface-muted",
-                        !n.read_at && "bg-surface-muted/60"
+                        !n.read_at && "bg-accent-wash/40"
                       )}
                     >
                       <span className="flex items-start gap-2">
@@ -149,17 +161,17 @@ export function NotificationBell({ userId }: { userId: string }) {
                           aria-hidden
                           className={cn(
                             "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
-                            n.read_at ? "bg-transparent" : "bg-accent"
+                            n.read_at ? "bg-edge-strong" : "bg-accent"
                           )}
                         />
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline justify-between gap-2">
-                            <span className={cn("truncate text-sm", n.read_at ? "font-normal text-muted" : "font-semibold text-foreground")}>
+                            <span className={cn("truncate text-[13px]", n.read_at ? "font-normal text-muted" : "font-medium text-foreground")}>
                               {n.title}
                             </span>
-                            <span className="shrink-0 text-[11px] text-subtle">{formatDateTime(n.created_at)}</span>
+                            <span className="shrink-0 font-mono text-[10.5px] text-subtle">{formatDateTime(n.created_at)}</span>
                           </span>
-                          <span className="mt-0.5 block line-clamp-2 text-xs text-muted">{n.message}</span>
+                          <span className="mt-0.5 block line-clamp-2 text-[12px] text-muted">{n.message}</span>
                         </span>
                       </span>
                     </Link>
@@ -170,7 +182,7 @@ export function NotificationBell({ userId }: { userId: string }) {
           </div>
 
           {browserToggleLabel !== null ? (
-            <div className="border-t border-edge px-3 py-2">
+            <div className="border-t border-edge-soft px-3 py-2">
               <button
                 type="button"
                 onClick={() => void toggleBrowserNotifications()}
@@ -189,8 +201,7 @@ export function NotificationBell({ userId }: { userId: string }) {
               </button>
             </div>
           ) : null}
-        </div>
-      ) : null}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,96 @@
+function SecuritySection({ email }: { email?: string | null }) {
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-sm font-semibold text-foreground">Privacy &amp; Security</h2>
+        <p className="mt-0.5 text-xs text-muted">
+          Manage your password, sessions, and account recovery.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {/* Password */}
+        <SecurityCard
+          icon={<KeyIcon />}
+          title="Change password"
+          description="Update your password securely. A verification link will be sent to your current email address before the new password takes effect."
+          action={
+            !passwordOpen ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setPasswordOpen(true)}
+              >
+                Change password
+                <ArrowIcon />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setPasswordOpen(false)}
+              >
+                Cancel
+              </Button>
+            )
+          }
+        >
+          {passwordOpen ? (
+            <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
+              <ChangePasswordForm email={email} />
+            </div>
+          ) : null}
+        </SecurityCard>
+
+        {/* Sessions */}
+        <SecurityCard
+          icon={<DevicesIcon />}
+          title="Active sessions"
+          description="Sign out of all other devices. This device stays signed in."
+          action={<SignOutOtherSessionsButton />}
+        />
+
+        {/* Recovery email */}
+        <SecurityCard
+          icon={<MailIcon />}
+          title="Recovery email"
+          description="Connect a recovery email to help recover your account if access to your primary email is lost."
+          action={
+            !recoveryOpen ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setRecoveryOpen(true)}
+              >
+                Add recovery email
+                <ArrowIcon />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setRecoveryOpen(false)}
+              >
+                Close
+              </Button>
+            )
+          }
+        >
+          {recoveryOpen ? (
+            <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
+              <RecoveryEmailNotConfigured />
+            </div>
+          ) : null}
+        </SecurityCard>
+      </div>
+    </div>
+  );
+}
+

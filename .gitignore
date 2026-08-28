@@ -41,6 +41,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# supabase/config.toml references the Google OAuth client secret via env()
+# interpolation resolved from the git-ignored supabase/.env (see
+# scripts/supabase-dev.ps1). It stays untracked to avoid local-only drift.
+supabase/config.toml
+
 # vercel
 .vercel
 

@@ -14,13 +14,18 @@ import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
 import { listAuditLogs } from "@/lib/repositories/audit.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
-import { FinancialSummary, Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
 import { Tabs } from "@/components/ui/page-header";
+import { Icon } from "@/components/layout/icons";
+import { BmrHeader } from "@/components/bmr/bmr-header";
+import { BmrFinancialRail } from "@/components/bmr/bmr-rail";
+import { BmrActions } from "@/components/bmr/actions";
+import { GenerateBmrPdfButton } from "@/components/pdf/generate-pdf-button";
+import { listBmrsForSelector } from "@/lib/repositories/bmr.repository";
 import { formatDate } from "@/utils/format";
 import {
   OverviewTab,
   PropertiesTab,
+  FinancialTab,
   InstallmentsTab,
   PaymentsTab,
   DevChargesTab,
@@ -29,21 +34,20 @@ import {
   DocumentsTab,
   AuditTab,
 } from "@/components/bmr/tabs";
-import { BmrActions } from "@/components/bmr/actions";
-import { GenerateBmrPdfButton } from "@/components/pdf/generate-pdf-button";
 
 export const dynamic = "force-dynamic";
 
 const TABS = [
   { key: "overview", label: "Overview" },
   { key: "properties", label: "Properties" },
+  { key: "financial", label: "Financial" },
   { key: "installments", label: "Installments" },
   { key: "payments", label: "Payments" },
   { key: "dev-charges", label: "Dev Charges" },
   { key: "refunds", label: "Refunds" },
   { key: "ownership", label: "Ownership" },
   { key: "documents", label: "Documents" },
-  { key: "audit", label: "Audit" },
+  { key: "audit", label: "Activity" },
 ] as const;
 
 export default async function BmrDetailPage({
@@ -58,20 +62,33 @@ export default async function BmrDetailPage({
   const session = await requireStaff();
   const isAdmin = session.profile.role === "ADMIN";
 
-  const [bmr, ledger, links, installments, payments, devCharges, refunds, ownership, documents, refundSummary, auditResult] =
-    await Promise.all([
-      getBmr(id),
-      getLedger(id),
-      listBmrProperties(id),
-      getInstallmentSchedule(id),
-      listPayments({ bmrId: id, pageSize: 200 }),
-      listDevelopmentCharges(id),
-      listRefunds({ bmrId: id, pageSize: 200 }),
-      getOwnershipHistory(id),
-      listBmrDocuments(id),
-      getBmrRefundSummary(id),
-      isAdmin ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
-    ]);
+  const [
+    bmr,
+    ledger,
+    links,
+    installments,
+    payments,
+    devCharges,
+    refunds,
+    ownership,
+    documents,
+    refundSummary,
+    auditResult,
+    selectorBmrs,
+  ] = await Promise.all([
+    getBmr(id),
+    getLedger(id),
+    listBmrProperties(id),
+    getInstallmentSchedule(id),
+    listPayments({ bmrId: id, pageSize: 200 }),
+    listDevelopmentCharges(id),
+    listRefunds({ bmrId: id, pageSize: 200 }),
+    getOwnershipHistory(id),
+    listBmrDocuments(id),
+    getBmrRefundSummary(id),
+    isAdmin ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
+    listBmrsForSelector(20),
+  ]);
 
   if (!bmr || !ledger) notFound();
 
@@ -93,60 +110,126 @@ export default async function BmrDetailPage({
   const ownerCustomers = await getCustomersByIds(customerIds);
   const ownerMap = new Map(ownerCustomers.map((c) => [c.id, c]));
 
+  const currentLink = links.find((l) => l.status === "ACTIVE") ?? links[0] ?? null;
+  const currentProperty = currentLink ? propertyMap.get(currentLink.property_id) ?? null : null;
+
   return (
     <div className="space-y-5">
-      <div>
-        <Link href="/bmrs" className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-foreground">
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden>
-            <path fillRule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clipRule="evenodd" />
-          </svg>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/bmrs"
+          className="inline-flex items-center gap-1 text-[12.5px] font-medium text-muted hover:text-foreground"
+        >
+          <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" />
           BMR Accounts
         </Link>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">BMR {bmr.bmr_number}</h1>
-            <StatusBadge status={bmr.status} />
-          </div>
+        <div className="flex items-center gap-2">
           <GenerateBmrPdfButton bmrId={bmr.id} />
           <BmrActions bmr={bmr} isAdmin={isAdmin} />
         </div>
-        <p className="mt-1 text-sm text-muted">
-          {currentCustomer?.full_name ?? "—"} · {project?.name ?? "—"}
-          {bmr.cancelled_at ? ` · Cancelled ${formatDate(bmr.cancelled_at)}` : ""}
-        </p>
       </div>
 
-      <FinancialSummary payable={ledger.total_payable} paid={ledger.total_paid} remaining={ledger.remaining} />
+      <BmrHeader
+        bmr={bmr}
+        ledger={ledger}
+        customerName={currentCustomer?.full_name ?? "—"}
+        project={project}
+        bmrPropertyCount={links.length}
+      />
+
+      {selectorBmrs.length > 1 ? (
+        <BmrSelector currentId={bmr.id} items={selectorBmrs} />
+      ) : null}
 
       <Tabs tabs={tabs} active={tabKey} />
 
-      {tabKey === "overview" ? (
-        <OverviewTab
-          ledger={ledger}
-          bmr={bmr}
-          links={links}
-          propertyMap={propertyMap}
-          refundSummary={refundSummary}
-        />
-      ) : null}
-      {tabKey === "properties" ? <PropertiesTab links={links} propertyMap={propertyMap} /> : null}
-      {tabKey === "installments" ? <InstallmentsTab installments={installments} /> : null}
-      {tabKey === "payments" ? <PaymentsTab payments={payments.rows} bmrId={id} isAdmin={isAdmin} /> : null}
-      {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
-      {tabKey === "refunds" ? <RefundsTab refunds={refunds.rows} /> : null}
-      {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
-      {tabKey === "documents" ? (
-        <DocumentsTab documents={documents} uploaderMap={uploaderMap} bmrId={id} isAdmin={isAdmin} />
-      ) : null}
-      {tabKey === "audit" && isAdmin && auditResult ? <AuditTab logs={auditResult.rows} /> : null}
-      {tabKey === "audit" && !isAdmin ? (
-        <p className="text-sm text-muted">Audit logs are visible to administrators only.</p>
-      ) : null}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_300px]">
+        <div className="min-w-0 space-y-4">
+          <div key={tabKey} className="tab-panel">
+            {tabKey === "overview" ? (
+              <OverviewTab
+                ledger={ledger}
+                bmr={bmr}
+                links={links}
+                propertyMap={propertyMap}
+                refundSummary={refundSummary}
+                customer={currentCustomer}
+              />
+            ) : null}
+            {tabKey === "properties" ? <PropertiesTab links={links} propertyMap={propertyMap} /> : null}
+            {tabKey === "financial" ? (
+              <FinancialTab ledger={ledger} bmr={bmr} refundSummary={refundSummary} />
+            ) : null}
+            {tabKey === "installments" ? <InstallmentsTab installments={installments} /> : null}
+            {tabKey === "payments" ? <PaymentsTab payments={payments.rows} bmrId={id} isAdmin={isAdmin} /> : null}
+            {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
+            {tabKey === "refunds" ? <RefundsTab refunds={refunds.rows} /> : null}
+            {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
+            {tabKey === "documents" ? (
+              <DocumentsTab documents={documents} uploaderMap={uploaderMap} bmrId={id} isAdmin={isAdmin} />
+            ) : null}
+            {tabKey === "audit" && isAdmin && auditResult ? <AuditTab logs={auditResult.rows} /> : null}
+            {tabKey === "audit" && !isAdmin ? (
+              <p className="rounded-[10px] border border-edge-soft bg-surface p-4 text-[13px] text-muted">
+                Activity log is visible to administrators only.
+              </p>
+            ) : null}
+          </div>
+        </div>
 
-      <p className="text-xs text-subtle">
+        <div className="lg:sticky lg:top-[78px] lg:self-start">
+          <BmrFinancialRail
+            ledger={ledger}
+            property={currentProperty}
+            refundSummary={refundSummary}
+            link={currentLink}
+            projectName={project?.name}
+          />
+        </div>
+      </div>
+
+      <p className="font-mono text-[10.5px] text-subtle">
         BMR created {formatDate(bmr.generated_at)} · {bmr.installment_count} installments of{" "}
-        <Money value={bmr.installment_amount} />
+        <span className="text-muted">৳{bmr.installment_amount.toLocaleString("en-IN")}</span>
       </p>
+    </div>
+  );
+}
+
+function BmrSelector({
+  currentId,
+  items,
+}: {
+  currentId: string;
+  items: { id: string; bmr_number: number; status: string; customer_name: string | null }[];
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">
+        Jump to
+      </span>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {items.map((b) => {
+          const isActive = b.id === currentId;
+          return (
+            <Link
+              key={b.id}
+              href={`/bmrs/${b.id}`}
+              className={
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11.5px] transition-colors " +
+                (isActive
+                  ? "border-accent-strong bg-accent-wash text-foreground"
+                  : "border-edge text-muted hover:border-edge-strong hover:text-foreground")
+              }
+            >
+              <span>BMR {b.bmr_number}</span>
+              {b.customer_name ? (
+                <span className="hidden text-muted sm:inline">· {b.customer_name.split(" ")[0]}</span>
+              ) : null}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -42,6 +42,32 @@ export async function listBmrPropertiesByProperties(propertyIds: string[]): Prom
   return data ?? [];
 }
 
+export interface BmrSelectorItem {
+  id: string;
+  bmr_number: number;
+  status: BmrRow["status"];
+  customer_name: string | null;
+}
+
+export async function listBmrsForSelector(limit = 12): Promise<BmrSelectorItem[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("bmr_accounts")
+    .select("id, bmr_number, status, customer_id, customers(full_name)")
+    .order("bmr_number", { ascending: false })
+    .limit(limit);
+  if (error) throwOnError(error);
+  return (data ?? []).map((row) => {
+    const customer = Array.isArray(row.customers) ? row.customers[0] : row.customers;
+    return {
+      id: row.id,
+      bmr_number: row.bmr_number,
+      status: row.status,
+      customer_name: customer?.full_name ?? null,
+    };
+  });
+}
+
 export async function getBmrPropertiesByIds(ids: string[]): Promise<BmrPropertyRow[]> {
   if (ids.length === 0) return [];
   const supabase = await createClient();

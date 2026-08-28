@@ -1,18 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/utils/format";
+import { Icon } from "@/components/layout/icons";
 
 export function PageHeader({
   title,
   subtitle,
   actions,
   backHref,
+  eyebrow,
 }: {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   actions?: React.ReactNode;
   backHref?: string;
+  eyebrow?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -20,20 +25,21 @@ export function PageHeader({
         {backHref ? (
           <Link
             href={backHref}
-            className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-foreground"
+            className="mb-1.5 inline-flex items-center gap-1 text-[12.8px] font-medium text-muted hover:text-foreground"
           >
-            <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden>
-              <path
-                fillRule="evenodd"
-                d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
-                clipRule="evenodd"
-              />
-            </svg>
+            <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" />
             Back
           </Link>
         ) : null}
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">{title}</h1>
-        {subtitle ? <p className="mt-0.5 text-sm text-muted">{subtitle}</p> : null}
+        {eyebrow ? (
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1 className="font-serif text-[26px] font-normal leading-[1.15] tracking-[-0.005em] text-foreground">
+          {title}
+        </h1>
+        {subtitle ? <p className="mt-1 text-sm text-muted">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -44,41 +50,106 @@ export function SearchBar({
   placeholder = "Search…",
   defaultValue,
   name = "q",
+  className,
+  onChange,
 }: {
   placeholder?: string;
   defaultValue?: string;
   name?: string;
+  className?: string;
+  onChange?: (value: string) => void;
 }) {
   return (
-    <form role="search" className="relative w-full sm:max-w-xs">
-      <svg
+    <form role="search" className={cn("relative w-full sm:max-w-xs", className)}>
+      <Icon
+        name="search"
         className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        aria-hidden
-      >
-        <path
-          fillRule="evenodd"
-          d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
-          clipRule="evenodd"
-        />
-      </svg>
+      />
       <input
         name={name}
         defaultValue={defaultValue}
         placeholder={placeholder}
+        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
         className={cn(
-          "h-9 w-full rounded-md border border-edge-strong bg-surface pl-8 pr-3 text-sm text-foreground",
-          "placeholder:text-subtle focus:border-muted focus:outline-none focus:ring-2 focus:ring-focus"
+          "h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 pr-3 text-[13px] text-foreground",
+          "placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
         )}
       />
     </form>
   );
 }
 
-export function FilterBar({ children }: { children: React.ReactNode }) {
+export function GlobalSearch({
+  placeholder = "Search…",
+  shortcut = true,
+  className,
+}: {
+  placeholder?: string;
+  shortcut?: boolean;
+  className?: string;
+}) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!shortcut) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "/") return;
+      const t = e.target as HTMLElement | null;
+      const tag = t?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || t?.isContentEditable) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shortcut]);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const q = String(fd.get("q") ?? "").trim();
+    const target = q ? `/customers?q=${encodeURIComponent(q)}` : "/customers";
+    router.push(target);
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-md border border-edge bg-surface px-3 py-2">
+    <form
+      role="search"
+      onSubmit={handleSubmit}
+      className={cn("relative w-full", className)}
+    >
+      <Icon
+        name="search"
+        className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
+      />
+      <input
+        ref={inputRef}
+        name="q"
+        placeholder={placeholder}
+        className={cn(
+          "h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 text-[13px] text-foreground",
+          shortcut ? "pr-10" : "pr-3",
+          "placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        )}
+      />
+      {shortcut ? (
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-edge bg-surface-muted px-1.5 font-mono text-[10px] text-muted">
+          /
+        </span>
+      ) : null}
+    </form>
+  );
+}
+
+export function FilterBar({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-2 rounded-[7px] border border-edge-soft bg-surface px-3 py-2",
+        className
+      )}
+    >
       {children}
     </div>
   );
@@ -91,8 +162,9 @@ export function Tabs({
   tabs: { key: string; label: string; href: string; count?: number }[];
   active: string;
 }) {
+  const pathname = usePathname();
   return (
-    <div className="flex items-center gap-1 overflow-x-auto border-b border-edge">
+    <div className="flex items-center gap-0 overflow-x-auto border-b border-edge-soft">
       {tabs.map((t) => {
         const isActive = t.key === active;
         return (
@@ -100,16 +172,26 @@ export function Tabs({
             key={t.key}
             href={t.href}
             className={cn(
-              "relative -mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-medium",
+              "relative -mb-px shrink-0 px-3.5 py-2.5 text-[12.8px] transition-colors",
               isActive
-                ? "border-accent text-foreground"
-                : "border-transparent text-muted hover:border-edge-strong hover:text-foreground"
+                ? "font-medium text-foreground"
+                : "text-faint hover:text-foreground"
             )}
+            aria-current={isActive ? "page" : undefined}
           >
-            {t.label}
-            {typeof t.count === "number" ? (
-              <span className="ml-1.5 text-xs text-subtle">{t.count}</span>
+            <span className="flex items-center gap-1.5">
+              {t.label}
+              {typeof t.count === "number" ? (
+                <span className="font-mono text-[10.5px] text-subtle">{t.count}</span>
+              ) : null}
+            </span>
+            {isActive ? (
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-px h-[2px] bg-accent-strong"
+              />
             ) : null}
+            <span className="sr-only">{pathname}</span>
           </Link>
         );
       })}

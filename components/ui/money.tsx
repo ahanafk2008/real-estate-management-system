@@ -1,21 +1,38 @@
-import { formatTaka } from "@/utils/format";
-import { cn } from "@/utils/format";
+import { cn, formatTaka } from "@/utils/format";
 
 export function Money({
   value,
   className,
   suffix,
   currency = true,
+  tone = "default",
 }: {
   value: number | null | undefined;
   className?: string;
   suffix?: string;
   currency?: boolean;
+  tone?: "default" | "muted" | "positive" | "warning" | "danger" | "brick";
 }) {
+  const toneCls =
+    tone === "muted"
+      ? "text-muted"
+      : tone === "positive"
+        ? "text-accent"
+        : tone === "warning"
+          ? "text-gold"
+          : tone === "danger" || tone === "brick"
+            ? "text-brick"
+            : "text-foreground";
   return (
-    <span className={cn("whitespace-nowrap tabular-nums", className)}>
+    <span
+      className={cn(
+        "whitespace-nowrap font-mono tabular-nums",
+        toneCls,
+        className
+      )}
+    >
       {currency ? formatTaka(value) : value == null ? "—" : String(value)}
-      {suffix ? <span className="text-subtle"> {suffix}</span> : null}
+      {suffix ? <span className="ml-0.5 text-subtle">{suffix}</span> : null}
     </span>
   );
 }
@@ -31,31 +48,52 @@ export function FinancialSummary({
   remaining: number;
   compact?: boolean;
 }) {
-  const cell = compact
-    ? "flex flex-col gap-0.5"
-    : "rounded-lg border border-edge bg-surface p-3";
-  const label = "text-xs font-medium uppercase tracking-wide text-muted";
-  const value = "text-lg font-semibold tabular-nums text-foreground";
+  if (compact) {
+    return (
+      <div className="grid grid-cols-3 gap-3">
+        <KvRow label="Total payable" value={<Money value={payable} />} />
+        <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
+        <KvRow
+          label="Remaining"
+          value={
+            <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
+          }
+        />
+      </div>
+    );
+  }
   return (
-    <div className={compact ? "grid gap-3 sm:grid-cols-3 sm:gap-4" : "grid gap-3 sm:grid-cols-3"}>
-      <div className={cell}>
-        <span className={label}>Total payable</span>
-        <span className={value}>
-          <Money value={payable} />
-        </span>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <KvRow label="Total payable" value={<Money value={payable} />} />
+      <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
+      <KvRow
+        label="Remaining"
+        value={
+          <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
+        }
+      />
+    </div>
+  );
+}
+
+export function KvRow({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: React.ReactNode;
+  hint?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-edge-soft py-2.5 last:border-b-0">
+      <div className="min-w-0">
+        <p className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">
+          {label}
+        </p>
+        {hint ? <p className="mt-0.5 text-[12px] text-muted">{hint}</p> : null}
       </div>
-      <div className={cell}>
-        <span className={label}>Total paid</span>
-        <span className={cn(value, "text-success")}>
-          <Money value={paid} />
-        </span>
-      </div>
-      <div className={cell}>
-        <span className={label}>Remaining</span>
-        <span className={cn(value, remaining > 0 ? "text-warning" : "text-success")}>
-          <Money value={remaining} />
-        </span>
-      </div>
+      <div className="shrink-0 text-right text-[14px] font-medium">{value}</div>
     </div>
   );
 }

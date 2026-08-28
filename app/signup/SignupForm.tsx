@@ -1,16 +1,25 @@
 "use client";
 
 import { useActionState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signUpAction } from "@/app/actions/auth";
 import type { ActionResult } from "@/lib/server/errors";
+import PasswordField from "@/components/auth/PasswordField";
 
-const initialState: ActionResult<{ ready: boolean }> | null = null;
+const initialState: ActionResult<{ ready: boolean; email: string }> | null = null;
+
+interface FieldErrors {
+  password?: string;
+  confirmPassword?: string;
+}
 
 export default function SignupForm() {
   const router = useRouter();
   const [state, formAction, pending] = useActionState(signUpAction, initialState);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   useEffect(() => {
     if (state?.ok && state.data.ready) {
@@ -19,14 +28,61 @@ export default function SignupForm() {
     }
   }, [state, router]);
 
+  function validate(pw: string, confirmPw: string): FieldErrors {
+    const errors: FieldErrors = {};
+    if (pw.length < 8) {
+      errors.password = "Password must be at least 8 characters.";
+    }
+    if (confirmPw !== pw) {
+      errors.confirmPassword = "Passwords do not match.";
+    }
+    return errors;
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const errors = validate(password, confirmPassword);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      // Block submission; the inline errors below the fields explain why.
+      event.preventDefault();
+    }
+  }
+
   const errorMessage = state && !state.ok ? state.error.message : null;
-  const successMessage =
-    state?.ok && !state.data.ready
-      ? "Account created. Check your email to confirm, then sign in."
-      : null;
+  const needsConfirmation = !!state?.ok && !state.data.ready;
+
+  // Clear "Check your email" state: the account exists but is NOT confirmed
+  // and cannot sign in until the emailed link is opened. No session was
+  // created and the form is replaced so nothing looks auto-logged-in.
+  if (needsConfirmation) {
+    return (
+      <div className="w-full space-y-4">
+        <div className="rounded-md border border-edge bg-surface p-4 space-y-2">
+          <p role="status" className="text-sm font-medium text-foreground">
+            Check your email
+          </p>
+          <p className="text-sm text-muted">
+            We sent a confirmation link to{" "}
+            <span className="font-medium text-foreground">{state.data.email}</span>. Open it to
+            activate your account.
+          </p>
+          <p className="text-xs text-muted">
+            Until you confirm, sign-in attempts will be declined. The link expires after a short
+            period; if it does, sign up again with the same email to receive a new one.
+          </p>
+        </div>
+        <a
+          href="/login"
+          className="block w-full rounded-md bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+        >
+          Back to sign in
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1">
         <label htmlFor="fullName" className="block text-sm font-medium text-muted">
           Full name
@@ -54,29 +110,39 @@ export default function SignupForm() {
           className="w-full rounded-md border border-edge-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-subtle focus:border-muted focus:outline-none focus:ring-2 focus:ring-focus"
         />
       </div>
-      <div className="space-y-1">
-        <label htmlFor="password" className="block text-sm font-medium text-muted">
-          Password
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          className="w-full rounded-md border border-edge-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-subtle focus:border-muted focus:outline-none focus:ring-2 focus:ring-focus"
-        />
-        <p className="text-[11px] text-muted">At least 8 characters.</p>
-      </div>
+      <PasswordField
+        id="password"
+        name="password"
+        label="Password"
+        value={password}
+        onChange={(value) => {
+          setPassword(value);
+          if (fieldErrors.password) {
+            setFieldErrors(validate(value, confirmPassword));
+          }
+        }}
+        autoComplete="new-password"
+        hint="At least 8 characters."
+        error={fieldErrors.password}
+      />
+      <PasswordField
+        id="confirmPassword"
+        name="confirmPassword"
+        label="Confirm password"
+        value={confirmPassword}
+        onChange={(value) => {
+          setConfirmPassword(value);
+          if (fieldErrors.confirmPassword) {
+            setFieldErrors(validate(password, value));
+          }
+        }}
+        autoComplete="new-password"
+        hint="Re-enter the same password."
+        error={fieldErrors.confirmPassword}
+      />
       {errorMessage ? (
         <p role="alert" className="text-sm text-danger">
           {errorMessage}
-        </p>
-      ) : null}
-      {successMessage ? (
-        <p role="status" className="text-sm text-success">
-          {successMessage}
         </p>
       ) : null}
       <button

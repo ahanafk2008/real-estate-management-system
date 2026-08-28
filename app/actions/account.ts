@@ -20,6 +20,17 @@ import {
   upsertPendingPasswordChange,
   verifyCurrentPassword,
 } from "@/lib/server/pending-password";
+import {
+  claimPendingRecoveryEmail,
+  deletePendingRecoveryEmail,
+  findResendEligibleRequest as findResendEligibleRecoveryRequest,
+  PENDING_RECOVERY_EMAIL_COOLDOWN_MS,
+  PENDING_RECOVERY_EMAIL_TTL_MS,
+  rotatePendingToken as rotatePendingRecoveryToken,
+  setVerifiedRecoveryEmail,
+  upsertPendingRecoveryEmail,
+} from "@/lib/server/pending-recovery-email";
+import { buildRecoveryEmailVerificationHtml, sendEmail } from "@/lib/server/email";
 
 /**
  * Absolute origin used in verification emails. Prefers the canonical deployed
@@ -36,6 +47,17 @@ async function getAppOrigin(): Promise<string> {
 
 /** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
 const PASSWORD_VERIFY_PATH = "/auth/password-verify";
+
+/** Route that completes a verified recovery email; must be allow-listed in the Supabase dashboard redirect list. */
+const RECOVERY_EMAIL_VERIFY_PATH = "/auth/recovery-email-verify";
+
+/**
+ * Build the email redirect target for recovery email verification. The opaque
+ * pending-request token (`pt`) travels as a query parameter of the emailed link.
+ */
+function buildRecoveryEmailVerifyRedirectUrl(origin: string, token: string): string {
+  return `${origin}${RECOVERY_EMAIL_VERIFY_PATH}?pt=${encodeURIComponent(token)}`;
+}
 
 /**
  * Build the email redirect target. The opaque pending-request token (`pt`)
@@ -233,6 +255,126 @@ export async function signOutOtherSessionsAction(): Promise<ActionResult<{ signe
     return ok({ signedOut: true });
   } catch (error) {
     logger.error("sign-out-other-sessions", mapError(error));
+    return fail(error);
+  }
+}
+
+/**
+ * Begin an EMAIL-LINK VERIFIED recovery email setup:
+ *
+ *  1. Require an authenticated staff session.
+ *  2. Validate the proposed recovery email (required, valid format, not equal to primary).
+ *  3. Store the proposed recovery email as a pending request bound to the account.
+ *  4. Send the short-lived single-use verification link via supabase.auth.resetPasswordForEmail.
+ *
+ * The proposed recovery email is NOT trusted until the verification link is clicked.
+ */
+export async function requestRecoveryEmailAction(
+  _prevState: unknown,
+  formData: FormData
+): Promise<ActionResult<{ sentToEmail: string }>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const session = await requireStaff();
+
+    const rawEmail = formData.get("recoveryEmail");
+    const recoveryEmail = typeof rawEmail === "string" ? rawEmail.trim() : "";
+    const primaryEmail = session.user.email?.toLowerCase();
+
+    if (!recoveryEmail) throw new AuthError("Recovery email is required.");
+    if (recoveryEmail.length > 254) throw new AuthError("Recovery email must be at most 254 characters.");
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(recoveryEmail)) {
+      throw new AuthError("Please enter a valid email address.");
+    }
+    if (primaryEmail && recoveryEmail.toLowerCase() === primaryEmail) {
+      throw new AuthError("Recovery email must be different from your primary email address.");
+    }
+
+    // Persist the pending request and get the raw token for the verification link.
+    let pending;
+    try {
+      pending = await upsertPendingRecoveryEmail(session.user.id, recoveryEmail);
+    } finally {
+      formData.set("recoveryEmail", "");
+    }
+    if (!pending.ok) {
+      throw new LimitExceededError(
+        "A verification email was just sent. Please wait a moment before requesting another."
+      );
+    }
+    if (!pending.token) {
+      throw new AuthError("Could not start the verification flow. Please try again.");
+    }
+
+    // Send the verification email via SMTP (Mailpit in local dev).
+    const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), pending.token);
+    const html = buildRecoveryEmailVerificationHtml(verifyUrl);
+    await sendEmail({
+      to: recoveryEmail,
+      subject: "Verify your recovery email",
+      html,
+    });
+
+    logger.info("recovery-email-requested", { actorId: session.user.id });
+    return ok({ sentToEmail: recoveryEmail });
+  } catch (error) {
+    logger.error("recovery-email-requested", mapError(error));
+    return fail(error);
+  }
+}
+
+/**
+ * Resend the pending recovery-email verification email. Rotates the link
+ * token so earlier links stop working.
+ */
+export async function resendRecoveryEmailAction(): Promise<ActionResult<undefined>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const session = await requireStaff();
+
+    const eligibility = await findResendEligibleRecoveryRequest(session.user.id);
+    if (!eligibility.eligible) {
+      throw new AuthError(
+        "This verification request has expired or was already completed. Please submit the recovery email form again."
+      );
+    }
+    if (eligibility.cooldownActiveForMs > 0) {
+      throw new LimitExceededError("Please wait a moment before requesting another verification email.");
+    }
+
+    const rotated = await rotatePendingRecoveryToken(session.user.id);
+    if (!rotated.ok || !rotated.token) {
+      throw new AuthError(
+        "This verification request has expired or was already completed. Please submit the recovery email form again."
+      );
+    }
+
+    // Send the verification email via SMTP (Mailpit in local dev).
+    // We need the pending email to send to; fetch it via service role since RLS denies access.
+    const { createServiceClient } = await import("@/lib/supabase/service");
+    const serviceClient = createServiceClient();
+    const { data: pendingRow } = await serviceClient
+      .from("recovery_email_verifications")
+      .select("email")
+      .eq("user_id", session.user.id)
+      .is("consumed_at", null)
+      .maybeSingle();
+    const pendingEmail = (pendingRow as { email: string } | null)?.email ?? session.user.email ?? "";
+
+    const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), rotated.token);
+    const html = buildRecoveryEmailVerificationHtml(verifyUrl);
+    await sendEmail({
+      to: pendingEmail,
+      subject: "Verify your recovery email",
+      html,
+    });
+
+    logger.info("recovery-email-verification-resent", { actorId: session.user.id });
+    return ok(undefined);
+  } catch (error) {
+    logger.error("recovery-email-verification-resent", mapError(error));
     return fail(error);
   }
 }

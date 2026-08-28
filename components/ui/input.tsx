@@ -4,7 +4,7 @@ import { forwardRef, useId } from "react";
 import { cn } from "@/utils/format";
 
 const baseField =
-  "w-full rounded-md border border-edge-strong bg-surface px-3 text-sm text-foreground placeholder:text-subtle focus:border-muted focus:outline-none focus:ring-2 focus:ring-focus disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted";
+  "w-full rounded-[7px] border border-edge bg-surface px-3 text-[13px] text-foreground placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted";
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...props }, ref) {
@@ -46,9 +46,12 @@ export function Field({
 }) {
   const id = useId();
   return (
-    <div className={cn("space-y-1", className)}>
+    <div className={cn("space-y-1.5", className)}>
       {label ? (
-        <label htmlFor={htmlFor ?? id} className="block text-[13px] font-medium text-muted">
+        <label
+          htmlFor={htmlFor ?? id}
+          className="block font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle"
+        >
           {label}
         </label>
       ) : null}
@@ -61,7 +64,7 @@ export function Field({
 export function ActionError({ error }: { error?: string | null }) {
   if (!error) return null;
   return (
-    <p role="alert" className="rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger">
+    <p role="alert" className="rounded-md border border-brick/30 bg-brick-wash px-3 py-2 text-sm text-brick">
       {error}
     </p>
   );

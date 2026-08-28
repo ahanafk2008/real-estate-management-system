@@ -5,7 +5,7 @@ import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { Pagination } from "@/components/ui/pagination";
 import { formatDate } from "@/utils/format";
@@ -99,7 +99,7 @@ export default async function DevChargesPage({
                       </td>
                       <td className="px-4 py-2.5 text-muted max-sm:hidden">{formatDate(r.created_at)}</td>
                       <td className="px-4 py-2.5">
-                        <StatusBadge status={r.status} />
+                        <StatusPill status={r.status} />
                       </td>
                     </tr>
                   );

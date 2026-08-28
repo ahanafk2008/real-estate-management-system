@@ -13,7 +13,7 @@ import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, titleCase } from "@/utils/format";
 import { RefundActions } from "@/components/refund/actions";
@@ -95,7 +95,7 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">Status</dt>
               <dd>
-                <StatusBadge status={refund.status} />
+                <StatusPill status={refund.status} />
               </dd>
             </div>
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
@@ -160,7 +160,7 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
                           <Money value={a.amount} />
                         </td>
                         <td className="px-3 py-2.5">
-                          <StatusBadge status={a.status} />
+                          <StatusPill status={a.status} />
                         </td>
                       </tr>
                     ))}

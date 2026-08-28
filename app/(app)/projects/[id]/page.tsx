@@ -5,7 +5,7 @@ import { getProject } from "@/lib/repositories/project.repository";
 import { listProperties } from "@/lib/repositories/property.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Money } from "@/components/ui/money";
 import { EmptyState } from "@/components/ui/feedback";
 import { ProjectEditButton } from "@/components/project/project-sheet";
@@ -35,7 +35,7 @@ export default async function ProjectDetailPage({
         backHref="/projects"
         actions={
           <div className="flex items-center gap-2">
-            <StatusBadge status={project.status} />
+            <StatusPill status={project.status} />
             {isAdmin && !project.deleted_at && project.status === "ACTIVE" ? (
               <ProjectRemoveButton projectId={project.id} name={project.name} />
             ) : null}
@@ -61,7 +61,7 @@ export default async function ProjectDetailPage({
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">Status</dt>
               <dd className="text-right">
-                <StatusBadge status={project.status} />
+                <StatusPill status={project.status} />
               </dd>
             </div>
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
@@ -94,7 +94,7 @@ export default async function ProjectDetailPage({
                         <Money value={p.price} />
                       </td>
                       <td className="px-3 py-2.5">
-                        <StatusBadge status={p.status} />
+                        <StatusPill status={p.status} />
                       </td>
                       <td className="px-3 py-2.5 text-right">
                         <Link href={`/properties/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">

@@ -7,7 +7,7 @@ import { listBmrPropertiesByBmrs } from "@/lib/repositories/property.repository"
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import type { BmrStatus } from "@/lib/supabase/types";
@@ -68,7 +68,7 @@ export default async function BmrListPage({
               key={f.value}
               href={`/bmrs?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
               className={
-                "rounded px-3 py-1 text-xs font-medium transition-colors " +
+                "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value
                   ? "bg-accent text-accent-foreground"
                   : "text-muted hover:bg-surface-muted hover:text-foreground")
@@ -119,7 +119,7 @@ export default async function BmrListPage({
                       <Money value={r.remaining} />
                     </td>
                     <td className="px-3 py-2.5 max-sm:hidden">
-                      <StatusBadge status={r.bmr_status} />
+                      <StatusPill status={r.bmr_status} />
                     </td>
                     <td className="px-3 py-2.5 text-right">
                       <Link href={`/bmrs/${r.bmr_id}`} className="text-xs font-medium text-muted hover:text-foreground">

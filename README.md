@@ -41,9 +41,9 @@ Open http://localhost:3000 in your browser.
 | Command         | Description                                    |
 | --------------- | ---------------------------------------------- |
 | `npm run dev`   | Start the development server (Turbopack).      |
-| `npm run build` | Create a production build.                      |
-| `npm run start` | Start the production server.                    |
-| `npm run lint`  | Run ESLint.                                     |
+| `npm run build` | Create a production build.                     |
+| `npm run start` | Start the production server.                   |
+| `npm run lint`  | Run ESLint.                                    |
 
 TypeScript checking: run `npx tsc --noEmit`.
 

@@ -32,10 +32,10 @@ export function BmrActions({
       {canAct ? (
         <>
           <Link href={`/financial/payments/new?bmr=${bmr.id}`}>
-            <Button size="sm">Record Payment</Button>
+            <Button size="sm" variant="primary">Record Payment</Button>
           </Link>
           <Link href={`/financial/settlements/new?bmr=${bmr.id}`}>
-            <Button size="sm" variant="secondary">
+            <Button size="sm" variant="ghost">
               Settlement
             </Button>
           </Link>
@@ -44,7 +44,7 @@ export function BmrActions({
       <div className="relative" ref={ref}>
         <Button
           size="sm"
-          variant="secondary"
+          variant="ghost"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
@@ -53,8 +53,12 @@ export function BmrActions({
             <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
           </svg>
         </Button>
-        {open ? (
-          <div className="absolute right-0 z-30 mt-1 w-56 overflow-hidden rounded-md border border-edge bg-surface py-1 shadow-lg">
+        <div
+            aria-hidden={!open}
+            data-open={open}
+            className="popover absolute right-0 z-30 mt-1 w-56 overflow-hidden rounded-[7px] border border-edge bg-surface-raised py-1"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
             <MenuItem href={`${href}?tab=properties`} onClick={() => setOpen(false)}>
               View properties
             </MenuItem>
@@ -63,14 +67,14 @@ export function BmrActions({
             </MenuItem>
             {canAct ? (
               <>
-                <div className="my-1 border-t border-edge" />
+                <div className="my-1 border-t border-edge-soft" />
                 <MenuItem href={`${href}/link-plot`} onClick={() => setOpen(false)}>
                   Link plot
                 </MenuItem>
                 <MenuItem href={`/ownership/transfers/new?bmr=${bmr.id}`} onClick={() => setOpen(false)}>
                   Transfer ownership
                 </MenuItem>
-                <div className="my-1 border-t border-edge" />
+                <div className="my-1 border-t border-edge-soft" />
                 <MenuItem href={`${href}/cancel`} onClick={() => setOpen(false)} danger>
                   Cancel BMR…
                 </MenuItem>
@@ -79,8 +83,7 @@ export function BmrActions({
             {!isAdmin ? (
               <p className="px-3 py-1.5 text-[11px] text-subtle">Staff: read-only</p>
             ) : null}
-          </div>
-        ) : null}
+        </div>
       </div>
     </div>
   );
@@ -102,8 +105,8 @@ function MenuItem({
       href={href}
       onClick={onClick}
       className={cn(
-        "block px-3 py-2 text-sm transition-colors",
-        danger ? "text-danger hover:bg-danger-soft" : "text-foreground hover:bg-surface-muted"
+        "block px-3 py-2 text-[13px] transition-colors",
+        danger ? "text-brick hover:bg-brick-wash" : "text-foreground hover:bg-surface-muted"
       )}
     >
       {children}

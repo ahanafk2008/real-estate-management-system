@@ -29,3 +29,24 @@ export async function listActiveAdmins(): Promise<ProfileRow[]> {
   if (error) throwOnError(error);
   return data ?? [];
 }
+
+/**
+ * Update ONLY the authenticated user's own profile name and phone.
+ *
+ * The row id must be resolved server-side from the session (never taken from
+ * the client) so the caller can only ever touch their own profile. Persisting
+ * is subject to the existing `profiles_update_self` RLS policy
+ * (`using (id = auth.uid()) with check (id = auth.uid())`).
+ */
+export async function updateOwnProfile(params: {
+  id: string;
+  fullName: string;
+  phone: string;
+}): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("profiles")
+    .update({ full_name: params.fullName, phone: params.phone })
+    .eq("id", params.id);
+  if (error) throwOnError(error);
+}

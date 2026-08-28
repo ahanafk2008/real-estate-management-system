@@ -4,7 +4,7 @@ import { listCustomers, searchCustomers } from "@/lib/repositories/customer.repo
 import { listLedger } from "@/lib/repositories/ledger.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
@@ -86,7 +86,7 @@ export default async function CustomersPage({
                       <span className="text-xs text-subtle"> ({activeCounts.get(c.id) ?? 0} active)</span>
                     </td>
                     <td className="px-3 py-2.5 max-sm:hidden">
-                      <StatusBadge status={c.status} />
+                      <StatusPill status={c.status} />
                     </td>
                     <td className="px-3 py-2.5 text-muted max-lg:hidden">{formatDate(c.created_at)}</td>
                     <td className="px-3 py-2.5 text-right">

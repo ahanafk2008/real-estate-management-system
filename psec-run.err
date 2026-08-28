@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\real-estate-management-system\scripts\e2e-privacy-security.py", line 804, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\real-estate-management-system\scripts\e2e-privacy-security.py", line 546, in main
+    cdp.navigate(verify_link)
+  File "E:\real-estate-management-system\scripts\e2e-privacy-security.py", line 256, in navigate
+    self.send("Page.navigate", url=url)
+  File "E:\real-estate-management-system\scripts\e2e-privacy-security.py", line 246, in send
+    raise RuntimeError(f"CDP error {msg['error']}")
+RuntimeError: CDP error {'code': -32602, 'message': 'Invalid parameters', 'data': 'Failed to deserialize params.url - BINDINGS: string value expected at position 12'}

@@ -6,7 +6,7 @@ import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, titleCase } from "@/utils/format";
@@ -64,7 +64,7 @@ export default async function PaymentsPage({
               key={f.value}
               href={`/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
               className={
-                "rounded px-3 py-1 text-xs font-medium transition-colors " +
+                "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
               }
             >
@@ -116,7 +116,7 @@ export default async function PaymentsPage({
                       <td className="px-3 py-2.5 text-muted max-lg:hidden">{titleCase(p.method)}</td>
                       <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
                       <td className="px-3 py-2.5">
-                        <StatusBadge status={p.status} />
+                        <StatusPill status={p.status} />
                       </td>
                       <td className="px-3 py-2.5 text-right">
                         <Link href={`/financial/payments/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">

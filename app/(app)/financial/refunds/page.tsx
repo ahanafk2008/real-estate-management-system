@@ -3,7 +3,7 @@ import { requireStaff } from "@/lib/server/auth";
 import { listRefunds } from "@/lib/repositories/refund.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { Pagination } from "@/components/ui/pagination";
 import { formatDate, titleCase } from "@/utils/format";
@@ -56,7 +56,7 @@ export default async function RefundsPage({
               key={f.value}
               href={`/financial/refunds?status=${f.value}`}
               className={
-                "rounded px-3 py-1 text-xs font-medium transition-colors " +
+                "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
               }
             >
@@ -99,9 +99,9 @@ export default async function RefundsPage({
                       <Money value={r.amount} />
                     </td>
                     <td className="px-4 py-2.5 text-muted max-md:hidden">{titleCase(r.method)}</td>
-                    <td className="px-4 py-2.5">
-                      <StatusBadge status={r.status} />
-                    </td>
+<td className="px-4 py-2.5">
+                        <StatusPill status={r.status} />
+                      </td>
                   </tr>
                 ))}
               </tbody>

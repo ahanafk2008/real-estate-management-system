@@ -13,7 +13,7 @@ import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, titleCase } from "@/utils/format";
 import { PaymentActions } from "@/components/payment/actions";
@@ -79,7 +79,7 @@ export default async function PaymentDetailPage({
     ["Net received", <Money key="n" value={refundSummary?.net_received ?? payment.amount} />],
     ["Date", formatDate(payment.payment_date)],
     ["Method", titleCase(payment.method)],
-    ["Status", <StatusBadge key="s" status={payment.status} />],
+    ["Status", <StatusPill key="s" status={payment.status} />],
     ["Recorded by", recorder?.full_name ?? "—"],
     ["Notes", payment.notes ?? "—"],
   ];
@@ -146,9 +146,9 @@ export default async function PaymentDetailPage({
                         <td className="px-3 py-2.5 text-right font-medium tabular-nums text-foreground">
                           <Money value={a.amount} />
                         </td>
-                        <td className="px-3 py-2.5">
-                          <StatusBadge status={a.status} />
-                        </td>
+<td className="px-3 py-2.5">
+                            <StatusPill status={a.status} />
+                          </td>
                       </tr>
                     ))}
                   </tbody>
@@ -180,9 +180,9 @@ export default async function PaymentDetailPage({
                         </td>
                         <td className="px-3 py-2.5 text-muted">{titleCase(r.method)}</td>
                         <td className="max-w-xs truncate px-3 py-2.5 text-muted max-md:hidden">{r.reason}</td>
-                        <td className="px-3 py-2.5">
-                          <StatusBadge status={r.status} />
-                        </td>
+<td className="px-3 py-2.5">
+                            <StatusPill status={r.status} />
+                          </td>
                       </tr>
                     ))}
                   </tbody>

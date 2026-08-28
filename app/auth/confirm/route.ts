@@ -1,0 +1,47 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Signup email-confirmation entry point.
+ *
+ * The emailed confirmation link (issued by supabase.auth.signUp with this
+ * route as emailRedirectTo) arrives as `{origin}/auth/confirm?code=...`
+ * where `code` is Supabase's own short-lived PKCE one-time code proving
+ * control of the email address — the same mechanism the forgot-password flow
+ * uses (/auth/reset-password).
+ *
+ * We exchange the code — which marks the email confirmed — then sign out so
+ * the confirmation session never becomes a full login, and redirect to
+ * /login with a UI-only status flag so the user signs in normally. All
+ * error paths (missing code, expired/invalid/used link, or GoTrue error
+ * params) return to /login with a UI-only flag that carries no secrets and
+ * grants nothing.
+ */
+export async function GET(request: Request) {
+  const { searchParams, origin } = new URL(request.url);
+  const code = searchParams.get("code");
+  const verifyError =
+    searchParams.get("error") ??
+    searchParams.get("error_code") ??
+    searchParams.get("error_description");
+
+  if (!code || verifyError) {
+    return NextResponse.redirect(new URL("/login?confirm_error=1", origin));
+  }
+
+  // 1. Exchange the PKCE code — Supabase marks the email confirmed here.
+  const supabase = await createClient();
+  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  if (exchangeError) {
+    return NextResponse.redirect(new URL("/login?confirm_error=1", origin));
+  }
+
+  // 2. The confirmation exchange established a session cookie; sign out so
+  // the user explicitly signs in with their credentials next ("Check your
+  // email" -> confirm -> sign in) instead of being silently logged in.
+  await supabase.auth.signOut();
+
+  return NextResponse.redirect(new URL("/login?confirmed=1", origin));
+}

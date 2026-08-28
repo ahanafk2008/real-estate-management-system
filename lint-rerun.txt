@@ -1,0 +1,17 @@
+
+> real-estate-management-system@0.1.0 lint
+> eslint
+
+
+E:\real-estate-management-system\app\actions\account.ts
+  24:3  warning  'claimPendingRecoveryEmail' is defined but never used           @typescript-eslint/no-unused-vars
+  25:3  warning  'deletePendingRecoveryEmail' is defined but never used          @typescript-eslint/no-unused-vars
+  27:3  warning  'PENDING_RECOVERY_EMAIL_COOLDOWN_MS' is defined but never used  @typescript-eslint/no-unused-vars
+  28:3  warning  'PENDING_RECOVERY_EMAIL_TTL_MS' is defined but never used       @typescript-eslint/no-unused-vars
+  30:3  warning  'setVerifiedRecoveryEmail' is defined but never used            @typescript-eslint/no-unused-vars
+
+E:\real-estate-management-system\utils\account-preferences.ts
+  14:27  warning  'THEME_STORAGE_KEY' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 6 problems (0 errors, 6 warnings)
+

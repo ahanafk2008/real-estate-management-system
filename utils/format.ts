@@ -2,6 +2,19 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
 }
 
+/**
+ * Mask an email for display, e.g. "r••••••@gmail.com". Used after a password
+ * verification email is sent so the address is recognizable without being
+ * fully revealed.
+ */
+export function maskEmail(email: string | null | undefined): string {
+  if (!email || !email.includes("@")) return "your email";
+  const [local, domain] = email.split("@");
+  if (!local || !domain) return "your email";
+  const hidden = Math.max(Math.min(local.length - 1, 8), 1);
+  return `${local[0]}${"•".repeat(hidden)}@${domain}`;
+}
+
 const taka = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
 export function formatTaka(amount: number | null | undefined): string {
@@ -56,39 +69,6 @@ export function titleCase(value: string): string {
 export function truncate(value: string, max = 60): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
-
-type Tone = "green" | "red" | "amber" | "gray" | "blue";
-
-export const STATUS_TONE: Record<string, Tone> = {
-  ACTIVE: "green",
-  PAID: "green",
-  COMPLETED: "green",
-  SOLD: "green",
-  CANCELLED: "red",
-  BOUNCED: "red",
-  REVERSED: "gray",
-  ARCHIVED: "gray",
-  INACTIVE: "gray",
-  BOOKED: "amber",
-  UNPAID: "amber",
-  AVAILABLE: "blue",
-  PENDING: "amber",
-  DRAFT: "gray",
-};
-
-export type { Tone };
-
-export function toneOf(status: string): Tone {
-  return STATUS_TONE[status] ?? "gray";
-}
-
-export const TONE_CLASSES: Record<Tone, string> = {
-  green: "bg-success-soft text-success ring-success/20",
-  red: "bg-danger-soft text-danger ring-danger/20",
-  amber: "bg-warning-soft text-warning ring-warning/20",
-  gray: "bg-surface-muted text-muted ring-muted/20",
-  blue: "bg-info-soft text-info ring-info/20",
-};
 
 export function toInputDate(value: string | null | undefined): string {
   if (!value) return "";

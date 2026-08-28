@@ -5,20 +5,22 @@ export function Table({
   children,
   className,
 }: {
-  columns: { key: string; label: React.ReactNode; className?: string; hide?: string }[];
+  columns: { key: string; label: React.ReactNode; className?: string; hide?: string; align?: "left" | "right" | "center" }[];
   children: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className="overflow-x-auto">
-      <table className={cn("w-full border-collapse text-sm", className)}>
+      <table className={cn("w-full border-collapse text-[12.9px]", className)}>
         <thead>
-          <tr className="border-b border-edge bg-surface-muted">
+          <tr className="border-b border-edge-soft">
             {columns.map((c) => (
               <th
                 key={c.key}
                 className={cn(
-                  "whitespace-nowrap px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted",
+                  "whitespace-nowrap px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle",
+                  c.align === "right" && "text-right",
+                  c.align === "center" && "text-center",
                   c.className,
                   c.hide
                 )}
@@ -28,7 +30,7 @@ export function Table({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-edge">{children}</tbody>
+        <tbody>{children}</tbody>
       </table>
     </div>
   );
@@ -38,20 +40,17 @@ export function Tr({
   children,
   className,
   onClick,
-  action,
 }: {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
-  action?: boolean;
 }) {
   return (
     <tr
       onClick={onClick}
       className={cn(
-        "transition-colors hover:bg-surface-muted",
+        "border-b border-edge-soft/70 transition-colors last:border-b-0 hover:bg-surface-muted",
         onClick && "cursor-pointer",
-        action && "hover:bg-surface-muted",
         className
       )}
     >
@@ -65,25 +64,51 @@ export function Td({
   className,
   hide,
   colSpan,
+  align = "left",
 }: {
   children: React.ReactNode;
   className?: string;
   hide?: string;
   colSpan?: number;
+  align?: "left" | "right" | "center";
 }) {
   return (
     <td
       colSpan={colSpan}
-      className={cn("px-3 py-2.5 align-middle text-foreground", hide, className)}
+      className={cn(
+        "px-3 py-2.5 align-middle text-foreground",
+        align === "right" && "text-right",
+        align === "center" && "text-center",
+        hide,
+        className
+      )}
     >
       {children}
     </td>
   );
 }
 
-export function Th({ label, className, hide }: { label: React.ReactNode; className?: string; hide?: string }) {
+export function Th({
+  label,
+  className,
+  hide,
+  align = "left",
+}: {
+  label: React.ReactNode;
+  className?: string;
+  hide?: string;
+  align?: "left" | "right" | "center";
+}) {
   return (
-    <th className={cn("whitespace-nowrap px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted", hide, className)}>
+    <th
+      className={cn(
+        "whitespace-nowrap px-3 py-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle",
+        align === "right" && "text-right",
+        align === "center" && "text-center",
+        hide,
+        className
+      )}
+    >
       {label}
     </th>
   );

@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  inbucket:
+    ports:
+      - "54325:1025"
+  mailpit:
+    ports:
+      - "54325:1025"

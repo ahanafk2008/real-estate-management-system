@@ -65,7 +65,9 @@ export function clearStoredTheme(): void {
 /**
  * Inline script injected into <head> so the correct theme is applied before
  * first paint, preventing an incorrect-theme flash on initial load.
+ * Also checks account preferences (rems:account-preferences) as a fallback
+ * for pages where AccountPreferencesProvider manages the theme.
  */
 export function themeInitScript(): string {
-  return `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");var p=t==="light"||t==="dark"||t==="system"?t:"system";var d=p==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.setAttribute("data-theme",d);if(d==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){document.documentElement.setAttribute("data-theme","light")}})()`;
+  return `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");var p=t==="light"||t==="dark"||t==="system"?t:null;if(!p){try{var a=localStorage.getItem("rems:account-preferences");if(a){var o=JSON.parse(a);if(o&&(o.theme==="light"||o.theme==="dark"||o.theme==="system"))p=o.theme;}}catch(e){}}if(!p)p="system";var d=p==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.setAttribute("data-theme",d);if(d==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){document.documentElement.setAttribute("data-theme","light")}})()`;
 }

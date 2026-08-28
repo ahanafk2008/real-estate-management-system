@@ -39,7 +39,10 @@ export async function proxy(request: NextRequest) {
 
   if (!user) {
     if (isLoginPage) return response;
-    if (pathname === "/signup" || pathname === "/auth/callback") return response;
+    if (pathname.startsWith("/auth/")) return response;
+    if (pathname === "/signup") return response;
+    // Forgot-password entry point is public (it issues no session by itself).
+    if (pathname === "/forgot-password") return response;
     return NextResponse.redirect(new URL("/login", request.url));
   }
 

@@ -9,7 +9,7 @@ import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { CustomerEditButton } from "@/components/customer/customer-edit-button";
 import { CustomerDocumentButton } from "@/components/customer/customer-document-button";
@@ -58,7 +58,7 @@ export default async function CustomerDetailPage({
         backHref="/customers"
         actions={
           <div className="flex items-center gap-2">
-            <StatusBadge status={customer.status} />
+            <StatusPill status={customer.status} />
             {isAdmin && !customer.deleted_at && customer.status === "ACTIVE" ? (
               <CustomerRemoveButton customerId={customer.id} name={customer.full_name} />
             ) : null}
@@ -122,7 +122,7 @@ export default async function CustomerDetailPage({
                           <Money value={r.remaining} />
                         </td>
                         <td className="px-3 py-2.5">
-                          <StatusBadge status={r.bmr_status} />
+                          <StatusPill status={r.bmr_status} />
                         </td>
                       </tr>
                     ))}

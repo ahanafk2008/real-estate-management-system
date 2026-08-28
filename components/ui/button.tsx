@@ -3,22 +3,25 @@
 import { forwardRef } from "react";
 import { cn } from "@/utils/format";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "icon" | "danger";
 type Size = "sm" | "md";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-foreground hover:bg-accent-hover disabled:hover:bg-accent border border-transparent",
+    "bg-accent-strong text-accent-foreground hover:opacity-90 border border-transparent btn-transition",
   secondary:
-    "bg-surface text-foreground border border-edge-strong hover:bg-surface-muted disabled:hover:bg-surface",
-  ghost: "text-muted hover:bg-surface-muted border border-transparent",
+    "bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition",
+  ghost:
+    "bg-transparent text-muted hover:text-foreground hover:bg-surface-muted border border-edge btn-transition",
+  icon:
+    "bg-transparent text-muted hover:text-foreground hover:bg-surface-muted border border-edge btn-transition",
   danger:
-    "bg-danger text-danger-foreground hover:bg-danger-hover disabled:hover:bg-danger border border-transparent",
+    "bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition",
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-2.5 text-[13px]",
-  md: "h-9 px-3.5 text-sm",
+  sm: "h-8 px-3.5 text-[12.8px] rounded-[4px]",
+  md: "h-9 px-3.5 text-[12.8px] rounded-[4px]",
 };
 
 export interface ButtonProps
@@ -29,21 +32,38 @@ export interface ButtonProps
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
-    { className, variant = "primary", size = "md", type = "button", ...props },
+    { className, variant = "primary", size = "md", type = "button", children, ...props },
     ref
   ) {
+    if (variant === "icon") {
+      return (
+        <button
+          ref={ref}
+          type={type}
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center rounded-[4px] border border-edge bg-transparent p-2 font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition",
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </button>
+      );
+    }
     return (
       <button
         ref={ref}
         type={type}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+          "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition",
           VARIANTS[variant],
           SIZES[size],
           className
         )}
         {...props}
-      />
+      >
+        {children}
+      </button>
     );
   }
 );

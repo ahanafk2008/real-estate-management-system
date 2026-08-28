@@ -8,10 +8,11 @@ import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { PropertyEditButton } from "@/components/property/property-edit-button";
 import { PropertyRemoveButton } from "@/components/lifecycle/remove-button";
+import { PropertySketch } from "@/components/property/property-sketch";
 import { GeneratePropertyPdfButton } from "@/components/pdf/generate-pdf-button";
 import { formatDate } from "@/utils/format";
 
@@ -39,70 +40,92 @@ export default async function PropertyDetailPage({
   const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
   const customerMap = new Map(customers.map((c) => [c.id, c]));
 
-  const info: [string, React.ReactNode][] = [
-    ["Project", project?.name ?? "—"],
-    ["BMR number", current ? (bmrMap.get(current.bmr_id)?.bmr_number ?? "—") : "—"],
-    ["Size", property.size != null ? `${property.size} ${property.size_unit ?? ""}`.trim() : "—"],
-    ["Price", <Money key="p" value={property.price} />],
-    ["Status", <StatusBadge key="s" status={property.status} />],
-    ["Notes", property.notes ?? "—"],
-  ];
-
   return (
     <div className="space-y-5">
       <PageHeader
-        title={current ? `BMR ${bmrMap.get(current.bmr_id)?.bmr_number ?? "—"}` : "Property"}
-        subtitle={project?.name}
+        eyebrow={project?.name ?? "Inventory"}
+        title={`Plot ${property.plot_number}`}
+        subtitle={`${project?.name ?? "—"} · ${property.size != null ? `${property.size}${property.size_unit ? ` ${property.size_unit}` : ""}` : "—"}`}
         backHref="/properties"
         actions={<GeneratePropertyPdfButton propertyId={property.id} />}
       />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <Card>
-          <CardHeader
-            title="Property information"
-            actions={
-              isAdmin ? (
-                <div className="flex items-center gap-2">
-                  <PropertyEditButton property={property} />
-                  {property.status === "AVAILABLE" && !property.deleted_at ? <PropertyRemoveButton propertyId={property.id} /> : null}
-                </div>
-              ) : null
-            }
-          />
-          <dl className="divide-y divide-edge">
-            {info.map(([label, value]) => (
-              <div key={label} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-                <dt className="text-muted">{label}</dt>
-                <dd className="text-right font-medium text-foreground">{value}</dd>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <Card>
+            <div className="border-b border-edge-soft bg-surface-muted p-4">
+              <PropertySketch
+                geometry={property.map_polygon}
+                className="h-[180px] w-full text-accent"
+              />
+            </div>
+            <CardHeader title="Property" />
+            <dl className="divide-y divide-edge-soft">
+              <KV label="Project" value={project?.name ?? "—"} />
+              <KV
+                label="BMR"
+                value={
+                  current ? (
+                    <Link
+                      href={`/bmrs/${current.bmr_id}`}
+                      className="font-mono text-[12.8px] text-foreground hover:underline"
+                    >
+                      BMR {bmrMap.get(current.bmr_id)?.bmr_number ?? "—"}
+                    </Link>
+                  ) : (
+                    "—"
+                  )
+                }
+              />
+              <KV
+                label="Size"
+                value={
+                  property.size != null
+                    ? `${property.size}${property.size_unit ? ` ${property.size_unit}` : ""}`
+                    : "—"
+                }
+              />
+              <KV label="Price" value={<Money value={property.price} className="text-[14px] font-medium" />} />
+              <KV label="Status" value={<StatusPill status={property.status} />} />
+              <KV label="Notes" value={property.notes ?? "—"} />
+            </dl>
+            {isAdmin ? (
+              <div className="flex items-center justify-end gap-2 border-t border-edge-soft px-4 py-3">
+                <PropertyEditButton property={property} />
+                {property.status === "AVAILABLE" && !property.deleted_at ? (
+                  <PropertyRemoveButton propertyId={property.id} />
+                ) : null}
               </div>
-            ))}
-          </dl>
-        </Card>
+            ) : null}
+          </Card>
+        </div>
 
-        <div className="space-y-5 lg:col-span-2">
+        <div className="space-y-5 lg:col-span-3">
           <Card>
             <CardHeader title="Current BMR" />
             {current ? (
-              <div className="flex items-center justify-between gap-3 px-4 py-3">
-                <div>
-                  <Link href={`/bmrs/${current.bmr_id}`} className="text-lg font-semibold text-foreground hover:underline">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+                <div className="min-w-0">
+                  <Link
+                    href={`/bmrs/${current.bmr_id}`}
+                    className="font-serif text-[18px] text-foreground hover:underline"
+                  >
                     BMR {bmrMap.get(current.bmr_id)?.bmr_number ?? "—"}
                   </Link>
-                  <p className="text-sm text-muted">
+                  <p className="mt-0.5 text-[12.5px] text-muted">
                     {customerMap.get(bmrMap.get(current.bmr_id)?.customer_id ?? "")?.full_name ?? "—"}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-muted">Booking money</p>
-                  <p className="font-medium tabular-nums text-foreground">
-                    <Money value={current.booking_money_amount} />{" "}
-                    <span className="text-xs text-subtle">
+                  <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">Booking money</p>
+                  <p className="mt-0.5">
+                    <Money value={current.booking_money_amount} className="text-[14px] font-medium" />{" "}
+                    <span className="text-[12px] text-muted">
                       (received <Money value={current.booking_money_received} />)
                     </span>
                   </p>
                 </div>
-                <StatusBadge status={current.status} />
+                <StatusPill status={current.status} />
               </div>
             ) : (
               <EmptyState title="No current BMR" description="This property is not linked to any BMR." />
@@ -110,29 +133,30 @@ export default async function PropertyDetailPage({
           </Card>
 
           <Card>
-            <CardHeader title="BMR / Ownership History" description="Every BMR that has held this plot" />
+            <CardHeader
+              eyebrow="History"
+              title="BMR / Ownership History"
+              description="Every BMR that has held this plot"
+            />
             {sorted.length === 0 ? (
               <EmptyState title="No history" />
             ) : (
-              <ul className="divide-y divide-edge">
+              <ul className="divide-y divide-edge-soft">
                 {sorted.map((l) => {
                   const bmr = bmrMap.get(l.bmr_id);
                   return (
-                    <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                    <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
                       <div>
-                        <Link href={`/bmrs/${l.bmr_id}`} className="font-semibold text-foreground hover:underline">
+                        <Link href={`/bmrs/${l.bmr_id}`} className="font-serif text-[15px] text-foreground hover:underline">
                           BMR {bmr?.bmr_number ?? "—"}
                         </Link>
-                        <p className="text-xs text-muted">
-                          Booked {formatDate(l.booking_date)} ·{" "}
-                          {customerMap.get(bmr?.customer_id ?? "")?.full_name ?? "—"}
+                        <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                          Booked {formatDate(l.booking_date)} · {customerMap.get(bmr?.customer_id ?? "")?.full_name ?? "—"}
                         </p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-xs text-muted">
-                          <Money value={l.booking_money_amount} />
-                        </span>
-                        <StatusBadge status={l.status} />
+                        <Money value={l.booking_money_amount} className="text-[12.9px] font-medium" />
+                        <StatusPill status={l.status} />
                       </div>
                     </li>
                   );
@@ -142,6 +166,15 @@ export default async function PropertyDetailPage({
           </Card>
         </div>
       </div>
+    </div>
+  );
+}
+
+function KV({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-[13px] sm:px-5">
+      <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">{label}</dt>
+      <dd className="text-right text-foreground">{value}</dd>
     </div>
   );
 }

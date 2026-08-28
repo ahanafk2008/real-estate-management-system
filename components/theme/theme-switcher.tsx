@@ -54,7 +54,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
         }}
         aria-label={`Theme: ${LABELS[preference]}. Click to switch.`}
         title={`Theme: ${LABELS[preference]}`}
-        className="rounded-md p-1.5 text-muted hover:bg-surface-muted hover:text-foreground"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-edge bg-transparent text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
       >
         {ICONS[preference]}
       </button>
@@ -62,7 +62,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="flex gap-1 rounded-md border border-edge p-0.5" role="group" aria-label="Theme">
+    <div className="flex gap-1 rounded-[7px] border border-edge p-0.5" role="group" aria-label="Theme">
       {THEME_PREFERENCES.map((p) => (
         <button
           key={p}
@@ -70,9 +70,9 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
           onClick={() => setPreference(p)}
           aria-pressed={preference === p}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors",
+            "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12.5px] font-medium transition-colors",
             preference === p
-              ? "bg-accent text-accent-foreground"
+              ? "bg-accent-wash text-foreground"
               : "text-muted hover:bg-surface-muted hover:text-foreground"
           )}
         >

@@ -2,10 +2,11 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
 import { AuthError, NotActiveError, NotAdminError } from "@/lib/server/errors";
+import { getAppOrigin } from "@/lib/server/app-origin";
 
 export type Profile = Pick<
   Database["public"]["Tables"]["profiles"]["Row"],
-  "id" | "full_name" | "role" | "phone" | "is_active" | "created_at" | "updated_at"
+  "id" | "full_name" | "role" | "phone" | "is_active" | "created_at" | "updated_at" | "recovery_email" | "recovery_email_verified_at"
 >;
 
 export interface StaffSession {
@@ -20,7 +21,7 @@ export async function getCurrentProfile(): Promise<StaffSession | null> {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, full_name, role, phone, is_active, created_at, updated_at")
+    .select("id, full_name, role, phone, is_active, created_at, updated_at, recovery_email, recovery_email_verified_at")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -49,7 +50,7 @@ export async function signIn(email: string, password: string): Promise<StaffSess
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, full_name, role, phone, is_active, created_at, updated_at")
+    .select("id, full_name, role, phone, is_active, created_at, updated_at, recovery_email, recovery_email_verified_at")
     .eq("id", data.user.id)
     .maybeSingle();
 
@@ -83,7 +84,15 @@ export async function signUp(email: string, password: string, fullName: string):
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: trimmedName } },
+    options: {
+      data: { full_name: trimmedName },
+      // The signup confirmation email's link must land on the APPLICATION's
+      // own /auth/confirm route (same PKCE exchange pattern as
+      // /auth/reset-password) — never on the Supabase API origin. This URL
+      // must stay allow-listed in supabase/config.toml
+      // (additional_redirect_urls) / the Supabase dashboard redirect list.
+      emailRedirectTo: `${await getAppOrigin()}/auth/confirm`,
+    },
   });
   if (error) throw new AuthError(mapAuthMessage(error.message));
   if (!data.user) throw new AuthError("Account creation failed.");
@@ -103,7 +112,7 @@ export async function signInWithGoogle(): Promise<string> {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: buildOAuthCallbackUrl(),
+      redirectTo: await buildOAuthCallbackUrl(),
     },
   });
   if (error) throw new AuthError(mapAuthMessage(error.message));
@@ -111,11 +120,43 @@ export async function signInWithGoogle(): Promise<string> {
   return data.url;
 }
 
-function buildOAuthCallbackUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  // Use the deployment origin for the redirect target so the callback is
-  // reachable in both local and hosted environments.
-  return `${url}/auth/callback`;
+/**
+ * OAuth lands back on the APPLICATION callback route (/auth/callback), which
+ * exchanges the PKCE code for a session cookie and redirects to /dashboard.
+ * It must never point at the Supabase API origin: the local Kong gateway has
+ * no such route and answers with {"message":"no Route matched with those
+ * values"}. The URL must be allow-listed in supabase/config.toml
+ * (additional_redirect_urls) / the Supabase dashboard redirect list.
+ */
+async function buildOAuthCallbackUrl(): Promise<string> {
+  return `${await getAppOrigin()}/auth/callback`;
+}
+
+/**
+ * Begin the forgot-password flow: ask Supabase Auth to email a recovery link
+ * (the same secure resetPasswordForEmail + PKCE mechanism the email-link
+ * verified password change uses). The link lands on /auth/reset-password,
+ * which exchanges the code for a fresh recovery-authenticated session.
+ */
+export async function requestPasswordReset(email: string): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await getAppOrigin()}/auth/reset-password`,
+  });
+  if (error) throw new AuthError(mapAuthMessage(error.message));
+}
+
+/**
+ * Complete the forgot-password flow: apply the new password with
+ * supabase.auth.updateUser() on the user's own recovery-authenticated session
+ * (identical primitive to the email-link verified password change), then
+ * sign out so the recovery session never becomes a full login.
+ */
+export async function completePasswordReset(newPassword: string): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw new AuthError(mapAuthMessage(error.message));
+  await supabase.auth.signOut();
 }
 
 export async function signOut(): Promise<void> {

@@ -19,13 +19,14 @@ function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-overlay sm:items-center sm:p-4"
+      className="sheet-overlay fixed inset-0 z-50 flex items-end justify-center bg-overlay sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="flex max-h-screen w-full max-w-lg flex-col overflow-hidden rounded-t-xl bg-surface shadow-xl supports-[height:100dvh]:max-h-dvh sm:max-h-[calc(100vh-2rem)] sm:supports-[height:100dvh]:max-h-[calc(100dvh-2rem)] sm:rounded-lg"
+        className="sheet-panel flex max-h-screen w-full max-w-lg flex-col overflow-hidden rounded-t-[10px] border border-edge-soft bg-surface supports-[height:100dvh]:max-h-dvh sm:max-h-[calc(100vh-2rem)] sm:supports-[height:100dvh]:max-h-[calc(100dvh-2rem)] sm:rounded-[10px]"
+        style={{ boxShadow: "var(--shadow-card)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {children}
@@ -114,8 +115,8 @@ export function ConfirmDialog({
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm text-muted">
         {children}
       </div>
-      <div className="flex shrink-0 justify-end gap-2 border-t border-edge px-4 py-3">
-        <Button variant="secondary" onClick={onClose} disabled={busy}>
+      <div className="flex shrink-0 justify-end gap-2 border-t border-edge-soft px-4 py-3">
+        <Button variant="ghost" onClick={onClose} disabled={busy}>
           {cancelLabel}
         </Button>
         <Button

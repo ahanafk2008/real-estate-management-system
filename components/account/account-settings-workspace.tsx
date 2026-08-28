@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Field } from "@/components/ui/input";
 import { updateProfileAction } from "@/app/actions/account";
 import { PreferencesPanel } from "./preferences-panel";
-import { ChangePasswordForm, SignOutOtherSessionsButton } from "./security-forms";
+import { ChangePasswordForm, SignOutOtherSessionsButton, RecoveryEmailForm } from "./security-forms";
 import { ActivityTimeline } from "./activity-timeline";
 import type { Database } from "@/lib/supabase/types";
 
@@ -161,7 +161,7 @@ export function AccountSettingsWorkspace({
               lastLogin={lastLogin}
             />
           )}
-          {section === "security" && <SecuritySection email={user.email} />}
+          {section === "security" && <SecuritySection email={user.email} recoveryEmail={profile.recovery_email} recoveryEmailVerifiedAt={profile.recovery_email_verified_at} />}
           {section === "activity" && <ActivitySection rows={activity} />}
           {section === "preferences" && <PreferencesSection />}
         </div>
@@ -561,15 +561,7 @@ function SecurityCard({
 }
 
 /**
- * Recovery Email — UI/state shell only.
- *
- * The project has NO secure recovery-email mechanism: the `profiles` table has
- * no recovery column, Supabase Auth is not configured with a recovery-email
- * flow (only password recovery via `resetPasswordForEmail` exists), and there
- * is no server action that could persist or verify one. Per the security
- * rules, we must NOT invent an insecure implementation (no arbitrary profiles
- * column, no unverified email treated as a recovery address, no fake
- * persistence). So this option honestly reports that it is not configured.
+ * Recovery Email — shown when no verified recovery email exists.
  */
 function RecoveryEmailNotConfigured() {
   return (
@@ -580,23 +572,29 @@ function RecoveryEmailNotConfigured() {
     >
       <p className="font-medium text-foreground">Recovery email is not configured yet.</p>
       <p>
-        This option is intended to let you connect a separate recovery email so you can regain
-        access if your primary email is ever lost. There is no secure recovery-email backend
-        available in this deployment yet, so no recovery email can be added at this time.
+        Add a recovery email to help regain access if you lose access to your primary email.
       </p>
     </div>
   );
 }
 
 
-function SecuritySection({ email }: { email?: string | null }) {
+function SecuritySection({
+  email,
+  recoveryEmail,
+  recoveryEmailVerifiedAt,
+}: {
+  email?: string | null;
+  recoveryEmail?: string | null;
+  recoveryEmailVerifiedAt?: string | null;
+}) {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-sm font-semibold text-foreground">Privacy &amp; Security</h2>
+        <h2 className="text-sm font-semibold text-foreground">Privacy & Security</h2>
         <p className="mt-0.5 text-xs text-muted">
           Manage your password, sessions, and account recovery.
         </p>
@@ -676,9 +674,18 @@ function SecuritySection({ email }: { email?: string | null }) {
         >
           {recoveryOpen ? (
             <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
+              <RecoveryEmailForm
+                primaryEmail={email}
+                verifiedEmail={recoveryEmail}
+                verifiedAt={recoveryEmailVerifiedAt}
+                onClose={() => setRecoveryOpen(false)}
+              />
+            </div>
+          ) : (
+            <div className="border-t border-edge-soft px-4 py-4 sm:px-5">
               <RecoveryEmailNotConfigured />
             </div>
-          ) : null}
+          )}
         </SecurityCard>
       </div>
     </div>

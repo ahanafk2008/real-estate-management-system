@@ -11,6 +11,7 @@
  */
 
 import type { ThemePreference } from "@/utils/theme";
+import { readStoredTheme, THEME_STORAGE_KEY } from "@/utils/theme";
 
 export const ACCOUNT_PREFERENCES_STORAGE_KEY = "rems:account-preferences";
 
@@ -75,10 +76,19 @@ export function readAccountPreferences(): AccountPreferences {
   if (typeof window === "undefined") return DEFAULT_PREFERENCES;
   try {
     const raw = window.localStorage.getItem(ACCOUNT_PREFERENCES_STORAGE_KEY);
-    if (!raw) return DEFAULT_PREFERENCES;
-    const parsed = JSON.parse(raw) as Partial<AccountPreferences>;
+    let parsed: Partial<AccountPreferences> = {};
+    if (raw) {
+      parsed = JSON.parse(raw) as Partial<AccountPreferences>;
+    }
+    // If account preferences don't have a theme set, fall back to the shared
+    // theme storage key (set by ThemeProvider/header switcher) so the user's
+    // explicit choice persists across pages.
+    const themeFromShared = readStoredTheme();
+    const theme = isTheme(parsed.theme)
+      ? parsed.theme
+      : themeFromShared ?? DEFAULT_PREFERENCES.theme;
     return {
-      theme: isTheme(parsed.theme) ? parsed.theme : DEFAULT_PREFERENCES.theme,
+      theme,
       timezone: isTimezone(parsed.timezone) ? (parsed.timezone as string) : DEFAULT_PREFERENCES.timezone,
       dateFormat: isDateFormat(parsed.dateFormat) ? parsed.dateFormat : DEFAULT_PREFERENCES.dateFormat,
     };

@@ -6,25 +6,41 @@ import { getProjectsByIds } from "@/lib/repositories/project.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
+import { Icon } from "@/components/layout/icons";
+import { PropertyCard } from "@/components/property/property-card";
 import type { PropertyStatus } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
 
+const STATUS_FILTERS: { label: string; value: "" | PropertyStatus }[] = [
+  { label: "All", value: "" },
+  { label: "Available", value: "AVAILABLE" },
+  { label: "Booked", value: "BOOKED" },
+  { label: "Sold", value: "SOLD" },
+];
+
+type ViewMode = "grid" | "list";
+
+function isViewMode(v: string | undefined): v is ViewMode {
+  return v === "grid" || v === "list";
+}
+
 export default async function PropertiesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string; view?: string }>;
 }) {
   await requireStaff();
-  const { q, status, page } = await searchParams;
+  const { q, status, page, view } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: PropertyStatus | undefined =
     status === "AVAILABLE" || status === "BOOKED" || status === "SOLD" ? status : undefined;
+  const viewMode: ViewMode = isViewMode(view) ? view : "grid";
 
   const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
   const result = q?.trim() ? await searchProperties(q.trim(), opts) : await listProperties(opts);
@@ -49,7 +65,7 @@ export default async function PropertiesPage({
 
   const relevantBmrIds = [...new Set(latestByProperty.values().map((l) => l.bmr_id))];
   const bmrs = await getBmrsByIds(relevantBmrIds);
-  const bmrNumberMap = new Map(bmrs.map((b) => [b.id, b.bmr_number]));
+  const bmrById = new Map(bmrs.map((b) => [b.id, b]));
 
   const customerIds = [...new Set(bmrs.map((b) => b.customer_id))];
   const customers = await getCustomersByIds(customerIds);
@@ -58,79 +74,148 @@ export default async function PropertiesPage({
   const base = `/properties?q=${encodeURIComponent(q ?? "")}&status=${statusFilter ?? ""}`;
 
   return (
-    <div className="space-y-4">
-      <PageHeader title="Properties" subtitle="BMRs across all projects" />
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={q} placeholder="Search BMR number…" />
-        <div className="flex gap-1 rounded-md border border-edge p-0.5">
-          {[
-            { label: "All", value: "" },
-            { label: "Available", value: "AVAILABLE" },
-            { label: "Booked", value: "BOOKED" },
-            { label: "Sold", value: "SOLD" },
-          ].map((f) => (
-            <Link
-              key={f.value}
-              href={`/properties?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
-              className={
-                "rounded px-3 py-1 text-xs font-medium transition-colors " +
-                ((statusFilter ?? "") === f.value
-                  ? "bg-accent text-accent-foreground"
-                  : "text-muted hover:bg-surface-muted hover:text-foreground")
-              }
-            >
-              {f.label}
-            </Link>
-          ))}
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Inventory"
+        title="Properties"
+        subtitle={`${result.total} plots across all projects`}
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <SearchBar defaultValue={q} placeholder="Search plot or BMR number…" />
+          <div className="flex flex-wrap items-center gap-1.5">
+            {STATUS_FILTERS.map((f) => {
+              const isActive = (statusFilter ?? "") === f.value;
+              const params = new URLSearchParams();
+              if (q) params.set("q", q);
+              if (f.value) params.set("status", f.value);
+              if (viewMode) params.set("view", viewMode);
+              const href = `/properties?${params.toString()}`;
+              return (
+                <Link
+                  key={f.value}
+                  href={href}
+                  className={
+                    "rounded-full border px-3.5 py-1.5 text-[12.3px] filter-chip " +
+                    (isActive
+                      ? "border-accent-strong bg-accent-wash font-medium text-foreground"
+                      : "border-edge text-muted hover:border-edge-strong hover:text-foreground")
+                  }
+                >
+                  {f.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 rounded-[7px] border border-edge p-0.5">
+          {(["grid", "list"] as const).map((v) => {
+            const isActive = viewMode === v;
+            const params = new URLSearchParams();
+            if (q) params.set("q", q);
+            if (statusFilter) params.set("status", statusFilter);
+            params.set("view", v);
+            const href = `/properties?${params.toString()}`;
+            return (
+              <Link
+                key={v}
+                href={href}
+                aria-pressed={isActive}
+                className={
+                  "inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[12.5px] font-medium filter-chip " +
+                  (isActive
+                    ? "bg-surface-muted text-foreground"
+                    : "text-muted hover:text-foreground")
+                }
+              >
+                <Icon name={v === "grid" ? "grid2" : "list"} className="h-3.5 w-3.5" />
+                {v === "grid" ? "Grid" : "List"}
+              </Link>
+            );
+          })}
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-        {result.rows.length === 0 ? (
-          <EmptyState title="No properties found" />
-        ) : (
+      {result.rows.length === 0 ? (
+        <EmptyState title="No properties found" description="Try clearing filters or search." />
+      ) : viewMode === "grid" ? (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-[18px]">
+          {result.rows.map((p) => {
+            const link = latestByProperty.get(p.id);
+            const bmr = link ? bmrById.get(link.bmr_id) : undefined;
+            const customer = bmr ? customerMap.get(bmr.customer_id) : undefined;
+            return (
+              <PropertyCard
+                key={p.id}
+                property={p}
+                projectName={projectMap.get(p.project_id)?.name}
+                ownerLabel={customer?.full_name}
+                bmrNumber={bmr?.bmr_number}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-[10px] border border-edge-soft bg-surface">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+            <table className="w-full">
               <thead>
-                <tr className="border-b border-edge bg-surface-muted">
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">BMR</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-md:hidden">Customer</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Project</th>
-                  <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted">Price</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">Status</th>
-                  <th className="px-3 py-2" />
+                <tr className="border-b border-edge-soft">
+                  <th className="px-4 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Plot</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Project</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Owner / BMR</th>
+                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Size</th>
+                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Price</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-edge">
+              <tbody>
                 {result.rows.map((p) => {
                   const link = latestByProperty.get(p.id);
-                  const bmr = link ? bmrs.find((b) => b.id === link.bmr_id) : undefined;
+                  const bmr = link ? bmrById.get(link.bmr_id) : undefined;
                   const customer = bmr ? customerMap.get(bmr.customer_id) : undefined;
-                  const customerName = customer?.full_name ?? "—";
                   return (
-                    <tr key={p.id} className="hover:bg-surface-muted">
-                      <td className="px-3 py-2.5">
-                        {link ? (
-                          <Link href={`/properties/${p.id}`} className="font-medium text-foreground hover:underline">
-                            BMR {bmrNumberMap.get(link.bmr_id) ?? "—"}
-                          </Link>
-                        ) : (
-                          "—"
-                        )}
-                        <p className="text-xs text-muted max-md:block md:hidden">{customerName}</p>
-                      </td>
-                      <td className="px-3 py-2.5 text-foreground max-md:hidden">{customerName}</td>
-                      <td className="px-3 py-2.5 text-muted max-lg:hidden">{projectMap.get(p.project_id)?.name ?? "—"}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-foreground">
-                        <Money value={p.price} />
-                      </td>
-                      <td className="px-3 py-2.5 max-sm:hidden">
-                        <StatusBadge status={p.status} />
-                      </td>
-                      <td className="px-3 py-2.5 text-right">
-                        <Link href={`/properties/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                          Open
+                    <tr
+                      key={p.id}
+                      className="border-b border-edge-soft/70 transition-colors last:border-b-0 hover:bg-surface-muted"
+                    >
+                      <td className="px-4 py-2.5 sm:px-5">
+                        <Link
+                          href={`/properties/${p.id}`}
+                          className="font-mono text-[12.5px] text-foreground hover:underline"
+                        >
+                          {p.plot_number}
                         </Link>
+                      </td>
+                      <td className="px-3 py-2.5 text-foreground">
+                        {projectMap.get(p.project_id)?.name ?? "—"}
+                      </td>
+                      <td className="px-3 py-2.5">
+                        {customer ? (
+                          <div>
+                            <p className="text-[13px] text-foreground">{customer.full_name}</p>
+                            {bmr ? (
+                              <Link
+                                href={`/bmrs/${bmr.id}`}
+                                className="font-mono text-[11px] text-muted hover:text-foreground"
+                              >
+                                BMR {bmr.bmr_number}
+                              </Link>
+                            ) : null}
+                          </div>
+                        ) : (
+                          <span className="text-[12.5px] text-subtle">—</span>
+                        )}
+                      </td>
+                      <td align="right" className="px-3 py-2.5 font-mono text-[12.5px] text-muted">
+                        {p.size != null ? `${p.size}${p.size_unit ? ` ${p.size_unit}` : ""}` : "—"}
+                      </td>
+                      <td align="right" className="px-3 py-2.5">
+                        <Money value={p.price} className="text-[12.9px] font-medium" />
+                      </td>
+                      <td className="px-3 py-2.5">
+                        <StatusPill status={p.status} />
                       </td>
                     </tr>
                   );
@@ -138,9 +223,10 @@ export default async function PropertiesPage({
               </tbody>
             </table>
           </div>
-        )}
-        <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
-      </div>
+        </div>
+      )}
+
+      <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
     </div>
   );
 }

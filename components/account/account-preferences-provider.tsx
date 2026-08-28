@@ -19,6 +19,7 @@ import {
   type AccountPreferenceKey,
 } from "@/utils/account-preferences";
 import { applyTheme, persistTheme, THEME_STORAGE_KEY } from "@/utils/theme";
+import { notifyThemeChanged } from "@/components/theme/theme-provider";
 
 interface AccountPreferencesContextValue {
   preferences: AccountPreferences;
@@ -30,18 +31,28 @@ const AccountPreferencesContext = createContext<AccountPreferencesContextValue |
 
 const listeners = new Set<() => void>();
 
-// Cache the parsed snapshot keyed by the raw localStorage string. React's
-// useSyncExternalStore compares snapshots with Object.is, so getSnapshot must
-// return the SAME object reference whenever the underlying value has not
-// changed. Parsing fresh on every call would create a new object each time and
-// trigger an infinite re-render loop.
+// Cache the parsed snapshot keyed by both the raw account preferences
+// string AND the shared theme key, since readAccountPreferences now falls
+// back to the shared theme storage. React's useSyncExternalStore compares
+// snapshots with Object.is, so getSnapshot must return the SAME object
+// reference whenever the underlying value has not changed.
 let cachedRaw: string | null | undefined = undefined;
+let cachedTheme: string | null | undefined = undefined;
 let cachedSnapshot: AccountPreferences | null = null;
 
 function readRaw(): string | null {
   if (typeof window === "undefined") return null;
   try {
     return window.localStorage.getItem(ACCOUNT_PREFERENCES_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function readThemeRaw(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY);
   } catch {
     return null;
   }
@@ -64,7 +75,8 @@ function subscribe(onStoreChange: () => void): () => void {
 function getSnapshot(): AccountPreferences {
   if (typeof window === "undefined") return DEFAULT_PREFERENCES;
   const raw = readRaw();
-  if (raw === cachedRaw && cachedSnapshot !== null) {
+  const themeRaw = readThemeRaw();
+  if (raw === cachedRaw && themeRaw === cachedTheme && cachedSnapshot !== null) {
     return cachedSnapshot;
   }
   // The raw value changed (or this is the first read). Parse once and cache the
@@ -73,6 +85,7 @@ function getSnapshot(): AccountPreferences {
   // to defaults, so the cached snapshot is always a valid AccountPreferences.
   cachedSnapshot = readAccountPreferences();
   cachedRaw = raw;
+  cachedTheme = themeRaw;
   return cachedSnapshot;
 }
 
@@ -93,11 +106,13 @@ export function AccountPreferencesProvider({ children }: { children: ReactNode }
   // default so SSR and the first client render agree (no hydration mismatch).
   const preferences = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  // Mirror theme into the existing ThemeProvider's storage key so the
-  // header switcher and any other theme-aware component stays in sync.
+  // Apply theme from account preferences; the theme preference is synced
+  // via the shared localStorage key (managed by ThemeProvider). We only
+  // apply here; we do NOT persist back to avoid overwriting the user's
+  // explicit choice made via the header switcher.
   useEffect(() => {
-    persistTheme(preferences.theme);
     applyTheme(preferences.theme);
+    notifyThemeChanged();
   }, [preferences.theme]);
 
   const setPreference = useCallback(
@@ -106,7 +121,9 @@ export function AccountPreferencesProvider({ children }: { children: ReactNode }
       writeAccountPreferences(next);
       if (key === "theme") {
         // Apply immediately for snappier UI; the effect above will also run
-        // because preferences.theme changes.
+        // because preferences.theme changes. Also persist to shared storage
+        // so ThemeProvider and header switcher stay in sync.
+        persistTheme(value as AccountPreferences["theme"]);
         applyTheme(value as AccountPreferences["theme"]);
       }
       notify();
@@ -116,6 +133,7 @@ export function AccountPreferencesProvider({ children }: { children: ReactNode }
 
   const resetPreferences = useCallback(() => {
     writeAccountPreferences(DEFAULT_PREFERENCES);
+    persistTheme(DEFAULT_PREFERENCES.theme);
     applyTheme(DEFAULT_PREFERENCES.theme);
     notify();
   }, []);

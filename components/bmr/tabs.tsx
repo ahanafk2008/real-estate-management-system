@@ -1,3 +1,11 @@
+import { Card, CardHeader } from "@/components/ui/card";
+import { Money } from "@/components/ui/money";
+import { StatusPill } from "@/components/ui/status-pill";
+import { MethodTag } from "@/components/ui/status-pill";
+import { EmptyState } from "@/components/ui/feedback";
+import { AttentionDot } from "@/components/ui/attention-dot";
+import { Tr, Td } from "@/components/ui/table";
+import { cn, formatDate, formatDateTime, titleCase } from "@/utils/format";
 import Link from "next/link";
 import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
@@ -11,20 +19,34 @@ import type { PaymentRow } from "@/lib/repositories/payment.repository";
 import type { ProfileRow } from "@/lib/repositories/profile.repository";
 import type { PropertyRow } from "@/lib/repositories/property.repository";
 import type { BmrRefundSummary } from "@/lib/repositories/refund.repository";
-import { Money } from "@/components/ui/money";
-import { StatusBadge } from "@/components/ui/badge";
-import { Card, CardHeader } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/feedback";
-import { formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { BmrDocumentButton } from "./document-button";
 import { DevChargeAddButton } from "./dev-charge-button";
 import { DocumentRemoveButton } from "@/components/lifecycle/remove-button";
 
-function Amount({ value }: { value: number }) {
+function Amount({ value, tone = "default" }: { value: number; tone?: "default" | "positive" | "muted" | "brick" }) {
+  return <Money value={value} tone={tone} className="text-[12.9px] font-medium" />;
+}
+
+function KVGrid({ items }: { items: { label: string; value: React.ReactNode }[] }) {
   return (
-    <span className="tabular-nums">
-      <Money value={value} />
-    </span>
+    <dl className="grid grid-cols-1 sm:grid-cols-2">
+      {items.map((it, idx) => (
+        <div
+          key={it.label}
+          className={cn(
+            "flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5",
+            idx % 2 === 0 && "sm:border-r",
+            idx < items.length - 2 && "border-b sm:border-b-0",
+            "border-edge-soft"
+          )}
+        >
+          <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+            {it.label}
+          </dt>
+          <dd className="text-right text-[13px] text-foreground">{it.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -34,89 +56,146 @@ export function OverviewTab({
   links,
   propertyMap,
   refundSummary,
+  customer,
 }: {
   ledger: LedgerRow;
   bmr: BmrRow;
   links: BmrPropertyRow[];
   propertyMap: Map<string, PropertyRow>;
   refundSummary: BmrRefundSummary | null;
+  customer?: { full_name?: string | null; phone?: string | null } | null;
 }) {
   const sections: { label: string; payable: number; paid: number }[] = [
     { label: "Booking Money", payable: ledger.booking_money_payable, paid: ledger.booking_money_paid },
     { label: "Installments", payable: ledger.installments_payable, paid: ledger.installments_paid },
     { label: "Development Charges", payable: ledger.dev_charges_payable, paid: ledger.dev_charges_paid },
   ];
+  const currentLink = links.find((l) => l.status === "ACTIVE") ?? links[0];
+  const currentProperty = currentLink ? propertyMap.get(currentLink.property_id) : undefined;
+  const progress =
+    (ledger.total_payable ?? 0) > 0
+      ? Math.min(100, Math.round(((ledger.total_paid ?? 0) / (ledger.total_payable ?? 1)) * 100))
+      : 0;
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div className="space-y-4">
       <Card>
-        <CardHeader title="Financial breakdown" />
-        <div className="divide-y divide-edge">
-          {sections.map((s) => (
-            <div key={s.label} className="grid grid-cols-3 px-4 py-2.5 text-sm">
-              <span className="text-muted">{s.label}</span>
-              <span className="text-right text-muted">
-                <Amount value={s.payable} />
+        <CardHeader eyebrow="Account" title="Overview" />
+        <KVGrid
+          items={[
+            { label: "Customer", value: customer?.full_name ?? "—" },
+            { label: "Status", value: <StatusPill status={bmr.status} /> },
+            { label: "Linked property", value: currentProperty ? (
+              <Link href={`/properties/${currentProperty.id}`} className="text-foreground hover:underline">
+                Plot {currentProperty.plot_number}
+              </Link>
+            ) : "—" },
+            { label: "Opened", value: formatDate(bmr.generated_at) },
+            { label: "Installment plan", value: (
+              <span className="font-mono text-[12.5px]">
+                {bmr.installment_count} × <Amount value={bmr.installment_amount} />
               </span>
-              <span className="text-right font-medium text-success">
-                <Amount value={s.paid} />
-              </span>
-            </div>
-          ))}
-          <div className="grid grid-cols-3 bg-surface-muted px-4 py-2.5 text-sm font-semibold">
-            <span className="text-foreground">Total</span>
-            <span className="text-right text-foreground">
-              <Amount value={ledger.total_payable} />
-            </span>
-            <span className="text-right text-success">
-              <Amount value={ledger.total_paid} />
-            </span>
-          </div>
-        </div>
+            ) },
+            { label: "Refunded", value: <Amount value={refundSummary?.refunded_amount ?? 0} tone="muted" /> },
+          ]}
+        />
       </Card>
 
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader title={`Plots (${links.length})`} />
-          {links.length === 0 ? (
-            <EmptyState title="No plots linked" />
-          ) : (
-            <ul className="divide-y divide-edge">
-              {links.map((l) => {
-                const property = propertyMap.get(l.property_id);
-                return (
-                  <li key={l.id} className="flex items-center justify-between gap-2 px-4 py-2.5 text-sm">
-                    <div className="min-w-0">
-                      <Link href={`/properties/${l.property_id}`} className="font-medium text-foreground hover:underline">
-                        Plot {property?.plot_number ?? "—"}
-                      </Link>
-                      <p className="text-xs text-muted">
-                        Booking money <Amount value={l.booking_money_amount} /> · received{" "}
-                        <Amount value={l.booking_money_received} />
-                      </p>
-                    </div>
-                    <StatusBadge status={l.status} />
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <CardHeader eyebrow="Ledger" title="Financial breakdown" />
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-edge-soft">
+                  <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Section</th>
+                  <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Payable</th>
+                  <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sections.map((s) => (
+                  <tr key={s.label} className="border-b border-edge-soft/70 last:border-b-0">
+                    <td className="px-4 py-2.5 text-[13px] text-foreground sm:px-5">{s.label}</td>
+                    <td className="px-3 py-2.5 text-right"><Amount value={s.payable} tone="muted" /></td>
+                    <td className="px-3 py-2.5 text-right"><Amount value={s.paid} tone="positive" /></td>
+                  </tr>
+                ))}
+                <tr className="bg-surface-muted">
+                  <td className="px-4 py-2.5 text-[13px] font-medium text-foreground sm:px-5">Total</td>
+                  <td className="px-3 py-2.5 text-right"><Amount value={ledger.total_payable} /></td>
+                  <td className="px-3 py-2.5 text-right"><Amount value={ledger.total_paid} tone="positive" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="border-t border-edge-soft px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between">
+              <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+                Payment progress
+              </p>
+              <p className="font-mono text-[11px] text-muted">{progress}%</p>
+            </div>
+            <div className="mt-1.5 h-[7px] w-full overflow-hidden rounded-full bg-surface-muted">
+              <div
+                className="h-full rounded-full bg-accent-strong"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
         </Card>
 
-        <Card>
-          <CardHeader title="Schedule" />
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 px-4 py-3 text-sm">
-            <dt className="text-muted">Installments</dt>
-            <dd className="text-right font-medium text-foreground">{bmr.installment_count}</dd>
-            <dt className="text-muted">Installment amount</dt>
-            <dd className="text-right font-medium text-foreground">
-              <Amount value={bmr.installment_amount} />
-            </dd>
-            <dt className="text-muted">Refunded (active)</dt>
-            <dd className="text-right font-medium text-foreground">
-              <Amount value={refundSummary?.refunded_amount ?? 0} />
-            </dd>
-          </dl>
-        </Card>
+        <div className="space-y-4">
+          <Card>
+            <CardHeader
+              eyebrow="Inventory"
+              title={`Plots (${links.length})`}
+              description="Linked properties"
+            />
+            {links.length === 0 ? (
+              <EmptyState title="No plots linked" />
+            ) : (
+              <ul className="divide-y divide-edge-soft">
+                {links.map((l) => {
+                  const property = propertyMap.get(l.property_id);
+                  return (
+                    <li key={l.id} className="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
+                      <div className="min-w-0">
+                        <Link
+                          href={`/properties/${l.property_id}`}
+                          className="font-serif text-[15px] text-foreground hover:underline"
+                        >
+                          Plot {property?.plot_number ?? "—"}
+                        </Link>
+                        <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                          Booking money <Amount value={l.booking_money_amount} tone="muted" /> · received{" "}
+                          <Amount value={l.booking_money_received} tone="positive" />
+                        </p>
+                      </div>
+                      <StatusPill status={l.status} />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Card>
+
+          {(ledger.remaining ?? 0) > 0 ? (
+            <Card>
+              <CardHeader eyebrow="Attention" title="Outstanding" />
+              <div className="flex items-start gap-3 px-4 py-3 sm:px-5">
+                <AttentionDot tone="brick" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13px] text-foreground">
+                    <Amount value={ledger.remaining} tone="brick" /> outstanding on this file.
+                  </p>
+                  <p className="mt-0.5 text-[12.5px] text-muted">
+                    Use the Payments tab to record a new payment against this BMR.
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ) : null}
+        </div>
       </div>
     </div>
   );
@@ -131,46 +210,38 @@ export function PropertiesTab({
 }) {
   return (
     <Card>
-      <CardHeader title="Properties" description="Plots linked to this BMR" />
+      <CardHeader eyebrow="Inventory" title="Properties" description="Plots linked to this BMR" />
       {links.length === 0 ? (
         <EmptyState title="No plots linked to this BMR" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Plot</th>
-                <th className="px-3 py-2">Booking Date</th>
-                <th className="px-3 py-2 text-right">Booking Money</th>
-                <th className="px-3 py-2 text-right">Received</th>
-                <th className="px-3 py-2 text-right">Remaining</th>
-                <th className="px-3 py-2">Status</th>
+              <tr className="border-b border-edge-soft">
+                <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Plot</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Booking Date</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Booking Money</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Received</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody>
               {links.map((l) => {
                 const property = propertyMap.get(l.property_id);
                 return (
-                  <tr key={l.id} className="hover:bg-surface-muted">
-                    <td className="px-3 py-2.5 font-medium">
+                  <Tr key={l.id}>
+                    <Td className="px-4 sm:px-5">
                       <Link href={`/properties/${l.property_id}`} className="text-foreground hover:underline">
                         Plot {property?.plot_number ?? "—"}
                       </Link>
-                    </td>
-                    <td className="px-3 py-2.5 text-muted">{formatDate(l.booking_date)}</td>
-                    <td className="px-3 py-2.5 text-right tabular-nums text-foreground">
-                      <Amount value={l.booking_money_amount} />
-                    </td>
-                    <td className="px-3 py-2.5 text-right tabular-nums text-success">
-                      <Amount value={l.booking_money_received} />
-                    </td>
-                    <td className="px-3 py-2.5 text-right tabular-nums text-foreground">
-                      <Amount value={l.booking_money_amount - l.booking_money_received} />
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <StatusBadge status={l.status} />
-                    </td>
-                  </tr>
+                    </Td>
+                    <Td className="font-mono text-[12.5px] text-muted">{formatDate(l.booking_date)}</Td>
+                    <Td align="right"><Amount value={l.booking_money_amount} tone="muted" /></Td>
+                    <Td align="right"><Amount value={l.booking_money_received} tone="positive" /></Td>
+                    <Td align="right"><Amount value={l.booking_money_amount - l.booking_money_received} /></Td>
+                    <Td><StatusPill status={l.status} /></Td>
+                  </Tr>
                 );
               })}
             </tbody>
@@ -181,11 +252,93 @@ export function PropertiesTab({
   );
 }
 
+export function FinancialTab({
+  ledger,
+  bmr,
+  refundSummary,
+}: {
+  ledger: LedgerRow;
+  bmr: BmrRow;
+  refundSummary: BmrRefundSummary | null;
+}) {
+  const rows: { label: string; meta?: React.ReactNode; amount: React.ReactNode; tone: "default" | "positive" | "muted" | "brick" }[] = [
+    {
+      label: "Booking money",
+      meta: "Receivable at signing",
+      amount: <Amount value={ledger.booking_money_payable} />,
+      tone: "muted",
+    },
+    {
+      label: "Booking money paid",
+      meta: "Allocated to booking money",
+      amount: <Amount value={ledger.booking_money_paid} tone="positive" />,
+      tone: "positive",
+    },
+    {
+      label: "Installments payable",
+      meta: `${bmr.installment_count} installments × ${bmr.installment_amount}`,
+      amount: <Amount value={ledger.installments_payable} />,
+      tone: "muted",
+    },
+    {
+      label: "Installments paid",
+      meta: "Allocated to installment schedule",
+      amount: <Amount value={ledger.installments_paid} tone="positive" />,
+      tone: "positive",
+    },
+    {
+      label: "Development charges payable",
+      meta: "As raised",
+      amount: <Amount value={ledger.dev_charges_payable} />,
+      tone: "muted",
+    },
+    {
+      label: "Development charges paid",
+      meta: "Allocated",
+      amount: <Amount value={ledger.dev_charges_paid} tone="positive" />,
+      tone: "positive",
+    },
+    ...(refundSummary && (refundSummary.refunded_amount ?? 0) > 0
+      ? [
+          {
+            label: "Refunded",
+            meta: "On this file",
+            amount: <Amount value={refundSummary.refunded_amount ?? 0} tone="brick" />,
+            tone: "brick" as const,
+          },
+        ]
+      : []),
+    {
+      label: "Outstanding",
+      meta: "Net payable remaining",
+      amount: <Amount value={ledger.remaining} tone={(ledger.remaining ?? 0) > 0 ? "brick" : "positive"} />,
+      tone: (ledger.remaining ?? 0) > 0 ? "brick" : "positive",
+    },
+  ];
+  return (
+    <Card>
+      <CardHeader eyebrow="Ledger" title="Financial" description="Authoritative breakdown from the ledger view" />
+      <ul className="divide-y divide-edge-soft">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+            <div className="min-w-0">
+              <p className="text-[13px] text-foreground">{r.label}</p>
+              {r.meta ? <p className="font-mono text-[10.5px] text-subtle">{r.meta}</p> : null}
+            </div>
+            <div className="shrink-0">{r.amount}</div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 export function InstallmentsTab({ installments }: { installments: InstallmentRow[] }) {
   const paidCount = installments.filter((i) => i.paid_amount > 0).length;
   return (
     <Card>
       <CardHeader
+        eyebrow="Schedule"
         title="Installment Schedule"
         description={`${installments.length} installments · ${paidCount} paid · ${installments.length - paidCount} unpaid`}
       />
@@ -193,30 +346,32 @@ export function InstallmentsTab({ installments }: { installments: InstallmentRow
         <EmptyState title="No installment schedule" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2 text-center">#</th>
-                <th className="px-3 py-2 text-right">Amount</th>
-                <th className="px-3 py-2 text-right">Paid</th>
-                <th className="px-3 py-2">Status</th>
+              <tr className="border-b border-edge-soft">
+                <th className="px-4 py-2 text-center font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">#</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
-              {installments.map((i) => (
-                <tr key={i.id} className={i.paid_amount > 0 ? "bg-success-soft/30" : "hover:bg-surface-muted"}>
-                  <td className="px-3 py-1.5 text-center text-muted">{i.installment_no}</td>
-                  <td className="px-3 py-1.5 text-right tabular-nums text-foreground">
-                    <Amount value={i.amount} />
-                  </td>
-                  <td className="px-3 py-1.5 text-right tabular-nums text-success">
-                    <Amount value={i.paid_amount} />
-                  </td>
-                  <td className="px-3 py-1.5">
-                    <StatusBadge status={i.paid_amount > 0 ? "PAID" : "UNPAID"} label={i.paid_amount > 0 ? "Paid" : "Unpaid"} />
-                  </td>
-                </tr>
-              ))}
+            <tbody>
+              {installments.map((i) => {
+                const isPaid = i.paid_amount > 0;
+                return (
+                  <Tr key={i.id} className={cn(isPaid && "bg-accent-wash/40")}>
+                    <Td align="center" className="font-mono text-[12.5px] text-muted sm:px-5">{i.installment_no}</Td>
+                    <Td align="right"><Amount value={i.amount} tone="muted" /></Td>
+                    <Td align="right"><Amount value={i.paid_amount} tone="positive" /></Td>
+                    <Td>
+                      <StatusPill
+                        status={isPaid ? "PAID" : "UNPAID"}
+                        label={isPaid ? "Paid" : "Unpaid"}
+                      />
+                    </Td>
+                  </Tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -237,11 +392,15 @@ export function PaymentsTab({
   return (
     <Card>
       <CardHeader
+        eyebrow="Ledger"
         title="Payments"
         description={`${payments.length} payment records`}
         actions={
           isAdmin ? (
-            <Link href={`/financial/payments/new?bmr=${bmrId}`} className="text-sm font-medium text-foreground underline-offset-2 hover:underline">
+            <Link
+              href={`/financial/payments/new?bmr=${bmrId}`}
+              className="text-[12.5px] font-medium text-foreground hover:underline"
+            >
               Record payment
             </Link>
           ) : null
@@ -251,39 +410,41 @@ export function PaymentsTab({
         <EmptyState title="No payments recorded" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Receipt</th>
-                <th className="px-3 py-2 text-right">Amount</th>
-                <th className="px-3 py-2">Method</th>
-                <th className="px-3 py-2 max-sm:hidden">Date</th>
-                <th className="px-3 py-2">Status</th>
-                <th className="px-3 py-2" />
+              <tr className="border-b border-edge-soft">
+                <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Receipt</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Method</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Date</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody>
               {payments.map((p) => (
-                <tr key={p.id} className="hover:bg-surface-muted">
-                  <td className="px-3 py-2.5 font-medium">
-                    <Link href={`/financial/payments/${p.id}`} className="text-foreground hover:underline">
+                <Tr key={p.id}>
+                  <Td className="px-4 sm:px-5">
+                    <Link
+                      href={`/financial/payments/${p.id}`}
+                      className="font-mono text-[12.5px] text-foreground hover:underline"
+                    >
                       {p.receipt_number ?? "—"}
                     </Link>
-                  </td>
-                  <td className="px-3 py-2.5 text-right font-medium tabular-nums text-foreground">
-                    <Amount value={p.amount} />
-                  </td>
-                  <td className="px-3 py-2.5 text-muted">{titleCase(p.method)}</td>
-                  <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
-                  <td className="px-3 py-2.5">
-                    <StatusBadge status={p.status} />
-                  </td>
-                  <td className="px-3 py-2.5 text-right">
-                    <Link href={`/financial/payments/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                      Open
-                    </Link>
-                  </td>
-                </tr>
+                  </Td>
+                  <Td align="right"><Amount value={p.amount ?? 0} /></Td>
+                  <Td><MethodTag method={p.method} /></Td>
+                  <Td align="right" className="font-mono text-[12.5px] text-muted">{formatDate(p.payment_date)}</Td>
+                  <Td>
+                    <div className="flex items-center gap-2">
+                      <StatusPill status={p.status} />
+                      {p.status === "BOUNCED" && p.bounce_reason ? (
+                        <span className="hidden truncate text-[11.5px] text-muted sm:inline">
+                          {p.bounce_reason}
+                        </span>
+                      ) : null}
+                    </div>
+                  </Td>
+                </Tr>
               ))}
             </tbody>
           </table>
@@ -305,6 +466,7 @@ export function DevChargesTab({
   return (
     <Card>
       <CardHeader
+        eyebrow="Charges"
         title="Development Charges"
         description={`${charges.length} charges`}
         actions={isAdmin ? <DevChargeAddButton bmrId={bmrId} /> : null}
@@ -313,33 +475,25 @@ export function DevChargesTab({
         <EmptyState title="No development charges" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Label</th>
-                <th className="px-3 py-2 text-right">Amount Due</th>
-                <th className="px-3 py-2 text-right">Paid</th>
-                <th className="px-3 py-2 text-right max-sm:hidden">Remaining</th>
-                <th className="px-3 py-2">Status</th>
+              <tr className="border-b border-edge-soft">
+                <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Label</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Due</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody>
               {charges.map((c) => (
-                <tr key={c.id} className="hover:bg-surface-muted">
-                  <td className="px-3 py-2.5 font-medium text-foreground">{c.label ?? "—"}</td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-foreground">
-                    <Amount value={c.amount_due} />
-                  </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-success">
-                    <Amount value={c.paid_amount} />
-                  </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-foreground max-sm:hidden">
-                    <Amount value={c.amount_due - c.paid_amount} />
-                  </td>
-                  <td className="px-3 py-2.5">
-                    <StatusBadge status={c.status} />
-                  </td>
-                </tr>
+                <Tr key={c.id}>
+                  <Td className="px-4 sm:px-5 text-foreground">{c.label ?? "—"}</Td>
+                  <Td align="right"><Amount value={c.amount_due} tone="muted" /></Td>
+                  <Td align="right"><Amount value={c.paid_amount} tone="positive" /></Td>
+                  <Td align="right"><Amount value={c.amount_due - c.paid_amount} /></Td>
+                  <Td><StatusPill status={c.status} /></Td>
+                </Tr>
               ))}
             </tbody>
           </table>
@@ -352,34 +506,30 @@ export function DevChargesTab({
 export function RefundsTab({ refunds }: { refunds: RefundRow[] }) {
   return (
     <Card>
-      <CardHeader title="Refunds" description={`${refunds.length} refund records`} />
+      <CardHeader eyebrow="Ledger" title="Refunds" description={`${refunds.length} refund records`} />
       {refunds.length === 0 ? (
         <EmptyState title="No refunds" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Date</th>
-                <th className="px-3 py-2 text-right">Amount</th>
-                <th className="px-3 py-2">Method</th>
-                <th className="px-3 py-2 max-md:hidden">Reason</th>
-                <th className="px-3 py-2">Status</th>
+              <tr className="border-b border-edge-soft">
+                <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Date</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Method</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Reason</th>
+                <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody>
               {refunds.map((r) => (
-                <tr key={r.id} className="hover:bg-surface-muted">
-                  <td className="px-3 py-2.5 text-muted">{formatDate(r.refund_date)}</td>
-                  <td className="px-3 py-2.5 text-right font-medium tabular-nums text-danger">
-                    <Amount value={r.amount} />
-                  </td>
-                  <td className="px-3 py-2.5 text-muted">{titleCase(r.method)}</td>
-                  <td className="max-w-xs truncate px-3 py-2.5 text-muted max-md:hidden">{r.reason}</td>
-                  <td className="px-3 py-2.5">
-                    <StatusBadge status={r.status} />
-                  </td>
-                </tr>
+                <Tr key={r.id}>
+                  <Td className="px-4 sm:px-5 font-mono text-[12.5px] text-muted">{formatDate(r.refund_date)}</Td>
+                  <Td align="right"><Amount value={r.amount} tone="brick" /></Td>
+                  <Td><MethodTag method={r.method} /></Td>
+                  <Td className="max-w-xs truncate text-muted">{r.reason}</Td>
+                  <Td><StatusPill status={r.status} /></Td>
+                </Tr>
               ))}
             </tbody>
           </table>
@@ -398,35 +548,41 @@ export function OwnershipTab({
 }) {
   return (
     <Card>
-      <CardHeader title="Ownership History" description={`${history.length} ownership period(s)`} />
+      <CardHeader eyebrow="History" title="Ownership" description={`${history.length} ownership period(s)`} />
       {history.length === 0 ? (
         <EmptyState title="No ownership history" />
       ) : (
-        <ol className="divide-y divide-edge">
+        <ol className="px-4 py-4 sm:px-5">
           {history.map((h, idx) => {
             const isCurrent = h.valid_to === null;
             return (
-              <li key={h.id} className="flex items-start gap-3 px-4 py-3">
-                <div className="flex flex-col items-center">
+              <li key={h.id} className="relative flex gap-3 pb-4 last:pb-0">
+                {idx < history.length - 1 ? (
                   <span
-                    className={
-                      "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full " +
-                      (isCurrent ? "bg-success" : "bg-edge-strong")
-                    }
+                    aria-hidden
+                    className="absolute left-[7px] top-3.5 h-[calc(100%-1.5rem)] w-px bg-edge-soft"
                   />
-                  {idx < history.length - 1 ? <span className="mt-1 h-full w-px bg-edge" /> : null}
-                </div>
-                <div className="min-w-0 flex-1 pb-1">
+                ) : null}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2",
+                    isCurrent
+                      ? "border-accent bg-accent-wash"
+                      : "border-edge bg-surface"
+                  )}
+                />
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-foreground">
+                    <p className="font-serif text-[15.5px] text-foreground">
                       {ownerMap.get(h.owner_customer_id)?.full_name ?? "—"}
-                      {isCurrent ? <StatusBadge status="ACTIVE" label="Current" className="ml-2" /> : null}
                     </p>
-                    <p className="text-xs text-muted">
-                      {formatDate(h.valid_from)} → {h.valid_to ? formatDate(h.valid_to) : "present"}
-                    </p>
+                    {isCurrent ? <StatusPill status="ACTIVE" label="Current" /> : null}
                   </div>
-                  {h.reason ? <p className="mt-0.5 text-xs text-muted">{h.reason}</p> : null}
+                  <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                    {formatDate(h.valid_from)} → {h.valid_to ? formatDate(h.valid_to) : "present"}
+                  </p>
+                  {h.reason ? <p className="mt-1 text-[12.5px] text-muted">{h.reason}</p> : null}
                 </div>
               </li>
             );
@@ -451,45 +607,57 @@ export function DocumentsTab({
   return (
     <Card>
       <CardHeader
+        eyebrow="Records"
         title="Documents"
         description="Versioned BMR documents"
         actions={isAdmin ? <BmrDocumentButton bmrId={bmrId} /> : null}
       />
       {documents.length === 0 ? (
-        <EmptyState title="No documents uploaded" />
+        <EmptyState
+          title="No documents uploaded"
+          description="Versioned BMR documents appear here once uploaded."
+        />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Name</th>
-                <th className="px-3 py-2">Type</th>
-                <th className="px-3 py-2 text-center">Version</th>
-                <th className="px-3 py-2 max-md:hidden">Uploaded by</th>
-                <th className="px-3 py-2">Date</th>
-                <th className="px-3 py-2" />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-edge">
-              {documents.map((d) => (
-                <tr key={d.id} className="hover:bg-surface-muted">
-                  <td className="max-w-[240px] truncate px-3 py-2.5 font-medium text-foreground">{d.original_filename}</td>
-                  <td className="px-3 py-2.5 text-muted">{titleCase(d.document_type)}</td>
-                  <td className="px-3 py-2.5 text-center text-muted">{d.version}</td>
-                  <td className="px-3 py-2.5 text-muted max-md:hidden">{uploaderMap.get(d.uploaded_by)?.full_name ?? "—"}</td>
-                  <td className="px-3 py-2.5 text-muted">{formatDate(d.created_at)}</td>
-                  <td className="px-3 py-2.5 text-right">
-                    <div className="flex justify-end gap-2">
-                      <a href={`/api/documents/download?type=bmr&id=${d.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                        Download
-                      </a>
-                      {isAdmin ? <DocumentRemoveButton kind="bmr" documentId={d.id} /> : null}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
+          {documents.map((d) => (
+            <div
+              key={d.id}
+              className="flex flex-col rounded-[10px] border border-edge-soft bg-surface p-3.5 transition-colors hover:border-edge"
+            >
+              <div className="flex items-start gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-edge bg-surface-muted text-muted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium text-foreground">
+                    {d.original_filename}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+                    {titleCase(d.document_type)} · v{d.version}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-edge-soft pt-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[11.5px] text-muted">
+                    {uploaderMap.get(d.uploaded_by)?.full_name ?? "—"}
+                  </p>
+                  <p className="font-mono text-[10.5px] text-subtle">{formatDate(d.created_at)}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`/api/documents/download?type=bmr&id=${d.id}`}
+                    className="text-[12px] font-medium text-muted hover:text-foreground"
+                  >
+                    Download
+                  </a>
+                  {isAdmin ? <DocumentRemoveButton kind="bmr" documentId={d.id} /> : null}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </Card>
@@ -499,32 +667,39 @@ export function DocumentsTab({
 export function AuditTab({ logs }: { logs: AuditLogRow[] }) {
   return (
     <Card>
-      <CardHeader title="Audit Trail" description={`${logs.length} events for this BMR`} />
+      <CardHeader eyebrow="Audit" title="Activity" description={`${logs.length} events for this BMR`} />
       {logs.length === 0 ? (
         <EmptyState title="No audit events" />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-2">Date</th>
-                <th className="px-3 py-2">Action</th>
-                <th className="px-3 py-2">Entity</th>
-                <th className="px-3 py-2 max-md:hidden">Description</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-edge">
-              {logs.map((l) => (
-                <tr key={l.id} className="hover:bg-surface-muted">
-                  <td className="px-3 py-2.5 text-muted">{formatDateTime(l.created_at)}</td>
-                  <td className="px-3 py-2.5 font-medium text-foreground">{titleCase(l.action)}</td>
-                  <td className="px-3 py-2.5 text-muted">{l.entity_type}</td>
-                  <td className="max-w-md truncate px-3 py-2.5 text-muted max-md:hidden">{l.summary ?? "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ol className="px-4 py-4 sm:px-5">
+          {logs.map((l, idx) => (
+            <li key={l.id} className="relative flex gap-3 pb-4 last:pb-0">
+              {idx < logs.length - 1 ? (
+                <span
+                  aria-hidden
+                  className="absolute left-[7px] top-3.5 h-[calc(100%-1.5rem)] w-px bg-edge-soft"
+                />
+              ) : null}
+              <span
+                aria-hidden
+                className="relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-edge bg-surface"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[13px] font-medium text-foreground">
+                    {titleCase(l.action)}
+                  </p>
+                  <p className="font-mono text-[10.5px] text-subtle">
+                    {formatDateTime(l.created_at)}
+                  </p>
+                </div>
+                <p className="mt-0.5 text-[12.5px] text-muted">
+                  {l.summary ?? `${l.entity_type} · ${l.entity_id}`}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       )}
     </Card>
   );

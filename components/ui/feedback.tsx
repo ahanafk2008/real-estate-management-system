@@ -31,31 +31,62 @@ export function EmptyState({
   title,
   description,
   action,
+  variant = "default",
 }: {
   title: string;
   description?: string;
   action?: React.ReactNode;
+  variant?: "default" | "drawing-board";
 }) {
+  if (variant === "drawing-board") {
+    return (
+      <div className="relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-[10px] border border-dashed border-edge bg-surface px-6 py-14 text-center">
+        <DrawingBoardBackdrop />
+        <div className="relative flex h-[46px] w-[46px] items-center justify-center rounded-[7px] border border-dashed border-edge-strong text-muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5" aria-hidden>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9.75h16.5m-16.5 0a2.25 2.25 0 01-2.25-2.25V6A2.25 2.25 0 014.5 3.75h15A2.25 2.25 0 0121.75 6v1.5a2.25 2.25 0 01-2.25 2.25m-16.5 0v6A2.25 2.25 0 005.25 18h13.5A2.25 2.25 0 0021 15.75v-6m-9 6.75h.008v.008H12v-.008zM12 15V9" />
+          </svg>
+        </div>
+        <h3 className="relative font-serif text-[19px] text-foreground">{title}</h3>
+        {description ? (
+          <p className="relative max-w-md text-[12.8px] text-muted">{description}</p>
+        ) : null}
+        {action ? <div className="relative mt-1">{action}</div> : null}
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col items-center justify-center gap-1.5 px-6 py-12 text-center">
-      <svg
-        className="h-8 w-8 text-edge-strong"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        aria-hidden
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M3.75 12h16.5m-16.5 0a2.25 2.25 0 01-2.25-2.25V6.75A2.25 2.25 0 014.5 4.5h15a2.25 2.25 0 012.25 2.25v3A2.25 2.25 0 0119.5 12m-16.5 0a2.25 2.25 0 002.25 2.25h.75m13.5-2.25v2.25a2.25 2.25 0 01-2.25 2.25h-.75"
-        />
-      </svg>
-      <p className="text-sm font-medium text-foreground">{title}</p>
-      {description ? <p className="max-w-sm text-xs text-muted">{description}</p> : null}
+    <div className="flex flex-col items-center justify-center gap-1.5 px-6 py-10 text-center">
+      <p className="text-[13px] font-medium text-foreground">{title}</p>
+      {description ? <p className="max-w-sm text-[12.5px] text-muted">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
+  );
+}
+
+function DrawingBoardBackdrop() {
+  return (
+    <svg
+      aria-hidden
+      style={{ color: "var(--grid-line)" }}
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <pattern id="m-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+          <path d="M 26 0 L 0 0 0 26" fill="none" stroke="currentColor" strokeWidth="0.5" />
+        </pattern>
+        <radialGradient id="m-mask" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stopColor="white" stopOpacity="1" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <mask id="m-mask-rect">
+          <rect width="100%" height="100%" fill="url(#m-mask)" />
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#m-grid)" mask="url(#m-mask-rect)" />
+    </svg>
   );
 }
 

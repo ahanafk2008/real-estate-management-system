@@ -4,7 +4,7 @@ import { listProjects } from "@/lib/repositories/project.repository";
 import { listProperties } from "@/lib/repositories/property.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
-import { StatusBadge } from "@/components/ui/badge";
+import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { ProjectCreateButton, ProjectEditButton } from "@/components/project/project-sheet";
 import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
                 <CardHeader
                   title={p.name}
                   description={p.location ?? undefined}
-                  actions={<StatusBadge status={p.status} />}
+                  actions={<StatusPill status={p.status} />}
                 />
                 <div className="grid grid-cols-2 gap-3 px-4 py-3 text-sm sm:grid-cols-4">
                   <div>
