@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { cn } from "@/utils/format";
 import { Button } from "./button";
 
-function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
+function Sheet({ children, onClose, className, maxWidth }: { children: React.ReactNode; onClose: () => void; className?: string; maxWidth?: string }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -19,13 +19,13 @@ function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () =
 
   return (
     <div
-      className="sheet-overlay fixed inset-0 z-50 flex items-end justify-center bg-overlay sm:items-center sm:p-4"
+      className={cn("sheet-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4", className)}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="sheet-panel flex max-h-screen w-full max-w-lg flex-col overflow-hidden rounded-t-[10px] border border-edge-soft bg-surface supports-[height:100dvh]:max-h-dvh sm:max-h-[calc(100vh-2rem)] sm:supports-[height:100dvh]:max-h-[calc(100dvh-2rem)] sm:rounded-[10px]"
+        className={cn("sheet-panel flex max-h-[calc(100vh-2rem)] w-full flex-col overflow-hidden rounded-[10px] border border-edge-soft bg-surface", maxWidth)}
         style={{ boxShadow: "var(--shadow-card)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -52,8 +52,56 @@ export function BottomSheet({
 }) {
   if (!open) return null;
   return (
-    <Sheet onClose={onClose}>
-      <div className="flex shrink-0 items-center justify-between border-b border-edge px-4 py-3">
+    <Sheet onClose={onClose} className="items-end sm:items-center">
+      <div className="flex shrink-0 items-center justify-between border-b border-edge px-4 py-3 w-full max-w-lg">
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent sm:-mr-2 sm:h-8 sm:w-8"
+        >
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
+            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+          </svg>
+        </button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{children}</div>
+      {footer ? (
+        <div
+          className={cn(
+            "flex shrink-0 flex-wrap justify-end gap-2 border-t border-edge px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]",
+            footerClassName
+          )}
+        >
+          {footer}
+        </div>
+      ) : null}
+    </Sheet>
+  );
+}
+
+export function CenteredDialog({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  footerClassName,
+  maxWidth = "max-w-2xl",
+}: {
+  open: boolean;
+  onClose: () => void;
+  title?: React.ReactNode;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+  footerClassName?: string;
+  maxWidth?: string;
+}) {
+  if (!open) return null;
+  return (
+    <Sheet onClose={onClose} maxWidth={maxWidth}>
+      <div className="flex shrink-0 items-center justify-between border-b border-edge px-4 py-3 w-full">
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         <button
           type="button"
