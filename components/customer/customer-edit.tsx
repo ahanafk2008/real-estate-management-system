@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useActionState } from "react";
 import { customerUpdateAction } from "@/app/actions/customer";
 import type { ActionResult } from "@/lib/server/errors";
-import { BottomSheet } from "@/components/ui/dialog";
+import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
 
@@ -44,10 +44,11 @@ export function CustomerEditSheet({
   }, [state, onClose, router]);
 
   return (
-    <BottomSheet
+    <CenteredDialog
       open={open}
       onClose={onClose}
       title="Edit customer information"
+      maxWidth="max-w-2xl"
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
@@ -95,6 +96,6 @@ export function CustomerEditSheet({
         </div>
         <ActionError error={errorMessage} />
       </form>
-    </BottomSheet>
+    </CenteredDialog>
   );
 }

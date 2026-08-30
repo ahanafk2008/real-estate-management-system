@@ -17,6 +17,7 @@ interface RemoveButtonProps {
   label?: string;
   title?: string;
   body?: string;
+  maxWidth?: string;
 }
 
 export function RemoveButton({
@@ -26,6 +27,7 @@ export function RemoveButton({
   label = "Remove",
   title,
   body,
+  maxWidth,
 }: RemoveButtonProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -160,6 +162,7 @@ export function RemoveButton({
         danger
         busy={busy || loadingDeps}
         confirmDisabled={confirmationStep === "confirm" && !confirmed}
+        maxWidth={maxWidth}
       >
         {name ? (
           <p className="font-medium text-foreground">

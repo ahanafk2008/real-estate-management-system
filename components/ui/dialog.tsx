@@ -1,38 +1,107 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/utils/format";
 import { Button } from "./button";
+import { Icon } from "@/components/layout/icons";
 
-function Sheet({ children, onClose, className, maxWidth }: { children: React.ReactNode; onClose: () => void; className?: string; maxWidth?: string }) {
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function Sheet({
+  children,
+  open,
+  onClose,
+  className,
+  maxWidth,
+  ariaLabelledBy,
+}: {
+  children: React.ReactNode;
+  open: boolean;
+  onClose: () => void;
+  className?: string;
+  maxWidth?: string;
+  ariaLabelledBy?: string;
+}) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
   useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  // Run focus / escape / body-lock while the dialog is logically open.
+  // The cleanup runs when `open` flips false so focus is restored before
+  // the exit animation begins, while the overlay remains mounted for the
+  // exit transition managed by data-state below.
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const rafId = window.requestAnimationFrame(() => {
+      const first = panelRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+      first?.focus({ preventScroll: true });
+    });
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      window.cancelAnimationFrame(rafId);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus({ preventScroll: true });
+      }
     };
-  }, [onClose]);
+  }, [open]);
 
   return (
     <div
       className={cn("sheet-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4", className)}
-      onClick={onClose}
+      onClick={open ? onClose : undefined}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={ariaLabelledBy}
+      data-state={open ? "open" : "closed"}
+      inert={!open}
     >
       <div
+        ref={panelRef}
         className={cn("sheet-panel flex max-h-[calc(100vh-2rem)] w-full flex-col overflow-hidden rounded-[10px] border border-edge-soft bg-surface", maxWidth)}
         style={{ boxShadow: "var(--shadow-card)" }}
         onClick={(e) => e.stopPropagation()}
+        data-state={open ? "open" : "closed"}
       >
         {children}
       </div>
     </div>
   );
+}
+
+function useDeferredUnmount(open: boolean, durationMs: number) {
+  const [mounted, setMounted] = useState(open);
+  const closing = useRef(false);
+  useEffect(() => {
+    if (open && !mounted) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMounted(true);
+      return;
+    }
+    if (open) {
+      closing.current = false;
+      return;
+    }
+    if (!mounted || closing.current) return;
+    closing.current = true;
+    const id = window.setTimeout(() => {
+      closing.current = false;
+      setMounted(false);
+    }, durationMs);
+    return () => window.clearTimeout(id);
+  }, [open, durationMs, mounted]);
+  return mounted;
 }
 
 export function BottomSheet({
@@ -50,20 +119,20 @@ export function BottomSheet({
   footer?: React.ReactNode;
   footerClassName?: string;
 }) {
-  if (!open) return null;
+  const titleId = `sheet-title-${useId()}`;
+  const mounted = useDeferredUnmount(open, 180);
+  if (!mounted) return null;
   return (
-    <Sheet onClose={onClose} className="items-end sm:items-center">
+    <Sheet open={open} onClose={onClose} className="items-end sm:items-center" ariaLabelledBy={title ? titleId : undefined}>
       <div className="flex shrink-0 items-center justify-between border-b border-edge px-4 py-3 w-full max-w-lg">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <h3 id={title ? titleId : undefined} className="font-serif text-[15.5px] leading-tight text-foreground">{title}</h3>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
           className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent sm:-mr-2 sm:h-8 sm:w-8"
         >
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
-            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-          </svg>
+          <Icon name="close" className="h-4 w-4" />
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{children}</div>
@@ -98,20 +167,20 @@ export function CenteredDialog({
   footerClassName?: string;
   maxWidth?: string;
 }) {
-  if (!open) return null;
+  const titleId = `sheet-title-${useId()}`;
+  const mounted = useDeferredUnmount(open, 180);
+  if (!mounted) return null;
   return (
-    <Sheet onClose={onClose} maxWidth={maxWidth}>
+    <Sheet open={open} onClose={onClose} maxWidth={maxWidth} ariaLabelledBy={title ? titleId : undefined}>
       <div className="flex shrink-0 items-center justify-between border-b border-edge px-4 py-3 w-full">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <h3 id={title ? titleId : undefined} className="font-serif text-[15.5px] leading-tight text-foreground">{title}</h3>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
           className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent sm:-mr-2 sm:h-8 sm:w-8"
         >
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
-            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-          </svg>
+          <Icon name="close" className="h-4 w-4" />
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">{children}</div>
@@ -140,6 +209,7 @@ export function ConfirmDialog({
   danger,
   busy,
   confirmDisabled,
+  maxWidth = "max-w-2xl",
 }: {
   open: boolean;
   onClose: () => void;
@@ -151,12 +221,15 @@ export function ConfirmDialog({
   danger?: boolean;
   busy?: boolean;
   confirmDisabled?: boolean;
+  maxWidth?: string;
 }) {
-  if (!open) return null;
+  const titleId = `sheet-title-${useId()}`;
+  const mounted = useDeferredUnmount(open, 180);
+  if (!mounted) return null;
   return (
-    <Sheet onClose={onClose}>
+    <Sheet open={open} onClose={onClose} maxWidth={maxWidth} ariaLabelledBy={titleId}>
       <div className="shrink-0 border-b border-edge px-4 py-3">
-        <h3 className={cn("text-sm font-semibold", danger ? "text-danger" : "text-foreground")}>
+        <h3 id={titleId} className={cn("font-serif text-[15.5px] leading-tight", danger ? "text-danger" : "text-foreground")}>
           {title}
         </h3>
       </div>
@@ -190,7 +263,7 @@ export function ChangeBlock({
 }) {
   return (
     <div className="rounded-md border border-edge bg-surface-muted p-3">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+      <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">{label}</p>
       {current !== undefined ? (
         <p className="flex items-center justify-between gap-2 text-sm">
           <span className="text-muted">Current</span>

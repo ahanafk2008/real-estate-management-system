@@ -167,6 +167,12 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Reference page/view entrance: fadeUp with a slightly deeper travel */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes slide-down {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(4px); }
@@ -301,18 +307,57 @@ body {
   opacity: 1;
 }
 
-/* Page entrance: barely-noticed fade-up on route change */
+/* Page entrance: barely-noticed fade-up on route change (reference: fadeUp .5s) */
 .page-enter {
-  animation: slide-up 220ms var(--ease-default) backwards;
+  animation: fade-up 0.5s var(--ease-default) backwards;
 }
 
-/* Modal sheet entrance */
+/* Modal sheet entrance/exit
+   The Sheet primitive keeps the overlay mounted for the duration of the
+   exit animation and toggles data-state between "open" and "closed".
+   Pointer-events + visibility are delayed so the panel stays inert after
+   the exit motion completes. Mirrors the .popover / .drawer-layer state
+   machine used elsewhere in the app. */
+@keyframes sheet-fade-down {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(2px) scale(0.96); }
+}
+
 .sheet-overlay {
-  animation: backdrop-in var(--duration-default) var(--ease-default);
+  opacity: 0;
+  transition: opacity var(--duration-default) var(--ease-default);
+}
+
+.sheet-overlay[data-state="open"] {
+  opacity: 1;
+}
+
+.sheet-overlay[data-state="closed"] {
+  opacity: 0;
 }
 
 .sheet-panel {
-  animation: slide-up var(--duration-slow) var(--ease-default);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity var(--duration-default) var(--ease-default),
+              transform var(--duration-default) var(--ease-default);
+}
+
+.sheet-panel[data-state="open"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sheet-panel[data-state="closed"] {
+  opacity: 0;
+  transform: translateY(2px) scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-overlay,
+  .sheet-panel {
+    transition-duration: 0ms !important;
+  }
 }
 
 /* Card hover */

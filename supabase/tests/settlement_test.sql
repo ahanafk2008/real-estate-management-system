@@ -56,6 +56,7 @@ declare
   v_bmr uuid; v_remaining numeric; v_paid_before numeric; v_pay uuid;
   v_open_bp int; v_sold_props int; v_unpaid_i int; v_unpaid_d int;
   v_open_booking int; v_ledger numeric; v_ledger_remaining numeric;
+  v_status public.bmr_status;
 begin
   select id into v_bmr from bmr_accounts where bmr_number = 100;
   select total_paid into v_paid_before from public.v_bmr_ledger where bmr_id = v_bmr;
@@ -69,11 +70,13 @@ begin
   select count(*) into v_open_booking from bmr_properties where bmr_id = v_bmr
     and booking_money_received < booking_money_amount;
   select total_paid, remaining into v_ledger, v_ledger_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
-  perform t_assert(1, 'Valid settlement completes plots, schedule and ledger',
+  select status into v_status from bmr_accounts where id = v_bmr;
+  perform t_assert(1, 'Valid settlement completes plots, schedule, ledger and BMR status',
     (v_open_bp = 0 and v_sold_props = 2 and v_unpaid_i = 0 and v_unpaid_d = 0
-     and v_open_booking = 0 and v_ledger = v_paid_before + v_remaining and v_ledger_remaining = 0),
-    format('open_bp=%s sold=%s unpaid_i=%s unpaid_d=%s open_booking=%s ledger=%s remaining=%s',
-      v_open_bp, v_sold_props, v_unpaid_i, v_unpaid_d, v_open_booking, v_ledger, v_ledger_remaining));
+     and v_open_booking = 0 and v_ledger = v_paid_before + v_remaining and v_ledger_remaining = 0
+     and v_status = 'COMPLETED'),
+    format('open_bp=%s sold=%s unpaid_i=%s unpaid_d=%s open_booking=%s ledger=%s remaining=%s bmr_status=%s',
+      v_open_bp, v_sold_props, v_unpaid_i, v_unpaid_d, v_open_booking, v_ledger, v_ledger_remaining, v_status));
 end $$;
 
 -- ---------------------------------------------------------------------------
