@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useActionState } from "react";
 import { propertyUpdateAction } from "@/app/actions/property";
 import type { ActionResult } from "@/lib/server/errors";
-import { BottomSheet } from "@/components/ui/dialog";
+import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
 
@@ -13,16 +13,21 @@ const initialState: ActionResult<{ propertyId: string }> = { ok: false, error: {
 
 export function PropertyEditSheet({
   property,
+  plotNumber,
+  projectName,
   open,
   onClose,
 }: {
   property: {
     id: string;
+    plot_number: string;
     size: number | null;
     size_unit: string | null;
     price: number;
     notes: string | null;
   };
+  plotNumber: string;
+  projectName: string | null;
   open: boolean;
   onClose: () => void;
 }) {
@@ -38,10 +43,11 @@ export function PropertyEditSheet({
   }, [state, onClose, router]);
 
   return (
-    <BottomSheet
+    <CenteredDialog
       open={open}
       onClose={onClose}
-      title="Edit property information"
+      maxWidth="max-w-xl"
+      title="Edit Property"
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
@@ -53,7 +59,12 @@ export function PropertyEditSheet({
         </>
       }
     >
-      <form id="property-edit-form" action={formAction} className="space-y-4">
+      <div className="border-b border-edge-soft pb-3">
+        <p className="truncate font-serif text-[15.5px] leading-tight text-foreground">Plot {plotNumber}</p>
+        <p className="mt-0.5 truncate text-[12.5px] text-muted">{projectName ?? "—"}</p>
+      </div>
+      <form id="property-edit-form" action={formAction} className="mt-4 space-y-4">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Property Information</p>
         <input type="hidden" name="id" value={property.id} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Size" error={errorMessage}>
@@ -71,6 +82,6 @@ export function PropertyEditSheet({
         </Field>
         <ActionError error={errorMessage} />
       </form>
-    </BottomSheet>
+    </CenteredDialog>
   );
 }

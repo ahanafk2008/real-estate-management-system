@@ -34,7 +34,7 @@ export default async function PropertyDetailPage({
     listBmrPropertiesByProperties([id]),
   ]);
   const sorted = links.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
-  const current = sorted.find((l) => l.status === "ACTIVE") ?? sorted[0];
+  const current = sorted.find((l) => l.status === "ACTIVE");
   const bmrs = await getBmrsByIds([...new Set(sorted.map((l) => l.bmr_id))]);
   const bmrMap = new Map(bmrs.map((b) => [b.id, b]));
   const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
@@ -91,7 +91,7 @@ export default async function PropertyDetailPage({
             </dl>
             {isAdmin ? (
               <div className="flex items-center justify-end gap-2 border-t border-edge-soft px-4 py-3">
-                <PropertyEditButton property={property} />
+                <PropertyEditButton property={property} projectName={project?.name ?? null} />
                 {property.status === "AVAILABLE" && !property.deleted_at ? (
                   <PropertyRemoveButton propertyId={property.id} />
                 ) : null}
