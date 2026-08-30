@@ -72,15 +72,21 @@ async function loadBmrData(bmrId: string) {
     }
   }
   for (const i of installments) {
-    if (i.status === "ACTIVE" && i.paid_amount <= 0) {
+    // Installments can be funded partially (client-confirmed change, migration
+    // 00034; apply_allocation_plan caps every allocation at the installment's
+    // remaining balance). Any ACTIVE installment with a remaining balance is
+    // allocatable. `available` derives from the authoritative paid_amount
+    // cache so an installment can never be over-allocated here.
+    const available = i.amount - i.paid_amount;
+    if (i.status === "ACTIVE" && available > 0) {
       targets.push({
         key: `inst:${i.id}`,
         type: "INSTALLMENT",
         targetId: i.id,
         bmrPropertyId: null,
         label: `Installment ${i.installment_no}`,
-        available: i.amount,
-        fixed: true,
+        available,
+        fixed: false,
       });
     }
   }

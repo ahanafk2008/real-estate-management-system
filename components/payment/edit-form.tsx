@@ -71,7 +71,14 @@ export function EditPaymentForm({
     setSelection((sel) => {
       const next = { ...sel };
       if (next[key] !== undefined) delete next[key];
-      else next[key] = available;
+      else {
+        // Never let the selection exceed the payment amount: cap the assigned
+        // amount at the unallocated remainder (Allocated <= Payment always).
+        const allocated = Object.values(sel).reduce((s, v) => s + (Number(v) || 0), 0);
+        const room = Math.round((amountNum - allocated) * 100) / 100;
+        if (room <= 0.005) return sel;
+        next[key] = Math.round(Math.min(available, room) * 100) / 100;
+      }
       return next;
     });
   }

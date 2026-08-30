@@ -43,19 +43,69 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
   const [error, setError] = useState<string | null>(null);
 
   const steps = ["Payment information", "Method details", "Allocation", "Review"];
-  const amountNum = Number(amount) || 0;
-  const allocated = Object.values(selection).reduce((s, v) => s + (Number(v) || 0), 0);
-  const remaining = amountNum - allocated;
+  const paymentAmount = Number(amount) || 0;
+  // Temporary allocation UI state only — after submission the database ledger
+  // (payments + payment_allocations) remains authoritative.
+  const allocatedPaymentAmount = Object.values(selection).reduce(
+    (s, v) => s + (Number(v) || 0),
+    0
+  );
+  const unallocatedPaymentAmount = paymentAmount - allocatedPaymentAmount;
 
   const methodNeedsDetails = method === "CHEQUE" || method === "MOBILE_BANKING";
 
-  function toggleTarget(key: string, available: number, fixed: boolean) {
+  function round2(n: number) {
+    return Math.round(n * 100) / 100;
+  }
+
+  // The BMR's outstanding allocatable balance: the sum of every allocation
+  // target the server still accepts (booking money, installments, and
+  // development charges with a remaining balance). The server-side
+  // apply_allocation_plan caps every allocation at the target's remaining
+  // balance and requires the plan total to equal the payment amount, so a
+  // payment above this balance has no legal allocation plan and would be
+  // rejected — overpayments are not a supported business rule. The wizard
+  // therefore blocks the amount here, before the allocation step, instead of
+  // letting the admin walk into an unallocatable payment.
+  const totalAllocatable = round2(initial.targets.reduce((s, t) => s + t.available, 0));
+  const amountExceedsBalance = paymentAmount > totalAllocatable + 0.005;
+  const hasNoOutstandingBalance = initial.targets.length === 0;
+
+  function toggleTarget(key: string, available: number) {
     setSelection((sel) => {
       const next = { ...sel };
       if (next[key] !== undefined) {
         delete next[key];
       } else {
-        next[key] = fixed ? available : available;
+        // The allocation state may only ever contain amounts the current
+        // payment can cover: cap the assignment at the unallocated remainder
+        // so Allocated <= Payment always holds.
+        const allocated = Object.values(sel).reduce((s, v) => s + (Number(v) || 0), 0);
+        const room = round2(paymentAmount - allocated);
+        if (room <= 0.005) return sel;
+        next[key] = round2(Math.min(available, room));
+      }
+      return next;
+    });
+  }
+
+  // "Auto-distribute payment": distribute the current payment amount
+  // sequentially across the installments (targets are ordered earliest
+  // installment first), funding each installment's remaining balance with as
+  // much of the payment as is left. This never allocates more than the
+  // payment and never more than an installment's remaining balance.
+  function autoDistributePayment() {
+    setSelection(() => {
+      const next: Selection = {};
+      let remainingPayment = round2(paymentAmount);
+      for (const t of initial.targets) {
+        if (remainingPayment <= 0.005) break;
+        if (t.type !== "INSTALLMENT" || t.available <= 0) continue;
+        const allocation = round2(Math.min(remainingPayment, t.available));
+        if (allocation > 0) {
+          next[t.key] = allocation;
+          remainingPayment = round2(remainingPayment - allocation);
+        }
       }
       return next;
     });
@@ -75,7 +125,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
   }
 
   const canNext = useMemo(() => {
-    if (step === 0) return amountNum > 0 && !!paymentDate;
+    if (step === 0) return paymentAmount > 0 && !!paymentDate && !amountExceedsBalance;
     if (step === 1) {
       if (method === "CHEQUE") return !!(methodFields.chequeNumber && methodFields.bankName);
       if (method === "MOBILE_BANKING")
@@ -87,11 +137,14 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
         (t) => selection[t.key] !== undefined && (selection[t.key] ?? 0) > t.available + 0.005
       );
       return (
-        amountNum > 0 && Object.keys(selection).length > 0 && Math.abs(remaining) < 0.005 && !overAllocated
+        paymentAmount > 0 &&
+        Object.keys(selection).length > 0 &&
+        Math.abs(unallocatedPaymentAmount) < 0.005 &&
+        !overAllocated
       );
     }
     return true;
-  }, [step, amountNum, paymentDate, method, methodFields, selection, remaining, initial.targets]);
+  }, [step, paymentAmount, paymentDate, method, methodFields, selection, unallocatedPaymentAmount, amountExceedsBalance, initial.targets]);
 
   async function submit() {
     setBusy(true);
@@ -101,7 +154,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
       .map((t) => ({ type: t.type, targetId: t.targetId, amount: String(selection[t.key]), bmrPropertyId: t.bmrPropertyId }));
     const result: ActionResult<{ paymentId: string }> = await paymentRecordAction({
       bmrId: initial.bmrId,
-      amount: String(amountNum),
+      amount: String(paymentAmount),
       paymentDate,
       method,
       plan,
@@ -134,6 +187,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
           payable={initial.ledger.payable}
           paid={initial.ledger.paid}
           remaining={initial.ledger.remaining}
+          remainingLabel="Total Outstanding Balance"
           compact
         />
       </div>
@@ -168,6 +222,13 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
             <Field label="Notes">
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
             </Field>
+            {paymentAmount > 0 && amountExceedsBalance ? (
+              <div className="rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger sm:col-span-2">
+                {hasNoOutstandingBalance
+                  ? "This BMR has no outstanding balance. A payment cannot be recorded because there are no unpaid obligations."
+                  : `Payment exceeds the outstanding balance of ${formatTaka(totalAllocatable)}. A payment cannot be recorded for more than the BMR's unpaid obligations.`}
+              </div>
+            ) : null}
           </div>
         ) : null}
 
@@ -225,24 +286,54 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-2 rounded-md border border-edge bg-surface-muted p-3 text-sm">
               <div>
-                <p className="text-xs text-muted">Payment</p>
-                <p className="font-semibold tabular-nums text-foreground">{formatTaka(amountNum)}</p>
+                <p className="text-xs text-muted">Current Payment</p>
+                <p className="font-semibold tabular-nums text-foreground">{formatTaka(paymentAmount)}</p>
               </div>
               <div>
                 <p className="text-xs text-muted">Allocated</p>
-                <p className="font-semibold tabular-nums text-success">{formatTaka(allocated)}</p>
+                <p className="font-semibold tabular-nums text-success">{formatTaka(allocatedPaymentAmount)}</p>
               </div>
               <div>
-                <p className="text-xs text-muted">Remaining</p>
-                <p className={"font-semibold tabular-nums " + (remaining > 0 ? "text-warning" : "text-foreground")}>
-                  {formatTaka(remaining)}
+                <p className="text-xs text-muted">Unallocated</p>
+                <p
+                  className={
+                    "font-semibold tabular-nums " +
+                    (unallocatedPaymentAmount < -0.005
+                      ? "text-danger"
+                      : unallocatedPaymentAmount > 0.005
+                        ? "text-warning"
+                        : "text-foreground")
+                  }
+                >
+                  {formatTaka(unallocatedPaymentAmount)}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-muted">
-              Select where this payment goes. The full amount must be allocated before continuing.
-            </p>
+            {unallocatedPaymentAmount < -0.005 ? (
+              <p className="text-xs text-danger">
+                Allocated exceeds the payment amount by {formatTaka(Math.abs(unallocatedPaymentAmount))}. Reduce one or
+                more allocation amounts.
+              </p>
+            ) : null}
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <p className="text-xs text-muted">
+                Select where this payment goes. The full amount must be allocated before continuing.
+                &quot;Auto-distribute payment&quot; automatically applies this payment to installments from the
+                earliest unpaid installment onward — including partial amounts. All targets also accept manually
+                entered partial amounts.
+              </p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={autoDistributePayment}
+                disabled={paymentAmount <= 0 || !initial.targets.some((t) => t.type === "INSTALLMENT" && t.available > 0)}
+                className="w-full shrink-0 sm:w-auto"
+              >
+                Auto-distribute payment
+              </Button>
+            </div>
 
             <div className="divide-y divide-edge overflow-hidden rounded-md border border-edge">
               {initial.targets.map((t) => {
@@ -250,36 +341,42 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
                 const value = selection[t.key] ?? 0;
                 const tooMuch = value > t.available;
                 return (
-                  <div key={t.key} className="flex items-center gap-3 px-3 py-2.5">
+                  <div key={t.key} className="flex items-start gap-3 px-3 py-2.5">
                     <input
                       type="checkbox"
                       checked={selected}
-                      onChange={() => toggleTarget(t.key, t.available, t.fixed)}
-                      className="h-4 w-4 accent-accent"
+                      onChange={() => toggleTarget(t.key, t.available)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+                      aria-label={`Allocate to ${t.label}`}
                     />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-foreground">{t.label}</p>
-                      <p className="text-xs text-muted">
-                        {t.type === "INSTALLMENT" ? "Full installment" : "Remaining"} · available{" "}
-                        {formatTaka(t.available)}
-                      </p>
+                    <div className="min-h-0 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                        <p className="whitespace-nowrap text-sm font-medium text-foreground">{t.label}</p>
+                        <p className="whitespace-nowrap text-xs text-muted">Available {formatTaka(t.available)}</p>
+                      </div>
+                      {selected && !t.fixed ? (
+                        <div className="mt-1.5 max-w-32">
+                          <Input
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            value={value || ""}
+                            onChange={(e) => setTargetAmount(t.key, e.target.value)}
+                            className="h-8 w-full"
+                            aria-label={`Amount for ${t.label}`}
+                          />
+                        </div>
+                      ) : selected ? (
+                        <p className="mt-0.5 text-sm font-medium tabular-nums text-foreground">
+                          {formatTaka(t.available)}
+                        </p>
+                      ) : (
+                        <p className="mt-0.5 text-xs text-subtle">Not selected · ৳0</p>
+                      )}
+                      {selected && tooMuch ? (
+                        <p className="mt-1 text-xs text-danger">Exceeds available</p>
+                      ) : null}
                     </div>
-                    {selected && !t.fixed ? (
-                      <Input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        value={value || ""}
-                        onChange={(e) => setTargetAmount(t.key, e.target.value)}
-                        className="h-8 w-32"
-                        aria-label={`Amount for ${t.label}`}
-                      />
-                    ) : selected ? (
-                      <span className="text-sm font-medium tabular-nums text-foreground">{formatTaka(t.available)}</span>
-                    ) : null}
-                    {selected && tooMuch ? (
-                      <span className="text-xs text-danger">Exceeds available</span>
-                    ) : null}
                   </div>
                 );
               })}
@@ -296,8 +393,8 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
           <div className="space-y-4">
             <div className="rounded-md border border-edge">
               <div className="border-b border-edge px-4 py-2.5 text-sm">
-                <span className="text-muted">Payment </span>
-                <span className="font-semibold text-foreground">{formatTaka(amountNum)}</span>
+                <span className="text-muted">Current Payment </span>
+                <span className="font-semibold text-foreground">{formatTaka(paymentAmount)}</span>
                 <span className="text-muted"> · {METHODS.find((m) => m.value === method)?.label} · {paymentDate}</span>
               </div>
               <ul className="divide-y divide-edge">
@@ -310,7 +407,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
               </ul>
               <div className="flex items-center justify-between border-t border-edge bg-surface-muted px-4 py-2.5 text-sm font-semibold">
                 <span className="text-foreground">Total allocated</span>
-                <span className="tabular-nums text-foreground">{formatTaka(allocated)}</span>
+                <span className="tabular-nums text-foreground">{formatTaka(allocatedPaymentAmount)}</span>
               </div>
             </div>
             {notes ? <p className="text-sm text-muted">Notes: {notes}</p> : null}

@@ -41,11 +41,14 @@ export function FinancialSummary({
   payable,
   paid,
   remaining,
+  remainingLabel = "Remaining",
   compact,
 }: {
   payable: number;
   paid: number;
   remaining: number;
+  /** Label for the outstanding-balance column; callers may rename it (e.g. "Total Outstanding Balance"). */
+  remainingLabel?: string;
   compact?: boolean;
 }) {
   if (compact) {
@@ -54,7 +57,7 @@ export function FinancialSummary({
         <KvRow label="Total payable" value={<Money value={payable} />} />
         <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
         <KvRow
-          label="Remaining"
+          label={remainingLabel}
           value={
             <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
           }
@@ -67,7 +70,7 @@ export function FinancialSummary({
       <KvRow label="Total payable" value={<Money value={payable} />} />
       <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
       <KvRow
-        label="Remaining"
+        label={remainingLabel}
         value={
           <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
         }

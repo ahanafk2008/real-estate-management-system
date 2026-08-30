@@ -54,8 +54,11 @@ history.
 - **There are no installment due dates or deadlines.** The schedule tracks
   installment number 1–50, amount, paid/unpaid state, payment allocation, and
   remaining balance — no invented due dates. (REQ 5)
-- A customer cannot make a partial installment payment (an installment is wholly
-  paid or wholly unpaid).
+- A payment can be distributed across installments, including partial amounts:
+  allocations fund each installment's remaining balance (amount − paid) in
+  schedule order, so an installment may be partially paid. (Client-confirmed
+  change of the earlier "wholly paid or wholly unpaid" rule; enforced by
+  `apply_allocation_plan`, migration 00034.)
 - Full early settlement is allowed.
 - Multiple installments can be paid at once.
 - Booking money adjustment semantics are **REQUIRES CLIENT CONFIRMATION**
