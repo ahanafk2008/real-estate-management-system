@@ -1,23 +1,24 @@
 import "server-only";
 import { requireStaff } from "@/lib/server/auth";
 import { NotFoundError } from "@/lib/server/errors";
-import { getBmr, listBmrProperties, listBmrPropertiesByProperties, getBmrsByIds } from "@/lib/repositories/bmr.repository";
+import { getBmr, listBmrProperties, listBmrPropertiesByProperties, getBmrsByIds, getBmrPropertiesByIds } from "@/lib/repositories/bmr.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer, getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { getProject } from "@/lib/repositories/project.repository";
 import { getProperty, getPropertiesByIds } from "@/lib/repositories/property.repository";
-import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
-import { listPayments, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
-import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
+import { getInstallmentSchedule, getInstallmentsByIds } from "@/lib/repositories/installment.repository";
+import { listPayments, getPayment, listPaymentAllocations, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
+import { listDevelopmentCharges, getDevChargesByIds } from "@/lib/repositories/devCharge.repository";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
 import { getBmrRefundSummary } from "@/lib/repositories/refund.repository";
+import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { formatDate, formatDateTime, formatFileSize, titleCase } from "@/utils/format";
 import { PdfBuilder } from "./pdf/generator";
-import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PdfResult } from "./pdf/sections";
+import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type PdfResult } from "./pdf/sections";
 
-export { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS };
-export type { BmrPdfSection, PropertyPdfSection, PdfResult };
+export { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS };
+export type { BmrPdfSection, PropertyPdfSection, PaymentReceiptPdfSection, PdfResult };
 
 const SYSTEM = "Real Estate Management System";
 
@@ -363,4 +364,145 @@ export async function generatePropertyPdf(propertyId: string, sections: Property
 
   const bytes = await pdf.finish(`${SYSTEM} · Plot ${property.plot_number}`);
   return { filename: `Property-${property.plot_number}.pdf`, base64: Buffer.from(bytes).toString("base64") };
+}
+
+export async function generatePaymentReceiptPdf(paymentId: string, sections: PaymentReceiptPdfSection[]): Promise<PdfResult> {
+  await requireStaff();
+  const payment = await getPayment(paymentId);
+  if (!payment) throw new NotFoundError("Payment not found.");
+
+  const [allocations, refundSummary, recorder, ledger, allBmrProps] = await Promise.all([
+    listPaymentAllocations(paymentId),
+    getPaymentRefundSummary(paymentId),
+    getProfilesByIds([payment.recorded_by]),
+    getLedger(payment.bmr_id),
+    listBmrProperties(payment.bmr_id),
+  ]);
+
+  const customer = ledger ? await getCustomer(ledger.customer_id) : null;
+  const project = ledger ? await getProject(ledger.project_id) : null;
+
+  const installmentIds = allocations.map((a) => a.installment_id).filter(Boolean) as string[];
+  const devChargeIds = allocations.map((a) => a.development_charge_id).filter(Boolean) as string[];
+  const allocationBmrPropertyIds = allocations.map((a) => a.bmr_property_id).filter(Boolean) as string[];
+
+  const [installments, devCharges, allocBmrProps] = await Promise.all([
+    getInstallmentsByIds(installmentIds),
+    getDevChargesByIds(devChargeIds),
+    getBmrPropertiesByIds(allocationBmrPropertyIds),
+  ]);
+  const allocProperties = await getPropertiesByIds(allocBmrProps.map((p) => p.property_id));
+  const allocPropertyMap = new Map(allocProperties.map((p) => [p.id, p]));
+  const instMap = new Map(installments.map((i) => [i.id, i]));
+  const devMap = new Map(devCharges.map((d) => [d.id, d]));
+  const allocPropLinkMap = new Map(allocBmrProps.map((b) => [b.id, b]));
+
+  // Get all BMR properties for plot display (not just from allocations)
+  const bmrPropertyIds = allBmrProps.map((p) => p.property_id);
+  const bmrProperties = await getPropertiesByIds(bmrPropertyIds);
+  const bmrPropertyMap = new Map(bmrProperties.map((p) => [p.id, p]));
+
+  function allocationLabel(a: (typeof allocations)[number]): string {
+    if (a.allocation_type === "INSTALLMENT") {
+      const inst = instMap.get(a.installment_id ?? "");
+      return `Installment ${inst?.installment_no ?? "—"}`;
+    }
+    if (a.allocation_type === "DEV_CHARGE") {
+      const dc = devMap.get(a.development_charge_id ?? "");
+      return dc?.label ?? "Development charge";
+    }
+    const bp = allocPropLinkMap.get(a.bmr_property_id ?? "");
+    const prop = allocPropertyMap.get(bp?.property_id ?? "");
+    return `Booking money — Plot ${prop?.plot_number ?? "—"}`;
+  }
+
+  const pdf = await PdfBuilder.create();
+
+  const subtitle = payment.receipt_number
+    ? `Receipt ${payment.receipt_number} · ${formatDate(payment.payment_date)}`
+    : `Payment ${payment.id.slice(0, 8)} · ${formatDate(payment.payment_date)}`;
+
+  pdf.titleBlock({
+    system: SYSTEM,
+    title: "Payment Receipt",
+    subtitle,
+    meta: [
+      `Generated ${formatDateTime(new Date().toISOString())} UTC`,
+      `Status ${titleCase(payment.status)}`,
+    ],
+  });
+
+  if (sections.includes("payment")) {
+    pdf.heading("Payment Identification");
+    const pairs: Array<[string, string]> = [
+      ["Receipt / Reference", payment.receipt_number ?? "—"],
+      ["Payment ID", payment.id],
+      ["Date", formatDate(payment.payment_date)],
+      ["Status", titleCase(payment.status)],
+    ];
+    if (payment.method === "CHEQUE") {
+      pairs.push(["Cheque Number", payment.cheque_number ?? "—"]);
+      pairs.push(["Bank", payment.bank_name ?? "—"]);
+      pairs.push(["Cheque Date", payment.cheque_date ? formatDate(payment.cheque_date) : "—"]);
+    }
+    if (payment.method === "MOBILE_BANKING") {
+      pairs.push(["Provider", payment.mobile_banking_provider ?? "—"]);
+      pairs.push(["Transaction Reference", payment.transaction_reference ?? "—"]);
+    }
+    pdf.kv(pairs);
+  }
+
+  if (sections.includes("customer")) {
+    pdf.heading("Customer / BMR");
+    const plotNumbers = bmrPropertyIds
+      .map((pid) => bmrPropertyMap.get(pid)?.plot_number)
+      .filter(Boolean)
+      .join(", ");
+    pdf.kv([
+      ["Customer", customer?.full_name ?? "—"],
+      ["BMR Number", ledger ? String(ledger.bmr_number) : "—"],
+      ["Project", project?.name ?? "—"],
+      ["Plot / Property", plotNumbers || "—"],
+    ]);
+  }
+
+  if (sections.includes("financial")) {
+    pdf.heading("Financial Information");
+    const financialPairs: Array<[string, string]> = [
+      ["Amount Received", money(payment.amount)],
+      ["Net Received", money(refundSummary?.net_received ?? payment.amount)],
+      ["Payment Method", titleCase(payment.method)],
+    ];
+    if (payment.notes) financialPairs.push(["Notes", payment.notes]);
+    pdf.kv(financialPairs);
+  }
+
+  if (sections.includes("allocations")) {
+    pdf.heading("Allocation Breakdown");
+    if (allocations.length === 0) {
+      pdf.note("No allocations recorded for this payment.");
+    } else {
+      const rows = allocations.map((a) => [
+        allocationLabel(a),
+        titleCase(a.allocation_type),
+        money(a.amount),
+        titleCase(a.status),
+      ]);
+      rows.push(["", "", "Total Allocated", money(allocations.reduce((sum, a) => sum + a.amount, 0))]);
+      pdf.table({
+        headers: ["Target", "Type", "Amount", "Status"],
+        aligns: [undefined, undefined, "right", undefined],
+        widths: [2.5, 1.2, 1.3, 1],
+        rows,
+      });
+    }
+  }
+
+  if (sections.includes("recordedBy")) {
+    pdf.heading("Recorded By");
+    pdf.kv([["Staff", recorder?.[0]?.full_name ?? "—"]]);
+  }
+
+  const bytes = await pdf.finish(`${SYSTEM} · Payment ${payment.receipt_number ?? payment.id.slice(0, 8)}`);
+  return { filename: `Payment-Receipt-${payment.receipt_number ?? payment.id.slice(0, 8)}.pdf`, base64: Buffer.from(bytes).toString("base64") };
 }

@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { bmrPdfAction, propertyPdfAction } from "@/app/actions/pdf";
+import { bmrPdfAction, propertyPdfAction, paymentReceiptPdfAction } from "@/app/actions/pdf";
 import {
   BMR_PDF_SECTIONS,
   PROPERTY_PDF_SECTIONS,
+  PAYMENT_RECEIPT_PDF_SECTIONS,
   type BmrPdfSection,
   type PropertyPdfSection,
+  type PaymentReceiptPdfSection,
   type PdfResult,
 } from "@/lib/services/pdf/sections";
 import { CenteredDialog } from "@/components/ui/dialog";
@@ -273,6 +275,20 @@ export function GeneratePropertyPdfButton({ propertyId }: { propertyId: string }
       initialSelected={PROPERTY_PDF_SECTIONS.map((s) => s.key)}
       generatePdf={(sections) =>
         propertyPdfAction({ propertyId, sections: sections as PropertyPdfSection[] })
+      }
+    />
+  );
+}
+
+export function GeneratePaymentReceiptButton({ paymentId }: { paymentId: string }) {
+  return (
+    <PdfSheet
+      label="Generate Receipt"
+      title="Generate Payment Receipt"
+      options={PAYMENT_RECEIPT_PDF_SECTIONS}
+      initialSelected={PAYMENT_RECEIPT_PDF_SECTIONS.map((s) => s.key)}
+      generatePdf={(sections) =>
+        paymentReceiptPdfAction({ paymentId, sections: sections as PaymentReceiptPdfSection[] })
       }
     />
   );

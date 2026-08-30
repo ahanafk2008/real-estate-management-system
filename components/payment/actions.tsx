@@ -10,6 +10,7 @@ import { ConfirmDialog, ChangeBlock } from "@/components/ui/dialog";
 import { ActionError, Field, Textarea } from "@/components/ui/input";
 import type { ActionResult } from "@/lib/server/errors";
 import { formatTaka } from "@/utils/format";
+import { GeneratePaymentReceiptButton } from "@/components/pdf/generate-pdf-button";
 
 export function PaymentActions({
   payment,
@@ -52,6 +53,7 @@ export function PaymentActions({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
+        <GeneratePaymentReceiptButton paymentId={payment.id} />
         {canMutate ? (
           <>
             <Link href={`/financial/payments/${payment.id}/edit`}>

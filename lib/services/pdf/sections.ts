@@ -21,6 +21,17 @@ export const PROPERTY_PDF_SECTIONS = [
 
 export type PropertyPdfSection = (typeof PROPERTY_PDF_SECTIONS)[number]["key"];
 
+export const PAYMENT_RECEIPT_PDF_SECTIONS = [
+  { key: "header", label: "Receipt Header" },
+  { key: "payment", label: "Payment Details" },
+  { key: "customer", label: "Customer / BMR" },
+  { key: "financial", label: "Financial Information" },
+  { key: "allocations", label: "Allocation Breakdown" },
+  { key: "recordedBy", label: "Recorded By" },
+] as const;
+
+export type PaymentReceiptPdfSection = (typeof PAYMENT_RECEIPT_PDF_SECTIONS)[number]["key"];
+
 export interface PdfResult {
   filename: string;
   base64: string;
