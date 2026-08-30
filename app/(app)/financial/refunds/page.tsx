@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
-import { listRefunds } from "@/lib/repositories/refund.repository";
+import { listRefunds, searchRefunds, type RefundRow } from "@/lib/repositories/refund.repository";
+import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
+import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
-import { Money } from "@/components/ui/money";
-import { StatusPill } from "@/components/ui/status-pill";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
-import { Pagination } from "@/components/ui/pagination";
-import { formatDate, titleCase } from "@/utils/format";
+import { RefundsTable, type RefundsTableRowData } from "@/components/refund/refunds-table";
 
 export const dynamic = "force-dynamic";
 
@@ -15,37 +15,83 @@ const PAGE_SIZE = 20;
 export default async function RefundsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; status?: string }>;
+  searchParams: Promise<{ page?: string; status?: string; q?: string }>;
 }) {
-  await requireStaff();
-  const { page, status } = await searchParams;
+  const { profile } = await requireStaff();
+  const isAdmin = profile.role === "ADMIN";
+  const { page, status, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
-  const statusFilter = status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
+  const statusFilter: RefundRow["status"] | undefined =
+    status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
+  const query = q?.trim() ?? "";
 
-  const result = await listRefunds({
-    page: pageNum,
-    pageSize: PAGE_SIZE,
-    ...(statusFilter ? { status: statusFilter } : {}),
+  const opts = { page: pageNum, pageSize: PAGE_SIZE, ...(statusFilter ? { status: statusFilter } : {}) };
+  const result = query ? await searchRefunds(query, opts) : await listRefunds(opts);
+
+  // Context joins in two batched queries (no per-row fetching).
+  const bmrs = await getLedgersByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
+  const customers = await getCustomersByIds([
+    ...new Set(bmrs.map((b) => b.customer_id).filter(Boolean) as string[]),
+  ]);
+  const bmrMap = new Map(bmrs.map((b) => [b.bmr_id, b]));
+  const customerMap = new Map(customers.map((c) => [c.id, c]));
+
+  const withParams = (statusValue: string) =>
+    `/financial/refunds?q=${encodeURIComponent(query)}&status=${statusValue}`;
+
+  const rows: RefundsTableRowData[] = result.rows.map((r) => {
+    const bmr = bmrMap.get(r.bmr_id);
+    const customer = bmr?.customer_id ? customerMap.get(bmr.customer_id) : undefined;
+    return {
+      id: r.id,
+      refundDate: r.refund_date,
+      reason: r.reason,
+      amount: r.amount,
+      method: r.method,
+      status: r.status,
+      bmrId: bmr?.bmr_id ?? null,
+      bmrNumber: bmr?.bmr_number ?? null,
+      customerName: customer?.full_name ?? null,
+    };
   });
-  const base = `/financial/refunds?status=${statusFilter ?? ""}`;
+
+  const emptyState =
+    query && result.rows.length === 0 ? (
+      <EmptyState
+        title="No matching refunds"
+        description={`No refunds found for “${query}”. Try a receipt or BMR number.`}
+        action={
+          <Link
+            href={statusFilter ? `/financial/refunds?status=${statusFilter}` : "/financial/refunds"}
+            className="text-[13px] font-medium text-accent hover:underline"
+          >
+            Clear search
+          </Link>
+        }
+      />
+    ) : result.rows.length === 0 ? (
+      <EmptyState
+        title={statusFilter ? `No ${statusFilter === "CANCELLED" ? "cancelled" : "active"} refunds` : "No refunds"}
+        description={statusFilter ? "No refunds match this filter yet." : "Refunds appear here once a payment is refunded."}
+      />
+    ) : null;
 
   return (
     <div className="space-y-5">
       <PageHeader
         title="Refunds"
         subtitle={`${result.total} refund${result.total === 1 ? "" : "s"}`}
-        backHref="/financial/payments"
         actions={
-          <Link href="/financial/refunds/new">
-            <span className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted">
-              New refund
-            </span>
-          </Link>
+          isAdmin ? (
+            <Link href="/financial/refunds/new">
+              <Button size="sm">New Refund</Button>
+            </Link>
+          ) : null
         }
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar placeholder="Receipt or BMR number" />
+        <SearchBar defaultValue={query} placeholder="Receipt or BMR number" hiddenFields={{ status: statusFilter }} />
         <div className="flex gap-1 rounded-md border border-edge p-0.5">
           {[
             { label: "All", value: "" },
@@ -54,7 +100,7 @@ export default async function RefundsPage({
           ].map((f) => (
             <Link
               key={f.value}
-              href={`/financial/refunds?status=${f.value}`}
+              href={withParams(f.value)}
               className={
                 "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
@@ -66,49 +112,11 @@ export default async function RefundsPage({
         </div>
       </div>
 
-      {result.rows.length === 0 ? (
-        <EmptyState title="No refunds" />
-      ) : (
-        <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                  <th className="px-4 py-2.5">Refund</th>
-                  <th className="px-4 py-2.5">Payment</th>
-                  <th className="px-4 py-2.5 text-right">Amount</th>
-                  <th className="px-4 py-2.5 max-md:hidden">Method</th>
-                  <th className="px-4 py-2.5">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-edge">
-                {result.rows.map((r) => (
-                  <tr key={r.id} className="hover:bg-surface-muted">
-                    <td className="px-4 py-2.5">
-                      <Link href={`/financial/refunds/${r.id}`} className="font-semibold text-foreground hover:underline">
-                        {formatDate(r.refund_date)}
-                      </Link>
-                      <p className="max-w-[220px] truncate text-xs text-muted">{r.reason}</p>
-                    </td>
-                    <td className="px-4 py-2.5 text-muted">
-                      <Link href={`/financial/payments/${r.payment_id}`} className="text-foreground hover:underline">
-                        {r.payment_id.slice(0, 8)}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-medium tabular-nums text-danger">
-                      <Money value={r.amount} />
-                    </td>
-                    <td className="px-4 py-2.5 text-muted max-md:hidden">{titleCase(r.method)}</td>
-<td className="px-4 py-2.5">
-                        <StatusPill status={r.status} />
-                      </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
-        </div>
+      {emptyState ?? (
+        <RefundsTable
+          rows={rows}
+          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
+        />
       )}
     </div>
   );

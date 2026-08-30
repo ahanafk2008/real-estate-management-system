@@ -80,13 +80,17 @@ export function readAccountPreferences(): AccountPreferences {
     if (raw) {
       parsed = JSON.parse(raw) as Partial<AccountPreferences>;
     }
-    // If account preferences don't have a theme set, fall back to the shared
-    // theme storage key (set by ThemeProvider/header switcher) so the user's
-    // explicit choice persists across pages.
+    // The shared `theme` key is the single source of truth for the theme. It is
+    // written by ThemeProvider.setPreference — i.e. by the header switcher, the
+    // /settings page, AND the account panel — so it always holds the user's most
+    // recent explicit choice. It must win over any theme value stored inside the
+    // account-preferences blob (which is only written when the theme is changed
+    // on the account page); otherwise a stale copy here would flip the theme
+    // every time AccountPreferencesProvider mounts (i.e. on every visit to
+    // Account Settings). The stored account-prefs theme is only a legacy
+    // fallback for when the shared key has never been written.
     const themeFromShared = readStoredTheme();
-    const theme = isTheme(parsed.theme)
-      ? parsed.theme
-      : themeFromShared ?? DEFAULT_PREFERENCES.theme;
+    const theme = themeFromShared ?? (isTheme(parsed.theme) ? parsed.theme : DEFAULT_PREFERENCES.theme);
     return {
       theme,
       timezone: isTimezone(parsed.timezone) ? (parsed.timezone as string) : DEFAULT_PREFERENCES.timezone,

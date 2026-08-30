@@ -136,7 +136,7 @@ export function MethodTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-edge px-2 py-px text-[10.8px] font-medium uppercase tracking-wide text-muted",
+        "inline-flex items-center rounded-full border border-edge px-2 py-px font-mono text-[10.5px] uppercase tracking-[0.6px] text-muted",
         className
       )}
     >

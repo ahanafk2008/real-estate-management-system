@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
-import { listPayments, searchPayments } from "@/lib/repositories/payment.repository";
-import { getLedger } from "@/lib/repositories/ledger.repository";
+import { listPayments, searchPayments, listPaymentRefundSummaries } from "@/lib/repositories/payment.repository";
+import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
-import { StatusPill } from "@/components/ui/status-pill";
+import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
-import { formatDate, titleCase } from "@/utils/format";
+import { formatDate } from "@/utils/format";
 import type { PaymentStatus } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -31,8 +31,13 @@ export default async function PaymentsPage({
   const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
   const result = q?.trim() ? await searchPayments(q.trim(), opts) : await listPayments(opts);
 
-  const ledgers = await Promise.all(result.rows.map((p) => getLedger(p.bmr_id)));
-  const customers = await getCustomersByIds([...new Set(ledgers.filter(Boolean).map((l) => l!.customer_id))]);
+  const ledgers = await getLedgersByIds(result.rows.map((p) => p.bmr_id));
+  const [refundSummaries, customers] = await Promise.all([
+    listPaymentRefundSummaries(result.rows.map((p) => p.id)),
+    getCustomersByIds([...new Set(ledgers.map((l) => l.customer_id).filter(Boolean) as string[])]),
+  ]);
+  const ledgerMap = new Map(ledgers.map((l) => [l.bmr_id, l]));
+  const refundMap = new Map(refundSummaries.map((r) => [r.payment_id, r]));
   const customerMap = new Map(customers.map((c) => [c.id, c]));
 
   const base = `/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${statusFilter ?? ""}`;
@@ -52,7 +57,7 @@ export default async function PaymentsPage({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={q} placeholder="Search receipt, cheque or reference…" />
+        <SearchBar defaultValue={q} placeholder="Search receipt, cheque or reference…" hiddenFields={{ status: statusFilter }} />
         <div className="flex gap-1 rounded-md border border-edge p-0.5">
           {[
             { label: "All", value: "" },
@@ -93,8 +98,9 @@ export default async function PaymentsPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-edge">
-                {result.rows.map((p, i) => {
-                  const ledger = ledgers[i];
+                {result.rows.map((p) => {
+                  const ledger = ledgerMap.get(p.bmr_id);
+                  const refund = refundMap.get(p.id);
                   return (
                     <tr key={p.id} className="hover:bg-surface-muted">
                       <td className="px-3 py-2.5 font-medium">
@@ -108,12 +114,19 @@ export default async function PaymentsPage({
                         </Link>
                       </td>
                       <td className="px-3 py-2.5 text-muted max-lg:hidden">
-                        {ledger ? (customerMap.get(ledger.customer_id)?.full_name ?? "—") : "—"}
+                        {ledger ? (ledger.customer_id ? customerMap.get(ledger.customer_id)?.full_name ?? "—" : "—") : "—"}
                       </td>
                       <td className="px-3 py-2.5 text-right font-medium tabular-nums text-foreground">
                         <Money value={p.amount} />
+                        {refund && (refund.refunded_amount ?? 0) > 0 ? (
+                          <p className="mt-0.5 text-[11px] font-normal leading-none text-danger">
+                            Net <Money value={refund.net_received} />
+                          </p>
+                        ) : null}
                       </td>
-                      <td className="px-3 py-2.5 text-muted max-lg:hidden">{titleCase(p.method)}</td>
+                      <td className="px-3 py-2.5 max-lg:hidden">
+                        <MethodTag method={p.method} />
+                      </td>
                       <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
                       <td className="px-3 py-2.5">
                         <StatusPill status={p.status} />

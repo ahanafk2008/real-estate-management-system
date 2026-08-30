@@ -30,7 +30,7 @@ export default async function NewRefundPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title="Issue Refund" subtitle="Admin approves; refunds cover whole allocations" backHref="/financial/payments" />
+      <PageHeader title="Issue Refund" subtitle="Admin approves; refunds cover whole allocations" backHref="/financial/refunds" />
       <div className="rounded-lg border border-edge bg-surface p-5">
         <PaymentPicker initialPaymentId={initial?.paymentId} />
       </div>

@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useSyncExternalStore,
 } from "react";
 import {
@@ -61,20 +60,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     getThemeServerSnapshot
   );
 
-  const isInitialMount = useRef(true);
-
   // Apply the active preference to the document; also covers cross-tab updates.
+  // The inline <head> script has already applied the same stored preference
+  // before first paint, so this first run is a no-op visually. Account
+  // PreferencesProvider applies the same shared preference when it mounts, so
+  // navigating to /account can never change the resolved theme.
   useEffect(() => {
-    // Skip the very first effect run (initial hydration) on the account page,
-    // because AccountPreferencesProvider manages the theme there and will apply
-    // the correct theme after it hydrates. The inline script in <head> also
-    // reads account preferences as a fallback.
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      if (typeof window !== "undefined" && window.location.pathname.startsWith("/account")) {
-        return;
-      }
-    }
     applyTheme(preference);
   }, [preference]);
 

@@ -147,6 +147,26 @@ export async function getPayment(id: string): Promise<PaymentRow | null> {
   return data;
 }
 
+export async function getPaymentsByIds(ids: string[]): Promise<PaymentRow[]> {
+  if (ids.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("payments").select("*").in("id", ids);
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
+/**
+ * Batch refund summary (net received) for a set of payments — the authoritative
+ * v_payment_refunds view, fetched in one query instead of per payment.
+ */
+export async function listPaymentRefundSummaries(paymentIds: string[]): Promise<PaymentRefundRow[]> {
+  if (paymentIds.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("v_payment_refunds").select("*").in("payment_id", paymentIds);
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
 export async function listPaymentAllocations(paymentId: string): Promise<PaymentAllocationRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -158,20 +178,140 @@ export async function listPaymentAllocations(paymentId: string): Promise<Payment
   return data ?? [];
 }
 
-export async function searchPayments(query: string, options: PageOptions = {}): Promise<PageResult<PaymentRow>> {
+export interface InstallmentAllocationWithPayment {
+  id: string;
+  amount: number;
+  status: PaymentAllocationRow["status"];
+  createdAt: string;
+  payment: {
+    id: string;
+    receiptNumber: string | null;
+    chequeNumber: string | null;
+    transactionReference: string | null;
+    method: PaymentRow["method"];
+    paymentDate: string;
+    status: PaymentRow["status"];
+  } | null;
+}
+
+/**
+ * All payment allocations that fund a single installment, with the parent
+ * payment joined in the same query (no N+1). Reversed allocations are included
+ * so the history stays honest; callers decide how to present them.
+ */
+export async function listInstallmentAllocations(installmentId: string): Promise<InstallmentAllocationWithPayment[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("payment_allocations")
+    .select(
+      "id, amount, status, created_at, payment:payments (id, receipt_number, cheque_number, transaction_reference, method, payment_date, status)"
+    )
+    .eq("installment_id", installmentId)
+    .order("created_at");
+  if (error) throwOnError(error);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    amount: row.amount,
+    status: row.status,
+    createdAt: row.created_at,
+    payment: row.payment
+      ? {
+          id: row.payment.id,
+          receiptNumber: row.payment.receipt_number,
+          chequeNumber: row.payment.cheque_number,
+          transactionReference: row.payment.transaction_reference,
+          method: row.payment.method,
+          paymentDate: row.payment.payment_date,
+          status: row.payment.status,
+        }
+      : null,
+  }));
+}
+
+export interface DevChargeAllocationWithPayment {
+  id: string;
+  amount: number;
+  status: PaymentAllocationRow["status"];
+  createdAt: string;
+  payment: {
+    id: string;
+    receiptNumber: string | null;
+    chequeNumber: string | null;
+    transactionReference: string | null;
+    method: PaymentRow["method"];
+    paymentDate: string;
+    status: PaymentRow["status"];
+  } | null;
+}
+
+/**
+ * All payment allocations that fund a single development charge, with the
+ * parent payment joined in the same query (no N+1). Reversed allocations are
+ * included so the history stays honest; callers decide how to present them.
+ */
+export async function listDevChargeAllocations(devChargeId: string): Promise<DevChargeAllocationWithPayment[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("payment_allocations")
+    .select(
+      "id, amount, status, created_at, payment:payments (id, receipt_number, cheque_number, transaction_reference, method, payment_date, status)"
+    )
+    .eq("development_charge_id", devChargeId)
+    .order("created_at");
+  if (error) throwOnError(error);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    amount: row.amount,
+    status: row.status,
+    createdAt: row.created_at,
+    payment: row.payment
+      ? {
+          id: row.payment.id,
+          receiptNumber: row.payment.receipt_number,
+          chequeNumber: row.payment.cheque_number,
+          transactionReference: row.payment.transaction_reference,
+          method: row.payment.method,
+          paymentDate: row.payment.payment_date,
+          status: row.payment.status,
+        }
+      : null,
+  }));
+}
+
+/**
+ * Search payments by receipt / cheque / transaction reference, and (for
+ * numeric queries) by exact BMR number. The reference matches and the BMR
+ * match are combined as one flat OR so numeric queries return payments of that
+ * BMR even when their references do not contain the number. Active status
+ * filters are applied so a search never silently drops the selected filter.
+ */
+export async function searchPayments(query: string, options: ListPaymentsOptions = {}): Promise<PageResult<PaymentRow>> {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
-  const pattern = matchPattern(query);
+  const trimmed = query.trim();
+  const pattern = matchPattern(trimmed);
   const supabase = await createClient();
 
-  let queryBuilder = supabase
-    .from("payments")
-    .select("*", { count: "exact" })
-    .or(`receipt_number.ilike.${pattern},cheque_number.ilike.${pattern},transaction_reference.ilike.${pattern}`);
-  if (/^\d+$/.test(query.trim())) {
-    queryBuilder = queryBuilder.or(`bmr_accounts.bmr_number.eq.${query.trim()}`, { foreignTable: "bmr_accounts" });
+  let builder = supabase.from("payments").select("*", { count: "exact" });
+  if (options.status) builder = builder.eq("status", options.status);
+
+  const orParts: string[] = [
+    `receipt_number.ilike.${pattern}`,
+    `cheque_number.ilike.${pattern}`,
+    `transaction_reference.ilike.${pattern}`,
+  ];
+
+  if (/^\d+$/.test(trimmed)) {
+    const { data: bmrs, error: bmrError } = await supabase
+      .from("bmr_accounts")
+      .select("id")
+      .eq("bmr_number", Number(trimmed));
+    if (bmrError) throwOnError(bmrError);
+    const bmrIds = bmrs?.map((b) => b.id) ?? [];
+    if (bmrIds.length > 0) orParts.push(`bmr_id.in.(${bmrIds.join(",")})`);
   }
-  const { data, count, error } = await queryBuilder.order("payment_date", { ascending: false }).range(from, to);
+
+  const { data, count, error } = await builder.or(orParts.join(",")).order("payment_date", { ascending: false }).order("id").range(from, to);
   if (error) throwOnError(error);
   return { rows: data ?? [], total: count ?? 0, page, pageSize };
 }

@@ -1665,22 +1665,22 @@ export type Database = {
     Views: {
       v_bmr_ledger: {
         Row: {
-          bmr_id: string | null
-          bmr_number: number | null
-          bmr_status: Database["public"]["Enums"]["bmr_status"] | null
-          booking_money_paid: number | null
-          booking_money_payable: number | null
-          customer_id: string | null
-          dev_charges_paid: number | null
-          dev_charges_payable: number | null
-          installment_amount: number | null
-          installment_count: number | null
-          installments_paid: number | null
-          installments_payable: number | null
-          project_id: string | null
-          remaining: number | null
-          total_paid: number | null
-          total_payable: number | null
+          bmr_id: string
+          bmr_number: number
+          bmr_status: Database["public"]["Enums"]["bmr_status"]
+          booking_money_paid: number
+          booking_money_payable: number
+          customer_id: string
+          dev_charges_paid: number
+          dev_charges_payable: number
+          installment_amount: number
+          installment_count: number
+          installments_paid: number
+          installments_payable: number
+          project_id: string
+          remaining: number
+          total_paid: number
+          total_payable: number
         }
         Insert: {
           bmr_id?: string | null

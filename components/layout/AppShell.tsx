@@ -149,10 +149,23 @@ function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => v
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label="Account menu"
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-surface font-mono text-[11px] font-semibold text-foreground transition-colors hover:bg-surface-muted"
+        className="flex items-center gap-2.5 rounded-[7px] border border-edge bg-surface py-1.5 pl-1.5 pr-2 transition-colors hover:bg-surface-muted"
       >
-        {initials}
+        <span
+          aria-hidden
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border border-edge-strong bg-surface-muted font-serif text-[12.5px] leading-none text-foreground"
+        >
+          {initials}
+        </span>
+        <span className="hidden min-w-0 leading-tight xl:block">
+          <span className="block max-w-[150px] truncate text-[12.8px] text-foreground">
+            {profile.full_name}
+          </span>
+          <span className="block font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+            {profile.role === "ADMIN" ? "Administrator" : "Staff"}
+          </span>
+        </span>
+        <Icon name="chevron" className="h-3.5 w-3.5 shrink-0 text-subtle" aria-hidden />
       </button>
       <div
         role="menu"
@@ -243,7 +256,7 @@ function ContextAction({ pathname, isAdmin }: { pathname: string; isAdmin: boole
   }
   if (pathname === "/properties" || pathname.startsWith("/properties?")) {
     return (
-      <Link href="/projects">
+      <Link href="/properties/new">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
           New Property
@@ -379,9 +392,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
                 aria-label="Close menu"
                 className="rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreground"
               >
-                <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
-                  <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-                </svg>
+                <Icon name="close" className="h-4 w-4" />
               </button>
             </div>
             <SidebarNav pathname={pathname} role={profile.role} onNavigate={() => setDrawerOpen(false)} />
@@ -404,8 +415,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
       {/* Main column */}
       <div className="flex min-h-screen flex-col lg:pl-[254px]">
         <header
-          className="sticky top-0 z-20 flex items-center gap-3 border-b border-edge-soft bg-background/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8"
-          style={{ paddingTop: "14px", paddingBottom: "14px" }}
+          className="sticky top-0 z-20 flex items-center gap-3 border-b border-edge-soft bg-background/95 px-4 py-3.5 backdrop-blur sm:px-6 lg:px-8"
         >
           <button
             type="button"
@@ -435,7 +445,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
             </div>
             <NotificationBell userId={profile.id} />
             <div className="lg:hidden">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-surface font-mono text-[11px] font-semibold text-foreground">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-edge bg-surface font-serif text-[12.5px] text-foreground">
                 {initials}
               </div>
             </div>

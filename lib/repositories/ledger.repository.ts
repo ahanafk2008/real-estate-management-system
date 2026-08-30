@@ -18,6 +18,14 @@ export async function getLedger(bmrId: string): Promise<LedgerRow | null> {
   return data;
 }
 
+export async function getLedgersByIds(bmrIds: string[]): Promise<LedgerRow[]> {
+  if (bmrIds.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("v_bmr_ledger").select("*").in("bmr_id", bmrIds);
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
 export async function listLedger(options: ListLedgerOptions = {}): Promise<PageResult<LedgerRow>> {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);

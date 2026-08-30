@@ -56,6 +56,35 @@ export interface UpdatePropertyParams {
   notes: string | null;
 }
 
+export interface CreatePropertyParams {
+  projectId: string;
+  plotNumber: string;
+  size: number | null;
+  sizeUnit: string | null;
+  price: number;
+  status: PropertyStatus;
+  notes: string | null;
+}
+
+export async function createProperty(params: CreatePropertyParams): Promise<string> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("properties")
+    .insert({
+      project_id: params.projectId,
+      plot_number: params.plotNumber,
+      size: params.size,
+      size_unit: params.sizeUnit,
+      price: params.price,
+      status: params.status,
+      notes: params.notes,
+    })
+    .select("id")
+    .single();
+  if (error) throwOnError(error);
+  return data.id;
+}
+
 export async function updateProperty(id: string, params: UpdatePropertyParams): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase

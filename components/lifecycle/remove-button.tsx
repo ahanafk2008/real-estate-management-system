@@ -2,8 +2,13 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { getRemovalDependenciesAction, removeEntityAction } from "@/app/actions/removal";
-import type { RemovalDependencies } from "@/lib/repositories/dependency.repository";
+import type {
+  DependencyItem,
+  DependencyResolverItem,
+  RemovalDependencies,
+} from "@/lib/repositories/dependency.repository";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { ActionError } from "@/components/ui/input";
@@ -161,7 +166,10 @@ export function RemoveButton({
         cancelLabel={confirmationStep === "review" ? "Cancel" : "Back"}
         danger
         busy={busy || loadingDeps}
-        confirmDisabled={confirmationStep === "confirm" && !confirmed}
+        confirmDisabled={
+          hasBlockers ||
+          (confirmationStep === "confirm" && !confirmed)
+        }
         maxWidth={maxWidth}
       >
         {name ? (
@@ -180,22 +188,16 @@ export function RemoveButton({
             {dependencies.blockers.length > 0 && (
               <div className="space-y-2 mt-2">
                 <p className="text-xs font-medium text-danger">⚠ Blocking Dependencies (Removal Not Allowed)</p>
-                <div className="space-y-1">
+                <div className="space-y-2">
                   {dependencies.blockers.map((dep, idx) => (
-                    <div
-                      key={`${dep.entityType}-${idx}`}
-                      className="flex items-start justify-between text-sm p-2 rounded bg-danger-soft border border-danger/30"
-                    >
-                      <div>
-                        <span className="font-medium text-danger">{dep.entityLabel}</span>
-                        <span className="font-mono tabular-nums text-danger ml-2">({dep.count})</span>
-                      </div>
-                      <span className="text-xs text-danger ml-2">Blocks removal</span>
-                    </div>
+                    <BlockerResolver key={`${dep.entityType}-${idx}`} dep={dep} onClose={handleClose} />
                   ))}
                 </div>
                 <p className="text-xs text-danger">
                   {dependencies.blockers.map((b) => b.description).join(" ")}
+                </p>
+                <p className="text-xs text-muted">
+                  Resolve the listed items, then re-open this dialog. Dependencies are re-checked each time this dialog opens.
                 </p>
               </div>
             )}
@@ -328,5 +330,93 @@ export function DocumentRemoveButton({ kind, documentId }: { kind: "customer" | 
       title="Remove this document?"
       body="The document will be removed from current document lists and marked as removed. The stored file and version history remain intact and can be restored within 90 days if needed."
     />
+  );
+}
+
+interface BlockerResolverProps {
+  dep: DependencyItem;
+  onClose: () => void;
+}
+
+function BlockerResolver({ dep, onClose }: BlockerResolverProps) {
+  const resolvers: DependencyResolverItem[] = dep.details?.resolvers ?? [];
+  const headerLabel = `${dep.entityLabel} (${dep.count})`;
+
+  return (
+    <div className="rounded border border-danger/30 bg-danger-soft p-2 space-y-2">
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-medium text-danger">{headerLabel}</span>
+        <span className="text-xs text-danger">Blocks removal</span>
+      </div>
+      {resolvers.length > 0 ? (
+        <ul className="space-y-2">
+          {resolvers.map((r) => (
+            <li
+              key={`${dep.entityType}-${r.id}`}
+              className="rounded border border-edge bg-surface p-2 space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  {r.badge ? (
+                    <p className="text-sm font-medium text-foreground truncate">{r.badge}</p>
+                  ) : null}
+                  {r.meta ? (
+                    <p className="text-xs text-muted truncate">Project: {r.meta.replace(/^Project:\s*/, "")}</p>
+                  ) : null}
+                  {r.status ? (
+                    <p className="text-xs text-muted">Status: {r.status}</p>
+                  ) : null}
+                </div>
+              </div>
+              <div className={cn("flex flex-wrap gap-2")}>
+                <Link
+                  href={r.primaryHref}
+                  onClick={onClose}
+                  className={cn(
+                    "inline-flex items-center justify-center gap-1.5 h-8 px-3.5 text-[12.8px] rounded-[4px] font-medium leading-none bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  )}
+                >
+                  {r.primaryLabel}
+                </Link>
+                {r.secondaryHref && r.secondaryLabel ? (
+                  <Link
+                    href={r.secondaryHref}
+                    onClick={onClose}
+                    className={cn(
+                      "inline-flex items-center justify-center gap-1.5 h-8 px-3.5 text-[12.8px] rounded-[4px] font-medium leading-none bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    )}
+                  >
+                    {r.secondaryLabel}
+                  </Link>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : dep.resolver ? (
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={dep.resolver.primaryHref}
+            onClick={onClose}
+            className={cn(
+              "inline-flex items-center justify-center gap-1.5 h-8 px-3.5 text-[12.8px] rounded-[4px] font-medium leading-none bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            )}
+          >
+            {dep.resolver.primaryLabel}
+          </Link>
+          {dep.resolver.secondaryHref && dep.resolver.secondaryLabel ? (
+            <Link
+              href={dep.resolver.secondaryHref}
+              onClick={onClose}
+              className={cn(
+                "inline-flex items-center justify-center gap-1.5 h-8 px-3.5 text-[12.8px] rounded-[4px] font-medium leading-none bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              )}
+            >
+              {dep.resolver.secondaryLabel}
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
   );
 }

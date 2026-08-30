@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
-import { listInstallments } from "@/lib/repositories/installment.repository";
-import { getLedger } from "@/lib/repositories/ledger.repository";
+import {
+  listInstallments,
+  searchInstallments,
+  type InstallmentRow,
+} from "@/lib/repositories/installment.repository";
+import { getBmrsByIds, type BmrRow } from "@/lib/repositories/bmr.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
+import { installmentPaymentState } from "@/lib/installments/display";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
-import { Money } from "@/components/ui/money";
-import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
-import { Pagination } from "@/components/ui/pagination";
+import {
+  InstallmentsTable,
+  type InstallmentTableRowData,
+} from "@/components/installment/installments-table";
 
 export const dynamic = "force-dynamic";
 
@@ -16,29 +22,81 @@ const PAGE_SIZE = 30;
 export default async function InstallmentsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; status?: string }>;
+  searchParams: Promise<{ page?: string; status?: string; q?: string }>;
 }) {
   await requireStaff();
-  const { page, status } = await searchParams;
+  const { page, status, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
-  const statusFilter = status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
+  const statusFilter: InstallmentRow["status"] | undefined =
+    status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
+  const query = q?.trim() ?? "";
 
-  const result = await listInstallments({
-    page: pageNum,
-    pageSize: PAGE_SIZE,
-    ...(statusFilter ? { status: statusFilter } : {}),
-  });
-  const ledgers = await Promise.all(result.rows.map((r) => getLedger(r.bmr_id)));
-  const customers = await getCustomersByIds([...new Set(ledgers.filter(Boolean).map((l) => l!.customer_id))]);
+  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
+  const result = query ? await searchInstallments(query, opts) : await listInstallments(opts);
+
+  const bmrs = await getBmrsByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
+  const bmrMap = new Map<string, BmrRow>(bmrs.map((b) => [b.id, b]));
+  const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
   const customerMap = new Map(customers.map((c) => [c.id, c]));
-  const base = `/financial/installments?status=${statusFilter ?? ""}`;
+
+  // Deterministic display order within the page: installment number, then BMR
+  // number (the repository already paginates on a stable installment_no → bmr_id
+  // database order; PostgREST cannot order by the joined bmr_number).
+  const rows = [...result.rows].sort(
+    (a, b) =>
+      a.installment_no - b.installment_no ||
+      (bmrMap.get(a.bmr_id)?.bmr_number ?? Number.MAX_SAFE_INTEGER) -
+        (bmrMap.get(b.bmr_id)?.bmr_number ?? Number.MAX_SAFE_INTEGER)
+  );
+
+  // Derive all display values on the server from the authoritative
+  // ledger-maintained columns; the client table only renders them.
+  const tableRows: InstallmentTableRowData[] = rows.map((r) => {
+    const bmr = bmrMap.get(r.bmr_id);
+    return {
+      id: r.id,
+      installmentNo: r.installment_no,
+      status: r.status,
+      amount: r.amount,
+      paidAmount: r.paid_amount,
+      outstanding: r.amount - r.paid_amount,
+      paymentState: installmentPaymentState(r),
+      bmrId: r.bmr_id,
+      bmrNumber: bmr?.bmr_number ?? null,
+      customerName: bmr ? (customerMap.get(bmr.customer_id)?.full_name ?? null) : null,
+    };
+  });
+
+  const withParams = (statusValue: string) =>
+    `/financial/installments?q=${encodeURIComponent(query)}&status=${statusValue}`;
+
+  const emptyState =
+    query && rows.length === 0 ? (
+      <EmptyState
+        title="No matching installments"
+        description={`No installments found for “${query}”. Try a BMR number or customer name.`}
+        action={
+          <Link
+            href={statusFilter ? `/financial/installments?status=${statusFilter}` : "/financial/installments"}
+            className="text-[13px] font-medium text-accent hover:underline"
+          >
+            Clear search
+          </Link>
+        }
+      />
+    ) : rows.length === 0 ? (
+      <EmptyState
+        title={statusFilter ? `No ${statusFilter === "CANCELLED" ? "cancelled" : "active"} installments` : "No installments"}
+        description={statusFilter ? "No installments match this filter yet." : "Installments appear here once a BMR is created."}
+      />
+    ) : null;
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Installments" subtitle={`${result.total} installment${result.total === 1 ? "" : "s"}`} backHref="/financial/payments" />
+      <PageHeader title="Installments" subtitle={`${result.total} installment${result.total === 1 ? "" : "s"}`} />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar placeholder="BMR number" />
+        <SearchBar defaultValue={query} placeholder="BMR number or customer…" hiddenFields={{ status: statusFilter }} />
         <div className="flex gap-1 rounded-md border border-edge p-0.5">
           {[
             { label: "All", value: "" },
@@ -47,7 +105,7 @@ export default async function InstallmentsPage({
           ].map((f) => (
             <Link
               key={f.value}
-              href={`/financial/installments?status=${f.value}`}
+              href={withParams(f.value)}
               className={
                 "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
@@ -59,53 +117,11 @@ export default async function InstallmentsPage({
         </div>
       </div>
 
-      {result.rows.length === 0 ? (
-        <EmptyState title="No installments" />
-      ) : (
-        <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                  <th className="px-4 py-2.5">Installment</th>
-                  <th className="px-4 py-2.5">BMR</th>
-                  <th className="px-4 py-2.5 max-lg:hidden">Customer</th>
-                  <th className="px-4 py-2.5 text-right">Due</th>
-                  <th className="px-4 py-2.5 text-right max-md:hidden">Paid</th>
-                  <th className="px-4 py-2.5">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-edge">
-                {result.rows.map((r, i) => {
-                  const ledger = ledgers[i];
-                  return (
-                    <tr key={r.id} className="hover:bg-surface-muted">
-                      <td className="px-4 py-2.5 font-semibold text-foreground">#{r.installment_no}</td>
-                      <td className="px-4 py-2.5">
-                        <Link href={`/bmrs/${r.bmr_id}`} className="text-foreground hover:underline">
-                          BMR {ledger?.bmr_number ?? "—"}
-                        </Link>
-                      </td>
-                      <td className="px-4 py-2.5 text-muted max-lg:hidden">
-                        {ledger ? customerMap.get(ledger.customer_id)?.full_name ?? "—" : "—"}
-                      </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-foreground">
-                        <Money value={r.amount} />
-                      </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums text-success max-md:hidden">
-                        <Money value={r.paid_amount} />
-                      </td>
-                      <td className="px-4 py-2.5">
-                        <StatusPill status={r.status} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
-        </div>
+      {emptyState ?? (
+        <InstallmentsTable
+          rows={tableRows}
+          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
+        />
       )}
     </div>
   );

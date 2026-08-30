@@ -52,15 +52,21 @@ export function SearchBar({
   name = "q",
   className,
   onChange,
+  hiddenFields,
 }: {
   placeholder?: string;
   defaultValue?: string;
   name?: string;
   className?: string;
   onChange?: (value: string) => void;
+  /** Preserved as hidden inputs on GET submit so query-state (e.g. filters) survives a search. */
+  hiddenFields?: Record<string, string | undefined>;
 }) {
   return (
     <form role="search" className={cn("relative w-full sm:max-w-xs", className)}>
+      {Object.entries(hiddenFields ?? {}).map(([key, value]) =>
+        value ? <input key={key} type="hidden" name={key} value={value} /> : null
+      )}
       <Icon
         name="search"
         className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"

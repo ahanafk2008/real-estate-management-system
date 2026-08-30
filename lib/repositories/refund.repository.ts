@@ -1,13 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database, PaymentMethod } from "@/lib/supabase/types";
-import { normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type RefundRow = Database["public"]["Tables"]["refunds"]["Row"];
 export type RefundAllocationRow = Database["public"]["Tables"]["refund_allocations"]["Row"];
 
 export interface ListRefundsOptions extends PageOptions {
   bmrId?: string;
+  bmrIds?: string[];
   paymentId?: string;
+  paymentIds?: string[];
   status?: RefundRow["status"];
 }
 
@@ -19,9 +21,62 @@ export async function listRefunds(options: ListRefundsOptions = {}): Promise<Pag
   if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
   if (options.paymentId) query = query.eq("payment_id", options.paymentId);
   if (options.status) query = query.eq("status", options.status);
-  const { data, count, error } = await query.order("refund_date", { ascending: false }).range(from, to);
+  const orParts: string[] = [];
+  if (options.bmrIds && options.bmrIds.length > 0) orParts.push(`bmr_id.in.(${options.bmrIds.join(",")})`);
+  if (options.paymentIds && options.paymentIds.length > 0) orParts.push(`payment_id.in.(${options.paymentIds.join(",")})`);
+  if (orParts.length > 0) query = query.or(orParts.join(","));
+  const { data, count, error } = await query.order("refund_date", { ascending: false }).order("id").range(from, to);
   if (error) throwOnError(error);
   return { rows: data ?? [], total: count ?? 0, page, pageSize };
+}
+
+/**
+ * Search refunds by the source payment's receipt / transaction reference, and
+ * (for numeric queries) also by exact BMR number. Both axes are combined as a
+ * flat OR; the active status filter is delegated to listRefunds.
+ */
+export async function searchRefunds(query: string, options: ListRefundsOptions = {}): Promise<PageResult<RefundRow>> {
+  const { page, pageSize } = normalizePage(options);
+  const trimmed = query.trim();
+  const pattern = matchPattern(trimmed);
+  const supabase = await createClient();
+
+  const paymentIds = new Set<string>();
+  const bmrIds = new Set<string>();
+
+  const { data: payments, error: payError } = await supabase
+    .from("payments")
+    .select("id")
+    .or(`receipt_number.ilike.${pattern},transaction_reference.ilike.${pattern}`);
+  if (payError) throwOnError(payError);
+  for (const p of payments ?? []) paymentIds.add(p.id);
+
+  if (/^\d+$/.test(trimmed)) {
+    const { data: bmrs, error: bmrError } = await supabase
+      .from("bmr_accounts")
+      .select("id")
+      .eq("bmr_number", Number(trimmed));
+    if (bmrError) throwOnError(bmrError);
+    for (const b of bmrs ?? []) bmrIds.add(b.id);
+    if (bmrIds.size > 0) {
+      const { data: bmrPayments, error: bmrPayError } = await supabase
+        .from("payments")
+        .select("id")
+        .in("bmr_id", [...bmrIds]);
+      if (bmrPayError) throwOnError(bmrPayError);
+      for (const p of bmrPayments ?? []) paymentIds.add(p.id);
+    }
+  }
+
+  if (paymentIds.size === 0 && bmrIds.size === 0) {
+    return { rows: [], total: 0, page, pageSize };
+  }
+
+  return listRefunds({
+    ...options,
+    paymentIds: [...paymentIds],
+    bmrIds: [...bmrIds],
+  });
 }
 
 export async function getRefund(id: string): Promise<RefundRow | null> {

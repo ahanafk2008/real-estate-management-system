@@ -3,6 +3,24 @@ import { throwOnError } from "./common";
 
 export type DependencyType = "BLOCKING" | "CASCADE_REMOVE" | "PRESERVE" | "REQUIRES_CONFIRMATION";
 
+export interface DependencyResolver {
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+export interface DependencyResolverItem {
+  id: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  meta?: string;
+  badge?: string;
+  status?: string;
+}
+
 export interface DependencyItem {
   entityType: string;
   entityLabel: string;
@@ -12,7 +30,9 @@ export interface DependencyItem {
   details?: {
     ids: string[];
     identifiers: string[];
+    resolvers?: DependencyResolverItem[];
   };
+  resolver?: DependencyResolver;
 }
 
 export interface RemovalDependencies {
@@ -68,24 +88,111 @@ async function getCustomerDependencies(entityId: string): Promise<RemovalDepende
   const requiresConfirmation: DependencyItem[] = [];
 
   if ((bmrActive.count ?? 0) > 0) {
+    const activeBmrIds = bmrActive.data?.map((b) => b.id) ?? [];
+    const projectNamesById = new Map<string, string>();
+    const bmrStatusById = new Map<string, string>();
+    if (activeBmrIds.length > 0) {
+      const { data: bmrMeta } = await supabase
+        .from("bmr_accounts")
+        .select("id, project_id, status")
+        .in("id", activeBmrIds);
+      const projectIds = Array.from(
+        new Set((bmrMeta ?? []).map((b) => b.project_id).filter(Boolean) as string[])
+      );
+      const projectNameMap = new Map<string, string>();
+      if (projectIds.length > 0) {
+        const { data: projectRows } = await supabase
+          .from("projects")
+          .select("id, name")
+          .in("id", projectIds);
+        for (const p of projectRows ?? []) {
+          projectNameMap.set(p.id, p.name);
+        }
+      }
+      for (const row of bmrMeta ?? []) {
+        bmrStatusById.set(row.id, row.status);
+        const name = projectNameMap.get(row.project_id);
+        if (name) projectNamesById.set(row.id, name);
+      }
+    }
+    const resolvers: DependencyResolverItem[] = (bmrActive.data ?? []).map((b) => {
+      const projectName = projectNamesById.get(b.id);
+      const status = bmrStatusById.get(b.id) ?? "ACTIVE";
+      return {
+        id: b.id,
+        primaryHref: `/bmrs/${b.id}`,
+        primaryLabel: "Open BMR",
+        secondaryLabel: "Cancel BMR",
+        secondaryHref: `/bmrs/${b.id}/cancel`,
+        meta: projectName ? `Project: ${projectName}` : undefined,
+        badge: `BMR #${b.bmr_number}`,
+        status,
+      };
+    });
     blockers.push({
       entityType: "bmr_accounts",
       entityLabel: "Active BMR Accounts",
       count: bmrActive.count ?? 0,
       type: "BLOCKING",
       description: "Customer has active BMR accounts. Each BMR must be cancelled or completed before the customer can be removed.",
-      details: { ids: bmrActive.data?.map((b) => b.id) ?? [], identifiers: bmrActive.data?.map((b) => `BMR #${b.bmr_number}`) ?? [] },
+      details: {
+        ids: activeBmrIds,
+        identifiers: bmrActive.data?.map((b) => `BMR #${b.bmr_number}`) ?? [],
+        resolvers,
+      },
+      resolver: {
+        primaryLabel: "Open BMR",
+        primaryHref: activeBmrIds[0] ? `/bmrs/${activeBmrIds[0]}` : "/bmrs",
+        secondaryLabel: "Cancel BMR",
+        secondaryHref: activeBmrIds[0] ? `/bmrs/${activeBmrIds[0]}/cancel` : "/bmrs",
+      },
     });
   }
 
   if ((ownershipCurrent.count ?? 0) > 0) {
+    const ownershipIds = ownershipCurrent.data?.map((o) => o.id) ?? [];
+    const ownershipBmrIds = Array.from(
+      new Set((ownershipCurrent.data ?? []).map((o) => o.bmr_id).filter(Boolean) as string[])
+    );
+    const bmrNumberById = new Map<string, number>();
+    if (ownershipBmrIds.length > 0) {
+      const { data: bmrRows } = await supabase
+        .from("bmr_accounts")
+        .select("id, bmr_number")
+        .in("id", ownershipBmrIds);
+      for (const row of bmrRows ?? []) {
+        bmrNumberById.set(row.id, row.bmr_number);
+      }
+    }
+    const resolvers: DependencyResolverItem[] = (ownershipCurrent.data ?? []).map((o) => ({
+      id: o.id,
+      primaryHref: `/ownership/transfers/new?bmr=${o.bmr_id}`,
+      primaryLabel: "Resolve Ownership",
+      badge: bmrNumberById.has(o.bmr_id)
+        ? `BMR #${bmrNumberById.get(o.bmr_id)}`
+        : `BMR ${o.bmr_id.slice(0, 8)}`,
+    }));
     blockers.push({
       entityType: "ownership_history",
       entityLabel: "Current Ownership Records",
       count: ownershipCurrent.count ?? 0,
       type: "BLOCKING",
       description: "Customer is the current owner of one or more BMRs. Ownership must be transferred first.",
-      details: { ids: ownershipCurrent.data?.map((o) => o.id) ?? [], identifiers: ownershipCurrent.data?.map((o) => `BMR ${o.bmr_id}`) ?? [] },
+      details: {
+        ids: ownershipIds,
+        identifiers:
+          ownershipCurrent.data?.map((o) => {
+            const num = bmrNumberById.get(o.bmr_id);
+            return num !== undefined ? `BMR #${num}` : `BMR ${o.bmr_id.slice(0, 8)}`;
+          }) ?? [],
+        resolvers,
+      },
+      resolver: {
+        primaryLabel: "Resolve Ownership",
+        primaryHref: ownershipBmrIds[0]
+          ? `/ownership/transfers/new?bmr=${ownershipBmrIds[0]}`
+          : "/ownership/transfers/new",
+      },
     });
   }
 

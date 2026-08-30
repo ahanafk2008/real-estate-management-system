@@ -1,7 +1,72 @@
 import { requireAdmin } from "@/lib/server/auth";
-import { getProperty, propertyHasBmrLinks, updateProperty, type UpdatePropertyParams } from "@/lib/repositories/property.repository";
-import { requireOptionalString, requireUuid } from "@/lib/server/validation";
+import { createClient } from "@/lib/supabase/server";
+import { throwOnError } from "@/lib/repositories/common";
+import { getProject } from "@/lib/repositories/project.repository";
+import {
+  createProperty,
+  getProperty,
+  propertyHasBmrLinks,
+  updateProperty,
+  type UpdatePropertyParams,
+} from "@/lib/repositories/property.repository";
+import { requireOneOf, requireOptionalString, requireString, requireUuid } from "@/lib/server/validation";
 import { ConflictError, NotFoundError } from "@/lib/server/errors";
+import type { PropertyStatus } from "@/lib/supabase/types";
+
+const PROPERTY_STATUSES = ["AVAILABLE", "BOOKED", "SOLD"] as const satisfies readonly PropertyStatus[];
+
+export interface CreatePropertyInput {
+  projectId: string;
+  plotNumber: string;
+  size: string;
+  sizeUnit: string;
+  price: string;
+  status: string;
+  notes: string;
+}
+
+export async function create(input: CreatePropertyInput): Promise<string> {
+  await requireAdmin();
+  const projectId = requireUuid(input.projectId, "Project");
+  const project = await getProject(projectId);
+  if (!project) throw new NotFoundError("Project not found.");
+
+  const plotNumber = requireString(input.plotNumber, "Plot number", 100);
+  const duplicate = await getPropertyByPlot(projectId, plotNumber);
+  if (duplicate) throw new ConflictError("A property with this plot number already exists in the project.");
+
+  const size = input.size === "" ? null : Number(input.size);
+  if (size !== null && (Number.isNaN(size) || size < 0)) {
+    throw new Error("Size must be a non-negative number.");
+  }
+  const price = Number(input.price);
+  if (Number.isNaN(price) || price < 0) {
+    throw new Error("Price must be a non-negative amount.");
+  }
+
+  return createProperty({
+    projectId,
+    plotNumber,
+    size,
+    sizeUnit: requireOptionalString(input.sizeUnit, 50),
+    price,
+    status: input.status === "" ? "AVAILABLE" : requireOneOf(input.status, "Status", PROPERTY_STATUSES),
+    notes: requireOptionalString(input.notes, 1000),
+  });
+}
+
+async function getPropertyByPlot(projectId: string, plotNumber: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("properties")
+    .select("id")
+    .eq("project_id", projectId)
+    .eq("plot_number", plotNumber)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (error) throwOnError(error);
+  return data;
+}
 
 export interface UpdatePropertyInput {
   id: string;

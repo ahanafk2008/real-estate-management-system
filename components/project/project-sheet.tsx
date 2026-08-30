@@ -6,7 +6,7 @@ import { useActionState } from "react";
 import { projectCreateAction, projectUpdateAction } from "@/app/actions/project";
 import type { ActionResult } from "@/lib/server/errors";
 import type { ProjectStatus } from "@/lib/supabase/types";
-import { BottomSheet } from "@/components/ui/dialog";
+import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, ActionError } from "@/components/ui/input";
 
@@ -46,9 +46,10 @@ function ProjectSheet({
   }, [state, onClose, router]);
 
   return (
-    <BottomSheet
+    <CenteredDialog
       open={open}
       onClose={onClose}
+      maxWidth="max-w-lg"
       title={project ? "Edit project" : "New project"}
       footer={
         <>
@@ -77,7 +78,7 @@ function ProjectSheet({
         </Field>
         <ActionError error={errorMessage} />
       </form>
-    </BottomSheet>
+    </CenteredDialog>
   );
 }
 

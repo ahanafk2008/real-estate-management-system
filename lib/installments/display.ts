@@ -1,0 +1,55 @@
+import type { InstallmentRow } from "@/lib/repositories/installment.repository";
+
+/**
+ * Presentational payment state derived from the authoritative ledger-maintained
+ * columns (amount, paid_amount) and the record lifecycle status. This is the
+ * single definition shared by the Installments table and the details action —
+ * the record lifecycle status (ACTIVE/CANCELLED) is a separate concept and is
+ * never presented as a payment state.
+ */
+export type InstallmentPaymentState = "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
+
+export function installmentPaymentState(
+  installment: Pick<InstallmentRow, "status" | "amount" | "paid_amount">
+): InstallmentPaymentState {
+  if (installment.status === "CANCELLED") return "CANCELLED";
+  if (installment.paid_amount >= installment.amount) return "PAID";
+  if (installment.paid_amount > 0) return "PARTIALLY_PAID";
+  return "UNPAID";
+}
+
+export interface InstallmentPaymentHistoryItem {
+  id: string;
+  amount: number;
+  status: string;
+  createdAt: string;
+  payment: {
+    id: string;
+    reference: string | null;
+    method: string;
+    paymentDate: string;
+    status: string;
+  } | null;
+}
+
+export interface InstallmentDetails {
+  id: string;
+  installmentNo: number;
+  status: string;
+  amount: number;
+  paidAmount: number;
+  outstanding: number;
+  paymentState: InstallmentPaymentState;
+  createdAt: string;
+  bmr: {
+    id: string;
+    bmrNumber: number;
+    installmentCount: number;
+    generatedAt: string;
+  } | null;
+  customerId: string | null;
+  customerName: string | null;
+  projectId: string | null;
+  projectName: string | null;
+  payments: InstallmentPaymentHistoryItem[];
+}
