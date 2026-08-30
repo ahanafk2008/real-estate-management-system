@@ -9,7 +9,7 @@ import {
   type PropertyPdfSection,
   type PdfResult,
 } from "@/lib/services/pdf/sections";
-import { BottomSheet } from "@/components/ui/dialog";
+import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ActionError } from "@/components/ui/input";
 
@@ -188,10 +188,11 @@ function PdfSheet({
       <Button size="sm" variant="secondary" onClick={openSheet}>
         {label}
       </Button>
-      <BottomSheet
+      <CenteredDialog
         open={open}
         onClose={close}
         title={title}
+        maxWidth="max-w-2xl"
         footerClassName="flex-col sm:flex-row"
         footer={
           <>
@@ -244,7 +245,7 @@ function PdfSheet({
           ) : null}
           <ActionError error={error} />
         </div>
-      </BottomSheet>
+      </CenteredDialog>
     </>
   );
 }
