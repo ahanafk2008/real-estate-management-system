@@ -14,32 +14,10 @@ export default async function OwnershipAndRegistrationPage() {
     <div className="space-y-5">
       <PageHeader
         title="Ownership & Registration"
-        subtitle="Manage completed ownership transfers and land registrations"
+        subtitle="Manage land registrations for BMR accounts"
         backHref="/dashboard"
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <Link href="/ownership/transfers" className="group">
-          <Card className="h-full transition-shadow hover:shadow-md">
-            <CardHeader
-              title={
-                <span className="flex items-center gap-2">
-                  <Icon name="transfer" className="h-4 w-4 text-muted" />
-                  Completed Ownership Transfers
-                </span>
-              }
-              description="View completed ownership transfers between customers."
-            />
-            <div className="px-4 pb-4">
-              <p className="text-sm text-muted">
-                View the full history of completed ownership transfers between customers.
-              </p>
-              <p className="mt-3 text-sm font-medium text-foreground underline-offset-4 group-hover:underline">
-                View transfers →
-              </p>
-            </div>
-          </Card>
-        </Link>
-
         {isAdmin ? (
           <Link href="/land-registration" className="group">
             <Card className="h-full transition-shadow hover:shadow-md">

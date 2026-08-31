@@ -21,7 +21,7 @@ This document maps all entity relationships and classifies each dependency for r
 | | | Historical (deleted_at IS NOT NULL) | **PRESERVE** | Historical nominees remain |
 | **bmr_accounts** | `bmr_accounts.customer_id` → `customers.id` (FK RESTRICT) | ACTIVE | **BLOCKING** | Customer with active BMR cannot be removed |
 | | | CANCELLED | **PRESERVE** | Cancelled BMRs are financial history |
-| **ownership_history** | `ownership_history.owner_customer_id` → `customers.id` (FK RESTRICT) | Current (valid_to IS NULL) | **BLOCKING** | Customer currently owns a BMR |
+| **ownership_history** | `ownership_history.owner_customer_id` → `customers.id` (FK RESTRICT) | Any period, incl. current (valid_to IS NULL) | **PRESERVE** | Ownership periods are immutable financial/legal history and are never deleted. An open (current) period mirrors `bmr_accounts.customer_id` (cache synced by 00011 triggers), so for ACTIVE BMRs it is the same fact as the active-BMR blocker, and for CANCELLED/COMPLETED BMRs it is retained history. It is therefore NOT a removal blocker (00040); the Ownership Transfer workflow (its only former resolution path) is retired — Land Registration is the registration/ownership workflow. |
 | | | Historical (valid_to IS NOT NULL) | **PRESERVE** | Previous ownership is financial history |
 | **customer_documents** | `customer_documents.customer_id` → `customers.id` (FK RESTRICT) | Current (is_current = true) | **CASCADE-REMOVE** | Soft-deleted with customer |
 | | | Historical (is_current = false) | **PRESERVE** | Version history preserved |
@@ -142,7 +142,7 @@ Only AVAILABLE properties with no BMR history can be archived.
 
 | Entity | Relationship | Question |
 |--------|--------------|----------|
-| **Customer** | `ownership_history` (current) | Should a customer who currently owns a BMR be allowed to be removed if ownership is transferred first? Currently BLOCKING. |
+| **Customer** | `ownership_history` (current) | RESOLVED 2026-09: an open ownership period NO LONGER blocks customer removal. It is the same customer→BMR relationship as `bmr_accounts.customer_id` (trigger-synced cache); for CANCELLED/COMPLETED BMRs it is retained history. The Ownership Transfer workflow is retired (per client); Land Registration is the registration workflow. See migration 00040. |
 | **Project** | `properties` (BOOKED/SOLD) | Should a project with booked/sold properties be removable if all BMRs are cancelled first? Currently BLOCKING. |
 | **Project** | `land_registrations` | Legal history preserved - confirmed PRESERVE. |
 | **Property** | `bmr_properties` (CANCELLED) | Should a property with cancelled BMR history be archivable? Currently PRESERVE (has BMR history = blocked). |

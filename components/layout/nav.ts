@@ -31,7 +31,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Development Charges", href: "/financial/dev-charges", icon: "charges" },
   { label: "Refunds", href: "/financial/refunds", icon: "refund" },
   { label: "Settlements", href: "/financial/settlements", icon: "settlement" },
-  { label: "Ownership Transfers", href: "/ownership/transfers", icon: "transfer" },
   { label: "Land Registration", href: "/land-registration", icon: "land" },
   { label: "Documents", href: "/documents", icon: "doc" },
   { label: "Audit Logs", href: "/audit-logs", icon: "clock", adminOnly: true },
@@ -57,9 +56,7 @@ const SECTIONS: NavSection[] = [
   {
     id: "ownership",
     label: "Ownership & Registration",
-    items: NAV_ITEMS.filter((i) =>
-      ["Ownership Transfers", "Land Registration"].includes(i.label)
-    ),
+    items: NAV_ITEMS.filter((i) => ["Land Registration"].includes(i.label)),
   },
   {
     id: "records",

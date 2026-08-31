@@ -38,12 +38,7 @@ export default async function CustomerDetailPage({
   const uploaders = await getProfilesByIds(documents.map((d) => d.uploaded_by));
   const uploaderMap = new Map(uploaders.map((u) => [u.id, u]));
 
-  const phoneDisplay =
-    customer.phones.length > 0
-      ? customer.phones.map((p) => p.phone_number).join(" · ")
-      : "—";
   const details: [string, React.ReactNode][] = [
-    ["Phone", phoneDisplay],
     ["NID", customer.nid ?? "—"],
     ["Email", customer.email ?? "—"],
     ["Father", customer.father_name ?? "—"],
@@ -77,6 +72,35 @@ export default async function CustomerDetailPage({
             actions={isAdmin ? <CustomerEditButton customer={customer} /> : null}
           />
           <dl className="divide-y divide-edge">
+            <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
+              <dt className="shrink-0 text-muted">Phone</dt>
+              <dd className="min-w-0 flex-1 text-right font-medium text-foreground">
+                {customer.phones.length === 0 ? (
+                  <span className="text-muted">No phone numbers</span>
+                ) : (
+                  <ul className="space-y-2">
+                    {customer.phones.map((phone, index) => (
+                      <li
+                        key={phone.id}
+                        className="rounded-[10px] border border-edge-soft bg-surface-muted px-3 py-2 text-left"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+                            Phone {index + 1}
+                          </span>
+                          {phone.is_primary ? (
+                            <span className="rounded-full border border-accent/40 bg-accent-wash px-2 py-0.5 text-[11px] font-medium text-accent">
+                              Primary
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-0.5 break-all font-medium text-foreground">{phone.phone_number}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </div>
             {details.map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
                 <dt className="text-muted">{label}</dt>

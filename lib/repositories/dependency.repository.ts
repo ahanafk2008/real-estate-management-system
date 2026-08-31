@@ -149,53 +149,16 @@ async function getCustomerDependencies(entityId: string): Promise<RemovalDepende
     });
   }
 
-  if ((ownershipCurrent.count ?? 0) > 0) {
-    const ownershipIds = ownershipCurrent.data?.map((o) => o.id) ?? [];
-    const ownershipBmrIds = Array.from(
-      new Set((ownershipCurrent.data ?? []).map((o) => o.bmr_id).filter(Boolean) as string[])
-    );
-    const bmrNumberById = new Map<string, number>();
-    if (ownershipBmrIds.length > 0) {
-      const { data: bmrRows } = await supabase
-        .from("bmr_accounts")
-        .select("id, bmr_number")
-        .in("id", ownershipBmrIds);
-      for (const row of bmrRows ?? []) {
-        bmrNumberById.set(row.id, row.bmr_number);
-      }
-    }
-    const resolvers: DependencyResolverItem[] = (ownershipCurrent.data ?? []).map((o) => ({
-      id: o.id,
-      primaryHref: `/ownership/transfers/new?bmr=${o.bmr_id}`,
-      primaryLabel: "Resolve Ownership",
-      badge: bmrNumberById.has(o.bmr_id)
-        ? `BMR #${bmrNumberById.get(o.bmr_id)}`
-        : `BMR ${o.bmr_id.slice(0, 8)}`,
-    }));
-    blockers.push({
-      entityType: "ownership_history",
-      entityLabel: "Current Ownership Records",
-      count: ownershipCurrent.count ?? 0,
-      type: "BLOCKING",
-      description: "Customer is the current owner of one or more BMRs. Ownership must be transferred first.",
-      details: {
-        ids: ownershipIds,
-        identifiers:
-          ownershipCurrent.data?.map((o) => {
-            const num = bmrNumberById.get(o.bmr_id);
-            return num !== undefined ? `BMR #${num}` : `BMR ${o.bmr_id.slice(0, 8)}`;
-          }) ?? [],
-        resolvers,
-      },
-      resolver: {
-        primaryLabel: "Resolve Ownership",
-        primaryHref: ownershipBmrIds[0]
-          ? `/ownership/transfers/new?bmr=${ownershipBmrIds[0]}`
-          : "/ownership/transfers/new",
-      },
-    });
-  }
-
+  // NOTE: Current ownership periods (ownership_history.valid_to IS NULL) are
+  // intentionally NOT a removal blocker. `bmr_accounts.customer_id` is a synced
+  // cache of the current ownership period (00011 trg_sync_bmr_current_owner /
+  // trg_verify_bmr_customer_cache), so an open period is the SAME relationship
+  // as "customer is the account holder of a BMR". For ACTIVE BMRs that fact
+  // already blocks removal above. For CANCELLED/COMPLETED BMRs the open period
+  // is retained history (cancel/complete never close a period, and the only
+  // closer was the retired Ownership Transfer workflow). Ownership records are
+  // therefore surfaced under "Will Be Preserved" below rather than as a blocker
+  // — otherwise any customer who ever had a BMR could never be removed.
   if ((nomineesActive.count ?? 0) > 0) {
     cascadeRemove.push({
       entityType: "nominees",
@@ -229,14 +192,14 @@ async function getCustomerDependencies(entityId: string): Promise<RemovalDepende
     });
   }
 
-  if ((ownershipTotal.count ?? 0) > (ownershipCurrent.count ?? 0)) {
-    const historicalCount = (ownershipTotal.count ?? 0) - (ownershipCurrent.count ?? 0);
+  if ((ownershipTotal.count ?? 0) > 0) {
     preserved.push({
       entityType: "ownership_history",
-      entityLabel: "Historical Ownership Records",
-      count: historicalCount,
+      entityLabel: "Ownership Records",
+      count: ownershipTotal.count ?? 0,
       type: "PRESERVE",
-      description: "Previous ownership records are preserved as financial history.",
+      description:
+        "Ownership periods (including any current owner record) are preserved as financial/legal history and are not affected by customer removal.",
     });
   }
 

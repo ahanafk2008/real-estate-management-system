@@ -3,8 +3,9 @@
 Internal management system for a small real-estate company in Bangladesh.
 Manages customers, BMR accounts, properties/plots, booking money, 50 monthly
 installments, development charges, payments, payment allocations, bounced
-cheques, ownership transfers, customer/BMR documents, the project map, audit
-history, and 90-day deleted-record recovery.
+cheques, land registration (the authoritative registration/ownership-change
+workflow), customer/BMR documents, the project map, audit history, and 90-day
+deleted-record recovery.
 
 ## Status
 

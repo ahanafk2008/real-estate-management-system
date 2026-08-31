@@ -70,9 +70,6 @@ export function BmrActions({
                 <MenuItem href={`${href}/link-plot`} onClick={() => setOpen(false)}>
                   Link plot
                 </MenuItem>
-                <MenuItem href={`/ownership/transfers/new?bmr=${bmr.id}`} onClick={() => setOpen(false)}>
-                  Transfer ownership
-                </MenuItem>
                 <div className="my-1 border-t border-edge-soft" />
                 <MenuItem href={`${href}/cancel`} onClick={() => setOpen(false)} danger>
                   Cancel BMR…

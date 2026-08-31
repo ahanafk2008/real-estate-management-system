@@ -103,8 +103,12 @@ export async function remove(input: { id: string }): Promise<{ dependencyCounts:
   const existing = await getCustomer(id);
   if (!existing || existing.deleted_at) throw new NotFoundError("Customer not found.");
   const dependencyCounts = await getCustomerDependencyCounts(id);
-  if (dependencyCounts.bmrAccounts.active > 0 || dependencyCounts.ownershipHistory.current > 0) {
-    throw new ConflictError("Customer has active BMR accounts or current ownership. Cannot remove until resolved.");
+  // The genuine removal blocker is an ACTIVE BMR. Open ownership periods are the
+  // same relationship (bmr_accounts.customer_id is synced from ownership_history)
+  // and are preserved as history, so they do not block removal here (see
+  // DEPENDENCY_MATRIX.md and migration 00040 for the full audit trail).
+  if (dependencyCounts.bmrAccounts.active > 0) {
+    throw new ConflictError("Customer has active BMR accounts. Cancel or complete the BMR before removing the customer.");
   }
   return { dependencyCounts };
 }

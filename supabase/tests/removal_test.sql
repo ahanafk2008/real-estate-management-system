@@ -70,29 +70,38 @@ begin
 end $$;
 
 -- ============================================================================
--- TEST 2: Customer with current ownership - should be BLOCKED
+-- TEST 2: Current ownership period is the same fact as the account holder and
+-- is PRESERVED, not a blocker. Asif also has an ACTIVE BMR, so removal remains
+-- blocked by the active-BMR rule (customer NOT modified, no deleted_record).
 -- ============================================================================
 do $$
 declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
-  v_cust uuid := '00000000-0000-0000-0000-000000000200'; -- Same customer has current ownership
+  v_cust uuid := '00000000-0000-0000-0000-000000000200'; -- Asif Rahman (active BMR + open ownership period)
   v_blocked boolean := false;
   v_cust_status text;
 begin
   -- Check initial state
   select status into v_cust_status from customers where id = v_cust;
-  
-  -- Simulate the removal check: should have blockers (current ownership)
-  if exists (select 1 from ownership_history where owner_customer_id = v_cust and valid_to IS NULL) then
+
+  -- Simulate the removal guard used by the app: only ACTIVE BMRs block removal.
+  -- The open ownership period is the same relationship (bmr_accounts.customer_id
+  -- is synced from ownership_history) and is preserved history, not a blocker.
+  if exists (select 1 from bmr_accounts where customer_id = v_cust and status = 'ACTIVE') then
     v_blocked := true;
   end if;
-  
+
   -- Verify customer was NOT modified
   select status into v_cust_status from customers where id = v_cust;
-  
-  perform t_assert(2, 'Customer with current ownership is blocked',
+
+  perform t_assert(2, 'Customer with active BMR + open ownership period is blocked by the active-BMR rule',
     (v_blocked = true and v_cust_status = 'ACTIVE'),
     format('blocked=%s cust_status=%s', v_blocked, v_cust_status));
+
+  -- Ownership period is preserved (still present and open) after the block.
+  perform t_assert(2, 'Open ownership period is preserved, not removed',
+    (exists (select 1 from ownership_history where owner_customer_id = v_cust and valid_to IS NULL)),
+    '');
 end $$;
 
 -- ============================================================================

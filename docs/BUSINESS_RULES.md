@@ -136,6 +136,14 @@ Supported payment methods and required details (REQ 6):
 
 ## Ownership
 
+> Update 2026-09: the **Ownership Transfer workflow is retired** (per client —
+> "Land Registration is the workflow used for registration"). The database
+> transfer function and history tables remain for audit, but no active UI/action
+> path uses transfers. Legal/ownership change is recorded via Land Registration.
+> `ownership_history` periods are immutable and preserved; an open (current)
+> period mirrors `bmr_accounts.customer_id` and does NOT block customer removal
+> (migration 00040).
+
 - Ownership transfer keeps the same BMR, all financial history, and property
   history.
 - The previous owner is kept and never overwritten or deleted; the new owner is

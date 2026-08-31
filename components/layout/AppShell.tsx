@@ -29,7 +29,6 @@ function isItemActive(active: string, item: NavItem): boolean {
   if (active === item.href) return true;
   if (item.href === "/dashboard" && active === "/dashboard") return true;
   if (item.href === "/financial/payments" && active.startsWith("/financial/")) return true;
-  if (item.href === "/ownership/transfers" && active.startsWith("/ownership/")) return true;
   if (item.href === "/customers" && active.startsWith("/customers")) return true;
   if (item.href === "/bmrs" && active.startsWith("/bmrs")) return true;
   if (item.href === "/properties" && active.startsWith("/properties")) return true;
@@ -223,7 +222,7 @@ const ROUTE_TITLES: { test: (p: string) => boolean; eyebrow: string; title: stri
   { test: (p) => p.startsWith("/financial/dev-charges"), eyebrow: "Financial", title: "Development Charges", search: "Search development charges…" },
   { test: (p) => p.startsWith("/financial/refunds"), eyebrow: "Financial", title: "Refunds", search: "Search refunds…" },
   { test: (p) => p.startsWith("/financial/settlements"), eyebrow: "Financial", title: "Settlements", search: "Search settlements…" },
-  { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership Transfers", search: "Search ownership…" },
+  { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership & Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/land-registration"), eyebrow: "Registration", title: "Land Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/documents"), eyebrow: "Records", title: "Documents", search: "Search documents…" },
   { test: (p) => p.startsWith("/audit-logs"), eyebrow: "Records", title: "Audit Logs", search: "Search audit logs…" },
