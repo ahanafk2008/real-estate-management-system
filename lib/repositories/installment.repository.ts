@@ -4,6 +4,22 @@ import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions,
 
 export type InstallmentRow = Database["public"]["Tables"]["installments"]["Row"];
 
+export async function editInstallmentSchedule(params: {
+  actorId: string;
+  bmrId: string;
+  installmentAmount: number;
+  reason: string;
+}): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("edit_installment_schedule", {
+    p_bmr_id: params.bmrId,
+    p_installment_amount: params.installmentAmount,
+    p_reason: params.reason || undefined,
+    p_actor_id: params.actorId,
+  });
+  if (error) throwOnError(error);
+}
+
 export async function getInstallmentSchedule(bmrId: string): Promise<InstallmentRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

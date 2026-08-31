@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useActionState } from "react";
 import { devChargeCreateAction } from "@/app/actions/dev-charge";
 import type { ActionResult } from "@/lib/server/errors";
-import { BottomSheet } from "@/components/ui/dialog";
+import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
 
@@ -32,10 +32,11 @@ export function DevChargeAddSheet({
   }, [state, onClose, router]);
 
   return (
-    <BottomSheet
+    <CenteredDialog
       open={open}
       onClose={onClose}
       title="Add development charge"
+      maxWidth="max-w-md"
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
@@ -57,6 +58,6 @@ export function DevChargeAddSheet({
         </Field>
         <ActionError error={errorMessage} />
       </form>
-    </BottomSheet>
+    </CenteredDialog>
   );
 }

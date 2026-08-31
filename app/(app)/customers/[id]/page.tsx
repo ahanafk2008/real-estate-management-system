@@ -38,8 +38,12 @@ export default async function CustomerDetailPage({
   const uploaders = await getProfilesByIds(documents.map((d) => d.uploaded_by));
   const uploaderMap = new Map(uploaders.map((u) => [u.id, u]));
 
+  const phoneDisplay =
+    customer.phones.length > 0
+      ? customer.phones.map((p) => p.phone_number).join(" · ")
+      : "—";
   const details: [string, React.ReactNode][] = [
-    ["Phone", customer.phone],
+    ["Phone", phoneDisplay],
     ["NID", customer.nid ?? "—"],
     ["Email", customer.email ?? "—"],
     ["Father", customer.father_name ?? "—"],
@@ -54,7 +58,7 @@ export default async function CustomerDetailPage({
     <div className="space-y-5">
       <PageHeader
         title={customer.full_name}
-        subtitle={customer.phone}
+        subtitle={customer.phones.find((p) => p.is_primary)?.phone_number ?? "—"}
         backHref="/customers"
         actions={
           <div className="flex items-center gap-2">

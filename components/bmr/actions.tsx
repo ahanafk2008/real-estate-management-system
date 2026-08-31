@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { BmrRow } from "@/lib/repositories/bmr.repository";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/format";
+import { RecordPaymentButton } from "./record-payment-button";
 
 export function BmrActions({
   bmr,
@@ -31,9 +32,7 @@ export function BmrActions({
     <div className="flex shrink-0 items-center gap-2">
       {canAct ? (
         <>
-          <Link href={`/financial/payments/new?bmr=${bmr.id}`}>
-            <Button size="sm" variant="primary">Record Payment</Button>
-          </Link>
+          <RecordPaymentButton bmrId={bmr.id} />
           <Link href={`/financial/settlements/new?bmr=${bmr.id}`}>
             <Button size="sm" variant="ghost">
               Settlement

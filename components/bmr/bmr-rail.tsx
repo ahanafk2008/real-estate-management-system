@@ -76,6 +76,21 @@ export function BmrFinancialRail({
             }
           />
           <RailRow
+            label="Reg charges"
+            value={
+              <div className="text-right">
+                <Money
+                  value={ledger.reg_charges_paid}
+                  tone="positive"
+                  className="text-[13px] font-medium"
+                />
+                <span className="ml-1 font-mono text-[10.5px] text-subtle">
+                  / <Money value={ledger.reg_charges_payable} tone="muted" className="text-[10.5px]" />
+                </span>
+              </div>
+            }
+          />
+          <RailRow
             label="Outstanding"
             value={
               <Money

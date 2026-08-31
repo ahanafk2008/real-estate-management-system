@@ -3,9 +3,34 @@ import type { Database } from "@/lib/supabase/types";
 import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type CustomerRow = Database["public"]["Tables"]["customers"]["Row"];
+export type CustomerPhoneRow = Database["public"]["Tables"]["customer_phone_numbers"]["Row"];
 
+export interface CustomerWithPhones extends CustomerRow {
+  phones: CustomerPhoneRow[];
+}
 
-export async function listCustomers(options: PageOptions = {}): Promise<PageResult<CustomerRow>> {
+async function getPhonesForCustomers(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  customerIds: string[]
+): Promise<Map<string, CustomerPhoneRow[]>> {
+  if (customerIds.length === 0) return new Map();
+  const { data, error } = await supabase
+    .from("customer_phone_numbers")
+    .select("*")
+    .in("customer_id", customerIds)
+    .order("is_primary", { ascending: false })
+    .order("created_at");
+  if (error) throwOnError(error);
+  const map = new Map<string, CustomerPhoneRow[]>();
+  for (const phone of data ?? []) {
+    const existing = map.get(phone.customer_id) ?? [];
+    existing.push(phone);
+    map.set(phone.customer_id, existing);
+  }
+  return map;
+}
+
+export async function listCustomers(options: PageOptions = {}): Promise<PageResult<CustomerWithPhones>> {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
@@ -17,22 +42,38 @@ export async function listCustomers(options: PageOptions = {}): Promise<PageResu
     .order("id")
     .range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  const customers = data ?? [];
+  const phoneMap = await getPhonesForCustomers(supabase, customers.map((c) => c.id));
+  const rows: CustomerWithPhones[] = customers.map((c) => ({
+    ...c,
+    phones: phoneMap.get(c.id) ?? [],
+  }));
+  return { rows, total: count ?? 0, page, pageSize };
 }
 
-export async function getCustomer(id: string): Promise<CustomerRow | null> {
+export async function getCustomer(id: string): Promise<CustomerWithPhones | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("customers").select("*").eq("id", id).maybeSingle();
   if (error) throwOnError(error);
-  return data;
+  if (!data) return null;
+  const { data: phones, error: phonesError } = await supabase
+    .from("customer_phone_numbers")
+    .select("*")
+    .eq("customer_id", id)
+    .order("is_primary", { ascending: false })
+    .order("created_at");
+  if (phonesError) throwOnError(phonesError);
+  return { ...data, phones: phones ?? [] };
 }
 
-export async function getCustomersByIds(ids: string[]): Promise<CustomerRow[]> {
+export async function getCustomersByIds(ids: string[]): Promise<CustomerWithPhones[]> {
   if (ids.length === 0) return [];
   const supabase = await createClient();
   const { data, error } = await supabase.from("customers").select("*").in("id", ids);
   if (error) throwOnError(error);
-  return data ?? [];
+  const customers = data ?? [];
+  const phoneMap = await getPhonesForCustomers(supabase, customers.map((c) => c.id));
+  return customers.map((c) => ({ ...c, phones: phoneMap.get(c.id) ?? [] }));
 }
 
 export interface CreateCustomerParams {
@@ -40,54 +81,117 @@ export interface CreateCustomerParams {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
-  phone: string;
-  alternatePhone?: string | null;
   email?: string | null;
   nid?: string | null;
   address?: string | null;
   profession?: string | null;
+  phones?: Array<{ phone_number: string; label?: string | null; is_primary?: boolean }>;
 }
 
 export async function createCustomer(params: CreateCustomerParams): Promise<string> {
   const supabase = await createClient();
+  const { phones, ...customerParams } = params;
   const { data, error } = await supabase
     .from("customers")
     .insert({
-      full_name: params.fullName,
-      father_name: params.fatherName ?? null,
-      mother_name: params.motherName ?? null,
-      date_of_birth: params.dateOfBirth ?? null,
-      phone: params.phone,
-      alternate_phone: params.alternatePhone ?? null,
-      email: params.email ?? null,
-      nid: params.nid ?? null,
-      address: params.address ?? null,
-      profession: params.profession ?? null,
+      full_name: customerParams.fullName,
+      father_name: customerParams.fatherName ?? null,
+      mother_name: customerParams.motherName ?? null,
+      date_of_birth: customerParams.dateOfBirth ?? null,
+      email: customerParams.email ?? null,
+      nid: customerParams.nid ?? null,
+      address: customerParams.address ?? null,
+      profession: customerParams.profession ?? null,
+      phone: null,
+      alternate_phone: null,
     })
     .select("id")
     .single();
   if (error) throwOnError(error);
-  return data.id;
+  const customerId = data.id;
+
+  if (phones && phones.length > 0) {
+    const phoneInserts = phones.map((p, idx) => ({
+      customer_id: customerId,
+      phone_number: p.phone_number,
+      label: p.label ?? (idx === 0 ? "Primary" : "Additional"),
+      is_primary: p.is_primary ?? (idx === 0),
+    }));
+    const { error: phoneError } = await supabase.from("customer_phone_numbers").insert(phoneInserts);
+    if (phoneError) throwOnError(phoneError);
+  }
+
+  return customerId;
 }
 
-export async function updateCustomer(id: string, params: CreateCustomerParams): Promise<void> {
+export interface UpdateCustomerParams {
+  fullName: string;
+  fatherName?: string | null;
+  motherName?: string | null;
+  dateOfBirth?: string | null;
+  email?: string | null;
+  nid?: string | null;
+  address?: string | null;
+  profession?: string | null;
+  phones?: Array<{ id?: string; phone_number: string; label?: string | null; is_primary?: boolean }>;
+}
+
+export async function updateCustomer(id: string, params: UpdateCustomerParams): Promise<void> {
   const supabase = await createClient();
+  const { phones, ...customerParams } = params;
   const { error } = await supabase
     .from("customers")
     .update({
-      full_name: params.fullName,
-      father_name: params.fatherName ?? null,
-      mother_name: params.motherName ?? null,
-      date_of_birth: params.dateOfBirth ?? null,
-      phone: params.phone,
-      alternate_phone: params.alternatePhone ?? null,
-      email: params.email ?? null,
-      nid: params.nid ?? null,
-      address: params.address ?? null,
-      profession: params.profession ?? null,
+      full_name: customerParams.fullName,
+      father_name: customerParams.fatherName ?? null,
+      mother_name: customerParams.motherName ?? null,
+      date_of_birth: customerParams.dateOfBirth ?? null,
+      email: customerParams.email ?? null,
+      nid: customerParams.nid ?? null,
+      address: customerParams.address ?? null,
+      profession: customerParams.profession ?? null,
     })
     .eq("id", id);
   if (error) throwOnError(error);
+
+  if (phones !== undefined) {
+    const { data: existingPhones, error: fetchError } = await supabase
+      .from("customer_phone_numbers")
+      .select("id")
+      .eq("customer_id", id);
+    if (fetchError) throwOnError(fetchError);
+    const existingIds = new Set((existingPhones ?? []).map((p) => p.id));
+    const incomingIds = new Set((phones ?? []).filter((p) => p.id).map((p) => p.id!));
+
+    for (const existingId of existingIds) {
+      if (!incomingIds.has(existingId)) {
+        const { error: delError } = await supabase.from("customer_phone_numbers").delete().eq("id", existingId);
+        if (delError) throwOnError(delError);
+      }
+    }
+
+    for (const phone of phones ?? []) {
+      if (phone.id && existingIds.has(phone.id)) {
+        const { error: updError } = await supabase
+          .from("customer_phone_numbers")
+          .update({
+            phone_number: phone.phone_number,
+            label: phone.label ?? null,
+            is_primary: phone.is_primary ?? false,
+          })
+          .eq("id", phone.id);
+        if (updError) throwOnError(updError);
+      } else {
+        const { error: insError } = await supabase.from("customer_phone_numbers").insert({
+          customer_id: id,
+          phone_number: phone.phone_number,
+          label: phone.label ?? "Additional",
+          is_primary: phone.is_primary ?? false,
+        });
+        if (insError) throwOnError(insError);
+      }
+    }
+  }
 }
 
 export async function customerHasActiveDependencies(id: string): Promise<boolean> {
@@ -140,19 +244,40 @@ export async function getCustomerDependencyCounts(id: string): Promise<CustomerD
   };
 }
 
-export async function searchCustomers(query: string, options: PageOptions = {}): Promise<PageResult<CustomerRow>> {
+export async function searchCustomers(query: string, options: PageOptions = {}): Promise<PageResult<CustomerWithPhones>> {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
   const pattern = matchPattern(query);
   const supabase = await createClient();
-  const { data, count, error } = await supabase
+
+  const { data: phoneMatches, error: phoneError } = await supabase
+    .from("customer_phone_numbers")
+    .select("customer_id")
+    .ilike("phone_number", pattern);
+  if (phoneError) throwOnError(phoneError);
+  const phoneCustomerIds = [...new Set((phoneMatches ?? []).map((p) => p.customer_id))];
+
+  let baseQuery = supabase
     .from("customers")
     .select("*", { count: "exact" })
-    .is("deleted_at", null)
-    .or(`full_name.ilike.${pattern},phone.ilike.${pattern},nid.ilike.${pattern}`)
+    .is("deleted_at", null);
+
+  if (phoneCustomerIds.length > 0) {
+    baseQuery = baseQuery.or(`full_name.ilike.${pattern},nid.ilike.${pattern},id.in.(${phoneCustomerIds.join(",")})`);
+  } else {
+    baseQuery = baseQuery.or(`full_name.ilike.${pattern},nid.ilike.${pattern}`);
+  }
+
+  const { data, count, error } = await baseQuery
     .order("full_name")
     .order("id")
     .range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  const customers = data ?? [];
+  const phoneMap = await getPhonesForCustomers(supabase, customers.map((c) => c.id));
+  const rows: CustomerWithPhones[] = customers.map((c) => ({
+    ...c,
+    phones: phoneMap.get(c.id) ?? [],
+  }));
+  return { rows, total: count ?? 0, page, pageSize };
 }

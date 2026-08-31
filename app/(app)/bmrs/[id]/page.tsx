@@ -9,6 +9,7 @@ import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
 import { listPayments } from "@/lib/repositories/payment.repository";
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
+import { listRegistrationCharges } from "@/lib/repositories/registrationCharge.repository";
 import { listRefunds, getBmrRefundSummary } from "@/lib/repositories/refund.repository";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
@@ -69,6 +70,7 @@ export default async function BmrDetailPage({
     installments,
     payments,
     devCharges,
+    registrationCharges,
     refunds,
     ownership,
     documents,
@@ -82,6 +84,7 @@ export default async function BmrDetailPage({
     getInstallmentSchedule(id),
     listPayments({ bmrId: id, pageSize: 200 }),
     listDevelopmentCharges(id),
+    listRegistrationCharges(id),
     listRefunds({ bmrId: id, pageSize: 200 }),
     getOwnershipHistory(id),
     listBmrDocuments(id),
@@ -154,11 +157,19 @@ export default async function BmrDetailPage({
                 propertyMap={propertyMap}
                 refundSummary={refundSummary}
                 customer={currentCustomer}
+                isAdmin={isAdmin}
               />
             ) : null}
             {tabKey === "properties" ? <PropertiesTab links={links} propertyMap={propertyMap} /> : null}
             {tabKey === "financial" ? (
-              <FinancialTab ledger={ledger} bmr={bmr} refundSummary={refundSummary} />
+              <FinancialTab
+                ledger={ledger}
+                bmr={bmr}
+                refundSummary={refundSummary}
+                registrationCharges={registrationCharges}
+                links={links}
+                isAdmin={isAdmin}
+              />
             ) : null}
             {tabKey === "installments" ? <InstallmentsTab installments={installments} /> : null}
             {tabKey === "payments" ? <PaymentsTab payments={payments.rows} bmrId={id} isAdmin={isAdmin} /> : null}

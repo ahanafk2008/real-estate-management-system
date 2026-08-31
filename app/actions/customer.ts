@@ -12,13 +12,33 @@ export async function customerCreateAction(
   void prevState;
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Parse the normalized phone set from JSON (same logic as update action)
+  let phones: Array<{ phone_number: string; is_primary?: boolean }> | undefined;
+  const phonesRaw = String(formData.get("phones") ?? "");
+  if (phonesRaw) {
+    try {
+      const parsed: unknown = JSON.parse(phonesRaw);
+      if (Array.isArray(parsed)) {
+        phones = parsed
+          .filter((p): p is Record<string, unknown> => typeof p === "object" && p !== null)
+          .map((p) => ({
+            phone_number: String(p.phone_number ?? "").trim(),
+            is_primary: p.is_primary === true,
+          }))
+          .filter((p) => p.phone_number.length > 0);
+      }
+    } catch {
+      phones = undefined;
+    }
+  }
+
   const input = {
     fullName: String(formData.get("fullName") ?? ""),
     fatherName: String(formData.get("fatherName") ?? "") || null,
     motherName: String(formData.get("motherName") ?? "") || null,
     dateOfBirth: String(formData.get("dateOfBirth") ?? "") || null,
-    phone: String(formData.get("phone") ?? ""),
-    alternatePhone: String(formData.get("alternatePhone") ?? "") || null,
+    phones,
     email: String(formData.get("email") ?? "") || null,
     nid: String(formData.get("nid") ?? "") || null,
     address: String(formData.get("address") ?? "") || null,
@@ -43,14 +63,36 @@ export async function customerUpdateAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   const id = String(formData.get("id") ?? "");
+
+  // The edit dialog submits the normalized phone set as JSON. Parse leniently:
+  // absent/invalid JSON means "leave the phone set untouched".
+  let phones: Array<{ id?: string; phone_number: string; is_primary?: boolean }> | undefined;
+  const phonesRaw = String(formData.get("phones") ?? "");
+  if (phonesRaw) {
+    try {
+      const parsed: unknown = JSON.parse(phonesRaw);
+      if (Array.isArray(parsed)) {
+        phones = parsed
+          .filter((p): p is Record<string, unknown> => typeof p === "object" && p !== null)
+          .map((p) => ({
+            id: typeof p.id === "string" && p.id ? p.id : undefined,
+            phone_number: String(p.phone_number ?? "").trim(),
+            is_primary: p.is_primary === true,
+          }))
+          .filter((p) => p.phone_number.length > 0);
+      }
+    } catch {
+      phones = undefined;
+    }
+  }
+
   const input = {
     id,
     fullName: String(formData.get("fullName") ?? ""),
     fatherName: String(formData.get("fatherName") ?? "") || null,
     motherName: String(formData.get("motherName") ?? "") || null,
     dateOfBirth: String(formData.get("dateOfBirth") ?? "") || null,
-    phone: String(formData.get("phone") ?? ""),
-    alternatePhone: String(formData.get("alternatePhone") ?? "") || null,
+    phones,
     email: String(formData.get("email") ?? "") || null,
     nid: String(formData.get("nid") ?? "") || null,
     address: String(formData.get("address") ?? "") || null,

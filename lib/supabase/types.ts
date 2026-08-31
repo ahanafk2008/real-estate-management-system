@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -7,10 +7,30 @@
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.17"
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
   }
   public: {
     Tables: {
@@ -24,8 +44,8 @@ export type Database = {
           id: string
           new_values: Json | null
           old_values: Json | null
+          owner_id: string
           summary: string | null
-          workspace_id: string
         }
         Insert: {
           action: string
@@ -36,8 +56,8 @@ export type Database = {
           id?: string
           new_values?: Json | null
           old_values?: Json | null
+          owner_id?: string
           summary?: string | null
-          workspace_id?: string
         }
         Update: {
           action?: string
@@ -48,8 +68,8 @@ export type Database = {
           id?: string
           new_values?: Json | null
           old_values?: Json | null
+          owner_id?: string
           summary?: string | null
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -60,10 +80,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "audit_logs_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "audit_logs_owner_id_fkey"
+            columns: ["owner_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -79,10 +99,10 @@ export type Database = {
           id: string
           installment_amount: number
           installment_count: number
+          owner_id: string
           project_id: string
           status: Database["public"]["Enums"]["bmr_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           bmr_number?: number
@@ -94,10 +114,10 @@ export type Database = {
           id?: string
           installment_amount: number
           installment_count?: number
+          owner_id?: string
           project_id: string
           status?: Database["public"]["Enums"]["bmr_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           bmr_number?: number
@@ -109,10 +129,10 @@ export type Database = {
           id?: string
           installment_amount?: number
           installment_count?: number
+          owner_id?: string
           project_id?: string
           status?: Database["public"]["Enums"]["bmr_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -130,17 +150,17 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "bmr_accounts_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "bmr_accounts_project_id_fkey"
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bmr_accounts_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -162,7 +182,6 @@ export type Database = {
           updated_at: string
           uploaded_by: string
           version: number
-          workspace_id: string
         }
         Insert: {
           bmr_id: string
@@ -180,7 +199,6 @@ export type Database = {
           updated_at?: string
           uploaded_by: string
           version?: number
-          workspace_id?: string
         }
         Update: {
           bmr_id?: string
@@ -198,7 +216,6 @@ export type Database = {
           updated_at?: string
           uploaded_by?: string
           version?: number
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -236,13 +253,6 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "bmr_documents_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
         ]
       }
       bmr_properties: {
@@ -257,7 +267,6 @@ export type Database = {
           property_id: string
           status: Database["public"]["Enums"]["bmr_property_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           bmr_id: string
@@ -270,7 +279,6 @@ export type Database = {
           property_id: string
           status?: Database["public"]["Enums"]["bmr_property_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           bmr_id?: string
@@ -283,7 +291,6 @@ export type Database = {
           property_id?: string
           status?: Database["public"]["Enums"]["bmr_property_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -307,13 +314,6 @@ export type Database = {
             referencedRelation: "properties"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "bmr_properties_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
         ]
       }
       customer_documents: {
@@ -332,7 +332,6 @@ export type Database = {
           updated_at: string
           uploaded_by: string
           version: number
-          workspace_id: string
         }
         Insert: {
           created_at?: string
@@ -349,7 +348,6 @@ export type Database = {
           updated_at?: string
           uploaded_by: string
           version?: number
-          workspace_id?: string
         }
         Update: {
           created_at?: string
@@ -366,7 +364,6 @@ export type Database = {
           updated_at?: string
           uploaded_by?: string
           version?: number
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -390,11 +387,42 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      customer_phone_numbers: {
+        Row: {
+          created_at: string
+          customer_id: string
+          id: string
+          is_primary: boolean
+          label: string | null
+          phone_number: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          customer_id: string
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          phone_number: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          phone_number?: string
+          updated_at?: string
+        }
+        Relationships: [
           {
-            foreignKeyName: "customer_documents_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "customer_phone_numbers_customer_id_fkey"
+            columns: ["customer_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "customers"
             referencedColumns: ["id"]
           },
         ]
@@ -413,11 +441,11 @@ export type Database = {
           id: string
           mother_name: string | null
           nid: string | null
-          phone: string
+          owner_id: string
+          phone: string | null
           profession: string | null
           status: Database["public"]["Enums"]["customer_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           address?: string | null
@@ -432,11 +460,11 @@ export type Database = {
           id?: string
           mother_name?: string | null
           nid?: string | null
-          phone: string
+          owner_id?: string
+          phone?: string | null
           profession?: string | null
           status?: Database["public"]["Enums"]["customer_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           address?: string | null
@@ -451,11 +479,11 @@ export type Database = {
           id?: string
           mother_name?: string | null
           nid?: string | null
-          phone?: string
+          owner_id?: string
+          phone?: string | null
           profession?: string | null
           status?: Database["public"]["Enums"]["customer_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -466,10 +494,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "customers_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "customers_owner_id_fkey"
+            columns: ["owner_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -482,11 +510,11 @@ export type Database = {
           entity_id: string
           entity_type: string
           id: string
+          owner_id: string
           purge_after: string
           purged_at: string | null
           restore_payload: Json | null
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           created_at?: string
@@ -495,11 +523,11 @@ export type Database = {
           entity_id: string
           entity_type: string
           id?: string
+          owner_id?: string
           purge_after?: string
           purged_at?: string | null
           restore_payload?: Json | null
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           created_at?: string
@@ -508,11 +536,11 @@ export type Database = {
           entity_id?: string
           entity_type?: string
           id?: string
+          owner_id?: string
           purge_after?: string
           purged_at?: string | null
           restore_payload?: Json | null
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -523,10 +551,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "deleted_records_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "deleted_records_owner_id_fkey"
+            columns: ["owner_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -542,7 +570,6 @@ export type Database = {
           paid_amount: number
           status: string
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           amount_due: number
@@ -554,7 +581,6 @@ export type Database = {
           paid_amount?: number
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           amount_due?: number
@@ -566,7 +592,6 @@ export type Database = {
           paid_amount?: number
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -590,11 +615,73 @@ export type Database = {
             referencedRelation: "bmr_properties"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      financial_adjustments: {
+        Row: {
+          booking_money_paid_delta: number
+          booking_money_payable_delta: number
+          bmr_id: string
+          created_at: string
+          created_by: string
+          dev_charges_paid_delta: number
+          dev_charges_payable_delta: number
+          id: string
+          installments_paid_delta: number
+          installments_payable_delta: number
+          reason: string
+          reg_charges_paid_delta: number
+          reg_charges_payable_delta: number
+          total_paid_delta: number
+          total_payable_delta: number
+        }
+        Insert: {
+          booking_money_paid_delta?: number
+          booking_money_payable_delta?: number
+          bmr_id: string
+          created_at?: string
+          created_by: string
+          dev_charges_paid_delta?: number
+          dev_charges_payable_delta?: number
+          id?: string
+          installments_paid_delta?: number
+          installments_payable_delta?: number
+          reason: string
+          reg_charges_paid_delta?: number
+          reg_charges_payable_delta?: number
+          total_paid_delta?: number
+          total_payable_delta?: number
+        }
+        Update: {
+          booking_money_paid_delta?: number
+          booking_money_payable_delta?: number
+          bmr_id?: string
+          created_at?: string
+          created_by?: string
+          dev_charges_paid_delta?: number
+          dev_charges_payable_delta?: number
+          id?: string
+          installments_paid_delta?: number
+          installments_payable_delta?: number
+          reason?: string
+          reg_charges_paid_delta?: number
+          reg_charges_payable_delta?: number
+          total_paid_delta?: number
+          total_payable_delta?: number
+        }
+        Relationships: [
           {
-            foreignKeyName: "development_charges_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "financial_adjustments_bmr_id_fkey"
+            columns: ["bmr_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "bmr_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "financial_adjustments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -609,7 +696,6 @@ export type Database = {
           paid_amount: number
           status: Database["public"]["Enums"]["installment_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           amount: number
@@ -620,7 +706,6 @@ export type Database = {
           paid_amount?: number
           status?: Database["public"]["Enums"]["installment_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           amount?: number
@@ -631,7 +716,6 @@ export type Database = {
           paid_amount?: number
           status?: Database["public"]["Enums"]["installment_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -647,13 +731,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_bmr_ledger"
             referencedColumns: ["bmr_id"]
-          },
-          {
-            foreignKeyName: "installments_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
           },
         ]
       }
@@ -668,6 +745,7 @@ export type Database = {
           document_storage_key: string | null
           id: string
           notes: string | null
+          owner_id: string
           plot_size: number
           plot_size_unit: string
           purchaser_name: string
@@ -675,7 +753,6 @@ export type Database = {
           registration_date: string
           seller_name: string
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           bmr_id: string
@@ -687,6 +764,7 @@ export type Database = {
           document_storage_key?: string | null
           id?: string
           notes?: string | null
+          owner_id?: string
           plot_size: number
           plot_size_unit: string
           purchaser_name: string
@@ -694,7 +772,6 @@ export type Database = {
           registration_date: string
           seller_name: string
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           bmr_id?: string
@@ -706,6 +783,7 @@ export type Database = {
           document_storage_key?: string | null
           id?: string
           notes?: string | null
+          owner_id?: string
           plot_size?: number
           plot_size_unit?: string
           purchaser_name?: string
@@ -713,7 +791,6 @@ export type Database = {
           registration_date?: string
           seller_name?: string
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -731,17 +808,17 @@ export type Database = {
             referencedColumns: ["bmr_id"]
           },
           {
-            foreignKeyName: "land_registrations_registered_by_fkey"
-            columns: ["registered_by"]
+            foreignKeyName: "land_registrations_owner_id_fkey"
+            columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "land_registrations_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "land_registrations_registered_by_fkey"
+            columns: ["registered_by"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -760,7 +837,6 @@ export type Database = {
           phone: string | null
           relation: string
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           address?: string | null
@@ -775,7 +851,6 @@ export type Database = {
           phone?: string | null
           relation: string
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           address?: string | null
@@ -790,7 +865,6 @@ export type Database = {
           phone?: string | null
           relation?: string
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -805,13 +879,6 @@ export type Database = {
             columns: ["deleted_by"]
             isOneToOne: false
             referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "nominees_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -829,7 +896,6 @@ export type Database = {
           recipient_id: string
           title: string
           type: string
-          workspace_id: string
         }
         Insert: {
           created_at?: string
@@ -843,7 +909,6 @@ export type Database = {
           recipient_id: string
           title: string
           type: string
-          workspace_id?: string
         }
         Update: {
           created_at?: string
@@ -857,7 +922,6 @@ export type Database = {
           recipient_id?: string
           title?: string
           type?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -865,13 +929,6 @@ export type Database = {
             columns: ["recipient_id"]
             isOneToOne: false
             referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "notifications_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -888,7 +945,6 @@ export type Database = {
           updated_at: string
           valid_from: string
           valid_to: string | null
-          workspace_id: string
         }
         Insert: {
           bmr_id: string
@@ -901,7 +957,6 @@ export type Database = {
           updated_at?: string
           valid_from: string
           valid_to?: string | null
-          workspace_id?: string
         }
         Update: {
           bmr_id?: string
@@ -914,7 +969,6 @@ export type Database = {
           updated_at?: string
           valid_from?: string
           valid_to?: string | null
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -945,13 +999,6 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "ownership_history_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
         ]
       }
       payment_allocations: {
@@ -966,12 +1013,12 @@ export type Database = {
           id: string
           installment_id: string | null
           payment_id: string
+          registration_charge_id: string | null
           reversed_at: string | null
           reversed_by_allocation_id: string | null
           reversed_by_refund_allocation_id: string | null
           status: Database["public"]["Enums"]["allocation_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           allocation_type: Database["public"]["Enums"]["allocation_type"]
@@ -984,12 +1031,12 @@ export type Database = {
           id?: string
           installment_id?: string | null
           payment_id: string
+          registration_charge_id?: string | null
           reversed_at?: string | null
           reversed_by_allocation_id?: string | null
           reversed_by_refund_allocation_id?: string | null
           status?: Database["public"]["Enums"]["allocation_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           allocation_type?: Database["public"]["Enums"]["allocation_type"]
@@ -1002,12 +1049,12 @@ export type Database = {
           id?: string
           installment_id?: string | null
           payment_id?: string
+          registration_charge_id?: string | null
           reversed_at?: string | null
           reversed_by_allocation_id?: string | null
           reversed_by_refund_allocation_id?: string | null
           status?: Database["public"]["Enums"]["allocation_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1067,6 +1114,13 @@ export type Database = {
             referencedColumns: ["payment_id"]
           },
           {
+            foreignKeyName: "payment_allocations_registration_charge_id_fkey"
+            columns: ["registration_charge_id"]
+            isOneToOne: false
+            referencedRelation: "registration_charges"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "payment_allocations_reversed_by_allocation_id_fkey"
             columns: ["reversed_by_allocation_id"]
             isOneToOne: false
@@ -1078,13 +1132,6 @@ export type Database = {
             columns: ["reversed_by_refund_allocation_id"]
             isOneToOne: false
             referencedRelation: "refund_allocations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "payment_allocations_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -1109,7 +1156,6 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           transaction_reference: string | null
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           amount: number
@@ -1130,7 +1176,6 @@ export type Database = {
           status?: Database["public"]["Enums"]["payment_status"]
           transaction_reference?: string | null
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           amount?: number
@@ -1151,7 +1196,6 @@ export type Database = {
           status?: Database["public"]["Enums"]["payment_status"]
           transaction_reference?: string | null
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1175,120 +1219,79 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "payments_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      profiles: {
-        Row: {
-          backup_email: string | null
-          backup_email_verified: boolean
-          created_at: string
-          email_notifications_enabled: boolean
-          full_name: string
-          id: string
-          in_app_notifications_enabled: boolean
-          is_active: boolean
-          phone: string | null
-          profile_picture: string | null
-          recovery_email: string | null
-          recovery_email_verified_at: string | null
-          role: Database["public"]["Enums"]["user_role"]
-          updated_at: string
-          workspace_id: string | null
-        }
-        Insert: {
-          backup_email?: string | null
-          backup_email_verified?: boolean
-          created_at?: string
-          email_notifications_enabled?: boolean
-          full_name: string
-          id: string
-          in_app_notifications_enabled?: boolean
-          is_active?: boolean
-          phone?: string | null
-          profile_picture?: string | null
-          recovery_email?: string | null
-          recovery_email_verified_at?: string | null
-          role: Database["public"]["Enums"]["user_role"]
-          updated_at?: string
-          workspace_id?: string | null
-        }
-        Update: {
-          backup_email?: string | null
-          backup_email_verified?: boolean
-          created_at?: string
-          email_notifications_enabled?: boolean
-          full_name?: string
-          id?: string
-          in_app_notifications_enabled?: boolean
-          is_active?: boolean
-          phone?: string | null
-          profile_picture?: string | null
-          recovery_email?: string | null
-          recovery_email_verified_at?: string | null
-          role?: Database["public"]["Enums"]["user_role"]
-          updated_at?: string
-          workspace_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "profiles_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
         ]
       }
       pending_password_changes: {
         Row: {
-          id: string
-          user_id: string
-          email: string
-          encrypted_new_password: string
-          token_hash: string
-          expires_at: string
           consumed_at: string | null
           created_at: string
+          email: string
+          encrypted_new_password: string
+          expires_at: string
+          id: string
+          token_hash: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          consumed_at?: string | null
+          created_at?: string
+          email: string
+          encrypted_new_password: string
+          expires_at: string
+          id?: string
+          token_hash: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          consumed_at?: string | null
+          created_at?: string
+          email?: string
+          encrypted_new_password?: string
+          expires_at?: string
+          id?: string
+          token_hash?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          is_active: boolean
+          phone: string | null
+          recovery_email: string | null
+          recovery_email_verified_at: string | null
+          role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
         Insert: {
-          id?: string
-          user_id: string
-          email: string
-          encrypted_new_password: string
-          token_hash: string
-          expires_at: string
-          consumed_at?: string | null
           created_at?: string
+          full_name: string
+          id: string
+          is_active?: boolean
+          phone?: string | null
+          recovery_email?: string | null
+          recovery_email_verified_at?: string | null
+          role: Database["public"]["Enums"]["user_role"]
           updated_at?: string
         }
         Update: {
-          id?: string
-          user_id?: string
-          email?: string
-          encrypted_new_password?: string
-          token_hash?: string
-          expires_at?: string
-          consumed_at?: string | null
           created_at?: string
+          full_name?: string
+          id?: string
+          is_active?: boolean
+          phone?: string | null
+          recovery_email?: string | null
+          recovery_email_verified_at?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
           updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "pending_password_changes_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       projects: {
         Row: {
@@ -1298,9 +1301,9 @@ export type Database = {
           id: string
           location: string | null
           name: string
+          owner_id: string
           status: string
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           created_at?: string
@@ -1309,9 +1312,9 @@ export type Database = {
           id?: string
           location?: string | null
           name: string
+          owner_id?: string
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           created_at?: string
@@ -1320,9 +1323,9 @@ export type Database = {
           id?: string
           location?: string | null
           name?: string
+          owner_id?: string
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1333,10 +1336,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "projects_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "projects_owner_id_fkey"
+            columns: ["owner_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1351,6 +1354,7 @@ export type Database = {
           map_polygon: Json | null
           map_row: number | null
           notes: string | null
+          owner_id: string
           plot_number: string
           price: number
           project_id: string
@@ -1358,7 +1362,6 @@ export type Database = {
           size_unit: string | null
           status: Database["public"]["Enums"]["property_status"]
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           created_at?: string
@@ -1369,6 +1372,7 @@ export type Database = {
           map_polygon?: Json | null
           map_row?: number | null
           notes?: string | null
+          owner_id?: string
           plot_number: string
           price?: number
           project_id: string
@@ -1376,7 +1380,6 @@ export type Database = {
           size_unit?: string | null
           status?: Database["public"]["Enums"]["property_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           created_at?: string
@@ -1387,6 +1390,7 @@ export type Database = {
           map_polygon?: Json | null
           map_row?: number | null
           notes?: string | null
+          owner_id?: string
           plot_number?: string
           price?: number
           project_id?: string
@@ -1394,7 +1398,6 @@ export type Database = {
           size_unit?: string | null
           status?: Database["public"]["Enums"]["property_status"]
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1405,17 +1408,17 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "properties_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "properties_project_id_fkey"
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "properties_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -1463,7 +1466,6 @@ export type Database = {
           refund_id: string
           status: string
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           amount: number
@@ -1474,7 +1476,6 @@ export type Database = {
           refund_id: string
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           amount?: number
@@ -1485,7 +1486,6 @@ export type Database = {
           refund_id?: string
           status?: string
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1500,13 +1500,6 @@ export type Database = {
             columns: ["refund_id"]
             isOneToOne: false
             referencedRelation: "refunds"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "refund_allocations_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -1532,7 +1525,6 @@ export type Database = {
           status: Database["public"]["Enums"]["refund_status"]
           transaction_reference: string | null
           updated_at: string
-          workspace_id: string
         }
         Insert: {
           amount: number
@@ -1554,7 +1546,6 @@ export type Database = {
           status?: Database["public"]["Enums"]["refund_status"]
           transaction_reference?: string | null
           updated_at?: string
-          workspace_id?: string
         }
         Update: {
           amount?: number
@@ -1576,7 +1567,6 @@ export type Database = {
           status?: Database["public"]["Enums"]["refund_status"]
           transaction_reference?: string | null
           updated_at?: string
-          workspace_id?: string
         }
         Relationships: [
           {
@@ -1628,38 +1618,81 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      registration_charges: {
+        Row: {
+          amount: number
+          bmr_id: string
+          charge_type: string
+          created_at: string
+          created_by: string
+          description: string | null
+          due_date: string | null
+          id: string
+          paid_amount: number
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          amount: number
+          bmr_id: string
+          charge_type: string
+          created_at?: string
+          created_by: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          paid_amount?: number
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          bmr_id?: string
+          charge_type?: string
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          paid_amount?: number
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
           {
-            foreignKeyName: "refunds_workspace_id_fkey"
-            columns: ["workspace_id"]
+            foreignKeyName: "registration_charges_bmr_id_fkey"
+            columns: ["bmr_id"]
             isOneToOne: false
-            referencedRelation: "workspaces"
+            referencedRelation: "bmr_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registration_charges_bmr_id_fkey"
+            columns: ["bmr_id"]
+            isOneToOne: false
+            referencedRelation: "v_bmr_ledger"
+            referencedColumns: ["bmr_id"]
+          },
+          {
+            foreignKeyName: "registration_charges_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registration_charges_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
-      }
-      workspaces: {
-        Row: {
-          created_at: string
-          id: string
-          name: string
-          owner_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          name: string
-          owner_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          name?: string
-          owner_id?: string
-          updated_at?: string
-        }
-        Relationships: []
       }
     }
     Views: {
@@ -1678,6 +1711,8 @@ export type Database = {
           installments_paid: number
           installments_payable: number
           project_id: string
+          reg_charges_paid: number
+          reg_charges_payable: number
           remaining: number
           total_paid: number
           total_payable: number
@@ -1696,6 +1731,8 @@ export type Database = {
           installments_paid?: never
           installments_payable?: never
           project_id?: string | null
+          reg_charges_paid?: never
+          reg_charges_payable?: never
           remaining?: never
           total_paid?: never
           total_payable?: never
@@ -1714,6 +1751,8 @@ export type Database = {
           installments_paid?: never
           installments_payable?: never
           project_id?: string | null
+          reg_charges_paid?: never
+          reg_charges_payable?: never
           remaining?: never
           total_paid?: never
           total_payable?: never
@@ -1816,12 +1855,41 @@ export type Database = {
         Args: { p_actor_id: string; p_reason: string; p_refund_id: string }
         Returns: undefined
       }
+      correct_bmr_financials: {
+        Args: {
+          p_actor_id?: string
+          p_bmr_id: string
+          p_booking_money_paid: number
+          p_booking_money_payable: number
+          p_dev_charges_paid: number
+          p_dev_charges_payable: number
+          p_installments_paid: number
+          p_installments_payable: number
+          p_reason: string
+          p_reg_charges_paid: number
+          p_reg_charges_payable: number
+          p_total_paid: number
+          p_total_payable: number
+        }
+        Returns: undefined
+      }
       create_bmr: {
         Args: {
           p_actor_id: string
           p_customer_id: string
           p_installment_amount: number
           p_project_id: string
+        }
+        Returns: string
+      }
+      create_registration_charge: {
+        Args: {
+          p_actor_id?: string
+          p_amount: number
+          p_bmr_id: string
+          p_charge_type: string
+          p_description: string
+          p_due_date?: string
         }
         Returns: string
       }
@@ -1835,6 +1903,34 @@ export type Database = {
           p_payment_date: string
         }
         Returns: string
+      }
+      edit_bmr_property_booking_money: {
+        Args: {
+          p_actor_id?: string
+          p_bmr_property_id: string
+          p_booking_money_amount: number
+          p_reason?: string
+        }
+        Returns: string
+      }
+      edit_development_charge: {
+        Args: {
+          p_actor_id?: string
+          p_amount_due: number
+          p_charge_id: string
+          p_label: string
+          p_reason?: string
+        }
+        Returns: undefined
+      }
+      edit_installment_schedule: {
+        Args: {
+          p_actor_id?: string
+          p_bmr_id: string
+          p_installment_amount: number
+          p_reason?: string
+        }
+        Returns: undefined
       }
       edit_payment: {
         Args: {
@@ -1854,11 +1950,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      edit_registration_charge: {
+        Args: {
+          p_actor_id?: string
+          p_amount: number
+          p_charge_id: string
+          p_charge_type: string
+          p_description: string
+          p_due_date?: string
+          p_reason?: string
+        }
+        Returns: undefined
+      }
       generate_installments: {
         Args: { p_actor_id: string; p_bmr_id: string }
         Returns: undefined
       }
-      get_current_workspace_id: { Args: never; Returns: string }
       is_admin: { Args: never; Returns: boolean }
       is_staff: { Args: never; Returns: boolean }
       link_plot_to_bmr: {
@@ -1870,6 +1977,22 @@ export type Database = {
           p_property_id: string
         }
         Returns: string
+      }
+      owns_bmr: { Args: { p_bmr_id: string }; Returns: boolean }
+      owns_customer: { Args: { p_customer_id: string }; Returns: boolean }
+      owns_deleted_record: {
+        Args: { p_deleted_record_id: string }
+        Returns: boolean
+      }
+      owns_land_registration: {
+        Args: { p_land_registration_id: string }
+        Returns: boolean
+      }
+      owns_project: { Args: { p_project_id: string }; Returns: boolean }
+      owns_property: { Args: { p_property_id: string }; Returns: boolean }
+      owns_source_row: {
+        Args: { p_entity_id: string; p_entity_type: string }
+        Returns: boolean
       }
       rebuild_bmr_caches: {
         Args: { p_actor_id?: string; p_bmr_id: string }
@@ -1943,6 +2066,10 @@ export type Database = {
         }
         Returns: string
       }
+      void_registration_charge: {
+        Args: { p_actor_id?: string; p_charge_id: string; p_reason?: string }
+        Returns: undefined
+      }
       write_audit: {
         Args: {
           p_action: string
@@ -1958,7 +2085,7 @@ export type Database = {
     }
     Enums: {
       allocation_status: "ACTIVE" | "REVERSED"
-      allocation_type: "BOOKING" | "INSTALLMENT" | "DEV_CHARGE"
+      allocation_type: "BOOKING" | "INSTALLMENT" | "DEV_CHARGE" | "REG_CHARGE"
       bmr_property_status: "ACTIVE" | "COMPLETED" | "CANCELLED"
       bmr_status: "ACTIVE" | "CANCELLED" | "COMPLETED"
       customer_status: "ACTIVE" | "ARCHIVED"
@@ -2107,10 +2234,13 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       allocation_status: ["ACTIVE", "REVERSED"],
-      allocation_type: ["BOOKING", "INSTALLMENT", "DEV_CHARGE"],
+      allocation_type: ["BOOKING", "INSTALLMENT", "DEV_CHARGE", "REG_CHARGE"],
       bmr_property_status: ["ACTIVE", "COMPLETED", "CANCELLED"],
       bmr_status: ["ACTIVE", "CANCELLED", "COMPLETED"],
       customer_status: ["ACTIVE", "ARCHIVED"],
@@ -2156,3 +2286,4 @@ export type RefundStatus = Database["public"]["Enums"]["refund_status"]
 export type BmrPropertyStatus = Database["public"]["Enums"]["bmr_property_status"]
 // Project status is a plain string in the DB, not an enum
 export type ProjectStatus = string
+

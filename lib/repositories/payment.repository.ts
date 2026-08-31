@@ -279,6 +279,42 @@ export async function listDevChargeAllocations(devChargeId: string): Promise<Dev
 }
 
 /**
+ * All payment allocations that fund a single registration charge, with the
+ * parent payment joined in the same query (no N+1). Reversed allocations are
+ * included so the history stays honest; callers decide how to present them.
+ */
+export async function listRegistrationChargeAllocations(
+  registrationChargeId: string
+): Promise<DevChargeAllocationWithPayment[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("payment_allocations")
+    .select(
+      "id, amount, status, created_at, payment:payments (id, receipt_number, cheque_number, transaction_reference, method, payment_date, status)"
+    )
+    .eq("registration_charge_id", registrationChargeId)
+    .order("created_at");
+  if (error) throwOnError(error);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    amount: row.amount,
+    status: row.status,
+    createdAt: row.created_at,
+    payment: row.payment
+      ? {
+          id: row.payment.id,
+          receiptNumber: row.payment.receipt_number,
+          chequeNumber: row.payment.cheque_number,
+          transactionReference: row.payment.transaction_reference,
+          method: row.payment.method,
+          paymentDate: row.payment.payment_date,
+          status: row.payment.status,
+        }
+      : null,
+  }));
+}
+
+/**
  * Search payments by receipt / cheque / transaction reference, and (for
  * numeric queries) by exact BMR number. The reference matches and the BMR
  * match are combined as one flat OR so numeric queries return payments of that

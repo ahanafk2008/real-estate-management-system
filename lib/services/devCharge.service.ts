@@ -32,3 +32,33 @@ export async function create(input: CreateDevChargeInput): Promise<string> {
 
   return chargeId;
 }
+
+export interface EditDevChargeInput {
+  chargeId: string;
+  label: string;
+  amountDue: string;
+  reason: string;
+}
+
+/**
+ * Controlled edit of a development charge definition via the
+ * `edit_development_charge` RPC (00037). The RPC is server-authoritative:
+ * it rejects amounts below the already-paid amount, preserves paid_amount,
+ * never touches posted payments/allocations, and writes the audit entry.
+ */
+export async function editDevCharge(input: EditDevChargeInput): Promise<void> {
+  await requireAdmin();
+  const chargeId = requireUuid(input.chargeId, "Charge id");
+  const label = requireOptionalString(input.label, 200) ?? "";
+  const amountDue = Number(requireAmount(input.amountDue, "Amount due"));
+  const reason = requireOptionalString(input.reason, 500);
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("edit_development_charge", {
+    p_charge_id: chargeId,
+    p_label: label,
+    p_amount_due: amountDue,
+    p_reason: reason ?? undefined,
+  });
+  if (error) throwOnError(error);
+}

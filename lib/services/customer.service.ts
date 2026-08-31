@@ -5,6 +5,7 @@ import {
   getCustomerDependencyCounts,
   type CreateCustomerParams,
   type CustomerDependencyCounts,
+  type UpdateCustomerParams,
   updateCustomer,
 } from "@/lib/repositories/customer.repository";
 import { ConflictError, NotFoundError } from "@/lib/server/errors";
@@ -19,12 +20,22 @@ export interface CreateCustomerInput {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
-  phone: string;
+  phone?: string;
   alternatePhone?: string | null;
   email?: string | null;
   nid?: string | null;
   address?: string | null;
   profession?: string | null;
+}
+
+/** Build the normalized phone list from the legacy primary/alternate inputs. */
+function phonesFromLegacy(phone: string | undefined, alternatePhone: string | null | undefined) {
+  const phones: Array<{ phone_number: string; is_primary: boolean }> = [];
+  const primary = requireOptionalString(phone ?? "", 30);
+  if (primary) phones.push({ phone_number: primary, is_primary: true });
+  const alternate = requireOptionalString(alternatePhone ?? "", 30);
+  if (alternate) phones.push({ phone_number: alternate, is_primary: false });
+  return phones;
 }
 
 export async function create(input: CreateCustomerInput): Promise<string> {
@@ -34,8 +45,7 @@ export async function create(input: CreateCustomerInput): Promise<string> {
     fatherName: requireOptionalString(input.fatherName, 200),
     motherName: requireOptionalString(input.motherName, 200),
     dateOfBirth: requireOptionalString(input.dateOfBirth, 10),
-    phone: requireString(input.phone, "Phone", 30),
-    alternatePhone: requireOptionalString(input.alternatePhone, 30),
+    phones: phonesFromLegacy(input.phone, input.alternatePhone),
     email: requireOptionalString(input.email, 200),
     nid: requireOptionalString(input.nid, 50),
     address: requireOptionalString(input.address, 500),
@@ -44,19 +54,36 @@ export async function create(input: CreateCustomerInput): Promise<string> {
   return createCustomer(params);
 }
 
-export async function update(input: CreateCustomerInput & { id: string }): Promise<void> {
+export interface UpdateCustomerInput {
+  id: string;
+  fullName: string;
+  fatherName?: string | null;
+  motherName?: string | null;
+  dateOfBirth?: string | null;
+  /** Normalized phone list; replaces the customer's phone set when provided. */
+  phones?: Array<{ id?: string; phone_number: string; is_primary?: boolean }>;
+  email?: string | null;
+  nid?: string | null;
+  address?: string | null;
+  profession?: string | null;
+}
+
+export async function update(input: UpdateCustomerInput): Promise<void> {
   await requireAdmin();
-  const { id, ...fields } = input;
+  const { id, phones, ...fields } = input;
   if (!id) throw new NotFoundError("Customer not found.");
   const existing = await getCustomer(id);
   if (!existing) throw new NotFoundError("Customer not found.");
-  const params: CreateCustomerParams = {
+  const params: UpdateCustomerParams = {
     fullName: requireString(fields.fullName, "Full name", 200),
     fatherName: requireOptionalString(fields.fatherName, 200),
     motherName: requireOptionalString(fields.motherName, 200),
     dateOfBirth: requireOptionalString(fields.dateOfBirth, 10),
-    phone: requireString(fields.phone, "Phone", 30),
-    alternatePhone: requireOptionalString(fields.alternatePhone, 30),
+    phones: phones?.map((p, idx) => ({
+      id: p.id,
+      phone_number: requireString(p.phone_number, "Phone number", 30),
+      is_primary: p.is_primary ?? idx === 0,
+    })),
     email: requireOptionalString(fields.email, 200),
     nid: requireOptionalString(fields.nid, 50),
     address: requireOptionalString(fields.address, 500),

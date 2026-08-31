@@ -11,6 +11,13 @@ import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
 import type { InstallmentRow } from "@/lib/repositories/installment.repository";
 import type { DevChargeRow } from "@/lib/repositories/devCharge.repository";
+import type { RegistrationChargeRow } from "@/lib/repositories/registrationCharge.repository";
+import { registrationChargeTypeLabel, registrationChargeOutstanding } from "@/lib/registrations/display";
+import { EditFinancialsButton } from "./edit-financials-button";
+import { DevChargeEditButton } from "./dev-charge-edit";
+import { RegistrationChargeAddButton } from "@/components/registration/add-button";
+import { RegistrationChargeEditButton } from "@/components/registration/edit-button";
+import { RecordPaymentButton } from "./record-payment-button";
 import type { RefundRow } from "@/lib/repositories/refund.repository";
 import type { OwnershipHistoryRow } from "@/lib/repositories/ownership.repository";
 import type { BmrDocumentRow } from "@/lib/repositories/document.repository";
@@ -57,6 +64,7 @@ export function OverviewTab({
   propertyMap,
   refundSummary,
   customer,
+  isAdmin,
 }: {
   ledger: LedgerRow;
   bmr: BmrRow;
@@ -64,11 +72,13 @@ export function OverviewTab({
   propertyMap: Map<string, PropertyRow>;
   refundSummary: BmrRefundSummary | null;
   customer?: { full_name?: string | null; phone?: string | null } | null;
+  isAdmin?: boolean;
 }) {
   const sections: { label: string; payable: number; paid: number }[] = [
     { label: "Booking Money", payable: ledger.booking_money_payable, paid: ledger.booking_money_paid },
     { label: "Installments", payable: ledger.installments_payable, paid: ledger.installments_paid },
     { label: "Development Charges", payable: ledger.dev_charges_payable, paid: ledger.dev_charges_paid },
+    { label: "Registration Charges", payable: ledger.reg_charges_payable, paid: ledger.reg_charges_paid },
   ];
   const currentLink = links.find((l) => l.status === "ACTIVE") ?? links[0];
   const currentProperty = currentLink ? propertyMap.get(currentLink.property_id) : undefined;
@@ -102,7 +112,11 @@ export function OverviewTab({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader eyebrow="Ledger" title="Financial breakdown" />
+          <CardHeader
+            eyebrow="Ledger"
+            title="Financial breakdown"
+            actions={isAdmin ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
+          />
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -256,10 +270,15 @@ export function FinancialTab({
   ledger,
   bmr,
   refundSummary,
+  registrationCharges,
+  isAdmin,
 }: {
   ledger: LedgerRow;
   bmr: BmrRow;
   refundSummary: BmrRefundSummary | null;
+  registrationCharges: RegistrationChargeRow[];
+  links: BmrPropertyRow[];
+  isAdmin: boolean;
 }) {
   const rows: { label: string; meta?: React.ReactNode; amount: React.ReactNode; tone: "default" | "positive" | "muted" | "brick" }[] = [
     {
@@ -298,6 +317,18 @@ export function FinancialTab({
       amount: <Amount value={ledger.dev_charges_paid} tone="positive" />,
       tone: "positive",
     },
+    {
+      label: "Registration charges payable",
+      meta: "As raised",
+      amount: <Amount value={ledger.reg_charges_payable} />,
+      tone: "muted",
+    },
+    {
+      label: "Registration charges paid",
+      meta: "Allocated (REG_CHARGE)",
+      amount: <Amount value={ledger.reg_charges_paid} tone="positive" />,
+      tone: "positive",
+    },
     ...(refundSummary && (refundSummary.refunded_amount ?? 0) > 0
       ? [
           {
@@ -316,20 +347,114 @@ export function FinancialTab({
     },
   ];
   return (
-    <Card>
-      <CardHeader eyebrow="Ledger" title="Financial" description="Authoritative breakdown from the ledger view" />
-      <ul className="divide-y divide-edge-soft">
-        {rows.map((r) => (
-          <li key={r.label} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
-            <div className="min-w-0">
-              <p className="text-[13px] text-foreground">{r.label}</p>
-              {r.meta ? <p className="font-mono text-[10.5px] text-subtle">{r.meta}</p> : null}
-            </div>
-            <div className="shrink-0">{r.amount}</div>
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <div className="space-y-4">
+      <Card>
+        <CardHeader
+          eyebrow="Ledger"
+          title="Financial"
+          description="Authoritative breakdown from the ledger view"
+          actions={isAdmin ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
+        />
+        <ul className="divide-y divide-edge-soft">
+          {rows.map((r) => (
+            <li key={r.label} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+              <div className="min-w-0">
+                <p className="text-[13px] text-foreground">{r.label}</p>
+                {r.meta ? <p className="font-mono text-[10.5px] text-subtle">{r.meta}</p> : null}
+              </div>
+              <div className="shrink-0">{r.amount}</div>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card>
+        <CardHeader
+          eyebrow="Charges"
+          title="Registration Charges"
+          description={`${registrationCharges.filter((c) => c.status !== "CANCELLED").length} charges`}
+          actions={isAdmin ? <RegistrationChargeAddButton bmrId={bmr.id} /> : null}
+        />
+        {registrationCharges.length === 0 ? (
+          <EmptyState title="No registration charges" />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-edge-soft">
+                  <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Charge</th>
+                  <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
+                  <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
+                  <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
+                  <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
+                  {isAdmin ? <th aria-label="Actions" /> : null}
+                </tr>
+              </thead>
+              <tbody>
+                {registrationCharges.map((c) => (
+                  <Tr key={c.id}>
+                    <Td className="px-4 sm:px-5">
+                      <p className="text-[13px] text-foreground">{registrationChargeTypeLabel(c.charge_type)}</p>
+                      {c.description ? (
+                        <p className="mt-0.5 text-[11.5px] text-muted">{c.description}</p>
+                      ) : null}
+                    </Td>
+                    <Td align="right"><Amount value={c.amount} tone="muted" /></Td>
+                    <Td align="right"><Amount value={c.paid_amount} tone="positive" /></Td>
+                    <Td align="right"><Amount value={registrationChargeOutstanding(c)} /></Td>
+                    <Td><StatusPill status={c.status} /></Td>
+                    {isAdmin ? (
+                      <Td>
+                        {c.status === "ACTIVE" ? (
+                          <RegistrationChargeEditButton
+                            charge={{
+                              id: c.id,
+                              chargeType: c.charge_type,
+                              description: c.description,
+                              amount: c.amount,
+                              paidAmount: c.paid_amount,
+                              dueDate: c.due_date,
+                              bmrNumber: bmr.bmr_number,
+                            }}
+                          />
+                        ) : null}
+                      </Td>
+                    ) : null}
+                  </Tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+
+      <Card>
+        <CardHeader
+          eyebrow="Payments"
+          title="Payment information"
+          description="Record money actually received — allocations land in the authoritative ledger"
+          actions={isAdmin ? <RecordPaymentButton bmrId={bmr.id} /> : null}
+        />
+        <dl className="grid grid-cols-1 gap-0 sm:grid-cols-3">
+          <div className="border-b border-edge-soft px-4 py-3 sm:border-b-0 sm:border-r sm:px-5">
+            <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Total paid</dt>
+            <dd className="mt-1"><Amount value={ledger.total_paid} tone="positive" /></dd>
+          </div>
+          <div className="border-b border-edge-soft px-4 py-3 sm:border-b-0 sm:border-r sm:px-5">
+            <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Outstanding</dt>
+            <dd className="mt-1"><Amount value={ledger.remaining} tone={(ledger.remaining ?? 0) > 0 ? "brick" : "positive"} /></dd>
+          </div>
+          <div className="px-4 py-3 sm:px-5">
+            <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Refunded</dt>
+            <dd className="mt-1"><Amount value={refundSummary?.refunded_amount ?? 0} tone="muted" /></dd>
+          </div>
+        </dl>
+        <p className="border-t border-edge-soft px-4 py-2.5 text-[11.5px] text-muted sm:px-5">
+          Editing financial configuration and recording payments are separate operations — configuration changes
+          what the customer owes; payments record what was received. Payment history is never rewritten.
+        </p>
+      </Card>
+    </div>
   );
 }
 
@@ -395,16 +520,7 @@ export function PaymentsTab({
         eyebrow="Ledger"
         title="Payments"
         description={`${payments.length} payment records`}
-        actions={
-          isAdmin ? (
-            <Link
-              href={`/financial/payments/new?bmr=${bmrId}`}
-              className="text-[12.5px] font-medium text-foreground hover:underline"
-            >
-              Record payment
-            </Link>
-          ) : null
-        }
+        actions={isAdmin ? <RecordPaymentButton bmrId={bmrId} /> : null}
       />
       {payments.length === 0 ? (
         <EmptyState title="No payments recorded" />
@@ -483,6 +599,7 @@ export function DevChargesTab({
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
                 <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
+                {isAdmin ? <th aria-label="Actions" /> : null}
               </tr>
             </thead>
             <tbody>
@@ -493,6 +610,15 @@ export function DevChargesTab({
                   <Td align="right"><Amount value={c.paid_amount} tone="positive" /></Td>
                   <Td align="right"><Amount value={c.amount_due - c.paid_amount} /></Td>
                   <Td><StatusPill status={c.status} /></Td>
+                  {isAdmin ? (
+                    <Td>
+                      {c.status === "ACTIVE" ? (
+                        <DevChargeEditButton
+                          charge={{ id: c.id, label: c.label ?? "", amountDue: c.amount_due, paidAmount: c.paid_amount }}
+                        />
+                      ) : null}
+                    </Td>
+                  ) : null}
                 </Tr>
               ))}
             </tbody>

@@ -7,7 +7,9 @@ import {
   type CreateBmrParams,
   type LinkPlotParams,
 } from "@/lib/repositories/bmr.repository";
-import { requireAmount, requireDate, requireString, requireUuid } from "@/lib/server/validation";
+import { requireAmount, requireDate, requireOptionalString, requireString, requireUuid } from "@/lib/server/validation";
+import { createClient } from "@/lib/supabase/server";
+import { throwOnError } from "@/lib/repositories/common";
 
 export interface CreateBmrInput {
   customerId: string;
@@ -66,4 +68,84 @@ export async function cancel(input: CancelBmrInput): Promise<void> {
 
   const params: CancelBmrParams = { bmrId, reason, actorId: session.user.id };
   await cancelBmr(params);
+}
+
+export interface CorrectBmrFinancialsInput {
+  bmrId: string;
+  bookingMoneyPayable: string;
+  bookingMoneyPaid: string;
+  installmentsPayable: string;
+  installmentsPaid: string;
+  devChargesPayable: string;
+  devChargesPaid: string;
+  regChargesPayable: string;
+  regChargesPaid: string;
+  totalPayable: string;
+  totalPaid: string;
+  reason: string;
+}
+
+/**
+ * Full five-category financial correction via the `correct_bmr_financials`
+ * RPC (00039). The RPC is server-authoritative: it validates every target
+ * figure, syncs the installment schedule to the corrected installments
+ * payable (paid installment rows are preserved), stores the signed deltas in
+ * `financial_adjustments` — which the authoritative v_bmr_ledger adds to the
+ * term/allocation-derived figures — and writes the audit entry. Payment and
+ * refund history is never touched.
+ */
+export async function correctBmrFinancials(input: CorrectBmrFinancialsInput): Promise<void> {
+  await requireAdmin();
+  const bmrId = requireUuid(input.bmrId, "BMR id");
+  const reason = requireString(input.reason, "Correction reason", 500);
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("correct_bmr_financials", {
+    p_bmr_id: bmrId,
+    p_booking_money_payable: Number(requireAmount(input.bookingMoneyPayable, "Booking money payable")),
+    p_booking_money_paid: Number(requireAmount(input.bookingMoneyPaid, "Booking money paid")),
+    p_installments_payable: Number(requireAmount(input.installmentsPayable, "Installments payable")),
+    p_installments_paid: Number(requireAmount(input.installmentsPaid, "Installments paid")),
+    p_dev_charges_payable: Number(requireAmount(input.devChargesPayable, "Development charges payable")),
+    p_dev_charges_paid: Number(requireAmount(input.devChargesPaid, "Development charges paid")),
+    p_reg_charges_payable: Number(requireAmount(input.regChargesPayable, "Registration charges payable")),
+    p_reg_charges_paid: Number(requireAmount(input.regChargesPaid, "Registration charges paid")),
+    p_total_payable: Number(requireAmount(input.totalPayable, "Total payable")),
+    p_total_paid: Number(requireAmount(input.totalPaid, "Total paid")),
+    p_reason: reason,
+  });
+  if (error) throwOnError(error);
+}
+
+export interface EditBmrPropertyBookingMoneyInput {
+  bmrPropertyId: string;
+  bookingMoneyAmount: string;
+  reason: string;
+}
+
+/**
+ * Controlled correction of the booking money payable for one plot link via the
+ * `edit_bmr_property_booking_money` RPC (00037). The RPC is server-authoritative:
+ * it rejects amounts below the already-paid amount, preserves the received
+ * amount, keeps historical rows intact (old link cancelled, new link created)
+ * and writes the audit entry. Returns the (possibly new) bmr_properties id.
+ */
+export async function editBmrPropertyBookingMoney(
+  input: EditBmrPropertyBookingMoneyInput
+): Promise<string> {
+  await requireAdmin();
+  const bmrPropertyId = requireUuid(input.bmrPropertyId, "BMR property id");
+  const bookingMoneyAmount = Number(
+    requireAmount(input.bookingMoneyAmount, "Booking money amount")
+  );
+  const reason = requireOptionalString(input.reason, 500);
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("edit_bmr_property_booking_money", {
+    p_bmr_property_id: bmrPropertyId,
+    p_booking_money_amount: bookingMoneyAmount,
+    p_reason: reason ?? undefined,
+  });
+  if (error) throwOnError(error);
+  return data as string;
 }
