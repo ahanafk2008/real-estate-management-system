@@ -8,6 +8,7 @@ import { Tr, Td } from "@/components/ui/table";
 import { cn, formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { formatTaka } from "@/utils/format";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
 import type { DevChargeRow } from "@/lib/repositories/devCharge.repository";
@@ -590,11 +591,15 @@ export function PaymentsTab({
   payments,
   bmrId,
   isAdmin,
+  refundablePaymentIds = [],
 }: {
   payments: PaymentRow[];
   bmrId: string;
   isAdmin: boolean;
+  /** ADMIN-only: payments of this BMR that hold refundable ACTIVE allocations. */
+  refundablePaymentIds?: string[];
 }) {
+  const refundable = new Set(refundablePaymentIds);
   return (
     <Card>
       <CardHeader
@@ -615,6 +620,7 @@ export function PaymentsTab({
                 <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Method</th>
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Date</th>
                 <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
+                {isAdmin ? <th aria-label="Actions" /> : null}
               </tr>
             </thead>
             <tbody>
@@ -641,6 +647,17 @@ export function PaymentsTab({
                       ) : null}
                     </div>
                   </Td>
+                  {isAdmin ? (
+                    <Td align="right">
+                      {p.status === "ACTIVE" && refundable.has(p.id) ? (
+                        <Link href={`/financial/refunds/new?payment=${p.id}`}>
+                          <Button size="sm" variant="secondary">
+                            Refund
+                          </Button>
+                        </Link>
+                      ) : null}
+                    </Td>
+                  ) : null}
                 </Tr>
               ))}
             </tbody>
@@ -731,7 +748,14 @@ export function RefundsTab({ refunds }: { refunds: RefundRow[] }) {
             <tbody>
               {refunds.map((r) => (
                 <Tr key={r.id}>
-                  <Td className="px-4 sm:px-5 font-mono text-[12.5px] text-muted">{formatDate(r.refund_date)}</Td>
+                  <Td className="px-4 sm:px-5">
+                    <Link
+                      href={`/financial/refunds/${r.id}`}
+                      className="font-mono text-[12.5px] text-foreground hover:underline"
+                    >
+                      {formatDate(r.refund_date)}
+                    </Link>
+                  </Td>
                   <Td align="right"><Amount value={r.amount} tone="brick" /></Td>
                   <Td><MethodTag method={r.method} /></Td>
                   <Td className="max-w-xs truncate text-muted">{r.reason}</Td>

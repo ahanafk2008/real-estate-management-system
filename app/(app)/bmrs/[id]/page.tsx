@@ -8,7 +8,7 @@ import { getProject } from "@/lib/repositories/project.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
 import { toInstallmentDisplayRows } from "@/lib/installments/display";
-import { listPayments } from "@/lib/repositories/payment.repository";
+import { listPayments, listPaymentIdsWithActiveAllocations } from "@/lib/repositories/payment.repository";
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
 import { listRegistrationCharges } from "@/lib/repositories/registrationCharge.repository";
 import { listRefunds, getBmrRefundSummary } from "@/lib/repositories/refund.repository";
@@ -106,6 +106,22 @@ export default async function BmrDetailPage({
   const propertyMap = new Map(properties.map((p) => [p.id, p]));
   const uploaderMap = new Map(uploaders.map((u) => [u.id, u]));
 
+  // ADMIN-only refund entry point eligibility: payments of this BMR that
+  // currently hold ACTIVE allocations (the refund wizard's refundable source).
+  const refundablePaymentIds = isAdmin
+    ? await listPaymentIdsWithActiveAllocations(payments.rows.map((p) => p.id))
+    : [];
+  const refundablePayments = isAdmin
+    ? payments.rows
+        .filter((p) => p.status === "ACTIVE" && refundablePaymentIds.includes(p.id))
+        .map((p) => ({
+          id: p.id,
+          receiptNumber: p.receipt_number,
+          amount: p.amount ?? 0,
+          paymentDate: p.payment_date,
+        }))
+    : [];
+
   const tabKey = TABS.some((t) => t.key === tab) ? (tab as string) : "overview";
   const baseHref = `/bmrs/${id}`;
   const tabs = TABS.map((t) => ({ key: t.key, label: t.label, href: `${baseHref}?tab=${t.key}` }));
@@ -129,7 +145,7 @@ export default async function BmrDetailPage({
         </Link>
         <div className="flex items-center gap-2">
           <GenerateBmrPdfButton bmrId={bmr.id} />
-          <BmrActions bmr={bmr} isAdmin={isAdmin} />
+          <BmrActions bmr={bmr} isAdmin={isAdmin} refundablePayments={refundablePayments} />
         </div>
       </div>
 
@@ -181,7 +197,14 @@ export default async function BmrDetailPage({
               />
             ) : null}
             {tabKey === "installments" ? <InstallmentsTab installments={installments} /> : null}
-            {tabKey === "payments" ? <PaymentsTab payments={payments.rows} bmrId={id} isAdmin={isAdmin} /> : null}
+            {tabKey === "payments" ? (
+              <PaymentsTab
+                payments={payments.rows}
+                bmrId={id}
+                isAdmin={isAdmin}
+                refundablePaymentIds={refundablePaymentIds}
+              />
+            ) : null}
             {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
             {tabKey === "refunds" ? <RefundsTab refunds={refunds.rows} /> : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}

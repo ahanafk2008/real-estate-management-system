@@ -6,13 +6,17 @@ import type { BmrRow } from "@/lib/repositories/bmr.repository";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/format";
 import { RecordPaymentButton } from "./record-payment-button";
+import { BmrRefundButton, type BmrRefundablePayment } from "./refund-button";
 
 export function BmrActions({
   bmr,
   isAdmin,
+  refundablePayments = [],
 }: {
   bmr: BmrRow;
   isAdmin: boolean;
+  /** ADMIN-only: ACTIVE payments of this BMR with refundable ACTIVE allocations. */
+  refundablePayments?: BmrRefundablePayment[];
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -40,6 +44,7 @@ export function BmrActions({
           </Link>
         </>
       ) : null}
+      {isAdmin ? <BmrRefundButton payments={refundablePayments} /> : null}
       <div className="relative" ref={ref}>
         <Button
           size="sm"

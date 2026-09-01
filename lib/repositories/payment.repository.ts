@@ -167,6 +167,25 @@ export async function listPaymentRefundSummaries(paymentIds: string[]): Promise<
   return data ?? [];
 }
 
+/**
+ * Payment ids (from the given set) that currently hold at least one ACTIVE
+ * allocation. This is the same source the refund wizard reads: refundable
+ * amount for a payment is Σ its ACTIVE payment_allocations (refunded
+ * allocations are REVERSED and drop out), so a payment with none has nothing
+ * to refund. One batched query instead of per-payment reads.
+ */
+export async function listPaymentIdsWithActiveAllocations(paymentIds: string[]): Promise<string[]> {
+  if (paymentIds.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("payment_allocations")
+    .select("payment_id")
+    .in("payment_id", paymentIds)
+    .eq("status", "ACTIVE");
+  if (error) throwOnError(error);
+  return [...new Set((data ?? []).map((row) => row.payment_id))];
+}
+
 export async function listPaymentAllocations(paymentId: string): Promise<PaymentAllocationRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
