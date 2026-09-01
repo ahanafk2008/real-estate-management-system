@@ -6,13 +6,14 @@ import { EmptyState } from "@/components/ui/feedback";
 import { AttentionDot } from "@/components/ui/attention-dot";
 import { Tr, Td } from "@/components/ui/table";
 import { cn, formatDate, formatDateTime, titleCase } from "@/utils/format";
+import { formatTaka } from "@/utils/format";
 import Link from "next/link";
 import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
-import type { InstallmentRow } from "@/lib/repositories/installment.repository";
 import type { DevChargeRow } from "@/lib/repositories/devCharge.repository";
 import type { RegistrationChargeRow } from "@/lib/repositories/registrationCharge.repository";
 import { registrationChargeTypeLabel, registrationChargeOutstanding } from "@/lib/registrations/display";
+import type { InstallmentDisplayRow, InstallmentDisplayState } from "@/lib/installments/display";
 import { EditFinancialsButton } from "./edit-financials-button";
 import { DevChargeEditButton } from "./dev-charge-edit";
 import { RegistrationChargeAddButton } from "@/components/registration/add-button";
@@ -471,15 +472,71 @@ export function FinancialTab({
   );
 }
 
-export function InstallmentsTab({ installments }: { installments: InstallmentRow[] }) {
-  const paidCount = installments.filter((i) => i.paid_amount > 0).length;
+function DisplayStatusPill({ state }: { state: InstallmentDisplayState }) {
+  if (state === "CANCELLED") return <StatusPill status="CANCELLED" />;
+  if (state === "PAID") return <StatusPill status="PAID" />;
+  if (state === "PARTIALLY_PAID") return <StatusPill label="Partially paid" tone="pending" />;
+  return <StatusPill label="Unpaid" tone="pending" />;
+}
+
+export function InstallmentsTab({ installments }: { installments: InstallmentDisplayRow[] }) {
+  const totalInstallments = installments.length;
+  const totalScheduled = installments.reduce((sum, i) => sum + i.amount, 0);
+  const totalPaid = installments.reduce((sum, i) => sum + i.paid_amount, 0);
+  const totalRemaining = installments.reduce((sum, i) => sum + i.remaining, 0);
+
+  // Find next payment: first installment that is not fully paid, ordered by installment_no
+  const nextPayment = installments
+    .filter((i) => i.paid_amount < i.amount)
+    .sort((a, b) => a.installment_no - b.installment_no)[0];
+
+  const isFullyPaid = totalRemaining === 0;
+
   return (
     <Card>
       <CardHeader
         eyebrow="Schedule"
         title="Installment Schedule"
-        description={`${installments.length} installments · ${paidCount} paid · ${installments.length - paidCount} unpaid`}
+        description={
+          <>
+            {totalInstallments} installments ·{" "}
+            <span className="font-mono text-[12.5px] text-muted">
+              {formatTaka(totalScheduled)}
+            </span>{" "}
+            scheduled ·{" "}
+            <span className="font-mono text-[12.5px] text-positive">
+              {formatTaka(totalPaid)}
+            </span>{" "}
+            paid ·{" "}
+            <span className="font-mono text-[12.5px] text-brick">
+              {formatTaka(totalRemaining)}
+            </span>{" "}
+            remaining
+          </>
+        }
       />
+      {!isFullyPaid && nextPayment ? (
+        <div className="border-b border-edge-soft px-4 py-3 sm:px-5 bg-surface-muted/50">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">Next installment</span>
+              <span className="px-2 py-0.5 rounded-full bg-accent-wash text-accent-strong font-mono text-[10.5px]">
+                Installment #{nextPayment.installment_no}
+              </span>
+              <span className="text-foreground">
+                <Money value={nextPayment.amount} />
+              </span>
+            </div>
+          </div>
+        </div>
+      ) : isFullyPaid ? (
+        <div className="border-b border-edge-soft px-4 py-3 sm:px-5 bg-surface-muted/50">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">Schedule completed</span>
+            <StatusPill status="PAID" label="All installments paid" />
+          </div>
+        </div>
+      ) : null}
       {installments.length === 0 ? (
         <EmptyState title="No installment schedule" />
       ) : (
@@ -490,22 +547,33 @@ export function InstallmentsTab({ installments }: { installments: InstallmentRow
                 <th className="px-4 py-2 text-center font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">#</th>
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
+                <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
                 <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
               </tr>
             </thead>
             <tbody>
               {installments.map((i) => {
-                const isPaid = i.paid_amount > 0;
+                const isPaid = i.paid_amount >= i.amount;
+                const isPartiallyPaid = i.paid_amount > 0 && i.paid_amount < i.amount;
                 return (
-                  <Tr key={i.id} className={cn(isPaid && "bg-accent-wash/40")}>
-                    <Td align="center" className="font-mono text-[12.5px] text-muted sm:px-5">{i.installment_no}</Td>
+                  <Tr
+                    key={i.id}
+                    className={cn(
+                      isPaid && "bg-positive/5",
+                      isPartiallyPaid && "bg-pending/5",
+                      i.displayState === "CANCELLED" && "bg-muted/5"
+                    )}
+                  >
+                    <Td align="center" className="font-mono text-[12.5px] text-muted sm:px-5">
+                      {i.installment_no}
+                    </Td>
                     <Td align="right"><Amount value={i.amount} tone="muted" /></Td>
                     <Td align="right"><Amount value={i.paid_amount} tone="positive" /></Td>
+                    <Td align="right">
+                      <Amount value={i.remaining} tone={i.remaining > 0 ? "brick" : "positive"} />
+                    </Td>
                     <Td>
-                      <StatusPill
-                        status={isPaid ? "PAID" : "UNPAID"}
-                        label={isPaid ? "Paid" : "Unpaid"}
-                      />
+                      <DisplayStatusPill state={i.displayState} />
                     </Td>
                   </Tr>
                 );

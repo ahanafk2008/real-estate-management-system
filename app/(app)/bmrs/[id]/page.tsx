@@ -7,6 +7,7 @@ import { getCustomer, getCustomersByIds } from "@/lib/repositories/customer.repo
 import { getProject } from "@/lib/repositories/project.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
+import { toInstallmentDisplayRows } from "@/lib/installments/display";
 import { listPayments } from "@/lib/repositories/payment.repository";
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
 import { listRegistrationCharges } from "@/lib/repositories/registrationCharge.repository";
@@ -81,7 +82,7 @@ export default async function BmrDetailPage({
     getBmr(id),
     getLedger(id),
     listBmrProperties(id),
-    getInstallmentSchedule(id),
+    getInstallmentSchedule(id).then(toInstallmentDisplayRows),
     listPayments({ bmrId: id, pageSize: 200 }),
     listDevelopmentCharges(id),
     listRegistrationCharges(id),

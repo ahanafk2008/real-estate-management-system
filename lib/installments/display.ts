@@ -53,3 +53,27 @@ export interface InstallmentDetails {
   projectName: string | null;
   payments: InstallmentPaymentHistoryItem[];
 }
+
+export type InstallmentDisplayState = "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
+
+export interface InstallmentDisplayRow {
+  id: string;
+  installment_no: number;
+  amount: number;
+  paid_amount: number;
+  remaining: number;
+  dueDate: string;
+  displayState: InstallmentDisplayState;
+}
+
+export function toInstallmentDisplayRows(rows: InstallmentRow[]): InstallmentDisplayRow[] {
+  return rows.map((r) => ({
+    id: r.id,
+    installment_no: r.installment_no,
+    amount: r.amount,
+    paid_amount: r.paid_amount,
+    remaining: r.amount - r.paid_amount,
+    dueDate: "—",
+    displayState: installmentPaymentState(r),
+  }));
+}

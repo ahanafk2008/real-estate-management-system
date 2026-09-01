@@ -26,6 +26,7 @@ export async function getInstallmentSchedule(bmrId: string): Promise<Installment
     .from("installments")
     .select("*")
     .eq("bmr_id", bmrId)
+    .neq("status", "CANCELLED")
     .order("installment_no");
   if (error) throwOnError(error);
   return data ?? [];
