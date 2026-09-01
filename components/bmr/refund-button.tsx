@@ -22,14 +22,21 @@ export interface BmrRefundablePayment {
  * wizard uses: payment_allocations.status = ACTIVE). Selecting a payment
  * continues into the existing refund wizard — no refund logic lives here.
  */
-export function BmrRefundButton({ payments }: { payments: BmrRefundablePayment[] }) {
+export function BmrRefundButton({
+  payments,
+  label = "Refund",
+}: {
+  payments: BmrRefundablePayment[];
+  /** Entry-point label; the header uses the default, tabs may pass e.g. "New Refund". */
+  label?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button size="sm" variant="ghost" className="gap-1.5" onClick={() => setOpen(true)}>
         <Icon name="refund" className="h-3.5 w-3.5" />
-        Refund
+        {label}
       </Button>
       <CenteredDialog
         open={open}

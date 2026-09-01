@@ -236,7 +236,9 @@ export default async function BmrDetailPage({
             {tabKey === "registration-charges" ? (
               <RegistrationChargesTab charges={registrationChargeRows} bmrId={id} isAdmin={isAdmin} />
             ) : null}
-            {tabKey === "refunds" ? <RefundsTab refunds={refunds.rows} /> : null}
+            {tabKey === "refunds" ? (
+              <RefundsTab refunds={refunds.rows} isAdmin={isAdmin} refundablePayments={refundablePayments} />
+            ) : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
             {tabKey === "documents" ? (
               <DocumentsTab documents={documents} uploaderMap={uploaderMap} bmrId={id} isAdmin={isAdmin} />

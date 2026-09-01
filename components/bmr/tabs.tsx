@@ -27,6 +27,7 @@ import { DevChargeEditButton } from "./dev-charge-edit";
 import { RegistrationChargeAddButton } from "@/components/registration/add-button";
 import { RegistrationChargeEditButton } from "@/components/registration/edit-button";
 import { RecordPaymentButton } from "./record-payment-button";
+import { BmrRefundButton, type BmrRefundablePayment } from "./refund-button";
 import type { RefundRow } from "@/lib/repositories/refund.repository";
 import type { OwnershipHistoryRow } from "@/lib/repositories/ownership.repository";
 import type { BmrDocumentRow } from "@/lib/repositories/document.repository";
@@ -766,10 +767,24 @@ export function RegistrationChargesTab({
   );
 }
 
-export function RefundsTab({ refunds }: { refunds: RefundRow[] }) {
+export function RefundsTab({
+  refunds,
+  isAdmin,
+  refundablePayments = [],
+}: {
+  refunds: RefundRow[];
+  isAdmin: boolean;
+  /** ADMIN-only: ACTIVE payments of this BMR with refundable ACTIVE allocations. */
+  refundablePayments?: BmrRefundablePayment[];
+}) {
   return (
     <Card>
-      <CardHeader eyebrow="Ledger" title="Refunds" description={`${refunds.length} refund records`} />
+      <CardHeader
+        eyebrow="Ledger"
+        title="Refunds"
+        description={`${refunds.length} refund records`}
+        actions={isAdmin ? <BmrRefundButton payments={refundablePayments} label="New Refund" /> : null}
+      />
       {refunds.length === 0 ? (
         <EmptyState title="No refunds" />
       ) : (
