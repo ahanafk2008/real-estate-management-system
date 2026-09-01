@@ -160,7 +160,15 @@ export default async function BmrDetailPage({
                 isAdmin={isAdmin}
               />
             ) : null}
-            {tabKey === "properties" ? <PropertiesTab links={links} propertyMap={propertyMap} /> : null}
+            {tabKey === "properties" ? (
+              <PropertiesTab
+                links={links}
+                propertyMap={propertyMap}
+                bmrId={id}
+                bmrStatus={bmr.status}
+                isAdmin={isAdmin}
+              />
+            ) : null}
             {tabKey === "financial" ? (
               <FinancialTab
                 ledger={ledger}

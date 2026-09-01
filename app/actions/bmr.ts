@@ -4,10 +4,12 @@ import {
   cancel,
   create,
   linkPlot,
+  searchLinkableProperties,
   type CancelBmrInput,
   type CreateBmrInput,
   type LinkPlotInput,
 } from "@/lib/services/bmr.service";
+import type { BmrLinkableProperty } from "@/lib/repositories/property.repository";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 
@@ -55,6 +57,23 @@ export async function bmrCancelAction(
   } catch (error) {
     const mapped = mapError(error);
     logger.error("bmr-cancel", mapped, { bmrId: input.bmrId });
+    return fail(error);
+  }
+}
+
+export async function bmrSearchLinkablePropertiesAction(input: {
+  bmrId: string;
+  query: string;
+}): Promise<ActionResult<BmrLinkableProperty[]>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const properties = await searchLinkableProperties(input);
+    logger.info("bmr-search-linkable-properties", { bmrId: input.bmrId, count: properties.length, query: input.query });
+    return ok(properties);
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("bmr-search-linkable-properties", mapped, { bmrId: input.bmrId });
     return fail(error);
   }
 }

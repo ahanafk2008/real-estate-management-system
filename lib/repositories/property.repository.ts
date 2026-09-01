@@ -147,3 +147,88 @@ export async function searchProperties(query: string, options: SearchPropertiesO
   if (error) throwOnError(error);
   return { rows: data ?? [], total: count ?? 0, page, pageSize };
 }
+export interface BmrLinkableProperty {
+  id: string;
+  plot_number: string;
+  size: number | null;
+  size_unit: string | null;
+  price: number;
+  status: PropertyRow["status"];
+  project_name: string | null;
+  already_linked: boolean;
+  linkable: boolean;
+}
+
+/**
+ * Candidates for the BMR → "Link Property" searcher. Only plots in the BMR's
+ * own project can be linked (enforced authoritatively by `link_plot_to_bmr`'s
+ * same-project check), so the search is scoped to that project. It returns
+ * AVAILABLE plots (linkable) plus any plots already linked to this BMR (so the
+ * UI can render them as "Already linked" and keep them unselectable). The
+ * existing DB constraints (`unique(bmr_id, property_id)` and the partial
+ * `uq_active_bp_property`) remain the authoritative backstop against
+ * duplicates and conflicting active links.
+ */
+export async function searchBmrLinkableProperties(bmrId: string, query: string): Promise<BmrLinkableProperty[]> {
+  const supabase = await createClient();
+
+  const { data: bmr, error: bmrError } = await supabase
+    .from("bmr_accounts")
+    .select("id, project_id")
+    .eq("id", bmrId)
+    .maybeSingle();
+  if (bmrError) throwOnError(bmrError);
+  if (!bmr) return [];
+
+  const trimmed = query.trim().slice(0, 100);
+
+  const [{ data: links, error: linksError }, { data: project, error: projectError }] = await Promise.all([
+    supabase.from("bmr_properties").select("property_id").eq("bmr_id", bmrId),
+    supabase.from("projects").select("name").eq("id", bmr.project_id).maybeSingle(),
+  ]);
+  if (linksError) throwOnError(linksError);
+  if (projectError) throwOnError(projectError);
+
+  const alreadyLinkedIds = new Set((links ?? []).map((l) => l.property_id));
+
+  // AVAILABLE plots are linkable; plots already linked to this BMR are kept so
+  // the UI can show them as disabled ("Already linked") instead of letting the
+  // user guess where they went.
+  const orParts = ["status.eq.AVAILABLE"];
+  if (alreadyLinkedIds.size > 0) {
+    orParts.push(`id.in.(${[...alreadyLinkedIds].join(",")})`);
+  }
+
+  let builder = supabase
+    .from("properties")
+    .select("*")
+    .eq("project_id", bmr.project_id)
+    .is("deleted_at", null)
+    .or(orParts.join(","));
+
+  // Search by plot number, or by the project name (typing "Alpha" lists all
+  // plots of "Fake Alpha Residential" without requiring the full plot number).
+  const matchesProjectName =
+    trimmed.length > 0 && (project?.name ?? "").toLowerCase().includes(trimmed.toLowerCase());
+  if (trimmed.length > 0 && !matchesProjectName) {
+    builder = builder.ilike("plot_number", matchPattern(trimmed));
+  }
+
+  const { data, error } = await builder.order("plot_number").limit(50);
+  if (error) throwOnError(error);
+
+  return (data ?? []).map((r) => {
+    const already_linked = alreadyLinkedIds.has(r.id);
+    return {
+      id: r.id,
+      plot_number: r.plot_number,
+      size: r.size,
+      size_unit: r.size_unit,
+      price: Number(r.price),
+      status: r.status,
+      project_name: project?.name ?? null,
+      already_linked,
+      linkable: r.status === "AVAILABLE" && !already_linked,
+    };
+  });
+}

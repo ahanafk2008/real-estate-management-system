@@ -29,6 +29,7 @@ import type { BmrRefundSummary } from "@/lib/repositories/refund.repository";
 import { BmrDocumentButton } from "./document-button";
 import { DevChargeAddButton } from "./dev-charge-button";
 import { DocumentRemoveButton } from "@/components/lifecycle/remove-button";
+import { LinkPropertyButton } from "./link-property-button";
 
 function Amount({ value, tone = "default" }: { value: number; tone?: "default" | "positive" | "muted" | "brick" }) {
   return <Money value={value} tone={tone} className="text-[12.9px] font-medium" />;
@@ -218,13 +219,25 @@ export function OverviewTab({
 export function PropertiesTab({
   links,
   propertyMap,
+  bmrId,
+  bmrStatus,
+  isAdmin,
 }: {
   links: BmrPropertyRow[];
   propertyMap: Map<string, PropertyRow>;
+  bmrId: string;
+  bmrStatus: BmrRow["status"];
+  isAdmin: boolean;
 }) {
+  const canLink = isAdmin && bmrStatus === "ACTIVE";
   return (
     <Card>
-      <CardHeader eyebrow="Inventory" title="Properties" description="Plots linked to this BMR" />
+      <CardHeader
+        eyebrow="Inventory"
+        title="Properties"
+        description="Plots linked to this BMR"
+        actions={canLink ? <LinkPropertyButton bmrId={bmrId} /> : null}
+      />
       {links.length === 0 ? (
         <EmptyState title="No plots linked to this BMR" />
       ) : (

@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireStaff } from "@/lib/server/auth";
 import {
   cancelBmr,
   createBmr,
@@ -7,6 +7,10 @@ import {
   type CreateBmrParams,
   type LinkPlotParams,
 } from "@/lib/repositories/bmr.repository";
+import {
+  searchBmrLinkableProperties,
+  type BmrLinkableProperty,
+} from "@/lib/repositories/property.repository";
 import { requireAmount, requireDate, requireOptionalString, requireString, requireUuid } from "@/lib/server/validation";
 import { createClient } from "@/lib/supabase/server";
 import { throwOnError } from "@/lib/repositories/common";
@@ -68,6 +72,23 @@ export async function cancel(input: CancelBmrInput): Promise<void> {
 
   const params: CancelBmrParams = { bmrId, reason, actorId: session.user.id };
   await cancelBmr(params);
+}
+
+export interface LinkablePropertySearchInput {
+  bmrId: string;
+  query: string;
+}
+
+/**
+ * Read-only search of properties that can be linked to a BMR (same project,
+ * AVAILABLE, not already linked). Selecting/linking itself still goes through
+ * `linkPlot` → `link_plot_to_bmr`, which remains the authoritative write path.
+ */
+export async function searchLinkableProperties(input: LinkablePropertySearchInput): Promise<BmrLinkableProperty[]> {
+  await requireStaff();
+  const bmrId = requireUuid(input.bmrId, "BMR id");
+  const query = typeof input.query === "string" ? input.query : "";
+  return searchBmrLinkableProperties(bmrId, query);
 }
 
 export interface CorrectBmrFinancialsInput {
