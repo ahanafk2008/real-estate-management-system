@@ -460,7 +460,7 @@ def verify_registration_charges(cdp):
     # Precondition: a leftover 'Runtime verification fee' from a previous run
     # would invalidate every absolute amount check below (its paid/outstanding
     # state would already reflect history). Fail honestly instead of re-using it.
-    navigate(cdp, base + "?tab=registration")
+    navigate(cdp, base + "?tab=registration-charges")
     wait_for(cdp, "document.body.innerText.indexOf('Registration') >= 0", timeout=25)
     time.sleep(0.8)
     if find_row_now(cdp, CHARGE_DESC):
@@ -494,15 +494,32 @@ def verify_registration_charges(cdp):
     )
 
     # 3. Registration tab: table loads (empty state acceptable initially).
-    navigate(cdp, base + "?tab=registration")
+    navigate(cdp, base + "?tab=registration-charges")
     wait_for(cdp, "document.body.innerText.indexOf('Registration') >= 0")
-    time.sleep(0.8)
+    try:
+        table_ok = wait_for(
+            cdp,
+            "var b = document.body.innerText.toLowerCase(); "
+            "b.indexOf('no registration charges') >= 0 || b.indexOf('charge type') >= 0",
+            timeout=20,
+        )
+    except Exception as exc:
+        table_ok = False
+        body = js(cdp, "document.body.innerText") or ""
+        n_tables = js(cdp, "document.querySelectorAll(String.fromCharCode(116,97,98,108,101)).length")
+        idx_empty = body.find("No registration charges")
+        print(
+            "DEBUG reg-tab body tail:\n"
+            f"{body[1300:2600]!r}\n"
+            f"tables={n_tables} idx_empty={idx_empty}\n"
+            f"exc={exc}",
+        )
     body = js(cdp, "document.body.innerText")
     record("bmr: Registration tab loads", "schema cache" not in body, "")
     record(
         "bmr: registration charges table present",
-        "No registration charges" in body or "Charge type" in body,
-        "",
+        bool(table_ok),
+        f"body[:400]={body[:400]!r} body_len={len(body)}",
     )
 
     # 4. Add charge: payable 20,000.
@@ -568,7 +585,8 @@ def verify_registration_charges(cdp):
     except Exception:
         alloc_step_ok = False
     record("payment: allocation step reached", alloc_step_ok, "")
-    wait_for(cdp, "document.body.innerText.indexOf('Registration Fee') >= 0", timeout=10)
+    if alloc_step_ok:
+        wait_for(cdp, "document.body.innerText.indexOf('Registration Fee') >= 0", timeout=10)
     target_info = js(
         cdp,
         "(function(){"
@@ -611,7 +629,8 @@ def verify_registration_charges(cdp):
             "Array.from(document.querySelectorAll('button'))"
             ".find(b => b.innerText.trim() === 'Record Payment').click()",
         )
-    wait_for(cdp, "location.pathname.indexOf('/financial/payments/new') < 0", timeout=30)
+    if alloc_step_ok:
+        wait_for(cdp, "location.pathname.indexOf('/financial/payments/new') < 0", timeout=30)
     payment_path = js(cdp, "location.pathname")
     record(
         "payment: recorded via wizard",
@@ -634,7 +653,7 @@ def verify_registration_charges(cdp):
         record("payment: detail shows REG_CHARGE allocation of 15,000", False, "no payment path")
 
     # 9. Ledger consequences after the partial payment.
-    navigate(cdp, base + "?tab=registration")
+    navigate(cdp, base + "?tab=registration-charges")
     row = wait_for(cdp, FIND_ROW % CHARGE_DESC, timeout=15)
     amount = reg_amount(row["cells"][1])
     paid = reg_amount(row["cells"][2])
@@ -694,7 +713,7 @@ def verify_registration_charges(cdp):
         )
 
     # 13. Invalid edit: 22000 -> 10000 must be rejected (below the 15,000 paid).
-    navigate(cdp, base + "?tab=registration")
+    navigate(cdp, base + "?tab=registration-charges")
     wait_for(cdp, FIND_ROW % CHARGE_DESC, timeout=15)
     click_row_action(cdp, CHARGE_DESC, "Edit")
     wait_for(cdp, "document.getElementById('registration-charge-edit-form') !== null", timeout=10)

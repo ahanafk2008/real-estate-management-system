@@ -13,7 +13,14 @@ import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
 import type { DevChargeRow } from "@/lib/repositories/devCharge.repository";
 import type { RegistrationChargeRow } from "@/lib/repositories/registrationCharge.repository";
-import { registrationChargeTypeLabel, registrationChargeOutstanding } from "@/lib/registrations/display";
+import {
+  registrationChargeTypeLabel,
+  registrationChargeOutstanding,
+} from "@/lib/registrations/display";
+import {
+  RegistrationChargesTable,
+  type RegistrationChargeTableRowData,
+} from "@/components/registration/registration-charges-table";
 import type { InstallmentDisplayRow, InstallmentDisplayState } from "@/lib/installments/display";
 import { EditFinancialsButton } from "./edit-financials-button";
 import { DevChargeEditButton } from "./dev-charge-edit";
@@ -723,6 +730,38 @@ export function DevChargesTab({
           </table>
         </div>
       )}
+    </Card>
+  );
+}
+
+export function RegistrationChargesTab({
+  charges,
+  bmrId,
+  isAdmin,
+}: {
+  charges: RegistrationChargeTableRowData[];
+  bmrId: string;
+  isAdmin: boolean;
+}) {
+  // Server-derived display rows; totals come from the same authoritative
+  // ledger-maintained columns the global Registration Charges module uses.
+  const active = charges.filter((c) => c.status === "ACTIVE");
+  const payable = active.reduce((sum, c) => sum + c.amount, 0);
+  const paid = active.reduce((sum, c) => sum + c.paidAmount, 0);
+  return (
+    <Card>
+      <CardHeader
+        eyebrow="Charges"
+        title="Registration Charges"
+        description={`${active.length} active charge${active.length === 1 ? "" : "s"} · ${formatTaka(payable)} payable · ${formatTaka(paid)} paid`}
+        actions={isAdmin ? <RegistrationChargeAddButton bmrId={bmrId} /> : null}
+      />
+      <RegistrationChargesTable
+        rows={charges}
+        isAdmin={isAdmin}
+        showBmr={false}
+        emptyDescription="No registration charges for this BMR yet."
+      />
     </Card>
   );
 }

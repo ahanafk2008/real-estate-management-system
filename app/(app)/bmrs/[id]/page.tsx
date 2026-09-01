@@ -11,6 +11,12 @@ import { toInstallmentDisplayRows } from "@/lib/installments/display";
 import { listPayments, listPaymentIdsWithActiveAllocations } from "@/lib/repositories/payment.repository";
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
 import { listRegistrationCharges } from "@/lib/repositories/registrationCharge.repository";
+import {
+  registrationChargePaymentState,
+  registrationChargeOutstanding,
+  registrationChargeTypeLabel,
+} from "@/lib/registrations/display";
+import type { RegistrationChargeTableRowData } from "@/components/registration/registration-charges-table";
 import { listRefunds, getBmrRefundSummary } from "@/lib/repositories/refund.repository";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
@@ -31,6 +37,7 @@ import {
   InstallmentsTab,
   PaymentsTab,
   DevChargesTab,
+  RegistrationChargesTab,
   RefundsTab,
   OwnershipTab,
   DocumentsTab,
@@ -46,6 +53,7 @@ const TABS = [
   { key: "installments", label: "Installments" },
   { key: "payments", label: "Payments" },
   { key: "dev-charges", label: "Dev Charges" },
+  { key: "registration-charges", label: "Registration Charges" },
   { key: "refunds", label: "Refunds" },
   { key: "ownership", label: "Ownership" },
   { key: "documents", label: "Documents" },
@@ -105,6 +113,25 @@ export default async function BmrDetailPage({
 
   const propertyMap = new Map(properties.map((p) => [p.id, p]));
   const uploaderMap = new Map(uploaders.map((u) => [u.id, u]));
+
+  // Registration Charges tab rows: the same server-derived display values the
+  // global Registration Charges module renders, scoped to this BMR only.
+  const registrationChargeRows: RegistrationChargeTableRowData[] = registrationCharges.map((r) => ({
+    id: r.id,
+    chargeType: r.charge_type,
+    chargeTypeLabel: registrationChargeTypeLabel(r.charge_type),
+    description: r.description,
+    status: r.status,
+    amount: r.amount,
+    paidAmount: r.paid_amount,
+    outstanding: registrationChargeOutstanding(r),
+    dueDate: r.due_date,
+    paymentState: registrationChargePaymentState(r),
+    bmrId: r.bmr_id,
+    bmrNumber: bmr.bmr_number,
+    customerName: currentCustomer?.full_name ?? null,
+    createdAt: r.created_at,
+  }));
 
   // ADMIN-only refund entry point eligibility: payments of this BMR that
   // currently hold ACTIVE allocations (the refund wizard's refundable source).
@@ -206,6 +233,9 @@ export default async function BmrDetailPage({
               />
             ) : null}
             {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
+            {tabKey === "registration-charges" ? (
+              <RegistrationChargesTab charges={registrationChargeRows} bmrId={id} isAdmin={isAdmin} />
+            ) : null}
             {tabKey === "refunds" ? <RefundsTab refunds={refunds.rows} /> : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
             {tabKey === "documents" ? (

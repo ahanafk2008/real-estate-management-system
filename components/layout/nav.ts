@@ -29,6 +29,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   { label: "Installments", href: "/financial/installments", icon: "installments" },
   { label: "Development Charges", href: "/financial/dev-charges", icon: "charges" },
+  { label: "Registration Charges", href: "/financial/registration-charges", icon: "charges" },
   { label: "Refunds", href: "/financial/refunds", icon: "refund" },
   { label: "Settlements", href: "/financial/settlements", icon: "settlement" },
   { label: "Land Registration", href: "/land-registration", icon: "land" },
@@ -50,7 +51,7 @@ const SECTIONS: NavSection[] = [
     id: "financial",
     label: "Financial",
     items: NAV_ITEMS.filter((i) =>
-      ["Payments", "Installments", "Development Charges", "Refunds", "Settlements"].includes(i.label)
+      ["Payments", "Installments", "Development Charges", "Registration Charges", "Refunds", "Settlements"].includes(i.label)
     ),
   },
   {
