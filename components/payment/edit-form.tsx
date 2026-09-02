@@ -190,19 +190,19 @@ export function EditPaymentForm({
           </div>
         </div>
 
-        <div className="divide-y divide-edge overflow-hidden rounded-md border border-edge">
+        <div className="max-h-[60vh] divide-y divide-edge overflow-y-auto rounded-md border border-edge">
           {targets.map((t) => {
             const selected = selection[t.key] !== undefined;
             const value = selection[t.key] ?? 0;
             return (
-              <div key={t.key} className="flex items-center gap-3 px-3 py-2.5">
+              <div key={t.key} className="flex w-full items-center gap-3 px-3 py-2.5">
                 <input
                   type="checkbox"
                   checked={selected}
                   onChange={() => toggleTarget(t.key, t.available)}
-                  className="h-4 w-4 accent-accent"
+                  className="h-4 w-4 shrink-0 accent-accent"
                 />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 whitespace-normal break-words">
                   <p className="text-sm font-medium text-foreground">{t.label}</p>
                   <p className="text-xs text-muted">
                     {t.type === "INSTALLMENT" ? "Installment" : t.type === "BOOKING" ? "Booking money" : "Dev charge"} ·
@@ -210,23 +210,25 @@ export function EditPaymentForm({
                   </p>
                 </div>
                 {selected ? (
-                  <Input
-                    type="number"
-                    min="0.01"
-                    step="0.01"
-                    value={value || ""}
-                    onChange={(e) => {
-                      const num = Number(e.target.value);
-                      setSelection((sel) => {
-                        const next = { ...sel };
-                        if (!e.target.value || Number.isNaN(num) || num <= 0) delete next[t.key];
-                        else next[t.key] = num;
-                        return next;
-                      });
-                    }}
-                    className="h-8 w-32"
-                    aria-label={`Amount for ${t.label}`}
-                  />
+                  <div className="w-32 shrink-0">
+                    <Input
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      value={value || ""}
+                      onChange={(e) => {
+                        const num = Number(e.target.value);
+                        setSelection((sel) => {
+                          const next = { ...sel };
+                          if (!e.target.value || Number.isNaN(num) || num <= 0) delete next[t.key];
+                          else next[t.key] = num;
+                          return next;
+                        });
+                      }}
+                      className="h-8"
+                      aria-label={`Amount for ${t.label}`}
+                    />
+                  </div>
                 ) : null}
               </div>
             );
