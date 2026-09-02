@@ -56,7 +56,9 @@ docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tm
 docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/tmp/completed_bmr_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${container}:/tmp/profile_self_escalation_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${container}:/tmp/completed_bmr_financial_freeze_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
+
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
 foreach ($f in $schemaFiles) {
@@ -176,6 +178,17 @@ if (($pdw -join "`n") -match 'ALL .* PAYMENT DIRECT-WRITE GUARD TESTS PASSED') {
   Write-Host 'PAYMENT DIRECT-WRITE GUARD TESTS: FAIL'
   $pass = $false
 }
+
+Write-Host '== Running completed-BMR financial freeze tests (Phase 3) =='
+$p3 = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/completed_bmr_financial_freeze_test.sql 2>&1
+$p3 | Out-String | Write-Host
+if (($p3 -join "`n") -match 'ALL .* COMPLETED BMR FINANCIAL FREEZE TESTS PASSED') {
+  Write-Host 'COMPLETED BMR FINANCIAL FREEZE TESTS: PASS'
+} else {
+  Write-Host 'COMPLETED BMR FINANCIAL FREEZE TESTS: FAIL'
+  $pass = $false
+}
+
 
 Write-Host '== Running BMR creation / property linking tests =='
 $bmr = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/bmr_test.sql 2>&1

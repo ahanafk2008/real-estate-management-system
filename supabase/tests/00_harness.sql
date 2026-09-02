@@ -67,4 +67,15 @@ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then
     create role anon nologin;
   end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then
+    create role service_role nologin bypassrls;
+  end if;
 end $$;
+
+-- Supabase parity: the service_role key bypasses RLS and has full DML on
+-- application tables/sequences/functions. The disposable plain-Postgres test
+-- environment needs these explicit grants; real Supabase provides them
+-- automatically. Idempotent and safe to re-run.
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant all on all functions in schema public to service_role;
