@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
 import { listCompletedBmrIds, searchCompletedBmrIds } from "@/lib/repositories/bmr.repository";
+import { getSettlementPaymentIds } from "@/lib/repositories/settlement.repository";
 import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
@@ -28,6 +29,7 @@ export default async function SettlementsPage({
   const result = query ? await searchCompletedBmrIds(query, opts) : await listCompletedBmrIds(opts);
 
   const ledgers = await getLedgersByIds(result.rows);
+  const settlementIds = await getSettlementPaymentIds(result.rows);
   const customers = await getCustomersByIds([
     ...new Set(ledgers.map((l) => l.customer_id).filter(Boolean) as string[]),
   ]);
@@ -96,11 +98,22 @@ export default async function SettlementsPage({
                   const l = ledgerByBmr.get(id);
                   if (!l) return null;
                   return (
-                    <tr key={id} className="hover:bg-surface-muted">
+                    <tr key={id} className="relative hover:bg-surface-muted">
                       <td className="px-4 py-2.5">
-                        <Link href={`/bmrs/${l.bmr_id}`} className="font-semibold text-foreground hover:underline">
+                        <Link href={`/bmrs/${l.bmr_id}`} className="relative z-10 font-semibold text-foreground hover:underline">
                           BMR {l.bmr_number}
                         </Link>
+                        {settlementIds.get(id) ? (
+                          /* Stretched link: the whole row opens the Settlement
+                             Details page. It is a sibling of the BMR link (never
+                             nested) and the BMR link stays clickable above it. */
+                          <Link
+                            href={`/financial/settlements/${settlementIds.get(id)}`}
+                            className="after:absolute after:inset-0 after:content-['']"
+                          >
+                            <span className="sr-only">View settlement details for BMR {l.bmr_number}</span>
+                          </Link>
+                        ) : null}
                       </td>
                       <td className="px-4 py-2.5 text-muted max-md:hidden">
                         {l.customer_id ? customerMap.get(l.customer_id)?.full_name ?? "—" : "—"}

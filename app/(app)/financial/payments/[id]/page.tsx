@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
 import { getPayment, listPaymentAllocations, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
+import { getSettlementAuditForPayment } from "@/lib/repositories/settlement.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
 import { getInstallmentsByIds } from "@/lib/repositories/installment.repository";
@@ -36,6 +37,10 @@ export default async function PaymentDetailPage({
     listRefunds({ paymentId: id, pageSize: 100 }),
   ]);
   if (!payment) notFound();
+
+  // Cross-link: only shown when this payment is provably the settlement
+  // payment of its BMR (same-transaction settlement-completion audit row).
+  const settlementAudit = await getSettlementAuditForPayment(payment);
   const refunds = refundsResult.rows;
 
   const ledger = await getLedger(payment.bmr_id);
@@ -83,6 +88,15 @@ export default async function PaymentDetailPage({
     ["Recorded by", recorder?.full_name ?? "—"],
     ["Notes", payment.notes ?? "—"],
   ];
+
+  if (settlementAudit) {
+    details.push([
+      "Settlement",
+      <Link key="settlement" href={`/financial/settlements/${payment.id}`} className="font-medium text-accent hover:underline">
+        View Settlement
+      </Link>,
+    ]);
+  }
 
   if (payment.method === "CHEQUE") {
     details.push(["Cheque number", payment.cheque_number ?? "—"]);

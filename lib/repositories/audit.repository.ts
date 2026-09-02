@@ -29,6 +29,8 @@ export async function writeAudit(params: {
 export interface ListAuditLogsOptions extends PageOptions {
   entityType?: string;
   entityId?: string;
+  /** Match several entity ids at once (e.g. a BMR + its settlement payment + refunds). */
+  entityIds?: string[];
 }
 
 export async function listAuditLogs(options: ListAuditLogsOptions = {}): Promise<PageResult<AuditLogRow>> {
@@ -38,6 +40,7 @@ export async function listAuditLogs(options: ListAuditLogsOptions = {}): Promise
   let query = supabase.from("audit_logs").select("*", { count: "exact" });
   if (options.entityType) query = query.eq("entity_type", options.entityType);
   if (options.entityId) query = query.eq("entity_id", options.entityId);
+  if (options.entityIds && options.entityIds.length > 0) query = query.in("entity_id", options.entityIds);
   const { data, count, error } = await query.order("created_at", { ascending: false }).range(from, to);
   if (error) throwOnError(error);
   return { rows: data ?? [], total: count ?? 0, page, pageSize };
