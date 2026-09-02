@@ -1,11 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useActionState } from "react";
+import { useEffect, useState, useActionState, useId } from "react";
 import { customerCreateAction } from "@/app/actions/customer";
 import type { ActionResult } from "@/lib/server/errors";
 import { Button } from "@/components/ui/button";
-import { Field, Input, ActionError } from "@/components/ui/input";
+import { Field, Input, Textarea, ActionError } from "@/components/ui/input";
+import { Card, CardHeader } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { Icon } from "@/components/layout/icons";
 import { cn } from "@/utils/format";
 
 const initialState: ActionResult<{ customerId: string }> = { ok: false, error: { code: "VALIDATION", message: "" } };
@@ -14,6 +17,48 @@ interface PhoneRow {
   key: number;
   value: string;
   isPrimary: boolean;
+}
+
+/** Text input with a correctly associated label (Field generates the id, we forward it to the control). */
+function TextField({
+  label,
+  error,
+  hint,
+  className,
+  ...props
+}: Omit<React.InputHTMLAttributes<HTMLInputElement>, "id"> & {
+  label: string;
+  error?: string | null;
+  hint?: string;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <Field label={label} htmlFor={id} error={error} hint={hint} className={className}>
+      <Input id={id} {...props} />
+    </Field>
+  );
+}
+
+/** Textarea variant of TextField. */
+function TextAreaField({
+  label,
+  error,
+  hint,
+  className,
+  ...props
+}: Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> & {
+  label: string;
+  error?: string | null;
+  hint?: string;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <Field label={label} htmlFor={id} error={error} hint={hint} className={className}>
+      <Textarea id={id} rows={2} className={cn("min-h-[72px] resize-y", className)} {...props} />
+    </Field>
+  );
 }
 
 export default function CustomerForm() {
@@ -56,89 +101,131 @@ export default function CustomerForm() {
   );
 
   return (
-    <form action={formAction} className="space-y-4">
-      <input type="hidden" name="phones" value={phonesJson} />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name *" error={errorMessage}>
-          <Input name="fullName" required maxLength={200} />
-        </Field>
-        <Field label="Father's name">
-          <Input name="fatherName" maxLength={200} />
-        </Field>
-        <Field label="Mother's name">
-          <Input name="motherName" maxLength={200} />
-        </Field>
-        <Field label="NID">
-          <Input name="nid" maxLength={50} />
-        </Field>
-        <Field label="Date of birth">
-          <Input name="dateOfBirth" type="date" />
-        </Field>
-        <Field label="Email">
-          <Input name="email" type="email" maxLength={200} />
-        </Field>
-        <Field label="Profession">
-          <Input name="profession" maxLength={200} />
-        </Field>
-        <Field label="Address" className="sm:col-span-2">
-          <Input name="address" maxLength={500} />
-        </Field>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="New Customer"
+        subtitle="Create a customer record"
+        backHref="/customers"
+        actions={
+          <>
+            <Button type="button" variant="secondary" onClick={() => router.back()} disabled={pending}>
+              Cancel
+            </Button>
+            <Button type="submit" form="customer-create-form" disabled={pending}>
+              {pending ? "Saving…" : "Create Customer"}
+            </Button>
+          </>
+        }
+      />
 
-      <div className="rounded-[10px] border border-edge-soft bg-surface-muted px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Phone numbers</p>
-          <Button type="button" size="sm" variant="secondary" onClick={addRow}>
-            Add phone
-          </Button>
-        </div>
-        <div className="mt-2 space-y-2">
-          {phoneRows.map((row) => (
-            <div key={row.key} className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => makePrimary(row.key)}
-                title={row.isPrimary ? "Primary phone" : "Set as primary"}
-                className={cn(
-                  "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium",
-                  row.isPrimary
-                    ? "border-accent/40 bg-accent-wash text-accent"
-                    : "border-edge bg-surface text-muted hover:text-foreground"
-                )}
-              >
-                {row.isPrimary ? "Primary" : "Set primary"}
-              </button>
-              <Input
-                value={row.value}
-                maxLength={30}
-                placeholder="Phone number"
-                onChange={(e) => updateRow(row.key, { value: e.target.value })}
-              />
-              <button
-                type="button"
-                onClick={() => removeRow(row.key)}
-                aria-label="Remove phone"
-                className="shrink-0 rounded px-2 py-1 text-[12px] font-medium text-brick hover:bg-brick/10"
-              >
-                Remove
-              </button>
+      <form id="customer-create-form" action={formAction} className="space-y-5">
+        <input type="hidden" name="phones" value={phonesJson} />
+
+        <Card>
+          <CardHeader
+            title="Customer information"
+            description="Basic identity and personal details"
+          />
+          <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 sm:px-5 sm:py-5">
+            <TextField label="Full name *" name="fullName" required maxLength={200} error={errorMessage} />
+            <TextField label="NID" name="nid" maxLength={50} placeholder="National ID number" />
+            <TextField label="Father's name" name="fatherName" maxLength={200} />
+            <TextField label="Mother's name" name="motherName" maxLength={200} />
+            <TextField label="Date of birth" name="dateOfBirth" type="date" />
+            <TextField label="Profession" name="profession" maxLength={200} />
+          </div>
+        </Card>
+
+        <Card>
+          <CardHeader
+            title="Contact information"
+            description="How this customer can be contacted"
+          />
+          <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
+            <TextField label="Email" name="email" type="email" maxLength={200} placeholder="name@example.com" />
+            <TextAreaField label="Address" name="address" maxLength={500} placeholder="House, road, area, city" />
+
+            <div className="rounded-[10px] border border-edge-soft bg-surface-muted px-4 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Phone numbers</p>
+                  <p className="mt-0.5 text-[12px] text-muted">Mark one number as the customer&rsquo;s primary contact.</p>
+                </div>
+                <Button type="button" size="sm" variant="secondary" onClick={addRow}>
+                  <Icon name="plus" className="h-3.5 w-3.5" />
+                  Add phone number
+                </Button>
+              </div>
+
+              {phoneRows.length > 0 ? (
+                <ul className="mt-3 space-y-2.5" aria-label="Phone numbers">
+                  {phoneRows.map((row, index) => (
+                    <li key={row.key} className="rounded-[7px] border border-edge-soft bg-surface p-3">
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+                          Phone {index + 1}
+                        </p>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => makePrimary(row.key)}
+                            aria-pressed={row.isPrimary}
+                            title={row.isPrimary ? "Primary phone" : "Set as primary"}
+                            className={cn(
+                              "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                              row.isPrimary
+                                ? "border-accent/40 bg-accent-wash text-accent"
+                                : "border-edge bg-surface text-muted hover:text-foreground"
+                            )}
+                          >
+                            {row.isPrimary ? "Primary" : "Set primary"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeRow(row.key)}
+                            aria-label={`Remove phone ${index + 1}`}
+                            title="Remove"
+                            className="shrink-0 rounded p-1.5 text-brick hover:bg-brick/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            <Icon name="trash" className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <Input
+                        value={row.value}
+                        maxLength={30}
+                        placeholder="+880 1XXXXXXXXX"
+                        aria-label={`Phone number ${index + 1}${row.isPrimary ? " (primary)" : ""}`}
+                        onChange={(e) => updateRow(row.key, { value: e.target.value })}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[12.5px] text-muted">
+                  No phone numbers — the customer will have zero phones.
+                </p>
+              )}
             </div>
-          ))}
-          {phoneRows.length === 0 ? (
-            <p className="text-[12.5px] text-muted">No phone numbers — the customer will have zero phones.</p>
-          ) : null}
-        </div>
-      </div>
+          </div>
+        </Card>
 
-      <ActionError error={errorMessage} />
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="secondary" onClick={() => router.back()}>
-          Cancel
-        </Button>
-        <Button type="submit" disabled={pending}>
-          {pending ? "Saving…" : "Create Customer"}
-        </Button>
-      </div>
-    </form>
+        <ActionError error={errorMessage} />
+
+        <div className="flex flex-col-reverse gap-2 border-t border-edge-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted">
+            Fields marked with <span className="font-medium text-brick">*</span> are required.
+          </p>
+          <div className="flex gap-2">
+            <Button type="button" variant="secondary" onClick={() => router.back()} disabled={pending}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={pending}>
+              {pending ? "Saving…" : "Create Customer"}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </div>
   );
 }
