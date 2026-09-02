@@ -44,6 +44,7 @@ docker cp (Join-Path $root 'tests\security_rls_test.sql') "${container}:/tmp/sec
 docker cp (Join-Path $root 'tests\concurrency_test.sql') "${container}:/tmp/concurrency_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\concurrency_edit_test.sql') "${container}:/tmp/concurrency_edit_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_test.sql') "${container}:/tmp/refund_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\reg_charge_refund_test.sql') "${container}:/tmp/reg_charge_refund_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\concurrency_refund_test.sql') "${container}:/tmp/concurrency_refund_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\settlement_test.sql') "${container}:/tmp/settlement_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\concurrency_settlement_test.sql') "${container}:/tmp/concurrency_settlement_test.sql" | Out-Null
@@ -120,6 +121,16 @@ if (($refund -join "`n") -match 'ALL .* REFUND TESTS PASSED') {
   Write-Host 'REFUND TESTS: PASS'
 } else {
   Write-Host 'REFUND TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running registration charge refund tests =='
+$regrefund = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/reg_charge_refund_test.sql 2>&1
+$regrefund | Out-String | Write-Host
+if (($regrefund -join "`n") -match 'ALL .* REG CHARGE REFUND TESTS PASSED') {
+  Write-Host 'REG CHARGE REFUND TESTS: PASS'
+} else {
+  Write-Host 'REG CHARGE REFUND TESTS: FAIL'
   $pass = $false
 }
 
