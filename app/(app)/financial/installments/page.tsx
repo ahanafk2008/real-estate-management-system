@@ -8,8 +8,9 @@ import {
 import { getBmrsByIds, type BmrRow } from "@/lib/repositories/bmr.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { installmentPaymentState } from "@/lib/installments/display";
-import { PageHeader, SearchBar } from "@/components/ui/page-header";
+import { PageHeader, SearchBar, FilterBar } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/feedback";
+import { cn } from "@/utils/format";
 import {
   InstallmentsTable,
   type InstallmentTableRowData,
@@ -18,6 +19,31 @@ import {
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 30;
+
+/** Compact count card for the summary strip (counts only — never financial sums). */
+function SummaryCard({
+  label,
+  value,
+  tone = "default",
+}: {
+  label: string;
+  value: number;
+  tone?: "default" | "accent";
+}) {
+  return (
+    <div className="rounded-[10px] border border-edge-soft bg-surface px-3.5 py-3">
+      <p className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{label}</p>
+      <p
+        className={cn(
+          "mt-1 font-mono text-[18px] font-medium tabular-nums",
+          tone === "accent" ? "text-accent" : "text-foreground"
+        )}
+      >
+        {value}
+      </p>
+    </div>
+  );
+}
 
 export default async function InstallmentsPage({
   searchParams,
@@ -32,7 +58,31 @@ export default async function InstallmentsPage({
   const query = q?.trim() ?? "";
 
   const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
-  const result = query ? await searchInstallments(query, opts) : await listInstallments(opts);
+  const fetchRows = () =>
+    query ? searchInstallments(query, opts) : listInstallments(opts);
+
+  // Summary counts are server-derived from the existing repository functions
+  // (PostgREST exact count with pageSize 1) — no client-side aggregation.
+  // Only the count complementing the active status filter is needed; the other
+  // side of the split comes from result.total.
+  const counterpartStatus: InstallmentRow["status"] =
+    statusFilter === "ACTIVE" ? "CANCELLED" : "ACTIVE";
+  const fetchCount = () => {
+    const countOpts = { page: 1, pageSize: 1, status: counterpartStatus };
+    return query ? searchInstallments(query, countOpts) : listInstallments(countOpts);
+  };
+
+  const [result, counterpart] = await Promise.all([fetchRows(), fetchCount()]);
+
+  const overallTotal =
+    statusFilter === undefined ? result.total : result.total + counterpart.total;
+  const activeCount =
+    statusFilter === "CANCELLED"
+      ? counterpart.total
+      : statusFilter === "ACTIVE"
+        ? result.total
+        : result.total - counterpart.total;
+  const cancelledCount = overallTotal - activeCount;
 
   const bmrs = await getBmrsByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
   const bmrMap = new Map<string, BmrRow>(bmrs.map((b) => [b.id, b]));
@@ -93,11 +143,34 @@ export default async function InstallmentsPage({
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Installments" subtitle={`${result.total} installment${result.total === 1 ? "" : "s"}`} />
+      <PageHeader
+        eyebrow="Financial"
+        title="Installments"
+        subtitle="Manage scheduled customer installment payments"
+      />
 
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={query} placeholder="BMR number or customer…" hiddenFields={{ status: statusFilter }} />
-        <div className="flex gap-1 rounded-md border border-edge p-0.5">
+      {overallTotal > 0 ? (
+        <div>
+          <div className="grid max-w-xl grid-cols-3 gap-2">
+            <SummaryCard label="Total" value={overallTotal} />
+            <SummaryCard label="Active" value={activeCount} tone="accent" />
+            <SummaryCard label="Cancelled" value={cancelledCount} />
+          </div>
+          {query || statusFilter ? (
+            <p className="mt-1.5 text-[11px] text-subtle">
+              Counts reflect the current search{statusFilter ? " and status filter" : ""}.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      <FilterBar className="justify-between gap-x-4 gap-y-2">
+        <SearchBar
+          defaultValue={query}
+          placeholder="Search BMR number or customer…"
+          hiddenFields={{ status: statusFilter }}
+        />
+        <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
           {[
             { label: "All", value: "" },
             { label: "Active", value: "ACTIVE" },
@@ -106,6 +179,7 @@ export default async function InstallmentsPage({
             <Link
               key={f.value}
               href={withParams(f.value)}
+              aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
               className={
                 "rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
@@ -115,7 +189,7 @@ export default async function InstallmentsPage({
             </Link>
           ))}
         </div>
-      </div>
+      </FilterBar>
 
       {emptyState ?? (
         <InstallmentsTable
