@@ -54,6 +54,7 @@ docker cp (Join-Path $root 'tests\bmr_cancel_test.sql') "${container}:/tmp/bmr_c
 docker cp (Join-Path $root 'tests\concurrency_bmr_cancel_test.sql') "${container}:/tmp/concurrency_bmr_cancel_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tmp/land_registration_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/tmp/completed_bmr_guard_test.sql" | Out-Null
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
 foreach ($f in $schemaFiles) {
@@ -141,6 +142,16 @@ if (($settle -join "`n") -match 'ALL .* SETTLEMENT TESTS PASSED') {
   Write-Host 'SETTLEMENT TESTS: PASS'
 } else {
   Write-Host 'SETTLEMENT TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running completed-BMR mutation guard tests =='
+$guard = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/completed_bmr_guard_test.sql 2>&1
+$guard | Out-String | Write-Host
+if (($guard -join "`n") -match 'ALL .* COMPLETED BMR GUARD TESTS PASSED') {
+  Write-Host 'COMPLETED BMR GUARD TESTS: PASS'
+} else {
+  Write-Host 'COMPLETED BMR GUARD TESTS: FAIL'
   $pass = $false
 }
 
