@@ -55,6 +55,8 @@ docker cp (Join-Path $root 'tests\concurrency_bmr_cancel_test.sql') "${container
 docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tmp/land_registration_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/tmp/completed_bmr_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${container}:/tmp/profile_self_escalation_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
 foreach ($f in $schemaFiles) {
@@ -155,6 +157,26 @@ if (($guard -join "`n") -match 'ALL .* COMPLETED BMR GUARD TESTS PASSED') {
   $pass = $false
 }
 
+Write-Host '== Running profile self-escalation tests =='
+$prof = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/profile_self_escalation_test.sql 2>&1
+$prof | Out-String | Write-Host
+if (($prof -join "`n") -match 'ALL .* PROFILE SELF-ESCALATION TESTS PASSED') {
+  Write-Host 'PROFILE SELF-ESCALATION TESTS: PASS'
+} else {
+  Write-Host 'PROFILE SELF-ESCALATION TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running payment direct-write guard tests =='
+$pdw = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/payments_direct_write_guard_test.sql 2>&1
+$pdw | Out-String | Write-Host
+if (($pdw -join "`n") -match 'ALL .* PAYMENT DIRECT-WRITE GUARD TESTS PASSED') {
+  Write-Host 'PAYMENT DIRECT-WRITE GUARD TESTS: PASS'
+} else {
+  Write-Host 'PAYMENT DIRECT-WRITE GUARD TESTS: FAIL'
+  $pass = $false
+}
+
 Write-Host '== Running BMR creation / property linking tests =='
 $bmr = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/bmr_test.sql 2>&1
 $bmr | Out-String | Write-Host
@@ -202,6 +224,16 @@ if (($rls -join "`n") -match 'ALL .* SECURITY RLS TESTS PASSED') {
   Write-Host 'SECURITY RLS TESTS: PASS'
 } else {
   Write-Host 'SECURITY RLS TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running profile self-escalation regression tests =='
+$psesc = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/profile_self_escalation_test.sql 2>&1
+$psesc | Out-String | Write-Host
+if (($psesc -join "`n") -match 'ALL .* PROFILE SELF-ESCALATION TESTS PASSED') {
+  Write-Host 'PROFILE SELF-ESCALATION TESTS: PASS'
+} else {
+  Write-Host 'PROFILE SELF-ESCALATION TESTS: FAIL'
   $pass = $false
 }
 

@@ -1,0 +1,51 @@
+-- 00044: Phase 2B-2 — close direct authenticated writes to `payments`.
+--
+-- PROBLEM (proved in the Phase 2B investigation):
+--   Migration 00016 granted `authenticated` the generic Supabase-pattern
+--   SELECT/INSERT/UPDATE/DELETE on every base table, including
+--   public.payments. The payments RLS policies (payments_insert_own /
+--   payments_update_own / payments_delete_own, 00022) only check BMR
+--   OWNERSHIP — they never check the actor's role. So every authenticated
+--   user (ADMIN and STAFF alike) who owned a BMR could bypass the intended
+--   SECURITY DEFINER financial RPCs entirely and, with plain SQL / PostgREST:
+--     * insert fabricated payments,
+--     * change amount / status / method / payment_date / notes,
+--     * repoint bmr_id at a different BMR,
+--     * rewrite recorded_by to forge the audit trail.
+--   Physical DELETE was already impossible for every role
+--   (trg_payments_no_delete, 00011) and stays blocked.
+--
+-- FIX (smallest DB-level change — the security boundary itself):
+--   Revoke INSERT/UPDATE/DELETE on public.payments from `authenticated`.
+--   SELECT stays granted: every payments read in the application is a plain
+--   RLS-filtered SELECT (payment / refund / settlement repositories).
+--
+-- WHY THIS IS SAFE (verified, not assumed):
+--   * The application NEVER writes payments directly. All seven financial
+--     mutations — record_payment, edit_payment, cancel_payment, bounce_cheque,
+--     refund_payment, cancel_refund, early_settlement — are SECURITY DEFINER
+--     functions owned by the table owner. SECURITY DEFINER executes with the
+--     OWNER's privileges, and a table owner bypasses RLS on its own tables
+--     (RLS is enabled but not FORCEd), so the revoked `authenticated`
+--     privileges are irrelevant inside them. Regression-proofed by
+--     payment_test, payment_edit_test, payment_cancel_test,
+--     payment_bounce_test, refund_test, settlement_test,
+--     completed_bmr_guard_test and the new payments_direct_write_guard_test.
+--   * postgres / service_role / the table owner keep every privilege:
+--     migrations, SQL-editor tooling and service-role backends are unaffected
+--     (this migration revokes from `authenticated` only).
+--   * RLS and policies are untouched. The payments_*_own write policies are
+--     deliberately KEPT: with the privilege revoked they are unreachable for
+--     `authenticated` (the SQL privilege check fails before any policy is
+--     evaluated), but they cost nothing, still document the intended row
+--     boundary, and would only matter again if the grant were ever
+--     deliberately re-introduced. The SELECT policy keeps working unchanged.
+--   * trg_payments_no_delete (00011) remains as defense-in-depth: physical
+--     DELETE stays impossible for EVERY role, including the owner.
+--
+-- MECHANISM (verified by payments_direct_write_guard_test.sql):
+--   Direct authenticated INSERT/UPDATE/DELETE now fail with SQLSTATE 42501
+--   "permission denied for table payments" — a SQL privilege denial,
+--   evaluated BEFORE any RLS policy or trigger.
+
+revoke insert, update, delete on public.payments from authenticated;
