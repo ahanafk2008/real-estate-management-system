@@ -58,6 +58,7 @@ docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/
 docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${container}:/tmp/profile_self_escalation_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${container}:/tmp/completed_bmr_financial_freeze_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
 
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
@@ -65,7 +66,12 @@ foreach ($f in $schemaFiles) {
   docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -f "/tmp/$($f.Name)" | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "Migration failed: $($f.Name)" }
 }
-docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -f /tmp/seed.sql | Out-Null
+# The harness's service_role grants run before the migrations create any
+# tables, so they land on nothing. Re-apply them now that the schema is
+# complete (real Supabase provides these via default privileges).
+docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -c "grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role; grant all on all functions in schema public to service_role;" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'service_role grants failed' }
+docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q -c "set app.environment='development'" -f /tmp/seed.sql | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Seed failed' }
 Write-Host 'Schema + seed applied OK.'
 
@@ -186,6 +192,16 @@ if (($p3 -join "`n") -match 'ALL .* COMPLETED BMR FINANCIAL FREEZE TESTS PASSED'
   Write-Host 'COMPLETED BMR FINANCIAL FREEZE TESTS: PASS'
 } else {
   Write-Host 'COMPLETED BMR FINANCIAL FREEZE TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running refund direct-write guard tests (Phase 4A) =='
+$rdw = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/refund_direct_write_guard_test.sql 2>&1
+$rdw | Out-String | Write-Host
+if (($rdw -join "`n") -match 'ALL .* REFUND DIRECT-WRITE GUARD TESTS PASSED') {
+  Write-Host 'REFUND DIRECT-WRITE GUARD TESTS: PASS'
+} else {
+  Write-Host 'REFUND DIRECT-WRITE GUARD TESTS: FAIL'
   $pass = $false
 }
 

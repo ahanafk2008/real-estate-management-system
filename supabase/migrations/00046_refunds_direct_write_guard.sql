@@ -1,0 +1,70 @@
+-- 00046: Phase 4A — close direct authenticated writes to `refunds` and
+-- `refund_allocations`.
+--
+-- PROBLEM (proved in the Phase 4 investigation and reproduced live):
+--   Migration 00016 granted `authenticated` the generic Supabase-pattern
+--   SELECT/INSERT/UPDATE/DELETE on every base table, including
+--   public.refunds and public.refund_allocations. Their RLS policies
+--   (refunds_*_own / refund_allocations_*_own, 00022) only check BMR
+--   OWNERSHIP — they never check the actor's role. So every authenticated
+--   user (ADMIN and STAFF alike) who owned a BMR could bypass the intended
+--   SECURITY DEFINER refund RPCs entirely and, with plain SQL / PostgREST:
+--     * insert fabricated refunds (arbitrary amount, date, method, reason,
+--       approver) — verified live: a direct authenticated INSERT into
+--       public.refunds succeeded before this migration,
+--     * insert fabricated refund_allocations that reverse payment
+--       allocations the refund flow would never have selected,
+--     * repoint refund_allocations at different refunds / allocations,
+--     * flip refund / refund-allocation status outside the controlled
+--       cancel path,
+--     * delete rows the application never deletes,
+--   bypassing refund validation, approver validation (assert_active_admin),
+--   refund amount validation, allocation selection validation, audit
+--   logging, and refund/payment/BMR consistency checks enforced only by
+--   refund_payment / cancel_refund.
+--   Physical DELETE was already impossible for every role
+--   (trg_refunds_no_delete / trg_refund_allocations_no_delete, 00011) and
+--   stays blocked.
+--
+-- FIX (same architecture as 00044 for `payments` — the security boundary
+-- itself, nothing else):
+--   Revoke INSERT/UPDATE/DELETE on public.refunds and
+--   public.refund_allocations from `authenticated`.
+--   SELECT stays granted: refund views/repositories read these tables with
+--   plain RLS-filtered SELECTs.
+--
+-- WHY THIS IS SAFE (verified, not assumed):
+--   * The application NEVER writes refunds or refund_allocations directly.
+--     The only writers are the SECURITY DEFINER functions refund_payment
+--     (INSERT refund + INSERT refund_allocations + allocation reversal) and
+--     cancel_refund (UPDATE refund + UPDATE refund_allocations + allocation
+--     restore). Both are owned by the table owner (postgres) with
+--     search_path = public, and a table owner bypasses RLS on its own tables
+--     (RLS is enabled but not FORCEd), so the revoked `authenticated`
+--     privileges are irrelevant inside them. EXECUTE on both functions
+--     remains granted to `authenticated` (00042 et al). Regression-proofed
+--     by refund_test, reg_charge_refund_test, settlement_test,
+--     completed_bmr_guard_test, completed_bmr_financial_freeze_test,
+--     payments_direct_write_guard_test and the new
+--     refund_direct_write_guard_test.
+--   * postgres / service_role / the table owner keep every privilege:
+--     migrations, SQL-editor tooling and service-role backends are
+--     unaffected (this migration revokes from `authenticated` only).
+--   * RLS and policies are untouched. The refunds_*_own /
+--     refund_allocations_*_own write policies are deliberately KEPT: with
+--     the privilege revoked they are unreachable for `authenticated` (the
+--     SQL privilege check fails before any policy is evaluated), but they
+--     cost nothing, still document the intended row boundary, and would
+--     only matter again if the grant were ever deliberately re-introduced.
+--     The SELECT policies keep working unchanged.
+--   * The existing physical DELETE guards trg_refunds_no_delete /
+--     trg_refund_allocations_no_delete (00011) remain as defense-in-depth:
+--     physical DELETE stays impossible for EVERY role, including the owner.
+--
+-- MECHANISM (verified by refund_direct_write_guard_test.sql):
+--   Direct authenticated INSERT/UPDATE/DELETE now fail with SQLSTATE 42501
+--   "permission denied for table refunds" (resp. "refund_allocations") — a
+--   SQL privilege denial, evaluated BEFORE any RLS policy or trigger.
+
+revoke insert, update, delete on public.refunds from authenticated;
+revoke insert, update, delete on public.refund_allocations from authenticated;
