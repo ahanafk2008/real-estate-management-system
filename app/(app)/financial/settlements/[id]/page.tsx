@@ -21,6 +21,7 @@ import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { registrationChargeTypeLabel } from "@/lib/registrations/display";
+import { cn } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,19 @@ const ALLOCATION_TYPE_LABEL: Record<string, string> = {
   DEV_CHARGE: "Development charge",
   REG_CHARGE: "Registration charge",
 };
+
+/** Settlement state derived from payment + allocation statuses. */
+type SettlementState = "active" | "cancelled";
+
+function getSettlementState(
+  payment: { status: string },
+  allocations: { status: string }[]
+): SettlementState {
+  if (payment.status === "CANCELLED") return "cancelled";
+  const hasReversed = allocations.some((a) => a.status === "REVERSED");
+  if (hasReversed) return "cancelled";
+  return "active";
+}
 
 export default async function SettlementDetailPage({
   params,
@@ -102,6 +116,9 @@ export default async function SettlementDetailPage({
   const actorMap = new Map(actors.map((p) => [p.id, p]));
   const recorder = profileMap.get(payment.recorded_by);
 
+  const settlementState = getSettlementState(payment, allocations);
+  const isCancelled = settlementState === "cancelled";
+
   function allocationTarget(a: (typeof allocations)[number]): string {
     if (a.allocation_type === "INSTALLMENT") {
       const inst = instMap.get(a.installment_id ?? "");
@@ -149,8 +166,18 @@ export default async function SettlementDetailPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Settlement"
-        subtitle={`BMR ${ledger.bmr_number} · ${customer?.full_name ?? "—"} · ${project?.name ?? "—"}`}
+        title={isCancelled ? "Settlement (Cancelled)" : "Settlement"}
+        subtitle={
+          <>
+            BMR {ledger.bmr_number} · {customer?.full_name ?? "—"} · {project?.name ?? "—"}
+            {isCancelled && (
+              <span className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-rose-wash px-2.5 py-0.5 text-[11px] font-medium text-rose">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose" aria-hidden />
+                Settlement cancelled — BMR reopened
+              </span>
+            )}
+          </>
+        }
         backHref="/financial/settlements"
         actions={
           <>
@@ -168,13 +195,20 @@ export default async function SettlementDetailPage({
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="space-y-5">
           <Card>
-            <CardHeader title="Settlement balance" description="From the BMR ledger" />
+            <CardHeader
+              title={isCancelled ? "Settlement balance (at cancellation)" : "Settlement balance"}
+              description={
+                isCancelled
+                  ? "Ledger state after settlement cancellation — allocations reversed, BMR reopened"
+                  : "From the BMR ledger"
+              }
+            />
             <div className="px-4 py-3 sm:px-5">
               <FinancialSummary
                 payable={ledger.total_payable}
                 paid={ledger.total_paid}
                 remaining={ledger.remaining}
-                remainingLabel="Remaining balance"
+                remainingLabel={isCancelled ? "Outstanding (reopened)" : "Remaining balance"}
               />
             </div>
           </Card>
@@ -188,13 +222,31 @@ export default async function SettlementDetailPage({
                   <dd className="max-w-[180px] text-right font-medium text-foreground">{value}</dd>
                 </div>
               ))}
+              {isCancelled && (
+                <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm bg-rose-wash/50 rounded-md border border-rose-wash">
+                  <dt className="text-muted">Settlement state</dt>
+                  <dd className="max-w-[180px] text-right font-medium text-rose">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose" aria-hidden />
+                      Cancelled
+                    </span>
+                  </dd>
+                </div>
+              )}
             </dl>
           </Card>
         </div>
 
         <div className="space-y-5 lg:col-span-2">
           <Card>
-            <CardHeader title="Allocation breakdown" description="How the settlement payment was applied" />
+            <CardHeader
+              title="Allocation breakdown"
+              description={
+                isCancelled
+                  ? "Settlement allocations reversed — BMR reopened to ACTIVE, plots restored to BOOKED"
+                  : "How the settlement payment was applied"
+              }
+            />
             {allocations.length === 0 ? (
               <EmptyState title="No allocations" />
             ) : (
@@ -210,7 +262,7 @@ export default async function SettlementDetailPage({
                   </thead>
                   <tbody className="divide-y divide-edge">
                     {allocations.map((a) => (
-                      <tr key={a.id}>
+                      <tr key={a.id} className={cn(isCancelled && a.status === "REVERSED" && "bg-rose-wash/30")}>
                         <td className="px-3 py-2.5 font-medium text-foreground">{allocationTarget(a)}</td>
                         <td className="px-3 py-2.5 text-muted">
                           {ALLOCATION_TYPE_LABEL[a.allocation_type] ?? titleCase(a.allocation_type)}

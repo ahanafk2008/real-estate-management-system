@@ -46,6 +46,12 @@ const SETTLEMENT_AUDIT_FILTER = {
   summary: "early settlement completed",
 } as const;
 
+const SETTLEMENT_CANCEL_AUDIT_FILTER = {
+  entity_type: "bmr_accounts",
+  action: "STATUS_CHANGE",
+  summary: "settlement cancelled - BMR reopened",
+} as const;
+
 /** The settlement-completion audit row for a payment's BMR, only if the payment was created in that same transaction (i.e. it IS the settlement payment). */
 export async function getSettlementAuditForPayment(
   payment: Pick<PaymentRow, "bmr_id" | "created_at">
@@ -87,4 +93,113 @@ export async function getSettlementPaymentIds(bmrIds: string[]): Promise<Map<str
     if (paymentId) out.set(a.entity_id, paymentId);
   }
   return out;
+}
+
+/**
+ * BMRs that had a settlement which was later cancelled.
+ * Finds BMRs with an 'early settlement completed' audit row whose
+ * settlement payment is now CANCELLED.
+ */
+export interface CancelledSettlementRow {
+  bmrId: string;
+  bmrNumber: number;
+  customerId: string | null;
+  settlementPaymentId: string;
+  settlementPaymentDate: string;
+  cancelledAt: string; // audit log timestamp for 'settlement cancelled - BMR reopened'
+}
+
+export async function listCancelledSettlements(options: { page: number; pageSize: number }): Promise<{ rows: CancelledSettlementRow[]; total: number }> {
+  const { page, pageSize } = options;
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  const supabase = await createClient();
+
+  // First, get ALL audit rows for completed settlements (for accurate total count)
+  const { data: allAudits, error: allAuditsError, count: totalCount } = await supabase
+    .from("audit_logs")
+    .select("entity_id, created_at", { count: "exact" })
+    .match(SETTLEMENT_AUDIT_FILTER)
+    .order("created_at", { ascending: false });
+
+  if (allAuditsError) throwOnError(allAuditsError);
+
+  if (!allAudits || allAudits.length === 0) {
+    return { rows: [], total: totalCount ?? 0 };
+  }
+
+  // Get settlement payments for ALL these BMRs to determine which are cancelled
+  const allBmrIds = allAudits.map((a) => a.entity_id);
+  const { data: allPayments, error: allPaymentsError } = await supabase
+    .from("payments")
+    .select("id, bmr_id, created_at, payment_date, status")
+    .in("bmr_id", allBmrIds);
+
+  if (allPaymentsError) throwOnError(allPaymentsError);
+
+  const allPaymentKey = new Map(
+    (allPayments ?? []).map((p) => [`${p.bmr_id}|${p.created_at}`, p])
+  );
+
+  // Identify cancelled settlement audit indices
+  const cancelledIndices: number[] = [];
+  for (let i = 0; i < allAudits.length; i++) {
+    const a = allAudits[i];
+    const payment = allPaymentKey.get(`${a.entity_id}|${a.created_at}`);
+    if (payment && payment.status === "CANCELLED") {
+      cancelledIndices.push(i);
+    }
+  }
+
+  const totalCancelled = cancelledIndices.length;
+  const pageCancelledIndices = cancelledIndices.slice(from, to + 1);
+
+  if (pageCancelledIndices.length === 0) {
+    return { rows: [], total: totalCancelled };
+  }
+
+  // Get data only for the cancelled settlements on this page
+  const pageAudits = pageCancelledIndices.map((i) => allAudits[i]);
+  const pageBmrIds = pageAudits.map((a) => a.entity_id);
+
+  // Get BMR numbers and customer IDs for this page's BMRs
+  const { data: bmrs, error: bmrsError } = await supabase
+    .from("bmr_accounts")
+    .select("id, bmr_number, customer_id")
+    .in("id", pageBmrIds);
+
+  if (bmrsError) throwOnError(bmrsError);
+  const bmrMap = new Map((bmrs ?? []).map((b) => [b.id, b]));
+
+  // Get cancellation audit timestamps for these BMRs
+  const { data: cancelAudits, error: cancelAuditsError } = await supabase
+    .from("audit_logs")
+    .select("entity_id, created_at")
+    .match(SETTLEMENT_CANCEL_AUDIT_FILTER)
+    .in("entity_id", pageBmrIds);
+
+  if (cancelAuditsError) throwOnError(cancelAuditsError);
+  const cancelAuditMap = new Map((cancelAudits ?? []).map((a) => [a.entity_id, a.created_at]));
+
+  // Build rows for this page
+  const rows: CancelledSettlementRow[] = [];
+  for (const a of pageAudits) {
+    const payment = allPaymentKey.get(`${a.entity_id}|${a.created_at}`);
+    if (payment && payment.status === "CANCELLED") {
+      const bmr = bmrMap.get(a.entity_id);
+      if (bmr) {
+        rows.push({
+          bmrId: a.entity_id,
+          bmrNumber: bmr.bmr_number,
+          customerId: bmr.customer_id,
+          settlementPaymentId: payment.id,
+          settlementPaymentDate: payment.payment_date,
+          cancelledAt: cancelAuditMap.get(a.entity_id) ?? a.created_at,
+        });
+      }
+    }
+  }
+
+  return { rows, total: totalCancelled };
 }
