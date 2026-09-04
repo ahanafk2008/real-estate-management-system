@@ -4,20 +4,27 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PaymentRow } from "@/lib/repositories/payment.repository";
+import type { BmrRow } from "@/lib/repositories/bmr.repository";
 import { paymentCancelAction, paymentBounceAction } from "@/app/actions/payment";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, ChangeBlock } from "@/components/ui/dialog";
 import { ActionError, Field, Textarea } from "@/components/ui/input";
 import type { ActionResult } from "@/lib/server/errors";
-import { formatTaka } from "@/utils/format";
+import { formatTaka, titleCase } from "@/utils/format";
 import { GeneratePaymentReceiptButton } from "@/components/pdf/generate-pdf-button";
 
 export function PaymentActions({
   payment,
   isAdmin,
+  bmrStatus,
+  isSettlement = false,
 }: {
   payment: PaymentRow;
   isAdmin: boolean;
+  /** Status of the payment's BMR — the UI must mirror the server-side BMR-ACTIVE guards. */
+  bmrStatus: BmrRow["status"] | null;
+  /** True when this payment is provably the settlement payment of its BMR. */
+  isSettlement?: boolean;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<null | "cancel" | "bounce">(null);
@@ -25,8 +32,17 @@ export function PaymentActions({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const canMutate = isAdmin && payment.status === "ACTIVE";
+  const canMutate = isAdmin && payment.status === "ACTIVE" && bmrStatus === "ACTIVE";
   const isCheque = payment.method === "CHEQUE";
+
+  function unavailableReason(): string {
+    if (payment.status !== "ACTIVE") return "This payment is final";
+    if (!isAdmin) return "Staff: read-only";
+    if (isSettlement) {
+      return "Settlement payment — editing and refunds are unavailable while the BMR is completed.";
+    }
+    return `This BMR is ${bmrStatus ? titleCase(bmrStatus) : "unavailable"}; payment editing and refunds are unavailable.`;
+  }
 
   async function submit() {
     if (!mode || !reason.trim()) {
@@ -74,9 +90,7 @@ export function PaymentActions({
             </Button>
           </>
         ) : (
-          <span className="text-xs text-subtle">
-            {payment.status === "ACTIVE" ? "Staff: read-only" : "This payment is final"}
-          </span>
+          <span className="text-xs text-subtle">{unavailableReason()}</span>
         )}
       </div>
 

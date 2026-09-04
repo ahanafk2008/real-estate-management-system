@@ -3,14 +3,15 @@ import { requireStaff } from "@/lib/server/auth";
 import { getPayment, listPaymentAllocations } from "@/lib/repositories/payment.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
-import { getBmr } from "@/lib/repositories/bmr.repository";
+import { getBmr, listBmrProperties } from "@/lib/repositories/bmr.repository";
 import { getProject } from "@/lib/repositories/project.repository";
 import { getInstallmentSchedule } from "@/lib/repositories/installment.repository";
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
-import { listBmrProperties } from "@/lib/repositories/bmr.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
+import { getSettlementAuditForPayment } from "@/lib/repositories/settlement.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { EditPaymentForm } from "@/components/payment/edit-form";
+import { titleCase } from "@/utils/format";
 import type { Target } from "../../types";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,42 @@ export default async function EditPaymentPage({ params }: { params: Promise<{ id
 
   const [bmr, ledger] = await Promise.all([getBmr(payment.bmr_id), getLedger(payment.bmr_id)]);
   if (!bmr || !ledger) notFound();
+
+  // Mirror the server-side edit_payment guard: the BMR must be ACTIVE. Instead
+  // of rendering a form that is guaranteed to be rejected on submit, explain
+  // why editing is unavailable (settlement-aware wording).
+  if (bmr.status !== "ACTIVE") {
+    const isSettlement = (await getSettlementAuditForPayment(payment)) !== null;
+    return (
+      <div className="mx-auto max-w-3xl space-y-5">
+        <PageHeader
+          title="Edit Payment"
+          subtitle={`${payment.receipt_number ?? "Payment"} · BMR ${ledger.bmr_number}`}
+          backHref={`/financial/payments/${payment.id}`}
+        />
+        <div className="rounded-lg border border-edge bg-surface p-5">
+          {isSettlement ? (
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-foreground">Settlement payment</p>
+              <p className="text-sm text-muted">
+                Editing and refunds are unavailable while the BMR is completed.
+              </p>
+            </div>
+          ) : (
+            <p className="text-sm text-muted">
+              This payment cannot be edited because its BMR is {titleCase(bmr.status)}. Financial
+              records of a {titleCase(bmr.status)} BMR are frozen.
+            </p>
+          )}
+          <p className="mt-3 text-xs text-subtle">
+            <a href={`/financial/payments/${payment.id}`} className="hover:underline">
+              Back to payment
+            </a>
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const [customer, project, installments, devCharges, links] = await Promise.all([
     getCustomer(ledger.customer_id),

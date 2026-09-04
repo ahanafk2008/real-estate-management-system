@@ -20,7 +20,7 @@ export function PaymentPicker({ initialPaymentId }: { initialPaymentId?: string 
     if (!query.trim()) return;
     setSearching(true);
     setError(null);
-    const result = await searchPaymentsAction(query.trim(), { pageSize: 8 });
+    const result = await searchPaymentsAction(query.trim(), { pageSize: 8, refundEligible: true });
     if (!result.ok) {
       setSearching(false);
       setError(result.error.message);

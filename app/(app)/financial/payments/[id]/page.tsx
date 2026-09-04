@@ -7,7 +7,7 @@ import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
 import { getInstallmentsByIds } from "@/lib/repositories/installment.repository";
 import { getDevChargesByIds } from "@/lib/repositories/devCharge.repository";
-import { getBmrPropertiesByIds } from "@/lib/repositories/bmr.repository";
+import { getBmrPropertiesByIds, getBmr } from "@/lib/repositories/bmr.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { listRefunds } from "@/lib/repositories/refund.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
@@ -43,7 +43,7 @@ export default async function PaymentDetailPage({
   const settlementAudit = await getSettlementAuditForPayment(payment);
   const refunds = refundsResult.rows;
 
-  const ledger = await getLedger(payment.bmr_id);
+  const [bmr, ledger] = await Promise.all([getBmr(payment.bmr_id), getLedger(payment.bmr_id)]);
   const customer = ledger ? await getCustomer(ledger.customer_id) : null;
   const [recorder] = await getProfilesByIds([payment.recorded_by]);
 
@@ -119,7 +119,12 @@ export default async function PaymentDetailPage({
         subtitle={`BMR ${ledger?.bmr_number ?? "—"} · ${customer?.full_name ?? "—"} · ${formatDate(payment.payment_date)}`}
         backHref="/financial/payments"
         actions={
-          <PaymentActions payment={payment} isAdmin={isAdmin} />
+          <PaymentActions
+            payment={payment}
+            isAdmin={isAdmin}
+            bmrStatus={bmr?.status ?? null}
+            isSettlement={settlementAudit !== null}
+          />
         }
       />
 
