@@ -1,12 +1,14 @@
 -- notification_test.sql — in-app notification table, RLS and read-state tests.
 --
 -- Exercises the same identities as security_rls_test.sql against the seeded
--- database:
+-- database (per-user notification model, migration 00030):
 --   * anon / profile-less authenticated -> see nothing
 --   * authenticated staff               -> sees ONLY own rows; marks OWN read;
---                                          cannot insert (admin-only), cannot
---                                          touch or delete others' rows
---   * authenticated admin               -> may append for any recipient, yet
+--                                          can append to their OWN inbox,
+--                                          cannot append to another user's,
+--                                          cannot touch or delete others' rows
+--   * authenticated admin               -> same own-inbox-only rules; may
+--                                          append for THEMSELVES only, yet
 --                                          still reads ONLY their own inbox
 --
 -- Harness conventions follow security_rls_test.sql: scenario functions are
@@ -121,14 +123,14 @@ begin
 
   perform t_assert(1, 'schema: RLS enabled + exact policies + unread index + checks',
     (v_rls
-     and v_policies = array['notifications_insert_admin','notifications_select_own','notifications_update_own']
+     and v_policies = array['notifications_insert_own','notifications_select_own','notifications_update_own']
      and v_unread_idx and v_bad_link = 1 and v_empty_title = 1),
     format('rls=%s policies=%s idx=%s bad_link=%s empty_title=%s', v_rls, v_policies, v_unread_idx, v_bad_link, v_empty_title));
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 2. ADMIN appends three notifications (two for staff, one for self) through
---    the RLS-gated API path (authenticated role + admin JWT claims).
+-- 2. Per-user model (00030): each identity appends ONLY to its OWN inbox
+--    through the RLS-gated API path; cross-user inserts are RLS-rejected.
 -- ---------------------------------------------------------------------------
 do $$
 declare v_n int;
@@ -138,6 +140,35 @@ begin
     format('rows=%s', public.try_count_notifications('select count(*) from public.notifications')));
 end $$;
 
+-- STAFF appends the two rows for their own inbox.
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000002', false);
+select set_config('request.jwt.claim.role', 'authenticated', false);
+set role authenticated;
+
+do $$
+declare
+  v_staff uuid := '00000000-0000-0000-0000-000000000002';
+  v_bmr   uuid := '00000000-0000-0000-0000-000000000001';
+  v_ok boolean;
+begin
+  -- own inbox: two unread rows, one deep-linked to an existing BMR page
+  insert into public.notifications (recipient_id, type, title, message, link_path, entity_type, entity_id)
+    values (v_staff, 'INSTALLMENT_DUE_SOON', 'NT-STAFF-DUE', 'Installment approaching its due date.',
+            '/bmrs/' || v_bmr::text, 'bmr_accounts', v_bmr);
+  insert into public.notifications (recipient_id, type, title, message)
+    values (v_staff, 'BMR_STATUS_CHANGED', 'NT-STAFF-STATUS', 'BMR status changed.');
+
+  select (public.notif_id('NT-STAFF-DUE') is not null
+      and public.notif_id('NT-STAFF-STATUS') is not null)
+    into v_ok;
+  perform public.t_assert(2, 'staff appends notifications to their OWN inbox',
+    v_ok, '');
+end $$;
+
+reset role;
+
+-- ADMIN appends one row for their own inbox; an attempt to append into the
+-- STAFF inbox must fail with an RLS violation.
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
 select set_config('request.jwt.claim.role', 'authenticated', false);
 set role authenticated;
@@ -146,24 +177,26 @@ do $$
 declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_staff uuid := '00000000-0000-0000-0000-000000000002';
-  v_bmr   uuid := '00000000-0000-0000-0000-000000000001';
   v_ok boolean;
 begin
-  -- staff inbox: two unread rows, one deep-linked to an existing BMR page
-  insert into public.notifications (recipient_id, type, title, message, link_path, entity_type, entity_id)
-    values (v_staff, 'INSTALLMENT_DUE_SOON', 'NT-STAFF-DUE', 'Installment approaching its due date.',
-            '/bmrs/' || v_bmr::text, 'bmr_accounts', v_bmr);
-  insert into public.notifications (recipient_id, type, title, message)
-    values (v_staff, 'BMR_STATUS_CHANGED', 'NT-STAFF-STATUS', 'BMR status changed.');
-  -- admin inbox: one row
+  -- own inbox: one row
   insert into public.notifications (recipient_id, type, title, message)
     values (v_admin, 'DOCUMENT_DEADLINE', 'NT-ADMIN-DOC', 'A document deadline is approaching.');
 
-  select (public.notif_id('NT-STAFF-DUE') is not null
-      and public.notif_id('NT-STAFF-STATUS') is not null
-      and public.notif_id('NT-ADMIN-DOC') is not null)
+  -- cross-user insert: rejected by notifications_insert_own
+  begin
+    insert into public.notifications (recipient_id, type, title, message)
+      values (v_staff, 'INSTALLMENT_DUE_SOON', 'NT-CROSS', 'Should never persist.');
+    perform public.t_assert(2, 'admin cannot append into ANOTHER user''s inbox', false, 'insert succeeded');
+  exception when others then
+    perform public.t_assert(2, 'admin cannot append into ANOTHER user''s inbox',
+      sqlerrm like 'new row violates row-level security policy%', sqlerrm);
+  end;
+
+  select (public.notif_id('NT-ADMIN-DOC') is not null
+      and public.notif_id('NT-CROSS') is null)
     into v_ok;
-  perform public.t_assert(2, 'admin appends notifications for any recipient',
+  perform public.t_assert(2, 'admin appends notifications to their OWN inbox only',
     v_ok, '');
 end $$;
 
@@ -176,6 +209,7 @@ create or replace function public.notif_scenario_staff() returns void
 language plpgsql as $$
 declare
   v_staff uuid := '00000000-0000-0000-0000-000000000002';
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_mine int; v_ins int; v_upd_other int; v_del int;
   v_own_due uuid; v_read_set int;
 begin
@@ -186,9 +220,13 @@ begin
     (v_mine = 2 and public.notif_id('NT-ADMIN-DOC') is not null),
     format('visible=%s total_rows_exist=%s', v_mine, (public.notif_id('NT-ADMIN-DOC') is not null)));
 
-  -- 3b. Insert is admin-only, even addressed to himself.
+  -- 3b. Per-user insert rules (00030): staff CAN append to their own inbox,
+  --     but NOT into another user's inbox (RLS violation).
   v_ins := public.try_insert_notification(v_staff);
-  perform public.t_assert(3, 'staff cannot insert notifications (admin-only policy)',
+  perform public.t_assert(3, 'staff can insert OWN notifications (per-user policy)',
+    (v_ins = 1), format('insert_result=%s', v_ins));
+  v_ins := public.try_insert_notification(v_admin);
+  perform public.t_assert(3, 'staff cannot insert into ANOTHER user''s inbox',
     (v_ins = -1), format('insert_result=%s', v_ins));
 
   -- 3c. Marks HIS OWN row read by id; change must actually persist.
@@ -221,11 +259,12 @@ declare
   v_staff uuid := '00000000-0000-0000-0000-000000000002';
   v_before int; v_after_all int; v_total int;
 begin
-  -- 4a. Exactly ONE unread remains (scenario 3c consumed precisely one row).
+  -- 4a. Two unread remain: NT-STAFF-STATUS, plus the 3b self-insert probe
+  --     (scenario 3c consumed precisely one row's unread state).
   execute 'select count(*) from public.notifications where recipient_id = $1 and read_at is null'
     into v_before using v_staff;
-  perform public.t_assert(4, 'unread count reflects the single earlier mark-read (1 unread)',
-    (v_before = 1), format('unread=%s', v_before));
+  perform public.t_assert(4, 'unread count reflects earlier mark-read plus self-insert (2 unread)',
+    (v_before = 2), format('unread=%s', v_before));
 
   -- 4b. Mark ALL as read -> badge drains to zero.
   update public.notifications set read_at = now()
@@ -235,11 +274,12 @@ begin
   perform public.t_assert(4, 'mark-all-as-read leaves 0 unread',
     (v_after_all = 0), format('unread=%s', v_after_all));
 
-  -- 4c. Persistence: reading never deletes; both rows remain queryable.
+  -- 4c. Persistence: reading never deletes; all staff-inbox rows remain
+  --     queryable (2 scenario rows + the 3b self-insert probe = 3).
   execute 'select count(*) from public.notifications where recipient_id = $1'
     into v_total using v_staff;
-  perform public.t_assert(4, 'persistence: both rows remain after being read',
-    (v_total = 2), format('total=%s', v_total));
+  perform public.t_assert(4, 'persistence: all inbox rows remain after being read',
+    (v_total = 3), format('total=%s', v_total));
 end $$;
 
 -- invoke staff scenarios under the staff identity

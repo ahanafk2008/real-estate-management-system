@@ -33,6 +33,10 @@
 --                          STAFF owns (privilege denial, not RLS); profile
 --                          self-escalation still rejected by the 00043 guard;
 --                          RPCs still ADMIN-only; RLS SELECT still scoped.
+--   Phase 7 (00048)      : the payments INSERT/UPDATE/DELETE RLS write
+--                          policies are DROPPED — direct writes are closed at
+--                          the policy layer too, so the boundary no longer
+--                          depends on the 00044 grant revoke alone.
 --
 -- Denial-mechanism proof (STEP 11): every direct-write rejection asserts the
 -- exact SQLSTATE + text "permission denied for table payments" AND
@@ -239,10 +243,10 @@ begin
   perform t_assert(12, 'RLS: enabled and NOT FORCE on payments (owner / SECURITY DEFINER path intact)',
     (select relrowsecurity and not relforcerowsecurity
        from pg_catalog.pg_class where oid = 'public.payments'::regclass), '');
-  perform t_assert(13, 'RLS: payments_*_own write policies kept (defense-in-depth, unreachable for authenticated)',
+  perform t_assert(13, 'RLS: payments write policies dropped (00048 — direct writes closed at policy layer)',
     (select count(*) from pg_catalog.pg_policies
       where schemaname = 'public' and tablename = 'payments'
-        and policyname in ('payments_insert_own', 'payments_update_own', 'payments_delete_own')) = 3, '');
+        and policyname in ('payments_insert_own', 'payments_update_own', 'payments_delete_own')) = 0, '');
   perform t_assert(14, 'RLS: payments_select_own policy unchanged',
     exists (select 1 from pg_catalog.pg_policies
              where schemaname = 'public' and tablename = 'payments'

@@ -1,0 +1,56 @@
+-- 00048: Phase 7 security remediation — close direct authenticated writes to
+-- `payments` at the RLS POLICY layer as well.
+--
+-- PROBLEM (Phase 7 audit):
+--   The direct-write boundary for `payments` rested on a SINGLE layer: the
+--   00044 SQL privilege revoke (INSERT/UPDATE/DELETE from `authenticated`).
+--   The 00022 RLS write policies (payments_insert_own / payments_update_own /
+--   payments_delete_own) still permitted any BMR owner to write payment rows
+--   directly. The two layers were only ever evaluated together because the
+--   privilege check happens to run first; the moment the grant returns
+--   (Supabase default privileges after a table rebuild, a restored dump, an
+--   accidental re-grant, or the harness-style grants the SQL test files
+--   themselves apply to emulate Supabase), any authenticated user who owns a
+--   BMR could again fabricate payments, repoint bmr_id, or rewrite recorded_by
+--   with plain SQL / PostgREST — exactly the 00044 problem statement, one
+--   grant away from coming back.
+--
+-- FIX (smallest possible change — drop the write policies, touch nothing else):
+--   Drop payments_insert_own, payments_update_own and payments_delete_own.
+--   Direct authenticated writes are now impossible at BOTH layers:
+--     * privilege layer (00044, unchanged): 42501 "permission denied for
+--       table payments";
+--     * policy layer (this migration): with any grant present, INSERT /
+--       UPDATE / DELETE fail RLS because no permissive write policy exists
+--       (RLS is enabled; a table with RLS and no applicable policy denies).
+--
+-- WHY THIS IS SAFE (verified, not assumed):
+--   * The application NEVER writes payments directly. All seven financial
+--     mutations — record_payment, edit_payment, cancel_payment, bounce_cheque,
+--     refund_payment, cancel_refund, early_settlement — are SECURITY DEFINER
+--     functions owned by the table owner (postgres). SECURITY DEFINER
+--     executes with the OWNER's privileges, and the owner bypasses RLS on its
+--     own tables (RLS is enabled but NOT forced), so the dropped policies are
+--     irrelevant inside them. Regression-proofed by payment_test,
+--     payment_edit_test, payment_cancel_test, payment_bounce_test,
+--     refund_test, settlement_test, completed_bmr_guard_test,
+--     completed_bmr_financial_freeze_test, payments_direct_write_guard_test.
+--   * postgres / service_role (BYPASSRLS) / the table owner keep every
+--     privilege and keep RLS bypass: migrations, SQL-editor tooling and
+--     service-role backends are unaffected.
+--   * payments_select_own is deliberately KEPT unchanged: every payments read
+--     in the application is a plain RLS-filtered SELECT (payment / refund /
+--     settlement / search repositories).
+--   * trg_payments_guard (UPDATE) and trg_payments_no_delete (DELETE) from
+--     00011 remain as defense-in-depth for every role, including the owner.
+--
+-- MECHANISM (verified by payments_direct_write_guard_test.sql + the RLS
+-- scenario suite):
+--   Direct authenticated INSERT/UPDATE/DELETE keep failing with 42501 today;
+--   if the privilege is ever re-granted, they fail with 42501 "new row
+--   violates row-level security policy" instead of succeeding. The boundary
+--   no longer depends on the grant state.
+
+drop policy if exists payments_insert_own on public.payments;
+drop policy if exists payments_update_own on public.payments;
+drop policy if exists payments_delete_own on public.payments;

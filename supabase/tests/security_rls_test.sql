@@ -1,11 +1,20 @@
 -- security_rls_test.sql — real RLS / role authorization tests (Stage 3.5
--- audit #14).
+-- audit #14; scenario 3 rewritten for the per-user model, Phase 7).
 --
 -- Exercises four identities against the seeded database:
 --   * anon               : no session, no profile        -> sees nothing, cannot run functions
 --   * authenticated      : session but NO profile row    -> sees nothing, cannot run functions
---   * authenticated staff: profile role=STAFF, is_active -> reads operational data, cannot write/execute functions
---   * authenticated admin: profile role=ADMIN, is_active -> reads, writes, executes financial functions
+--   * authenticated staff: profile role=STAFF, is_active -> per-user model (00020-00030):
+--                                          sees/creates ONLY OWN rows, never another
+--                                          user's data, never audit data, cannot
+--                                          execute financial functions
+--   * authenticated admin: profile role=ADMIN, is_active -> reads/writes OWN workspace data,
+--                                          executes financial functions (auth.uid() bound)
+--
+-- NOTE: since the per-user pivot (00020-00030) every user is the admin of
+-- their own ERP; there is no shared company dataset. Seeded rows belong to
+-- the dev admin (...0001); the seeded STAFF (...0002) owns nothing until it
+-- creates rows itself.
 --
 -- Runs as the instance superuser in a single transaction that ROLLS BACK.
 -- `set role` emulates the PostgREST role; the harness shim `auth.uid()` reads
@@ -62,6 +71,22 @@ exception when others then
   return -1;
 end $$;
 
+-- Definer helpers so staff-scenario probes can target REAL admin-owned rows
+-- (the staff session cannot see them under RLS, which is the point).
+create or replace function public.rls_admin_customer_id() returns uuid
+language sql stable security definer set search_path = public as $$
+  select id from public.customers
+   where owner_id = '00000000-0000-0000-0000-000000000001'
+   order by id limit 1
+$$;
+
+create or replace function public.rls_admin_bmr_id() returns uuid
+language sql stable security definer set search_path = public as $$
+  select id from public.bmr_accounts
+   where owner_id = '00000000-0000-0000-0000-000000000001'
+   order by id limit 1
+$$;
+
 -- ---------------------------------------------------------------------------
 -- Scenario 1: anon (no JWT) — reads must be empty and functions forbidden.
 -- ---------------------------------------------------------------------------
@@ -114,45 +139,61 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Scenario 3: authenticated STAFF — reads operational data, cannot write,
--- cannot execute financial functions.
+-- Scenario 3: authenticated STAFF — per-user model (00020-00030): sees ONLY
+-- own rows (and owns none of the seed), can create own operational rows,
+-- cannot read audit data, cannot touch another user's rows, cannot execute
+-- financial functions.
 -- ---------------------------------------------------------------------------
 create or replace function public.rls_scenario_staff() returns void
 language plpgsql as $$
 declare v_pay int; v_cust int; v_audit int; v_lr int;
+        v_admin_cust uuid; v_bmr uuid; v_upd int;
 begin
+  -- Every seeded (admin-owned) row is invisible to staff — including audit.
   v_pay   := public.try_count_sensitive('select count(*) from public.payments');
   v_cust  := public.try_count_sensitive('select count(*) from public.customers');
   v_audit := public.try_count_sensitive('select count(*) from public.audit_logs');
   v_lr    := public.try_count_sensitive('select count(*) from public.land_registrations');
-  perform public.t_assert(4, 'staff reads operational data, not audit_logs',
-    (v_pay > 0 and v_cust > 0 and v_audit in (0, -1) and v_lr = 0),
+  perform public.t_assert(4, 'staff sees no other user''s operational or audit data',
+    (v_pay = 0 and v_cust = 0 and v_audit in (0, -1) and v_lr = 0),
     format('payments=%s customers=%s audit=%s land_registrations=%s', v_pay, v_cust, v_audit, v_lr));
 
+  -- Per-user model: staff creates their OWN operational row (owner_id
+  -- defaults to auth.uid()) and reads it back immediately.
   begin
-    insert into public.customers (full_name, phone) values ('Unauthorized Staff Write', '000');
-    perform public.t_assert(4, 'staff cannot write directly (admin-only policy)', false, 'insert succeeded');
+    insert into public.customers (full_name, phone) values ('Staff Own Customer', '000');
+    perform public.t_assert(4, 'staff can create and read OWN operational data',
+      (select count(*) from public.customers where full_name = 'Staff Own Customer') = 1, '');
   exception when others then
-    perform public.t_assert(4, 'staff cannot write directly (admin-only policy)', true, sqlerrm);
+    perform public.t_assert(4, 'staff can create and read OWN operational data', false, sqlerrm);
   end;
 
+  -- ...but cannot modify another user's row (invisible under RLS -> 0 rows).
+  v_admin_cust := public.rls_admin_customer_id();
   begin
-    insert into public.land_registrations
-      (deed_number, registration_date, bmr_id, purchaser_name, seller_name,
-       plot_size, plot_size_unit, registered_by)
-    values ('STAFF-UNATH', current_date,
-      (select id from public.bmr_accounts where bmr_number = 100),
-      'Staff Buyer', 'Staff Seller', 5, 'katha',
-      '00000000-0000-0000-0000-000000000002');
-    perform public.t_assert(4, 'staff cannot write land_registrations (admin-only policy)', false, 'insert succeeded');
+    update public.customers set phone = '999' where id = v_admin_cust;
+    get diagnostics v_upd = row_count;
+    perform public.t_assert(4, 'staff cannot update another user''s customer', (v_upd = 0),
+      format('rows_updated=%s', v_upd));
   exception when others then
-    perform public.t_assert(4, 'staff cannot write land_registrations (admin-only policy)', true, sqlerrm);
+    perform public.t_assert(4, 'staff cannot update another user''s customer', false, sqlerrm);
   end;
 
+  -- Direct payments write stays impossible (00044 privilege + 00048 policy).
+  begin
+    insert into public.payments (bmr_id, amount, payment_date, method)
+    values (public.rls_admin_bmr_id(), 100.00, current_date, 'CASH');
+    perform public.t_assert(4, 'staff cannot directly INSERT payments', false, 'insert succeeded');
+  exception when others then
+    perform public.t_assert(4, 'staff cannot directly INSERT payments', true, sqlerrm);
+  end;
+
+  -- Financial RPCs stay out of reach (real BMR id via definer helper, so the
+  -- rejection is the OWNERSHIP check, not an invisible-row artifact).
+  v_bmr := public.rls_admin_bmr_id();
   begin
     perform public.record_payment(
-      (select id from public.bmr_accounts where bmr_number = 100),
-      2800.00, current_date, 'CASH',
+      v_bmr, 2800.00, current_date, 'CASH',
       jsonb_build_array(),
       '00000000-0000-0000-0000-000000000002');
     perform public.t_assert(4, 'staff cannot execute financial functions (needs ADMIN)', false, 'call succeeded');
