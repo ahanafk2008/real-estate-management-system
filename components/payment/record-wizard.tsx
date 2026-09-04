@@ -37,6 +37,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
   const [paymentDate, setPaymentDate] = useState(new Date().toISOString().slice(0, 10));
   const [method, setMethod] = useState<PaymentMethod>("CASH");
   const [methodFields, setMethodFields] = useState<Record<string, string>>({});
+  const [receiptNumber, setReceiptNumber] = useState("");
   const [notes, setNotes] = useState("");
   const [selection, setSelection] = useState<Selection>({});
   const [busy, setBusy] = useState(false);
@@ -158,6 +159,7 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
       paymentDate,
       method,
       plan,
+      receiptNumber: receiptNumber || null,
       notes: notes || null,
       chequeNumber: methodFields.chequeNumber || null,
       chequeDate: methodFields.chequeDate || null,
@@ -218,6 +220,13 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
                   </option>
                 ))}
               </Select>
+            </Field>
+            <Field label="Receipt number">
+              <Input
+                value={receiptNumber}
+                onChange={(e) => setReceiptNumber(e.target.value)}
+                maxLength={100}
+              />
             </Field>
             <Field label="Notes">
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
