@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
 import { EmptyState } from "@/components/ui/feedback";
 import { Pagination } from "@/components/ui/pagination";
-import { Select } from "@/components/ui/input";
 import { StatusPill } from "@/components/ui/status-pill";
+import { SettlementStatusFilter } from "./status-filter";
 import { formatDate } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -125,17 +125,8 @@ export default async function SettlementsPage({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={query} placeholder="BMR number or customer…" />
-        <Select
-          value={filter}
-          onChange={(e) => {
-            const newStatus = e.target.value as SettlementFilter;
-            window.location.href = `/financial/settlements?status=${newStatus}${query ? `&q=${encodeURIComponent(query)}` : ""}`;
-          }}
-        >
-          <option value="active">Active settlements</option>
-          <option value="cancelled">Cancelled settlements</option>
-        </Select>
+        <SearchBar defaultValue={query} placeholder="BMR number or customer…" hiddenFields={{ status: filter }} />
+        <SettlementStatusFilter status={filter} q={query} />
       </div>
 
       {emptyState ?? (
@@ -193,7 +184,10 @@ export default async function SettlementsPage({
                   ))
                 ) : (
                   cancelledRows.map((r) => (
-                    <tr key={r.bmrId} className="relative hover:bg-surface-muted">
+                    // One row per cancelled settlement payment; the same BMR can
+                    // be cancelled (and re-settled) more than once, so key on the
+                    // unique payment id rather than the BMR id.
+                    <tr key={`${r.bmrId}:${r.settlementPaymentId}`} className="relative hover:bg-surface-muted">
                       <td className="px-4 py-2.5">
                         <Link href={`/bmrs/${r.bmrId}`} className="relative z-10 font-semibold text-foreground hover:underline">
                           BMR {r.bmrNumber}
