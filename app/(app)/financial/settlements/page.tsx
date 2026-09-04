@@ -3,7 +3,7 @@ import { requireStaff } from "@/lib/server/auth";
 import { listCompletedBmrIds, searchCompletedBmrIds } from "@/lib/repositories/bmr.repository";
 import { getSettlementPaymentIds, listCancelledSettlements, type CancelledSettlementRow } from "@/lib/repositories/settlement.repository";
 import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
-import { getCustomersByIds } from "@/lib/repositories/customer.repository";
+import { getCustomersByIds, type CustomerWithPhones } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
@@ -46,6 +46,8 @@ export default async function SettlementsPage({
 
   let activeRows: ActiveSettlementRow[] = [];
   let cancelledRows: CancelledSettlementRow[] = [];
+  // customer_id -> customer, resolved once for whichever list is rendered.
+  let customerMap = new Map<string, CustomerWithPhones>();
   let total = 0;
   let subtitle = "";
 
@@ -53,6 +55,10 @@ export default async function SettlementsPage({
     const result = await listCancelledSettlements(opts);
     cancelledRows = result.rows;
     total = result.total;
+    const customers = await getCustomersByIds([
+      ...new Set(cancelledRows.map((r) => r.customerId).filter(Boolean) as string[]),
+    ]);
+    customerMap = new Map(customers.map((c) => [c.id, c]));
     subtitle = `${total} cancelled settlement${total === 1 ? "" : "s"}`;
   } else {
     const result = query ? await searchCompletedBmrIds(query, opts) : await listCompletedBmrIds(opts);
@@ -62,7 +68,7 @@ export default async function SettlementsPage({
     const customers = await getCustomersByIds([
       ...new Set(ledgers.map((l) => l.customer_id).filter(Boolean) as string[]),
     ]);
-    const customerMap = new Map(customers.map((c) => [c.id, c]));
+    customerMap = new Map(customers.map((c) => [c.id, c]));
     const ledgerByBmr = new Map(ledgers.map((l) => [l.bmr_id, l]));
 
     activeRows = bmrIds.map((id) => {
@@ -172,7 +178,7 @@ export default async function SettlementsPage({
                         ) : null}
                       </td>
                       <td className="px-4 py-2.5 text-muted max-md:hidden">
-                        {r.customerId ? "" : "—"}
+                        {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
                       </td>
                       <td className="px-4 py-2.5 text-right font-medium tabular-nums text-success max-md:hidden">
                         <Money value={r.ledger.total_paid} />
@@ -200,7 +206,7 @@ export default async function SettlementsPage({
                         </Link>
                       </td>
                       <td className="px-4 py-2.5 text-muted max-md:hidden">
-                        {r.customerId ? "" : "—"}
+                        {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
                       </td>
                       <td className="px-4 py-2.5 text-muted font-mono text-[12.5px] max-md:hidden">
                         {formatDate(r.settlementPaymentDate)}
