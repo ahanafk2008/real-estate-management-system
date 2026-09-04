@@ -21,6 +21,7 @@ import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { registrationChargeTypeLabel } from "@/lib/registrations/display";
+import { GenerateSettlementPdfButton } from "@/components/pdf/generate-pdf-button";
 import { cn } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -182,6 +183,7 @@ export default async function SettlementDetailPage({
         actions={
           <>
             <StatusPill status={ledger.bmr_status} />
+            <GenerateSettlementPdfButton settlementPaymentId={payment.id} />
             <Link
               href={`/bmrs/${ledger.bmr_id}`}
               className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted"

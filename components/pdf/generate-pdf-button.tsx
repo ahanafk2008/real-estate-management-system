@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { bmrPdfAction, propertyPdfAction, paymentReceiptPdfAction } from "@/app/actions/pdf";
+import { bmrPdfAction, propertyPdfAction, paymentReceiptPdfAction, settlementPdfAction } from "@/app/actions/pdf";
 import {
   BMR_PDF_SECTIONS,
   PROPERTY_PDF_SECTIONS,
   PAYMENT_RECEIPT_PDF_SECTIONS,
+  SETTLEMENT_PDF_SECTIONS,
   type BmrPdfSection,
   type PropertyPdfSection,
   type PaymentReceiptPdfSection,
+  type SettlementPdfSection,
   type PdfResult,
 } from "@/lib/services/pdf/sections";
 import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/feedback";
 import { ActionError } from "@/components/ui/input";
 
 const SHARE_UNSUPPORTED_MESSAGE =
@@ -155,11 +158,22 @@ function PdfSheet({
   };
 
   const run = async (kind: PdfActionKind) => {
-    if (pending || selected.size === 0) return;
+    if (pending !== null || selected.size === 0) return;
     setPending(kind);
     setError(null);
     setNotice(null);
-    const result = await generatePdf([...selected]);
+    let result: PdfActionResult;
+    try {
+      result = await generatePdf([...selected]);
+    } catch (err) {
+      setPending(null);
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+      return;
+    }
     setPending(null);
     if (!result.ok) {
       setError(result.error.message);
@@ -210,16 +224,32 @@ function PdfSheet({
               variant="secondary"
               onClick={() => run("share")}
               disabled={pending !== null || selected.size === 0}
+              aria-busy={pending === "share"}
               className="min-h-11 w-full sm:min-h-0 sm:w-auto"
             >
-              {pending === "share" ? "Sharing…" : "Share PDF"}
+              {pending === "share" ? (
+                <>
+                  <Spinner />
+                  Sharing…
+                </>
+              ) : (
+                "Share PDF"
+              )}
             </Button>
             <Button
               onClick={() => run("download")}
               disabled={pending !== null || selected.size === 0}
+              aria-busy={pending === "download"}
               className="min-h-11 w-full sm:min-h-0 sm:w-auto"
             >
-              {pending === "download" ? "Generating…" : `Generate (${selected.size})`}
+              {pending === "download" ? (
+                <>
+                  <Spinner />
+                  Generating PDF…
+                </>
+              ) : (
+                `Generate (${selected.size})`
+              )}
             </Button>
           </>
         }
@@ -289,6 +319,20 @@ export function GeneratePaymentReceiptButton({ paymentId }: { paymentId: string 
       initialSelected={PAYMENT_RECEIPT_PDF_SECTIONS.map((s) => s.key)}
       generatePdf={(sections) =>
         paymentReceiptPdfAction({ paymentId, sections: sections as PaymentReceiptPdfSection[] })
+      }
+    />
+  );
+}
+
+export function GenerateSettlementPdfButton({ settlementPaymentId }: { settlementPaymentId: string }) {
+  return (
+    <PdfSheet
+      label="Generate Settlement PDF"
+      title="Generate Settlement Statement"
+      options={SETTLEMENT_PDF_SECTIONS}
+      initialSelected={SETTLEMENT_PDF_SECTIONS.map((s) => s.key)}
+      generatePdf={(sections) =>
+        settlementPdfAction({ settlementPaymentId, sections: sections as SettlementPdfSection[] })
       }
     />
   );

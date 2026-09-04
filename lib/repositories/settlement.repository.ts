@@ -68,6 +68,21 @@ export async function getSettlementAuditForPayment(
   return data;
 }
 
+/** The settlement-cancellation audit row for a BMR, if its settlement was cancelled (Phase 5 cancellation path writes "settlement cancelled - BMR reopened"). */
+export async function getSettlementCancelAuditForBmr(bmrId: string): Promise<{ id: string; created_at: string } | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("audit_logs")
+    .select("id, created_at")
+    .match(SETTLEMENT_CANCEL_AUDIT_FILTER)
+    .eq("entity_id", bmrId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throwOnError(error);
+  return data;
+}
+
 /**
  * Settlement payment id per BMR id, resolved from the settlement-completion
  * audit rows joined to the payments of the same transactions. One batched

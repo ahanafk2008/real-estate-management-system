@@ -9,16 +9,19 @@ import { getProperty, getPropertiesByIds } from "@/lib/repositories/property.rep
 import { getInstallmentSchedule, getInstallmentsByIds } from "@/lib/repositories/installment.repository";
 import { listPayments, getPayment, listPaymentAllocations, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
 import { listDevelopmentCharges, getDevChargesByIds } from "@/lib/repositories/devCharge.repository";
+import { getRegistrationChargesByIds } from "@/lib/repositories/registrationCharge.repository";
+import { registrationChargeTypeLabel } from "@/lib/registrations/display";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
-import { getBmrRefundSummary } from "@/lib/repositories/refund.repository";
+import { getBmrRefundSummary, listRefunds } from "@/lib/repositories/refund.repository";
+import { getSettlementAuditForPayment, getSettlementCancelAuditForBmr } from "@/lib/repositories/settlement.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { formatDate, formatDateTime, formatFileSize, titleCase } from "@/utils/format";
 import { PdfBuilder } from "./pdf/generator";
-import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type PdfResult } from "./pdf/sections";
+import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS, SETTLEMENT_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type SettlementPdfSection, type PdfResult } from "./pdf/sections";
 
-export { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS };
-export type { BmrPdfSection, PropertyPdfSection, PaymentReceiptPdfSection, PdfResult };
+export { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS, SETTLEMENT_PDF_SECTIONS };
+export type { BmrPdfSection, PropertyPdfSection, PaymentReceiptPdfSection, SettlementPdfSection, PdfResult };
 
 const SYSTEM = "Real Estate Management System";
 
@@ -505,4 +508,234 @@ export async function generatePaymentReceiptPdf(paymentId: string, sections: Pay
 
   const bytes = await pdf.finish(`${SYSTEM} · Payment ${payment.receipt_number ?? payment.id.slice(0, 8)}`);
   return { filename: `Payment-Receipt-${payment.receipt_number ?? payment.id.slice(0, 8)}.pdf`, base64: Buffer.from(bytes).toString("base64") };
+}
+
+// ---------------------------------------------------------------------------
+// Settlement statement (route id = settlement payment id, same as the
+// Settlement Details page). All financial values are read from the
+// authoritative ledger view / refund summary — never recomputed here.
+// ---------------------------------------------------------------------------
+const SETTLEMENT_ALLOCATION_TYPE_LABEL: Record<string, string> = {
+  BOOKING: "Booking money",
+  INSTALLMENT: "Installment",
+  DEV_CHARGE: "Development charge",
+  REG_CHARGE: "Registration charge",
+};
+
+/** Allocations above this count push the detailed table onto its own page; page 1 keeps the compact summary. */
+const SETTLEMENT_DETAIL_TABLE_PAGE_BREAK_AT = 15;
+
+export async function generateSettlementPdf(settlementPaymentId: string, sections: SettlementPdfSection[]): Promise<PdfResult> {
+  await requireStaff();
+
+  const payment = await getPayment(settlementPaymentId);
+  if (!payment) throw new NotFoundError("Payment not found.");
+
+  // Same settlement identity check as the Settlement Details page: the id is
+  // only accepted when the payment is provably the settlement payment of its
+  // BMR (settlement-completion audit row written in the same transaction).
+  const settlementAudit = await getSettlementAuditForPayment(payment);
+  if (!settlementAudit) throw new NotFoundError("Settlement not found.");
+
+  // Authoritative ledger — the financial summary below reads these values as-is.
+  const ledger = await getLedger(payment.bmr_id);
+  if (!ledger) throw new NotFoundError("BMR ledger not found.");
+
+  const [allocations, refundSummary, refundsResult, customer, project, recorders] = await Promise.all([
+    listPaymentAllocations(payment.id),
+    getPaymentRefundSummary(payment.id),
+    listRefunds({ paymentId: payment.id, pageSize: 100 }),
+    getCustomer(ledger.customer_id),
+    getProject(ledger.project_id),
+    getProfilesByIds([payment.recorded_by]),
+  ]);
+  const refundsList = refundsResult.rows;
+  const recorder = recorders?.[0];
+
+  // Cancellation timestamp (Phase 5 cancellation audit), when the settlement was cancelled.
+  const cancelAudit = await getSettlementCancelAuditForBmr(payment.bmr_id);
+
+  // Settlement state derived exactly like the Settlement Details page.
+  const isCancelled = payment.status === "CANCELLED" || allocations.some((a) => a.status === "REVERSED");
+
+  // Allocation label lookups — same sources as the Settlement Details page.
+  const installmentIds = allocations.map((a) => a.installment_id).filter(Boolean) as string[];
+  const devChargeIds = allocations.map((a) => a.development_charge_id).filter(Boolean) as string[];
+  const regChargeIds = allocations.map((a) => a.registration_charge_id).filter(Boolean) as string[];
+  const bmrPropertyIds = allocations.map((a) => a.bmr_property_id).filter(Boolean) as string[];
+
+  const [installments, devCharges, regCharges, bmrProps] = await Promise.all([
+    getInstallmentsByIds(installmentIds),
+    getDevChargesByIds(devChargeIds),
+    getRegistrationChargesByIds(regChargeIds),
+    getBmrPropertiesByIds(bmrPropertyIds),
+  ]);
+  const properties = await getPropertiesByIds(bmrProps.map((p) => p.property_id));
+  const propertyMap = new Map(properties.map((p) => [p.id, p]));
+  const instMap = new Map(installments.map((i) => [i.id, i]));
+  const devMap = new Map(devCharges.map((d) => [d.id, d]));
+  const regMap = new Map(regCharges.map((r) => [r.id, r]));
+  const propLinkMap = new Map(bmrProps.map((b) => [b.id, b]));
+
+  function allocationLabel(a: (typeof allocations)[number]): string {
+    if (a.allocation_type === "INSTALLMENT") {
+      const inst = instMap.get(a.installment_id ?? "");
+      return `Installment ${inst?.installment_no ?? "-"}`;
+    }
+    if (a.allocation_type === "DEV_CHARGE") {
+      const dc = devMap.get(a.development_charge_id ?? "");
+      return dc?.label ?? "Development charge";
+    }
+    if (a.allocation_type === "REG_CHARGE") {
+      const rc = regMap.get(a.registration_charge_id ?? "");
+      if (!rc) return "Registration charge";
+      return rc.description
+        ? `${registrationChargeTypeLabel(rc.charge_type)} — ${rc.description}`
+        : registrationChargeTypeLabel(rc.charge_type);
+    }
+    const bp = propLinkMap.get(a.bmr_property_id ?? "");
+    const prop = propertyMap.get(bp?.property_id ?? "");
+    return `Booking money — Plot ${prop?.plot_number ?? "-"}`;
+  }
+
+  const pdf = await PdfBuilder.create();
+
+  const subtitle = `BMR ${ledger.bmr_number} · ${customer?.full_name ?? "-"} · ${project?.name ?? "-"}`;
+
+  pdf.titleBlock({
+    system: "MERIDIAN - Real Estate OS",
+    title: "SETTLEMENT STATEMENT",
+    subtitle,
+    meta: [
+      `Generated ${formatDateTime(new Date().toISOString())} UTC`,
+      isCancelled ? "CANCELLED SETTLEMENT" : `Status ${titleCase(ledger.bmr_status)}`,
+    ],
+  });
+
+  if (sections.includes("settlement")) {
+    pdf.heading("Settlement Information");
+    const pairs: Array<[string, string]> = [
+      ["BMR number", String(ledger.bmr_number)],
+      ["Customer", customer?.full_name ?? "-"],
+      ["Project", project?.name ?? "-"],
+      ["Settlement date", formatDate(payment.payment_date)],
+      ["Payment method", titleCase(payment.method)],
+      ["Settlement payment", money(payment.amount)],
+      ["Payment status", titleCase(payment.status)],
+      ["Recorded by", recorder?.full_name ?? "-"],
+    ];
+    if (payment.receipt_number) pairs.push(["Receipt number", payment.receipt_number]);
+    if (payment.notes) pairs.push(["Notes", payment.notes]);
+    pdf.kv(pairs);
+  }
+
+  if (sections.includes("financial")) {
+    pdf.heading(isCancelled ? "Financial Summary (at cancellation)" : "Financial Summary");
+    pdf.kv([
+      ["Total payable", money(ledger.total_payable)],
+      ["Total paid", money(ledger.total_paid)],
+      [isCancelled ? "Outstanding (reopened)" : "Remaining balance", money(ledger.remaining)],
+      ["Settlement payment", money(payment.amount)],
+      ["Net received", money(refundSummary?.net_received ?? payment.amount)],
+    ]);
+  }
+
+  if (sections.includes("allocations")) {
+    pdf.heading(isCancelled ? "Allocation Summary (reversed)" : "Allocation Summary");
+
+    if (allocations.length === 0) {
+      pdf.note("No allocations recorded for this settlement payment.");
+    } else {
+      // Compact summary: count and total per allocation type (the same rows the
+      // Settlement Details page shows in its allocation breakdown table).
+      const types = ["BOOKING", "INSTALLMENT", "DEV_CHARGE", "REG_CHARGE"] as const;
+      const summaryRows: Array<[string, string]> = [];
+      for (const type of types) {
+        const typeAllocations = allocations.filter((a) => a.allocation_type === type);
+        if (typeAllocations.length === 0) continue;
+        const total = typeAllocations.reduce((sum, a) => sum + a.amount, 0);
+        summaryRows.push([
+          SETTLEMENT_ALLOCATION_TYPE_LABEL[type] ?? titleCase(type),
+          `${typeAllocations.length} × ${money(total)}`,
+        ]);
+      }
+      pdf.kv(summaryRows);
+
+      if (isCancelled) {
+        pdf.note("Settlement allocations were reversed and the BMR was reopened. Amounts below show the original allocation values.");
+      }
+
+      // Detailed allocation table — on a fresh page only when the settlement is large.
+      if (allocations.length > SETTLEMENT_DETAIL_TABLE_PAGE_BREAK_AT) {
+        pdf.pageBreak();
+      }
+      pdf.heading("Allocation Detail");
+      const tableRows = allocations.map((a) => [
+        allocationLabel(a),
+        SETTLEMENT_ALLOCATION_TYPE_LABEL[a.allocation_type] ?? titleCase(a.allocation_type),
+        money(a.amount),
+        titleCase(a.status),
+      ]);
+      tableRows.push(["", "", "Total allocated", money(allocations.reduce((sum, a) => sum + a.amount, 0))]);
+      pdf.table({
+        headers: ["Target", "Type", "Amount", "Status"],
+        aligns: [undefined, undefined, "right", undefined],
+        widths: [2.6, 1.3, 1.2, 1],
+        rows: tableRows,
+      });
+    }
+  }
+
+  if (sections.includes("refunds")) {
+    pdf.heading("Refunds");
+    if (refundsList.length === 0) {
+      pdf.note("No refunds");
+    } else {
+      pdf.kv([
+        ["Refund count", String(refundsList.length)],
+        ["Refunded amount", money(refundSummary?.refunded_amount ?? 0)],
+      ]);
+      pdf.table({
+        headers: ["Date", "Amount", "Method", "Status"],
+        aligns: [undefined, "right", undefined, undefined],
+        widths: [1.2, 1.2, 1.2, 1],
+        rows: refundsList.map((r) => [
+          formatDate(r.refund_date),
+          money(r.amount),
+          titleCase(r.method),
+          titleCase(r.status),
+        ]),
+      });
+    }
+  }
+
+  if (sections.includes("audit")) {
+    pdf.heading(isCancelled ? "Status & Audit" : "Status");
+    if (isCancelled) {
+      pdf.lines([
+        "SETTLEMENT CANCELLED",
+        "BMR REOPENED",
+        `Settlement payment: ${titleCase(payment.status)}`,
+        "Allocations: REVERSED",
+        `BMR status: ${titleCase(ledger.bmr_status)}`,
+      ]);
+    } else {
+      pdf.kv([
+        ["Settlement Status", "Active"],
+        ["BMR Status", titleCase(ledger.bmr_status)],
+      ]);
+    }
+
+    const auditPairs: Array<[string, string]> = [
+      ["Settlement completed", formatDateTime(settlementAudit.created_at)],
+    ];
+    if (isCancelled && cancelAudit) {
+      auditPairs.push(["Settlement cancelled", formatDateTime(cancelAudit.created_at)]);
+    }
+    auditPairs.push(["Recorded by", recorder?.full_name ?? "-"]);
+    pdf.kv(auditPairs);
+  }
+
+  const bytes = await pdf.finish(`${SYSTEM} · Settlement Statement · BMR ${ledger.bmr_number}`);
+  return { filename: `Settlement-BMR-${ledger.bmr_number}.pdf`, base64: Buffer.from(bytes).toString("base64") };
 }

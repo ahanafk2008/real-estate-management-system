@@ -1,6 +1,6 @@
 "use server";
 
-import { generateBmrPdf, generatePropertyPdf, generatePaymentReceiptPdf, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type PdfResult } from "@/lib/services/pdf.service";
+import { generateBmrPdf, generatePropertyPdf, generatePaymentReceiptPdf, generateSettlementPdf, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type SettlementPdfSection, type PdfResult } from "@/lib/services/pdf.service";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { requireUuid } from "@/lib/server/validation";
@@ -47,6 +47,22 @@ export async function paymentReceiptPdfAction(
   } catch (error) {
     const mapped = mapError(error);
     logger.error("payment-receipt-pdf-generate", mapped, { paymentId: input.paymentId });
+    return fail(error);
+  }
+}
+
+export async function settlementPdfAction(
+  input: { settlementPaymentId: string; sections: SettlementPdfSection[] }
+): Promise<ActionResult<PdfResult>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    const result = await generateSettlementPdf(requireUuid(input.settlementPaymentId, "Settlement id"), input.sections);
+    logger.info("settlement-pdf-generate", { settlementPaymentId: input.settlementPaymentId });
+    return ok(result);
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("settlement-pdf-generate", mapped, { settlementPaymentId: input.settlementPaymentId });
     return fail(error);
   }
 }

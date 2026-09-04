@@ -90,6 +90,11 @@ export class PdfBuilder {
     this.y -= 18;
   }
 
+  /** Force the next element onto a fresh page (used to keep very long tables off page 1). */
+  pageBreak(): void {
+    this.addPage();
+  }
+
   heading(text: string): void {
     this.ensure(46);
     this.y -= 6;
@@ -126,6 +131,16 @@ export class PdfBuilder {
       this.page.drawText(line, { x: MARGIN, y: this.y - i * 14, size: 10, font: this.font, color: MUTED });
     });
     this.y -= lines.length * 14 + 10;
+  }
+
+  /** Draw bold status lines, preserving explicit line breaks (e.g. cancellation notices). */
+  lines(texts: string[]): void {
+    const height = texts.length * 16 + 6;
+    this.ensure(height);
+    texts.forEach((line, i) => {
+      this.page.drawText(clean(line), { x: MARGIN, y: this.y - i * 16, size: 11, font: this.bold, color: TEXT });
+    });
+    this.y -= height;
   }
 
   table(spec: TableSpec): void {
