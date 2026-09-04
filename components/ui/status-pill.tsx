@@ -92,18 +92,22 @@ export function StatusPill({
   tone,
   className,
   withDot = true,
+  title,
 }: {
   status?: string;
   label?: string;
   tone?: StatusTone;
   className?: string;
   withDot?: boolean;
+  /** Optional tooltip / accessible explanation (e.g. derived-state reasoning). */
+  title?: string;
 }) {
   const computed = status ? mapStatus(status) : null;
   const finalTone = tone ?? computed?.tone ?? "neutral";
   const finalLabel = label ?? computed?.label ?? "";
   return (
     <span
+      title={title}
       className={cn(
         "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium leading-5",
         TONE_CLASSES[finalTone],

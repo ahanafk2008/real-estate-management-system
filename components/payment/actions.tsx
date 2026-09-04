@@ -7,10 +7,12 @@ import type { PaymentRow } from "@/lib/repositories/payment.repository";
 import type { BmrRow } from "@/lib/repositories/bmr.repository";
 import { paymentCancelAction, paymentBounceAction } from "@/app/actions/payment";
 import { Button } from "@/components/ui/button";
+import { StatusPill } from "@/components/ui/status-pill";
 import { ConfirmDialog, ChangeBlock } from "@/components/ui/dialog";
 import { ActionError, Field, Textarea } from "@/components/ui/input";
 import type { ActionResult } from "@/lib/server/errors";
 import { formatTaka, titleCase } from "@/utils/format";
+import { derivePaymentState } from "@/lib/payments/payment-state";
 import { GeneratePaymentReceiptButton } from "@/components/pdf/generate-pdf-button";
 
 export function PaymentActions({
@@ -90,7 +92,21 @@ export function PaymentActions({
             </Button>
           </>
         ) : (
-          <span className="text-xs text-subtle">{unavailableReason()}</span>
+          <span className="inline-flex flex-wrap items-center gap-2 text-xs text-subtle">
+            {/* Derived state: an ACTIVE payment on a closed BMR is valid but
+                locked. Keep the real status unmixed and label the lockdown
+                explicitly so "Active" never reads as editable. */}
+            {payment.status === "ACTIVE" && bmrStatus && bmrStatus !== "ACTIVE" ? (
+              <StatusPill
+                status="FINALIZED"
+                label="Finalized"
+                tone="neutral"
+                withDot={false}
+                title={derivePaymentState(payment.status, bmrStatus).reason}
+              />
+            ) : null}
+            {unavailableReason()}
+          </span>
         )}
       </div>
 

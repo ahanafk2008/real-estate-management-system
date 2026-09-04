@@ -11,6 +11,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
 import type { PaymentStatus } from "@/lib/supabase/types";
+import { derivePaymentState } from "@/lib/payments/payment-state";
 
 export const dynamic = "force-dynamic";
 
@@ -129,7 +130,23 @@ export default async function PaymentsPage({
                       </td>
                       <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
                       <td className="px-3 py-2.5">
-                        <StatusPill status={p.status} />
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <StatusPill status={p.status} />
+                          {/* Derived state (never changes payments.status): an ACTIVE
+                              payment whose BMR is no longer ACTIVE is valid but locked —
+                              the DB rejects every mutation on a COMPLETED/CANCELLED BMR
+                              (migration 00042). "Active" alone would wrongly imply the
+                              payment is still editable. */}
+                          {p.status === "ACTIVE" && ledger && ledger.bmr_status !== "ACTIVE" ? (
+                            <StatusPill
+                              status="FINALIZED"
+                              label="Finalized"
+                              tone="neutral"
+                              withDot={false}
+                              title={derivePaymentState(p.status, ledger.bmr_status).reason}
+                            />
+                          ) : null}
+                        </div>
                       </td>
                       <td className="px-3 py-2.5 text-right">
                         <Link href={`/financial/payments/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">

@@ -135,10 +135,12 @@ export default async function BmrDetailPage({
 
   // ADMIN-only refund entry point eligibility: payments of this BMR that
   // currently hold ACTIVE allocations (the refund wizard's refundable source).
+  // Refunds are locked once the BMR is no longer ACTIVE (DB-enforced, migration
+  // 00042), so ACTIVE payments on a COMPLETED/CANCELLED BMR are NOT listed here.
   const refundablePaymentIds = isAdmin
     ? await listPaymentIdsWithActiveAllocations(payments.rows.map((p) => p.id))
     : [];
-  const refundablePayments = isAdmin
+  const refundablePayments = isAdmin && bmr.status === "ACTIVE"
     ? payments.rows
         .filter((p) => p.status === "ACTIVE" && refundablePaymentIds.includes(p.id))
         .map((p) => ({
@@ -230,6 +232,7 @@ export default async function BmrDetailPage({
                 bmrId={id}
                 isAdmin={isAdmin}
                 refundablePaymentIds={refundablePaymentIds}
+                bmrStatus={bmr.status}
               />
             ) : null}
             {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
@@ -237,7 +240,12 @@ export default async function BmrDetailPage({
               <RegistrationChargesTab charges={registrationChargeRows} bmrId={id} isAdmin={isAdmin} />
             ) : null}
             {tabKey === "refunds" ? (
-              <RefundsTab refunds={refunds.rows} isAdmin={isAdmin} refundablePayments={refundablePayments} />
+              <RefundsTab
+                refunds={refunds.rows}
+                isAdmin={isAdmin}
+                refundablePayments={refundablePayments}
+                bmrActive={bmr.status === "ACTIVE"}
+              />
             ) : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
             {tabKey === "documents" ? (

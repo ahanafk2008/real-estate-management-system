@@ -44,7 +44,7 @@ export function BmrActions({
           </Link>
         </>
       ) : null}
-      {isAdmin ? <BmrRefundButton payments={refundablePayments} /> : null}
+      {canAct ? <BmrRefundButton payments={refundablePayments} /> : null}
       <div className="relative" ref={ref}>
         <Button
           size="sm"

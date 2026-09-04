@@ -18,6 +18,7 @@ import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, titleCase } from "@/utils/format";
 import { PaymentActions } from "@/components/payment/actions";
+import { derivePaymentState, type PaymentDerivedState } from "@/lib/payments/payment-state";
 
 export const dynamic = "force-dynamic";
 
@@ -76,15 +77,26 @@ export default async function PaymentDetailPage({
     return `Booking money — Plot ${prop?.plot_number ?? "—"}`;
   }
 
+  // Derived presentation: an ACTIVE payment whose BMR is no longer ACTIVE is a
+  // valid, received payment that is nonetheless locked (the DB rejects every
+  // financial mutation once the BMR is COMPLETED/CANCELLED — migration 00042).
+  // Surface that pair of facts explicitly instead of letting "Active" imply
+  // that the payment is still editable.
+  const derivedState = derivePaymentState(payment.status, bmr?.status ?? null);
+
   const details: [string, React.ReactNode][] = [
     ["Receipt", payment.receipt_number ?? "—"],
     ["BMR", ledger ? <Link key="b" href={`/bmrs/${payment.bmr_id}`} className="text-foreground hover:underline">BMR {ledger.bmr_number}</Link> : "—"],
+    ["BMR status", bmr ? <StatusPill key="bs" status={bmr.status} /> : "—"],
     ["Customer", customer?.full_name ?? "—"],
     ["Amount", <Money key="a" value={payment.amount} />],
     ["Net received", <Money key="n" value={refundSummary?.net_received ?? payment.amount} />],
     ["Date", formatDate(payment.payment_date)],
     ["Method", titleCase(payment.method)],
     ["Status", <StatusPill key="s" status={payment.status} />],
+    ...(derivedState.key === "FINALIZED"
+      ? ([["State", <FinalizedStateCell key="f" derived={derivedState} />]] satisfies [string, React.ReactNode][])
+      : []),
     ["Recorded by", recorder?.full_name ?? "—"],
     ["Notes", payment.notes ?? "—"],
   ];
@@ -211,6 +223,25 @@ export default async function PaymentDetailPage({
           ) : null}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Derived "State" cell for an ACTIVE payment on a COMPLETED/CANCELLED BMR.
+ * Explicitly communicates both facts at once:
+ *   1. the payment remains a valid Active record (money received), and
+ *   2. it is Finalized — the BMR is closed, so editing/refunds are locked.
+ * The same business rule is enforced in the database (migration 00042); this
+ * is presentation only and never changes `payments.status`.
+ */
+function FinalizedStateCell({ derived }: { derived: PaymentDerivedState }) {
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <StatusPill status={derived.key} label={derived.label} tone="neutral" />
+      <span className="max-w-[220px] text-right text-[11px] font-normal leading-snug text-muted">
+        {derived.reason}
+      </span>
     </div>
   );
 }

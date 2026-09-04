@@ -456,7 +456,7 @@ export function FinancialTab({
           eyebrow="Payments"
           title="Payment information"
           description="Record money actually received — allocations land in the authoritative ledger"
-          actions={isAdmin ? <RecordPaymentButton bmrId={bmr.id} /> : null}
+          actions={isAdmin && bmr.status === "ACTIVE" ? <RecordPaymentButton bmrId={bmr.id} /> : null}
         />
         <dl className="grid grid-cols-1 gap-0 sm:grid-cols-3">
           <div className="border-b border-edge-soft px-4 py-3 sm:border-b-0 sm:border-r sm:px-5">
@@ -600,21 +600,25 @@ export function PaymentsTab({
   bmrId,
   isAdmin,
   refundablePaymentIds = [],
+  bmrStatus,
 }: {
   payments: PaymentRow[];
   bmrId: string;
   isAdmin: boolean;
   /** ADMIN-only: payments of this BMR that hold refundable ACTIVE allocations. */
   refundablePaymentIds?: string[];
+  /** Status of this BMR — refunds/edit are locked (DB-enforced, migration 00042) when it is not ACTIVE. */
+  bmrStatus?: BmrRow["status"] | null;
 }) {
   const refundable = new Set(refundablePaymentIds);
+  const paymentsLocked = bmrStatus !== undefined && bmrStatus !== "ACTIVE";
   return (
     <Card>
       <CardHeader
         eyebrow="Ledger"
         title="Payments"
         description={`${payments.length} payment records`}
-        actions={isAdmin ? <RecordPaymentButton bmrId={bmrId} /> : null}
+        actions={isAdmin && !paymentsLocked ? <RecordPaymentButton bmrId={bmrId} /> : null}
       />
       {payments.length === 0 ? (
         <EmptyState title="No payments recorded" />
@@ -648,6 +652,17 @@ export function PaymentsTab({
                   <Td>
                     <div className="flex items-center gap-2">
                       <StatusPill status={p.status} />
+                      {/* Valid-but-locked: ACTIVE payment on a COMPLETED/CANCELLED
+                          BMR is final — the DB rejects every mutation (00042). */}
+                      {p.status === "ACTIVE" && paymentsLocked ? (
+                        <StatusPill
+                          status="FINALIZED"
+                          label="Finalized"
+                          tone="neutral"
+                          withDot={false}
+                          title={`BMR ${titleCase(bmrStatus ?? "unavailable")} — financial records are frozen`}
+                        />
+                      ) : null}
                       {p.status === "BOUNCED" && p.bounce_reason ? (
                         <span className="hidden truncate text-[11.5px] text-muted sm:inline">
                           {p.bounce_reason}
@@ -657,7 +672,7 @@ export function PaymentsTab({
                   </Td>
                   {isAdmin ? (
                     <Td align="right">
-                      {p.status === "ACTIVE" && refundable.has(p.id) ? (
+                      {p.status === "ACTIVE" && !paymentsLocked && refundable.has(p.id) ? (
                         <Link href={`/financial/refunds/new?payment=${p.id}`}>
                           <Button size="sm" variant="secondary">
                             Refund
@@ -771,11 +786,14 @@ export function RefundsTab({
   refunds,
   isAdmin,
   refundablePayments = [],
+  bmrActive,
 }: {
   refunds: RefundRow[];
   isAdmin: boolean;
   /** ADMIN-only: ACTIVE payments of this BMR with refundable ACTIVE allocations. */
   refundablePayments?: BmrRefundablePayment[];
+  /** Refund entry is locked once the BMR is no longer ACTIVE (migration 00042). */
+  bmrActive: boolean;
 }) {
   return (
     <Card>
@@ -783,7 +801,7 @@ export function RefundsTab({
         eyebrow="Ledger"
         title="Refunds"
         description={`${refunds.length} refund records`}
-        actions={isAdmin ? <BmrRefundButton payments={refundablePayments} label="New Refund" /> : null}
+        actions={isAdmin && bmrActive ? <BmrRefundButton payments={refundablePayments} label="New Refund" /> : null}
       />
       {refunds.length === 0 ? (
         <EmptyState title="No refunds" />

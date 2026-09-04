@@ -117,6 +117,11 @@ def body(cdp):
     return h.js(cdp, "document.body.innerText")
 
 
+def row_texts(cdp):
+    """innerText of every table row on the current page."""
+    return h.js(cdp, "Array.from(document.querySelectorAll('tbody tr')).map(r => r.innerText)") or []
+
+
 def picker_results(cdp):
     return h.js(cdp, """
         (() => {
@@ -174,6 +179,16 @@ def main():
             record("B detail: Refund hidden", not has_refund_link(cdp))
             record("B detail: settlement explanation shown",
                    "Settlement payment" in text and "unavailable while the BMR is completed" in text)
+            # Derived-state presentation: the real payment status stays ACTIVE,
+            # the BMR status is shown explicitly, and a separate Finalized state
+            # row explains that the payment is valid but locked.
+            record("B detail: payment status still ACTIVE", "Active" in text)
+            record("B detail: BMR status row shown", "BMR status" in text and "Completed" in text)
+            record("B detail: derived State Finalized shown",
+                   "State" in text and "Finalized" in text)
+            record("B detail: finality reason explains locking",
+                   "valid" in text and "financial records are frozen" in text)
+            record("B detail: settlement indicator shown", "View Settlement" in text)
             record("B detail: no console errors", not cdp.console_errors, "; ".join(cdp.console_errors)[:300])
 
             goto(cdp, f"/financial/payments/{cs['id']}/edit")
@@ -203,6 +218,10 @@ def main():
             else:
                 record("C detail: completed-BMR explanation (not settlement wording)",
                        "unavailable while the BMR is completed" not in text and "This BMR is Completed" in text)
+            # Derived-state presentation applies to EVERY ACTIVE payment on a
+            # closed BMR, not just the settlement payment.
+            record("C detail: derived State Finalized shown",
+                   "State" in text and "Finalized" in text and "financial records are frozen" in text)
             record("C detail: no console errors", not cdp.console_errors, "; ".join(cdp.console_errors)[:300])
 
         # ---- D: cancelled settlement payment -------------------------------
@@ -216,12 +235,51 @@ def main():
         # ---- A: ordinary payment on ACTIVE BMR ------------------------------
         if ao:
             goto(cdp, f"/financial/payments/{ao['id']}")
+            text = body(cdp)
             record("A detail: Edit still offered", has_edit_link(cdp))
             record("A detail: Refund still offered", has_refund_link(cdp))
+            # No "Finalized" state row: an ACTIVE payment on an ACTIVE BMR stays
+            # plainly actionable.
+            record("A detail: no Finalized state shown", "Finalized" not in text)
             record("A detail: no console errors", not cdp.console_errors, "; ".join(cdp.console_errors)[:300])
 
             goto(cdp, f"/financial/payments/{ao['id']}/edit")
             record("A edit page: form rendered", bool(h.js(cdp, "document.querySelector('form') !== null")))
+
+        # ---- E: payments list derived-state badges --------------------------
+        if cs:
+            b = bmr_map[cs["bmr_id"]]
+            goto(cdp, f"/financial/payments?q={b['bmr_number']}")
+            time.sleep(1.0)
+            cdp.listen()
+            rows = [r for r in row_texts(cdp) if f"BMR {b['bmr_number']}" in r]
+            record("E list: COMPLETED-BMR payments show Active + Finalized badges",
+                   len(rows) > 0 and all("Active" in r and "Finalized" in r for r in rows),
+                   repr(rows[:3]))
+            # The real status filter stays semantically correct: a valid ACTIVE
+            # payment still appears under ?status=ACTIVE (never moved to CANCELLED).
+            goto(cdp, f"/financial/payments?q={b['bmr_number']}&status=ACTIVE")
+            time.sleep(1.0)
+            cdp.listen()
+            active_rows = [r for r in row_texts(cdp) if f"BMR {b['bmr_number']}" in r]
+            record("E list: ACTIVE filter still includes the finalized payment",
+                   len(active_rows) > 0 and all("Active" in r for r in active_rows),
+                   repr(active_rows[:3]))
+            record("E list: no console errors", not cdp.console_errors, "; ".join(cdp.console_errors)[:300])
+
+        if ao:
+            b = bmr_map[ao["bmr_id"]]
+            goto(cdp, f"/financial/payments?q={b['bmr_number']}")
+            time.sleep(1.0)
+            cdp.listen()
+            rows = [r for r in row_texts(cdp) if f"BMR {b['bmr_number']}" in r]
+            # No "Finalized" badge anywhere: every payment of an ACTIVE BMR is
+            # plainly actionable (active rows show Active; cancelled/bounced rows
+            # keep their own final labels — never "Finalized").
+            record("E list: ACTIVE-BMR payments show no Finalized badge",
+                   len(rows) > 0 and all("Finalized" not in r for r in rows),
+                   repr(rows[:3]))
+            record("E list: no console errors", not cdp.console_errors, "; ".join(cdp.console_errors)[:300])
 
         # ---- F: refund picker filtering -------------------------------------
         if cx and cx.get("receipt_number"):
