@@ -9,6 +9,7 @@
 -- is set to `development`. Production deploys must NOT set it. The guard
 -- is a DO block that raises immediately and aborts the transaction; no
 -- fake data is written.
+-- For local development, explicitly set the environment to development.
 do $$
 begin
   if coalesce(current_setting('app.environment', true), 'production') <> 'development' then
@@ -41,11 +42,17 @@ on conflict (id) do nothing;
 -- ---------------------------------------------------------------------------
 -- Fake staff profiles
 -- ---------------------------------------------------------------------------
+-- The on_auth_user_created trigger (migration 00026) creates profiles with role=ADMIN.
+-- Use ON CONFLICT DO UPDATE to ensure the correct role (ADMIN/STAFF) is set.
 insert into public.profiles (id, full_name, role, phone, is_active)
 values
   ('00000000-0000-0000-0000-000000000001', 'Dev Admin', 'ADMIN', '01700000001', true),
   ('00000000-0000-0000-0000-000000000002', 'Dev Staff', 'STAFF', '01700000002', true)
-on conflict (id) do nothing;
+on conflict (id) do update set
+  full_name = excluded.full_name,
+  role = excluded.role,
+  phone = excluded.phone,
+  is_active = excluded.is_active;
 
 -- ---------------------------------------------------------------------------
 -- Fake project
