@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // verify_demo_deed_pdfs.js — extracts text from the generated DEMO deed PDFs
 // (inflating pdf-lib's FlateDecode content streams) and checks that every
 // expected database value appears in the right document.

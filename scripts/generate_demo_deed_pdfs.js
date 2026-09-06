@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // =============================================================================
 // generate_demo_deed_pdfs.js — regenerates the three DEMO Land Registration
 // deed PDFs as professional, clearly synthetic multi-page test documents.
