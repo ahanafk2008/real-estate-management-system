@@ -111,6 +111,14 @@ begin
   exception when others then
     perform public.t_assert(2, 'anon cannot execute financial functions', true, sqlerrm);
   end;
+
+  begin
+    perform public.create_land_registration(
+      'ANON-LR', current_date, public.rls_admin_bmr_id(), 'A', 'S', 5, 'katha', null, '[]'::jsonb, null);
+    perform public.t_assert(2, 'anon cannot create land registrations', false, 'call succeeded');
+  exception when others then
+    perform public.t_assert(2, 'anon cannot create land registrations', true, sqlerrm);
+  end;
 end $$;
 
 -- ---------------------------------------------------------------------------
@@ -146,7 +154,7 @@ end $$;
 -- ---------------------------------------------------------------------------
 create or replace function public.rls_scenario_staff() returns void
 language plpgsql as $$
-declare v_pay int; v_cust int; v_audit int; v_lr int;
+declare v_pay int; v_cust int; v_audit int; v_lr int; v_lrp int;
         v_admin_cust uuid; v_bmr uuid; v_upd int;
 begin
   -- Every seeded (admin-owned) row is invisible to staff — including audit.
@@ -154,9 +162,11 @@ begin
   v_cust  := public.try_count_sensitive('select count(*) from public.customers');
   v_audit := public.try_count_sensitive('select count(*) from public.audit_logs');
   v_lr    := public.try_count_sensitive('select count(*) from public.land_registrations');
+  v_lrp   := public.try_count_sensitive('select count(*) from public.land_registration_plots');
   perform public.t_assert(4, 'staff sees no other user''s operational or audit data',
-    (v_pay = 0 and v_cust = 0 and v_audit in (0, -1) and v_lr = 0),
-    format('payments=%s customers=%s audit=%s land_registrations=%s', v_pay, v_cust, v_audit, v_lr));
+    (v_pay = 0 and v_cust = 0 and v_audit in (0, -1) and v_lr = 0 and v_lrp = 0),
+    format('payments=%s customers=%s audit=%s land_registrations=%s land_registration_plots=%s',
+      v_pay, v_cust, v_audit, v_lr, v_lrp));
 
   -- Per-user model: staff creates their OWN operational row (owner_id
   -- defaults to auth.uid()) and reads it back immediately.
@@ -210,6 +220,7 @@ create or replace function public.rls_scenario_admin() returns void
 language plpgsql as $$
 declare v_pay int; v_cust int; v_audit int; v_new_id uuid; v_pay2 uuid;
         v_bmr uuid; v_i25 uuid;
+        v_project uuid; v_customer uuid; v_prop uuid; v_paid_bmr uuid; v_rem numeric;
 begin
   v_pay   := public.try_count_sensitive('select count(*) from public.payments');
   v_cust  := public.try_count_sensitive('select count(*) from public.customers');
@@ -240,16 +251,42 @@ begin
     perform public.t_assert(5, 'admin executes record_payment (auth.uid() bound)', false, sqlerrm);
   end;
 
+  -- 00055: the payment guard also applies to the admin. BMR 100 is partially
+  -- paid, so a direct registration INSERT must be rejected.
   begin
     insert into public.land_registrations
       (deed_number, registration_date, bmr_id, purchaser_name, seller_name,
        plot_size, plot_size_unit, registered_by)
-    values ('ADMIN-LR', current_date, v_bmr, 'Admin Buyer', 'Admin Seller', 5, 'katha',
+    values ('ADMIN-LR-BLOCKED', current_date, v_bmr, 'Admin Buyer', 'Admin Seller', 5, 'katha',
       '00000000-0000-0000-0000-000000000001');
-    perform public.t_assert(5, 'admin can write land_registrations',
+    perform public.t_assert(5, 'unpaid BMR cannot be registered', false, 'insert succeeded');
+  exception when others then
+    perform public.t_assert(5, 'unpaid BMR cannot be registered', true, sqlerrm);
+  end;
+
+  -- Fully settle a fresh BMR, then the direct write succeeds.
+  select id into v_project from public.projects limit 1;
+  select id into v_customer from public.customers limit 1;
+  v_paid_bmr := public.create_bmr(v_customer, v_project, 2000.00,
+    '00000000-0000-0000-0000-000000000001');
+  insert into public.properties (plot_number, project_id, size, size_unit, price, status)
+  values ('RLS-LR-PLOT', v_project, 5.00, 'katha', 100000, 'AVAILABLE')
+  returning id into v_prop;
+  perform public.link_plot_to_bmr(v_paid_bmr, v_prop, current_date, 50000.00,
+    '00000000-0000-0000-0000-000000000001');
+  select remaining into v_rem from public.v_bmr_ledger where bmr_id = v_paid_bmr;
+  perform public.early_settlement(v_paid_bmr, v_rem, current_date, 'CASH',
+    '00000000-0000-0000-0000-000000000001', 'rls test: settle before registration');
+  begin
+    insert into public.land_registrations
+      (deed_number, registration_date, bmr_id, purchaser_name, seller_name,
+       plot_size, plot_size_unit, registered_by)
+    values ('ADMIN-LR', current_date, v_paid_bmr, 'Admin Buyer', 'Admin Seller', 5, 'katha',
+      '00000000-0000-0000-0000-000000000001');
+    perform public.t_assert(5, 'admin can write land_registrations (fully paid BMR)',
       (select count(*) from public.land_registrations where deed_number = 'ADMIN-LR') = 1, '');
   exception when others then
-    perform public.t_assert(5, 'admin can write land_registrations', false, sqlerrm);
+    perform public.t_assert(5, 'admin can write land_registrations (fully paid BMR)', false, sqlerrm);
   end;
 end $$;
 
@@ -301,9 +338,9 @@ begin
         'profiles','customers','projects','properties','bmr_accounts','bmr_properties',
         'installments','development_charges','payments','payment_allocations',
         'refunds','refund_allocations','ownership_history','audit_logs','deleted_records',
-        'land_registrations','notifications')
+        'land_registrations','land_registration_plots','notifications')
       and c.relrowsecurity;
-  perform public.t_assert(6, 'RLS enabled on all sensitive tables', (v_n = 17), format('tables_with_rls=%s', v_n));
+  perform public.t_assert(6, 'RLS enabled on all sensitive tables', (v_n = 18), format('tables_with_rls=%s', v_n));
 end $$;
 
 -- ---------------------------------------------------------------------------

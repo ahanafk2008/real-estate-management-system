@@ -2,13 +2,31 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { landRegistrationCreateAction } from "@/app/actions/landRegistration";
+import {
+  landRegistrationBmrPlotsAction,
+  landRegistrationCreateAction,
+} from "@/app/actions/landRegistration";
 import { searchLedgerAction } from "@/app/actions/search";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea, ActionError } from "@/components/ui/input";
 import { formatFileSize } from "@/utils/format";
 
 const UNITS = ["katha", "decimal", "satak", "square_feet", "square_meter", "bigha", "acre"];
+
+interface BmrPlot {
+  bmr_property_id: string;
+  plot_number: string;
+  size: number | null;
+  size_unit: string | null;
+}
+
+interface PlotIdentifiers {
+  mouza: string;
+  khatian: string;
+  dag: string;
+}
+
+const EMPTY_IDENTIFIERS: PlotIdentifiers = { mouza: "", khatian: "", dag: "" };
 
 export function CreateLandRegistrationForm() {
   const router = useRouter();
@@ -20,10 +38,14 @@ export function CreateLandRegistrationForm() {
   const [plotSizeUnit, setPlotSizeUnit] = useState("katha");
   const [notes, setNotes] = useState("");
 
-  const [bmr, setBmr] = useState<{ bmrId: string; bmrNumber: number } | null>(null);
+  const [bmr, setBmr] = useState<{ bmrId: string; bmrNumber: number; remaining: number } | null>(null);
   const [bmrQuery, setBmrQuery] = useState("");
   const [bmrResults, setBmrResults] = useState<{ bmr_id: string; bmr_number: number; remaining: number }[]>([]);
   const [searching, setSearching] = useState(false);
+
+  const [plots, setPlots] = useState<BmrPlot[]>([]);
+  const [identifiers, setIdentifiers] = useState<Record<string, PlotIdentifiers>>({});
+  const [plotsLoading, setPlotsLoading] = useState(false);
 
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -41,6 +63,38 @@ export function CreateLandRegistrationForm() {
     }
     setBmrResults(result.data);
     setSearching(false);
+  }
+
+  async function pickBmr(r: { bmr_id: string; bmr_number: number; remaining: number }) {
+    setBmr({ bmrId: r.bmr_id, bmrNumber: r.bmr_number, remaining: r.remaining });
+    setBmrResults([]);
+    setBmrQuery("");
+    setPlots([]);
+    setIdentifiers({});
+    setPlotsLoading(true);
+    const result = await landRegistrationBmrPlotsAction(r.bmr_id);
+    setPlotsLoading(false);
+    if (!result.ok) {
+      setError(result.error.message);
+      return;
+    }
+    setPlots(result.data);
+    setIdentifiers(
+      Object.fromEntries(result.data.map((p) => [p.bmr_property_id, { ...EMPTY_IDENTIFIERS }]))
+    );
+  }
+
+  function clearBmr() {
+    setBmr(null);
+    setPlots([]);
+    setIdentifiers({});
+  }
+
+  function setIdentifier(bmrPropertyId: string, key: keyof PlotIdentifiers, value: string) {
+    setIdentifiers((prev) => ({
+      ...prev,
+      [bmrPropertyId]: { ...EMPTY_IDENTIFIERS, ...prev[bmrPropertyId], [key]: value },
+    }));
   }
 
   function pickFile(f: File | null) {
@@ -67,6 +121,13 @@ export function CreateLandRegistrationForm() {
       setError("Select a BMR account first.");
       return;
     }
+    for (const p of plots) {
+      const id = identifiers[p.bmr_property_id] ?? EMPTY_IDENTIFIERS;
+      if (!id.mouza.trim() || !id.khatian.trim() || !id.dag.trim()) {
+        setError(`Enter the Mouza, Khatian and Dag number for plot ${p.plot_number}.`);
+        return;
+      }
+    }
     setBusy(true);
     setError(null);
 
@@ -79,6 +140,12 @@ export function CreateLandRegistrationForm() {
       plotSize,
       plotSizeUnit,
       notes: notes.trim() || null,
+      plots: plots.map((p) => ({
+        bmrPropertyId: p.bmr_property_id,
+        mouza: identifiers[p.bmr_property_id].mouza.trim(),
+        khatian: identifiers[p.bmr_property_id].khatian.trim(),
+        dagNumber: identifiers[p.bmr_property_id].dag.trim(),
+      })),
     });
     if (!result.ok) {
       setBusy(false);
@@ -142,8 +209,14 @@ export function CreateLandRegistrationForm() {
             <div className="flex items-center justify-between rounded-md border border-edge px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">BMR #{bmr.bmrNumber}</p>
+                {bmr.remaining !== 0 ? (
+                  <p className="mt-0.5 text-xs text-muted">
+                    Outstanding balance ৳{bmr.remaining.toLocaleString("en-IN")} — this BMR must be fully paid
+                    before it can be registered.
+                  </p>
+                ) : null}
               </div>
-              <button type="button" className="text-xs text-muted underline underline-offset-4 hover:text-foreground" onClick={() => setBmr(null)}>
+              <button type="button" className="text-xs text-muted underline underline-offset-4 hover:text-foreground" onClick={clearBmr}>
                 Change
               </button>
             </div>
@@ -168,11 +241,7 @@ export function CreateLandRegistrationForm() {
                     <li key={r.bmr_id}>
                       <button
                         type="button"
-                        onClick={() => {
-                          setBmr({ bmrId: r.bmr_id, bmrNumber: r.bmr_number });
-                          setBmrResults([]);
-                          setBmrQuery("");
-                        }}
+                        onClick={() => pickBmr(r)}
                         className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-surface-muted"
                       >
                         <span className="font-semibold text-foreground">BMR {r.bmr_number}</span>
@@ -188,6 +257,62 @@ export function CreateLandRegistrationForm() {
           )}
         </div>
       </div>
+
+      {bmr ? (
+        <div className="rounded-lg border border-edge bg-surface p-5">
+          <p className="text-sm font-semibold text-foreground">Land identifiers per plot</p>
+          <p className="mt-0.5 text-xs text-muted">
+            The combined registration covers every plot of this BMR. Enter the Mouza, Khatian and Dag
+            number recorded for each plot on the deed.
+          </p>
+          <div className="mt-3 space-y-3">
+            {plotsLoading ? (
+              <p className="text-xs text-muted">Loading plots…</p>
+            ) : plots.length === 0 ? (
+              <p className="text-xs text-muted">This BMR has no plots to register.</p>
+            ) : (
+              plots.map((p) => {
+                const id = identifiers[p.bmr_property_id] ?? EMPTY_IDENTIFIERS;
+                return (
+                  <div key={p.bmr_property_id} className="rounded-md border border-edge p-4">
+                    <p className="text-sm font-semibold text-foreground">
+                      Plot {p.plot_number}
+                      {p.size != null ? (
+                        <span className="ml-2 text-xs font-normal text-muted">
+                          {p.size.toLocaleString("en-IN")} {p.size_unit ?? ""}
+                        </span>
+                      ) : null}
+                    </p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                      <Field label="Mouza *">
+                        <Input
+                          value={id.mouza}
+                          onChange={(e) => setIdentifier(p.bmr_property_id, "mouza", e.target.value)}
+                          placeholder="e.g. Rampal"
+                        />
+                      </Field>
+                      <Field label="Khatian *">
+                        <Input
+                          value={id.khatian}
+                          onChange={(e) => setIdentifier(p.bmr_property_id, "khatian", e.target.value)}
+                          placeholder="e.g. 245"
+                        />
+                      </Field>
+                      <Field label="Dag number *">
+                        <Input
+                          value={id.dag}
+                          onChange={(e) => setIdentifier(p.bmr_property_id, "dag", e.target.value)}
+                          placeholder="e.g. 1207"
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      ) : null}
 
       <div className="rounded-lg border border-edge bg-surface p-5">
         <Field label="Deed document" hint="JPG, PNG or PDF, up to 5 MB">

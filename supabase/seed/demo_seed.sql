@@ -742,6 +742,57 @@ begin
   perform public.cancel_bmr(v_bmr_b, 'DEMO: customer withdrew before any payment', v_admin);
 
   -- ===========================================================================
+  -- 9b. FULL PAYMENT BEFORE REGISTRATION — the land-registration rule (00055)
+  --     requires the authoritative v_bmr_ledger balance to be exactly zero
+  --     before a deed can be recorded. The two outstanding demo BMRs (D and H)
+  --     are therefore fully settled here, exactly like BMR E. The amounts
+  --     mirror early_settlement's own remaining-balance computation (booking +
+  --     installments + development charges + registration charges, minus
+  --     discounts), which validates the amount itself.
+  -- ===========================================================================
+  select (select coalesce(sum(bp.booking_money_amount - bp.booking_money_received), 0)
+            from public.bmr_properties bp
+           where bp.bmr_id = v_bmr_d and bp.status = 'ACTIVE')
+       + (select coalesce(sum(i.amount - i.paid_amount), 0)
+            from public.installments i
+           where i.bmr_id = v_bmr_d and i.status = 'ACTIVE')
+       + (select coalesce(sum(dc.amount_due - dc.paid_amount), 0)
+            from public.development_charges dc
+           where dc.bmr_id = v_bmr_d and dc.status = 'ACTIVE')
+       + (select coalesce(sum(rc.amount - rc.paid_amount), 0)
+            from public.registration_charges rc
+           where rc.bmr_id = v_bmr_d and rc.status = 'ACTIVE'
+             and rc.charge_type <> 'ADJUSTMENT_DISCOUNT')
+       - (select coalesce(sum(rc.amount), 0)
+            from public.registration_charges rc
+           where rc.bmr_id = v_bmr_d and rc.status = 'ACTIVE'
+             and rc.charge_type = 'ADJUSTMENT_DISCOUNT')
+    into v_rem;
+  perform public.early_settlement(v_bmr_d, v_rem, current_date - 10, 'BANK', v_admin,
+    'DEMO: full settlement required before land registration');
+
+  select (select coalesce(sum(bp.booking_money_amount - bp.booking_money_received), 0)
+            from public.bmr_properties bp
+           where bp.bmr_id = v_bmr_h and bp.status = 'ACTIVE')
+       + (select coalesce(sum(i.amount - i.paid_amount), 0)
+            from public.installments i
+           where i.bmr_id = v_bmr_h and i.status = 'ACTIVE')
+       + (select coalesce(sum(dc.amount_due - dc.paid_amount), 0)
+            from public.development_charges dc
+           where dc.bmr_id = v_bmr_h and dc.status = 'ACTIVE')
+       + (select coalesce(sum(rc.amount - rc.paid_amount), 0)
+            from public.registration_charges rc
+           where rc.bmr_id = v_bmr_h and rc.status = 'ACTIVE'
+             and rc.charge_type <> 'ADJUSTMENT_DISCOUNT')
+       - (select coalesce(sum(rc.amount), 0)
+            from public.registration_charges rc
+           where rc.bmr_id = v_bmr_h and rc.status = 'ACTIVE'
+             and rc.charge_type = 'ADJUSTMENT_DISCOUNT')
+    into v_rem;
+  perform public.early_settlement(v_bmr_h, v_rem, current_date - 10, 'BANK', v_admin,
+    'DEMO: full settlement required before land registration');
+
+  -- ===========================================================================
   -- 10. LAND REGISTRATIONS — status-less legal-fact records (3). Legal fields
   --     are immutable after creation; no status values are invented.
   -- ===========================================================================

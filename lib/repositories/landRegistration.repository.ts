@@ -3,6 +3,8 @@ import type { Database } from "@/lib/supabase/types";
 import { throwOnError } from "./common";
 
 export type LandRegistrationRow = Database["public"]["Tables"]["land_registrations"]["Row"];
+export type LandRegistrationPlotRow =
+  Database["public"]["Tables"]["land_registration_plots"]["Row"];
 
 export async function getLandRegistration(id: string): Promise<LandRegistrationRow | null> {
   const supabase = await createClient();
@@ -13,6 +15,19 @@ export async function getLandRegistration(id: string): Promise<LandRegistrationR
     .maybeSingle();
   if (error) throwOnError(error);
   return data;
+}
+
+export async function getLandRegistrationPlots(
+  registrationId: string
+): Promise<LandRegistrationPlotRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("land_registration_plots")
+    .select("*")
+    .eq("land_registration_id", registrationId)
+    .order("created_at");
+  if (error) throwOnError(error);
+  return data ?? [];
 }
 
 export interface ListLandRegistrationsOptions {
@@ -44,6 +59,13 @@ export async function listLandRegistrations(
   return { rows: data ?? [], total: count ?? 0 };
 }
 
+export interface CreateLandRegistrationPlotParams {
+  bmrPropertyId: string;
+  mouza: string;
+  khatian: string;
+  dagNumber: string;
+}
+
 export interface CreateLandRegistrationParams {
   deedNumber: string;
   registrationDate: string;
@@ -54,27 +76,34 @@ export interface CreateLandRegistrationParams {
   plotSizeUnit: string;
   notes: string | null;
   registeredBy: string;
+  plots: CreateLandRegistrationPlotParams[];
 }
 
 export async function createLandRegistration(params: CreateLandRegistrationParams): Promise<string> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("land_registrations")
-    .insert({
-      deed_number: params.deedNumber,
-      registration_date: params.registrationDate,
-      bmr_id: params.bmrId,
-      purchaser_name: params.purchaserName,
-      seller_name: params.sellerName,
-      plot_size: params.plotSize,
-      plot_size_unit: params.plotSizeUnit,
-      notes: params.notes,
-      registered_by: params.registeredBy,
-    })
-    .select("id")
-    .single();
+  // The SECURITY DEFINER RPC (00055) is the authoritative write path: it
+  // re-checks eligibility (BMR exists, owned by the caller, ACTIVE/COMPLETED,
+  // v_bmr_ledger.remaining = 0) and writes the registration, its per-plot land
+  // identifiers and the audit entry in ONE transaction.
+  const { data, error } = await supabase.rpc("create_land_registration", {
+    p_deed_number: params.deedNumber,
+    p_registration_date: params.registrationDate,
+    p_bmr_id: params.bmrId,
+    p_purchaser_name: params.purchaserName,
+    p_seller_name: params.sellerName,
+    p_plot_size: params.plotSize,
+    p_plot_size_unit: params.plotSizeUnit,
+    p_notes: params.notes,
+    p_plots: params.plots.map((p) => ({
+      bmr_property_id: p.bmrPropertyId,
+      mouza: p.mouza,
+      khatian: p.khatian,
+      dag_number: p.dagNumber,
+    })),
+    p_actor_id: params.registeredBy,
+  });
   if (error) throwOnError(error);
-  return data.id;
+  return data as string;
 }
 
 export interface AttachDocumentParams {

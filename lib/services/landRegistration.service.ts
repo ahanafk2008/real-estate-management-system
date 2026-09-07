@@ -6,6 +6,8 @@ import {
   type AttachDocumentParams,
   type CreateLandRegistrationParams,
 } from "@/lib/repositories/landRegistration.repository";
+import { getBmr } from "@/lib/repositories/bmr.repository";
+import { getLedger } from "@/lib/repositories/ledger.repository";
 import {
   requireAmount,
   requireDate,
@@ -13,7 +15,14 @@ import {
   requireString,
   requireUuid,
 } from "@/lib/server/validation";
-import { NotFoundError } from "@/lib/server/errors";
+import { NotFoundError, ValidationError } from "@/lib/server/errors";
+
+export interface CreateLandRegistrationPlotInput {
+  bmrPropertyId: string;
+  mouza: string;
+  khatian: string;
+  dagNumber: string;
+}
 
 export interface CreateLandRegistrationInput {
   deedNumber: string;
@@ -24,6 +33,7 @@ export interface CreateLandRegistrationInput {
   plotSize: string;
   plotSizeUnit: string;
   notes?: string | null;
+  plots: CreateLandRegistrationPlotInput[];
 }
 
 export async function create(input: CreateLandRegistrationInput): Promise<string> {
@@ -37,6 +47,50 @@ export async function create(input: CreateLandRegistrationInput): Promise<string
   const plotSizeUnit = requireString(input.plotSizeUnit, "Plot size unit", 50);
   const notes = requireOptionalString(input.notes, 2000);
 
+  // Per-plot land identifiers (00055): one entry per plot covered by the
+  // combined registration.
+  if (!Array.isArray(input.plots) || input.plots.length === 0) {
+    throw new ValidationError("Land identifiers for at least one plot are required.");
+  }
+  if (input.plots.length > 100) {
+    throw new ValidationError("At most 100 plots can be registered at once.");
+  }
+  const seenPlotIds = new Set<string>();
+  const plots = input.plots.map((p) => {
+    const bmrPropertyId = requireUuid(p.bmrPropertyId, "Plot id");
+    if (seenPlotIds.has(bmrPropertyId)) {
+      throw new ValidationError("Each plot can only appear once.");
+    }
+    seenPlotIds.add(bmrPropertyId);
+    return {
+      bmrPropertyId,
+      mouza: requireString(p.mouza, "Mouza", 150),
+      khatian: requireString(p.khatian, "Khatian", 150),
+      dagNumber: requireString(p.dagNumber, "Dag number", 150),
+    };
+  });
+
+  // Authoritative pre-validation. The database re-checks everything (INSERT
+  // trigger + RPC), but the request should fail with a clear message before
+  // hitting the wire. Financial figures are NEVER recomputed here — the
+  // canonical v_bmr_ledger view is the source of truth.
+  const bmr = await getBmr(bmrId);
+  if (!bmr) throw new NotFoundError("BMR not found.");
+  if (bmr.status !== "ACTIVE" && bmr.status !== "COMPLETED") {
+    throw new ValidationError(
+      `BMR #${bmr.bmr_number} is ${bmr.status}; only ACTIVE or COMPLETED BMRs can be registered.`
+    );
+  }
+  const ledger = await getLedger(bmrId);
+  if (!ledger) throw new NotFoundError("BMR ledger not found.");
+  if (Number(ledger.remaining) !== 0) {
+    throw new ValidationError(
+      `BMR #${bmr.bmr_number} has an outstanding balance of ৳${Number(
+        ledger.remaining
+      ).toLocaleString("en-IN")}; the full price and all applicable company charges must be paid before registration.`
+    );
+  }
+
   const params: CreateLandRegistrationParams = {
     deedNumber,
     registrationDate,
@@ -47,6 +101,7 @@ export async function create(input: CreateLandRegistrationInput): Promise<string
     plotSizeUnit,
     notes,
     registeredBy: session.user.id,
+    plots,
   };
   return createLandRegistration(params);
 }

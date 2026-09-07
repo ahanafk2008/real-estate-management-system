@@ -734,6 +734,54 @@ export type Database = {
           },
         ]
       }
+      land_registration_plots: {
+        Row: {
+          bmr_property_id: string
+          created_at: string
+          dag_number: string
+          id: string
+          khatian: string
+          land_registration_id: string
+          mouza: string
+          updated_at: string
+        }
+        Insert: {
+          bmr_property_id: string
+          created_at?: string
+          dag_number: string
+          id?: string
+          khatian: string
+          land_registration_id: string
+          mouza: string
+          updated_at?: string
+        }
+        Update: {
+          bmr_property_id?: string
+          created_at?: string
+          dag_number?: string
+          id?: string
+          khatian?: string
+          land_registration_id?: string
+          mouza?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "land_registration_plots_bmr_property_id_fkey"
+            columns: ["bmr_property_id"]
+            isOneToOne: false
+            referencedRelation: "bmr_properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "land_registration_plots_land_registration_id_fkey"
+            columns: ["land_registration_id"]
+            isOneToOne: false
+            referencedRelation: "land_registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       land_registrations: {
         Row: {
           bmr_id: string
@@ -1879,6 +1927,21 @@ export type Database = {
           p_customer_id: string
           p_installment_amount: number
           p_project_id: string
+        }
+        Returns: string
+      }
+      create_land_registration: {
+        Args: {
+          p_actor_id?: string
+          p_bmr_id: string
+          p_deed_number: string
+          p_notes?: string | null
+          p_plot_size: number
+          p_plot_size_unit: string
+          p_plots: Json
+          p_purchaser_name: string
+          p_registration_date: string
+          p_seller_name: string
         }
         Returns: string
       }
