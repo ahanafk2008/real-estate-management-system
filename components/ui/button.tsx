@@ -2,32 +2,18 @@
 
 import { forwardRef } from "react";
 import { cn } from "@/utils/format";
+import {
+  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@/components/ui/button-styles";
 
-type Variant = "primary" | "secondary" | "ghost" | "icon" | "danger";
-type Size = "sm" | "md";
-
-const VARIANTS: Record<Variant, string> = {
-  primary:
-    "bg-accent-strong text-accent-foreground hover:opacity-90 border border-transparent btn-transition",
-  secondary:
-    "bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition",
-  ghost:
-    "bg-transparent text-muted hover:text-foreground hover:bg-surface-muted border border-edge btn-transition",
-  icon:
-    "bg-transparent text-muted hover:text-foreground hover:bg-surface-muted border border-edge btn-transition",
-  danger:
-    "bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition",
-};
-
-const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3.5 text-[12.8px] rounded-[4px]",
-  md: "h-9 px-3.5 text-[12.8px] rounded-[4px]",
-};
+export type { ButtonVariant, ButtonSize } from "@/components/ui/button-styles";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: Variant;
-  size?: Size;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -55,9 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition",
-          VARIANTS[variant],
-          SIZES[size],
+          buttonVariants(variant, size),
           className
         )}
         {...props}

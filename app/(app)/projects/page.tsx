@@ -8,6 +8,7 @@ import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { ProjectCreateButton, ProjectEditButton } from "@/components/project/project-sheet";
 import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
+import { buttonVariants } from "@/components/ui/button-styles";
 
 export const dynamic = "force-dynamic";
 
@@ -68,11 +69,11 @@ export default async function ProjectsPage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-edge px-4 py-2.5">
-                  <Link href={`/projects/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
+                  <Link href={`/projects/${p.id}`} className={buttonVariants("secondary", "sm")}>
                     Open
                   </Link>
-                  <div className="flex items-center gap-2">
-                    <Link href={`/properties?status=AVAILABLE`} className="text-xs font-medium text-muted hover:text-foreground">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link href={`/properties?status=AVAILABLE`} className={buttonVariants("ghost", "sm")}>
                       View plots
                     </Link>
                     {isAdmin ? <ProjectEditButton project={p} /> : null}
