@@ -2,6 +2,7 @@ import { requireAdmin, requireStaff } from "@/lib/server/auth";
 import {
   cancelBmr,
   createBmr,
+  getBmr,
   linkPlotToBmr,
   type CancelBmrParams,
   type CreateBmrParams,
@@ -14,6 +15,7 @@ import {
 import { requireAmount, requireDate, requireOptionalString, requireString, requireUuid } from "@/lib/server/validation";
 import { createClient } from "@/lib/supabase/server";
 import { throwOnError } from "@/lib/repositories/common";
+import { notifyBmrStatusChanged } from "@/lib/services/notification-producers";
 
 export interface CreateBmrInput {
   customerId: string;
@@ -72,6 +74,30 @@ export async function cancel(input: CancelBmrInput): Promise<void> {
 
   const params: CancelBmrParams = { bmrId, reason, actorId: session.user.id };
   await cancelBmr(params);
+  // Notification producer: runs only after cancel_bmr committed, and never
+  // fails the completed cancellation. The BMR read is context for the message
+  // only — its absence degrades the text, never the notification.
+  let bmr: Awaited<ReturnType<typeof getBmr>> = null;
+  try {
+    bmr = await getBmr(bmrId);
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        action: "notification-producer-context",
+        entityType: "bmr_accounts",
+        entityId: bmrId,
+        error: error instanceof Error ? error.message : String(error),
+      })
+    );
+  }
+  await notifyBmrStatusChanged({
+    recipientId: session.user.id,
+    bmrId,
+    status: "CANCELLED",
+    bmrNumber: bmr?.bmr_number ?? null,
+    reason,
+  });
 }
 
 export interface LinkablePropertySearchInput {

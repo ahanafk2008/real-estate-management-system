@@ -1,0 +1,526 @@
+"""
+Focused runtime verification for the Tier 1 synchronous notification producers
+(PAYMENT_RECEIVED / REFUND_STATUS_CHANGED / BMR_STATUS_CHANGED).
+Drives a real (headless) Chrome via CDP against the local dev server — same
+harness family as tests/settlement-runtime-verify.py and
+tests/receipt-record-verify.py, whose payment-wizard helpers are reused — and
+proves, end to end through the REAL UI flows (every business mutation goes
+through the app's own server actions; the notification producers run inside
+them on the server):
+  1. FAILED payment (amount with 3 decimals passes the wizard's client checks
+     but the server's requireAmount rejects it before any DB write)
+        -> NO notification row of any type is created
+  2. SUCCESSFUL payment (full-installment allocation, unique receipt marker)
+        -> exactly ONE PAYMENT_RECEIVED row for that payment id, no duplicates
+        -> recipient_id is the signed-in admin, link_path deep-links to
+           /financial/payments/<id>, message carries amount/method/receipt
+        -> the notification bell receives the row at runtime (Realtime INSERT)
+  3. DISABLED preference (Payments received = Off in /settings/notifications)
+        -> the next successful payment creates NO PAYMENT_RECEIVED row
+        -> the category is restored to enabled afterwards (state left clean)
+  4. Refund created  -> exactly ONE REFUND_STATUS_CHANGED ("Refund recorded")
+     Refund cancelled -> exactly ONE REFUND_STATUS_CHANGED ("Refund cancelled")
+     (two rows for the same refund id, one per status change — no duplicates)
+  5. BMR cancelled (after all paid money is refunded, so the server allows it)
+        -> exactly ONE BMR_STATUS_CHANGED deep-linking to /bmrs/<id>
+  6. No cross-user leakage: every notification row created during the run has
+     recipient_id = the signed-in admin's id
+  7. No browser console errors / uncaught exceptions during the whole run
+Read-only service-role REST (GET only) is used for DB assertions, mirroring
+tests/payment-refund-verify.py; nothing else is ever written through REST.
+The single documented exception is fixture selection: when no existing BMR
+satisfies the wizard's requirements, the fixture-selection path calls the
+existing `create_bmr` RPC through `/rest/v1/rpc/create_bmr` — the same
+authoritative function the Create BMR flow calls — to seed a fresh fixture so
+the test stays rerunnable. Every business mutation under verification still
+runs exclusively through the real UI/server actions.
+Run with the local dev stack up:  python tests/notification-producers-verify.py
+"""
+import importlib.util
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+import requests
+spec = importlib.util.spec_from_file_location(
+    "rw", os.path.join(os.path.dirname(__file__), "receipt-record-verify.py")
+)
+rw = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rw)
+# NOTE: the imported harnesses already replaced sys.stdout with a UTF-8
+# wrapper at import time; do NOT wrap it again.
+h = rw.h  # settlement-runtime-verify harness (login, CDP, navigate, wait_for, js)
+APP_URL = h.APP_URL
+MAIN = rw.MAIN
+ENV = {}
+with open(".env.local", "r", encoding="utf-8-sig") as fh:
+    for line in fh:
+        line = line.strip()
+        if line and "=" in line and not line.startswith("#"):
+            k, v = line.split("=", 1)
+            ENV[k.strip()] = v.strip()
+SUPA_URL = ENV["NEXT_PUBLIC_SUPABASE_URL"].rstrip("/")
+ANON = ENV["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+ADMIN_EMAIL = h.EMAIL
+ADMIN_PASSWORD = h.PASSWORD
+MARK = f"NT-PROD-{int(time.time())}"
+RECEIPT1 = f"{MARK}-P1"
+RECEIPT2 = f"{MARK}-P2"
+RECEIPTF = f"{MARK}-FAIL"
+FAIL_AMOUNT = "1.009"  # 3 decimals: client accepts, server requireAmount rejects
+REFUND_REASON_R1 = f"{MARK} refund created (producer verify)"
+REFUND_REASON_CANCEL = f"{MARK} refund cancelled (producer verify)"
+BMR_CANCEL_REASON = f"{MARK} BMR cancelled (producer verify)"
+PREF_LABEL = "Payments received"
+results = []
+def record(name, ok, detail=""):
+    print(f"  {'PASS' if ok else 'FAIL'} {name}" + (f": {detail}" if detail else ""), flush=True)
+    results.append((name, ok, detail))
+def msg_has_amount(msg, amount):
+    """True when the given amount appears in a formatted (৳ + grouping)
+    notification message, tolerant of currency symbols/grouping commas."""
+    norm = re.sub(r"[^\d.]", "", msg)
+    return any(x in norm for x in (str(amount), f"{amount:.0f}", f"{amount:.2f}"))
+def auth_admin():
+    r = requests.post(
+        f"{SUPA_URL}/auth/v1/token?grant_type=password",
+        headers={"apikey": ANON, "Content-Type": "application/json"},
+        json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD},
+        timeout=15,
+    )
+    r.raise_for_status()
+    body = r.json()
+    return body["user"]["id"], body["access_token"]
+BASELINE = (
+    datetime.now(timezone.utc) - timedelta(seconds=30)
+).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+def new_notifs(ntype=None):
+    q = (
+        "/rest/v1/notifications?select=id,recipient_id,type,title,message,link_path,"
+        "entity_type,entity_id,created_at"
+        f"&created_at=gte.{BASELINE}&order=created_at.asc"
+    )
+    if ntype:
+        q += f"&type=eq.{ntype}"
+    return rw.rest(q)
+def pick_fixture(admin_id, admin_token):
+    """ACTIVE BMR with >= 2 fully-unpaid installments (>= 100 each): the wizard
+    auto-distributes across INSTALLMENT targets and the DB rejects partial
+    installment allocations, so each payment must equal one installment's
+    exact remaining amount. total_paid must be 0 so the final BMR cancellation
+    is accepted by cancel_bmr."""
+    ledgers = rw.rest(
+        "/rest/v1/v_bmr_ledger?select=bmr_id,bmr_number,bmr_status,total_paid,remaining"
+        "&bmr_status=eq.ACTIVE&total_paid=eq.0&remaining=gt.5000&order=bmr_number.asc"
+    )
+    for L in ledgers:
+        insts = rw.rest(
+            f"/rest/v1/installments?select=id,installment_no,status,amount,paid_amount"
+            f"&bmr_id=eq.{L['bmr_id']}&status=eq.ACTIVE&order=installment_no.asc"
+        )
+        remaining = [round(i["amount"] - (i["paid_amount"] or 0), 2) for i in insts]
+        remaining = [r for r in remaining if r >= 100]
+        if len(remaining) >= 2:
+            return L, remaining[0], remaining[1]
+    # No existing fixture (previous run cancelled the last one): seed a fresh
+    # BMR through the app's own create_bmr RPC — the same authoritative
+    # function the Create BMR flow calls — so the test is self-contained and
+    # rerunnable. The business mutations under test still run exclusively
+    # through the real UI/server actions.
+    any_bmr = rw.rest("/rest/v1/bmr_accounts?select=customer_id,project_id&limit=1")
+    assert any_bmr, "no existing BMR to borrow customer/project ids from"
+    customer_id = any_bmr[0]["customer_id"]
+    project_id = any_bmr[0]["project_id"]
+    resp = requests.post(
+        f"{SUPA_URL}/rest/v1/rpc/create_bmr",
+        headers={
+            "apikey": ANON,
+            "Authorization": f"Bearer {admin_token}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "p_customer_id": customer_id,
+            "p_project_id": project_id,
+            "p_installment_amount": 2800.0,
+            "p_actor_id": admin_id,
+        },
+        timeout=20,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    bmr_id = data.get("create_bmr") if isinstance(data, dict) else data
+    assert isinstance(bmr_id, str) and len(bmr_id) > 30, f"create_bmr returned {data!r}"
+    bmr = rw.rest(f"/rest/v1/bmr_accounts?select=id,bmr_number&id=eq.{bmr_id}")
+    assert bmr, "seeded BMR not found"
+    print(f"seeded fixture BMR via create_bmr RPC: number {bmr[0]['bmr_number']}", flush=True)
+    return {"bmr_id": bmr[0]["id"], "bmr_number": bmr[0]["bmr_number"]}, 2800.0, 2800.0
+def open_record_wizard(cdp, bmr_id):
+    h.navigate(cdp, f"{APP_URL}/bmrs/{bmr_id}?tab=payments")
+    h.wait_for(cdp, "document.body.innerText.includes('Record Payment')", timeout=90)
+    cdp.listen()
+    ok = rw.click_button(cdp, MAIN, "Record Payment")
+    assert ok, "Record Payment opener unavailable"
+    h.wait_for(cdp, f"({rw.RECORD_SHEET}) !== null", timeout=60)
+    h.wait_for(
+        cdp,
+        f"Array.from(({rw.RECORD_SHEET}).querySelectorAll('label')).some("
+        f"l => (l.textContent||'').trim() === 'Receipt number')",
+        timeout=60,
+    )
+def bell_wait_for_text(cdp, needle, timeout=40):
+    """Open the notification bell panel and poll until the text shows up
+    (Realtime INSERT push or panel fetch)."""
+    deadline = time.time() + timeout
+    clicked = False
+    while time.time() < deadline:
+        cdp.listen()
+        panel = h.js(
+            cdp,
+            "(()=>{const p=document.querySelector('[role=dialog][aria-label=Notifications]');"
+            "return p ? (p.innerText||'') : null;})()",
+        )
+        if panel and needle in panel:
+            return True
+        if not panel and not clicked:
+            clicked = bool(
+                h.js(
+                    cdp,
+                    "(()=>{const b=document.querySelector('button[aria-label^=Notifications]');"
+                    "if(!b) return false; b.click(); return true;})()",
+                )
+            )
+        time.sleep(1.0)
+    return False
+def wait_for_failed_payment(cdp, timeout=30):
+    """A failed submission bounces the Record Payment wizard back to a
+    non-final step (Continue present, Record Payment gone) and never
+    redirects to /financial/payments. Returns True only for that state."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        path = h.js(cdp, "window.location.pathname") or ""
+        if str(path).startswith("/financial/payments/"):
+            return False
+        state = h.js(
+            cdp,
+            "(()=>{const ds=Array.from(document.querySelectorAll('[role=\"dialog\"]'));"
+            "const d=ds.find(x=>(x.innerText||'').includes('Payment information'));"
+            "if(!d) return null;"
+            "const ts=[...d.querySelectorAll('button')].map(b=>(b.innerText||'').trim());"
+            "return {cont:ts.includes('Continue'), rec:ts.includes('Record Payment')};})()",
+        )
+        if state and state.get("cont") is True and state.get("rec") is False:
+            return True
+        time.sleep(0.5)
+    return False
+def wait_refund_cancelled(refund_id, timeout=40):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        rows = rw.rest(f"/rest/v1/refunds?select=id,status&id=eq.{refund_id}")
+        if rows and rows[0]["status"] == "CANCELLED":
+            return True
+        time.sleep(1.0)
+    return False
+def wait_bmr_cancelled(bmr_id, timeout=40):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        rows = rw.rest(f"/rest/v1/bmr_accounts?select=id,status&id=eq.{bmr_id}")
+        if rows and rows[0]["status"] == "CANCELLED":
+            return True
+        time.sleep(1.0)
+    return False
+def toggle_pref(cdp, label, expect_checked):
+    h.navigate(cdp, f"{APP_URL}/settings/notifications")
+    h.wait_for(
+        cdp,
+        "document.querySelectorAll('ul input[type=checkbox][aria-label]').length === 8",
+        timeout=90,
+    )
+    sel = json.dumps(label)
+    want = "true" if expect_checked else "false"
+    find_cb = (
+        "[...document.querySelectorAll('ul input[type=checkbox][aria-label]')]"
+        ".find(x=>x.getAttribute('aria-label')===" + sel + ")"
+    )
+    h.js(
+        cdp,
+        "(()=>{const c=" + find_cb + ";"
+        "if(c && c.checked !== " + want + ") c.click(); return !!c;})()",
+    )
+    state = h.wait_for(
+        cdp,
+        "(()=>{const c=" + find_cb + ";"
+        "return c ? (c.checked === " + want + ") : false;})()",
+        timeout=20,
+    )
+    return bool(state)
+def set_dialog_textarea(cdp, title_text, value):
+    finder = (
+        "(()=>{const d=[...document.querySelectorAll('[role=dialog]')]"
+        ".find(x=>(x.innerText||'').includes(" + json.dumps(title_text) + "));"
+        "return d ? d.querySelector('textarea') : null;})()"
+    )
+    return rw.set_value(cdp, finder, value)
+def confirm_dialog(cdp, title_text, confirm_label, timeout=25):
+    expr = (
+        "(()=>{const d=[...document.querySelectorAll('[role=dialog]')]"
+        ".find(x=>(x.innerText||'').includes(" + json.dumps(title_text) + "));"
+        "if(!d) return false;"
+        "const b=[...d.querySelectorAll('button')]"
+        ".find(x=>(x.innerText||'').trim()===" + json.dumps(confirm_label) + ");"
+        "if(!b||b.disabled) return false; b.click(); return true;})()"
+    )
+    return h.wait_for(cdp, expr, timeout=timeout)
+def create_refund_via_wizard(cdp, payment_id, reason):
+    """Full refund of the payment's ACTIVE allocations via the refund wizard."""
+    h.navigate(cdp, f"{APP_URL}/financial/refunds/new?payment={payment_id}")
+    h.wait_for(cdp, "document.body.innerText.includes('Issue Refund')", timeout=90)
+    h.wait_for(cdp, "document.querySelectorAll('main input[type=checkbox]').length >= 1", timeout=60)
+    time.sleep(0.5)
+    h.js(
+        cdp,
+        "Array.from(document.querySelectorAll('main input[type=checkbox]'))"
+        ".forEach(c => { if (!c.checked) c.click(); })",
+    )
+    time.sleep(0.4)
+    ok = rw.set_value(cdp, "document.querySelector('main textarea')", reason)
+    assert ok, "refund reason textarea not found"
+    approver = h.js(
+        cdp,
+        "(()=>{const s=[...document.querySelectorAll('main select')]"
+        ".find(x=>[...x.options].some(o=>/^[0-9a-f-]{36}$/.test(o.value)));"
+        "if(!s) return null;"
+        "if(!s.value){"
+        "  const opt=[...s.options].find(o=>/^[0-9a-f-]{36}$/.test(o.value));"
+        "  if(!opt) return null;"
+        "  Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value')"
+        "    .set.call(s,opt.value);"
+        "  s.dispatchEvent(new Event('change',{bubbles:true}));"
+        "} return s.value;})()",
+    )
+    assert approver, "no approving admin option available"
+    time.sleep(0.3)
+    ok = rw.click_button(cdp, MAIN, "Review refund")
+    assert ok, "Review refund button unavailable"
+    time.sleep(0.5)
+    confirmed = confirm_dialog(cdp, "Issue this refund?", "Issue refund", timeout=30)
+    assert confirmed, "Issue refund confirm unavailable"
+    h.wait_for(
+        cdp,
+        "window.location.pathname.startsWith('/financial/refunds/')"
+        " && window.location.pathname.split('/').filter(Boolean).length === 3",
+        timeout=90,
+    )
+    time.sleep(0.8)
+    cdp.listen()
+    return h.js(cdp, "window.location.pathname.split('/').filter(Boolean).pop()")
+UUID_RE = re.compile(r"^[0-9a-f-]{36}$")
+def main():
+    chrome = h.launch_chrome()
+    cdp = None
+    try:
+        cdp = h.CDP(h.get_page_ws())
+        cdp.send("Runtime.enable")
+        cdp.send("Page.enable")
+        cdp.send("Log.enable")
+        h.login(cdp)
+        admin_id, admin_token = auth_admin()
+        prefs0 = rw.rest(
+            f"/rest/v1/notification_preferences?select=type,enabled&user_id=eq.{admin_id}"
+        )
+        pay_pref0 = next((p for p in prefs0 if p["type"] == "PAYMENT_RECEIVED"), None)
+        if pay_pref0 is not None and not pay_pref0["enabled"]:
+            record("baseline: PAYMENT_RECEIVED preference state", False,
+                   "left disabled by a previous crashed run — re-enable and rerun")
+            return
+        record("baseline: no disabled PAYMENT_RECEIVED override (default-enabled provable)",
+               True, repr(pay_pref0))
+        fixture, amount1, amount2 = pick_fixture(admin_id, admin_token)
+        bmr_id, bmr_number = fixture["bmr_id"], fixture["bmr_number"]
+        print(f"fixture: BMR {bmr_number} ({bmr_id}) installments {amount1} / {amount2}", flush=True)
+        # ============ 1. FAILED payment -> no notification =================
+        open_record_wizard(cdp, bmr_id)
+        rw.run_wizard(cdp, FAIL_AMOUNT, receipt=RECEIPTF)
+        bounced = wait_for_failed_payment(cdp, timeout=30)
+        time.sleep(1.0)
+        cdp.listen()
+        record("failed payment: server rejected it (wizard bounced back, no redirect)",
+               bounced)
+        payF = rw.rest(
+            f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPTF}"
+        )
+        record("failed payment: no payment row committed", len(payF) == 0, f"{len(payF)} row(s)")
+        rows = new_notifs()
+        record("failed payment: NO notification rows created", len(rows) == 0,
+               f"{len(rows)} row(s)")
+        # ============ 2. SUCCESSFUL payment -> exactly one row =============
+        open_record_wizard(cdp, bmr_id)
+        rw.run_wizard(cdp, str(amount1), receipt=RECEIPT1)
+        h.wait_for(cdp, "window.location.pathname.startsWith('/financial/payments/')", timeout=90)
+        time.sleep(1.0)
+        cdp.listen()
+        payment1_id = h.js(cdp, "window.location.pathname.split('/').filter(Boolean).pop()")
+        record("successful payment: wizard redirected to payment detail",
+               bool(UUID_RE.match(payment1_id or "")), payment1_id)
+        pay_rows = rw.rest(
+            f"/rest/v1/payments?select=id,receipt_number,amount,bmr_id&id=eq.{payment1_id}"
+        )
+        record("successful payment: business row committed",
+               len(pay_rows) == 1 and pay_rows[0]["receipt_number"] == RECEIPT1,
+               repr([(p["receipt_number"], p["amount"]) for p in pay_rows]))
+        rows = new_notifs("PAYMENT_RECEIVED")
+        ok1 = (
+            len(rows) == 1
+            and rows[0]["entity_id"] == payment1_id
+            and rows[0]["recipient_id"] == admin_id
+            and rows[0]["link_path"] == f"/financial/payments/{payment1_id}"
+            and rows[0]["title"] == "Payment received"
+            and RECEIPT1 in rows[0]["message"]
+        )
+        record("successful payment: exactly ONE PAYMENT_RECEIVED for the payment",
+               ok1, json.dumps(rows, ensure_ascii=False)[:300])
+        record("no duplicate: 1 business event -> 1 notification row (total)",
+               len(new_notifs()) == 1, f"{len(new_notifs())} row(s) so far")
+        # Bell runtime: the new row reaches the bell (Realtime INSERT).
+        h.navigate(cdp, f"{APP_URL}/bmrs")
+        h.wait_for(
+            cdp, "document.querySelector('button[aria-label^=Notifications]') !== null", timeout=60
+        )
+        got = bell_wait_for_text(cdp, RECEIPT1, timeout=45)
+        record("bell: PAYMENT_RECEIVED row received at runtime", got,
+               f"receipt marker {RECEIPT1}")
+        # ============ 3. DISABLED preference suppresses ====================
+        off_ok = toggle_pref(cdp, PREF_LABEL, expect_checked=False)
+        record("preference: Payments received toggled Off (persisted)", off_ok)
+        open_record_wizard(cdp, bmr_id)
+        rw.run_wizard(cdp, str(amount2), receipt=RECEIPT2)
+        h.wait_for(cdp, "window.location.pathname.startsWith('/financial/payments/')", timeout=90)
+        time.sleep(1.0)
+        cdp.listen()
+        payment2_id = h.js(cdp, "window.location.pathname.split('/').filter(Boolean).pop()")
+        pay2 = rw.rest(f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPT2}")
+        record("suppressed payment: business row still committed",
+               len(pay2) == 1 and pay2[0]["id"] == payment2_id, payment2_id)
+        rows = new_notifs("PAYMENT_RECEIVED")
+        record("suppressed payment: NO new PAYMENT_RECEIVED row",
+               len(rows) == 1 and rows[0]["entity_id"] == payment1_id,
+               f"{len(rows)} row(s), entity={rows[0]['entity_id'] if rows else None}")
+        on_ok = toggle_pref(cdp, PREF_LABEL, expect_checked=True)
+        record("preference: Payments received restored to On (persisted)", on_ok)
+        # ============ 4. Refund created -> REFUND_STATUS_CHANGED ===========
+        refund1_id = create_refund_via_wizard(cdp, payment1_id, REFUND_REASON_R1)
+        record("refund create: wizard redirected to refund detail",
+               bool(UUID_RE.match(refund1_id or "")), refund1_id)
+        rows = [n for n in new_notifs("REFUND_STATUS_CHANGED") if n["entity_id"] == refund1_id]
+        ok2 = (
+            len(rows) == 1
+            and rows[0]["title"] == "Refund recorded"
+            and rows[0]["recipient_id"] == admin_id
+            and rows[0]["link_path"] == f"/financial/refunds/{refund1_id}"
+            and msg_has_amount(rows[0]["message"], amount1)
+        )
+        record("refund created: exactly ONE REFUND_STATUS_CHANGED for the refund", ok2,
+               json.dumps(rows, ensure_ascii=False)[:300])
+        # ============ 5. Refund cancelled -> status-changed row ============
+        h.navigate(cdp, f"{APP_URL}/financial/refunds/{refund1_id}")
+        h.wait_for(cdp, "document.body.innerText.includes('Cancel refund')", timeout=90)
+        ok = rw.click_button(cdp, MAIN, "Cancel refund")
+        assert ok, "Cancel refund opener unavailable"
+        time.sleep(0.5)
+        ok = set_dialog_textarea(cdp, "Cancel this refund?", REFUND_REASON_CANCEL)
+        assert ok, "cancel-reason textarea not found"
+        time.sleep(0.3)
+        confirmed = confirm_dialog(cdp, "Cancel this refund?", "Cancel refund", timeout=30)
+        assert confirmed, "Cancel refund confirm unavailable"
+        cancelled_db = wait_refund_cancelled(refund1_id)
+        assert cancelled_db, "refund did not reach CANCELLED status"
+        time.sleep(1.0)
+        cdp.listen()
+        rows = [n for n in new_notifs("REFUND_STATUS_CHANGED") if n["entity_id"] == refund1_id]
+        cancelled = [n for n in rows if n["title"] == "Refund cancelled"]
+        ok3 = (
+            len(rows) == 2
+            and len(cancelled) == 1
+            and cancelled[0]["recipient_id"] == admin_id
+            and REFUND_REASON_CANCEL[:60] in cancelled[0]["message"]
+        )
+        record("refund cancelled: exactly ONE Refund-cancelled row, no duplicates", ok3,
+               f"{len(rows)} row(s) for refund, titles={[n['title'] for n in rows]}")
+        # ============ 6. Free the BMR's paid money =========================
+        # R1's cancellation restored the money; refund it again (R2) and also
+        # refund payment #2 (R3), leaving both ACTIVE so total_paid = 0 and
+        # the server allows the BMR cancellation.
+        refund2_id = create_refund_via_wizard(cdp, payment1_id, f"{MARK} refund R2")
+        refund3_id = create_refund_via_wizard(cdp, payment2_id, f"{MARK} refund R3")
+        rows = new_notifs("REFUND_STATUS_CHANGED")
+        per_refund = {
+            "refund1": len([n for n in rows if n["entity_id"] == refund1_id]),
+            "refund2": len([n for n in rows if n["entity_id"] == refund2_id]),
+            "refund3": len([n for n in rows if n["entity_id"] == refund3_id]),
+        }
+        record("refund R2/R3: one REFUND_STATUS_CHANGED each (no duplicates)",
+               per_refund == {"refund1": 2, "refund2": 1, "refund3": 1}, repr(per_refund))
+        # ============ 7. BMR cancelled -> BMR_STATUS_CHANGED ===============
+        h.navigate(cdp, f"{APP_URL}/bmrs/{bmr_id}/cancel")
+        h.wait_for(
+            cdp,
+            "document.querySelector('main textarea[placeholder*=\"Why is this BMR\"]') !== null",
+            timeout=90,
+        )
+        ok = rw.set_value(
+            cdp,
+            "document.querySelector('main textarea[placeholder*=\"Why is this BMR\"]')",
+            BMR_CANCEL_REASON,
+        )
+        assert ok, "BMR cancellation reason textarea not found"
+        time.sleep(0.3)
+        ok = rw.click_button(cdp, MAIN, "Cancel BMR")
+        assert ok, "Cancel BMR opener unavailable"
+        time.sleep(0.5)
+        confirmed = confirm_dialog(cdp, "Cancel this BMR?", "Cancel BMR", timeout=30)
+        assert confirmed, "Cancel BMR confirm unavailable"
+        h.wait_for(cdp, f"window.location.pathname === '/bmrs/{bmr_id}'", timeout=90)
+        bmr_cancelled = wait_bmr_cancelled(bmr_id)
+        assert bmr_cancelled, "BMR did not reach CANCELLED status"
+        time.sleep(1.0)
+        cdp.listen()
+        rows = new_notifs("BMR_STATUS_CHANGED")
+        ok4 = (
+            len(rows) == 1
+            and rows[0]["entity_id"] == bmr_id
+            and rows[0]["recipient_id"] == admin_id
+            and rows[0]["link_path"] == f"/bmrs/{bmr_id}"
+            and rows[0]["title"] == "BMR cancelled"
+            and f"BMR #{bmr_number}" in rows[0]["message"]
+        )
+        record("BMR cancelled: exactly ONE BMR_STATUS_CHANGED deep-linking the BMR", ok4,
+               json.dumps(rows, ensure_ascii=False)[:300])
+        # ============ 8. Leakage + totals + console ========================
+        rows = new_notifs()
+        leaked = [n for n in rows if n["recipient_id"] != admin_id]
+        record("no cross-user leakage: every created row is addressed to the actor",
+               len(leaked) == 0, f"{len(leaked)} leaked of {len(rows)}")
+        expected_total = 6  # 1 payment + 4 refund status changes + 1 BMR
+        record("producer totals: exactly one row per status-changing event",
+               len(rows) == expected_total,
+               f"{len(rows)} rows (expected {expected_total})")
+        cdp.listen()
+        record("console: no errors / uncaught exceptions during run",
+               len(cdp.console_errors) == 0, "; ".join(cdp.console_errors[:3]))
+    finally:
+        if cdp:
+            cdp.close()
+        chrome.terminate()
+    failed = [r for r in results if not r[1]]
+    print(
+        "\n== NOTIFICATION PRODUCERS RUNTIME VERIFY: "
+        + ("ALL PASSED" if not failed else f"{len(failed)} FAILED")
+        + " ==",
+        flush=True,
+    )
+    for name, ok, detail in failed:
+        print(f"  FAIL {name}: {detail}", flush=True)
+    sys.exit(0 if not failed else 1)
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/server/auth";
+import { notifyPaymentReceived } from "@/lib/services/notification-producers";
 import {
   bouncePayment,
   cancelPayment,
@@ -79,7 +80,19 @@ export async function record(input: RecordPaymentInput): Promise<string> {
     transactionReference,
     notes,
   };
-  return recordPayment(params);
+  const paymentId = await recordPayment(params);
+  // Notification producer: runs only after record_payment committed (the RPC
+  // returns the payment id), and never fails the completed payment.
+  await notifyPaymentReceived({
+    recipientId: session.user.id,
+    bmrId,
+    paymentId,
+    amount: Number(amount),
+    method,
+    paymentDate,
+    receiptNumber,
+  });
+  return paymentId;
 }
 
 export interface EditPaymentInput {

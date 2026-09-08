@@ -2,9 +2,11 @@ import { requireAdmin } from "@/lib/server/auth";
 import {
   cancelRefund,
   createRefund,
+  getRefund,
   type CancelRefundParams,
   type CreateRefundParams,
 } from "@/lib/repositories/refund.repository";
+import { notifyRefundStatusChanged } from "@/lib/services/notification-producers";
 import type { PaymentMethod } from "@/lib/supabase/types";
 import { ValidationError } from "@/lib/server/errors";
 import {
@@ -68,7 +70,18 @@ export async function create(input: CreateRefundInput): Promise<string> {
     mobileBankingProvider,
     transactionReference,
   };
-  return createRefund(params);
+  const refundId = await createRefund(params);
+  // Notification producer: runs only after create_refund committed, and never
+  // fails the completed refund.
+  await notifyRefundStatusChanged({
+    recipientId: session.user.id,
+    refundId,
+    status: "CREATED",
+    amount: Number(amount),
+    method,
+    reason,
+  });
+  return refundId;
 }
 
 export interface CancelRefundInput {
@@ -83,4 +96,29 @@ export async function cancel(input: CancelRefundInput): Promise<void> {
 
   const params: CancelRefundParams = { refundId, reason, actorId: session.user.id };
   await cancelRefund(params);
+  // Notification producer: runs only after cancel_refund committed, and never
+  // fails the completed cancellation. The refund row read is context for the
+  // message only — its absence degrades the text, never the notification.
+  let refund: Awaited<ReturnType<typeof getRefund>> = null;
+  try {
+    refund = await getRefund(refundId);
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        action: "notification-producer-context",
+        entityType: "refunds",
+        entityId: refundId,
+        error: error instanceof Error ? error.message : String(error),
+      })
+    );
+  }
+  await notifyRefundStatusChanged({
+    recipientId: session.user.id,
+    refundId,
+    status: "CANCELLED",
+    amount: refund?.amount ?? null,
+    method: refund?.method ?? null,
+    reason,
+  });
 }
