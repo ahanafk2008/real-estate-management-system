@@ -17,6 +17,22 @@ export async function getLandRegistration(id: string): Promise<LandRegistrationR
   return data;
 }
 
+export async function listLandRegistrationsByBmr(bmrId: string): Promise<LandRegistrationRow[]> {
+  // Reverse lookup for the BMR detail page: all deeds recorded against one
+  // BMR account (land_registrations.bmr_id -> bmr_accounts.id). Uses the same
+  // authenticated server client as every other read, so the table's RLS
+  // policies (staff select) remain authoritative — no service-role bypass.
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("land_registrations")
+    .select("*")
+    .eq("bmr_id", bmrId)
+    .order("registration_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
 export async function getLandRegistrationPlots(
   registrationId: string
 ): Promise<LandRegistrationPlotRow[]> {

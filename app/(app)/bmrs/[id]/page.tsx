@@ -22,6 +22,7 @@ import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
 import { listAuditLogs } from "@/lib/repositories/audit.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
+import { listLandRegistrationsByBmr } from "@/lib/repositories/landRegistration.repository";
 import { Tabs } from "@/components/ui/page-header";
 import { Icon } from "@/components/layout/icons";
 import { BmrHeader } from "@/components/bmr/bmr-header";
@@ -39,6 +40,7 @@ import {
   DevChargesTab,
   RegistrationChargesTab,
   RefundsTab,
+  RegistrationsTab,
   OwnershipTab,
   DocumentsTab,
   AuditTab,
@@ -54,6 +56,7 @@ const TABS = [
   { key: "payments", label: "Payments" },
   { key: "dev-charges", label: "Dev Charges" },
   { key: "registration-charges", label: "Registration Charges" },
+  { key: "land-registration", label: "Land Registration" },
   { key: "refunds", label: "Refunds" },
   { key: "ownership", label: "Ownership" },
   { key: "documents", label: "Documents" },
@@ -86,6 +89,7 @@ export default async function BmrDetailPage({
     refundSummary,
     auditResult,
     selectorBmrs,
+    registrations,
   ] = await Promise.all([
     getBmr(id),
     getLedger(id),
@@ -100,6 +104,7 @@ export default async function BmrDetailPage({
     getBmrRefundSummary(id),
     isAdmin ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
     listBmrsForSelector(20),
+    listLandRegistrationsByBmr(id),
   ]);
 
   if (!bmr || !ledger) notFound();
@@ -247,6 +252,7 @@ export default async function BmrDetailPage({
                 bmrActive={bmr.status === "ACTIVE"}
               />
             ) : null}
+            {tabKey === "land-registration" ? <RegistrationsTab registrations={registrations} /> : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
             {tabKey === "documents" ? (
               <DocumentsTab documents={documents} uploaderMap={uploaderMap} bmrId={id} isAdmin={isAdmin} />

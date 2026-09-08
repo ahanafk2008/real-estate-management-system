@@ -31,6 +31,7 @@ import { BmrRefundButton, type BmrRefundablePayment } from "./refund-button";
 import type { RefundRow } from "@/lib/repositories/refund.repository";
 import type { OwnershipHistoryRow } from "@/lib/repositories/ownership.repository";
 import type { BmrDocumentRow } from "@/lib/repositories/document.repository";
+import type { LandRegistrationRow } from "@/lib/repositories/landRegistration.repository";
 import type { AuditLogRow } from "@/lib/repositories/audit.repository";
 import type { PaymentRow } from "@/lib/repositories/payment.repository";
 import type { ProfileRow } from "@/lib/repositories/profile.repository";
@@ -962,6 +963,84 @@ export function DocumentsTab({
             </div>
           ))}
         </div>
+      )}
+    </Card>
+  );
+}
+
+export function RegistrationsTab({ registrations }: { registrations: LandRegistrationRow[] }) {
+  // BMR-side summary of the deeds recorded against this account
+  // (land_registrations.bmr_id -> bmr_accounts.id). The canonical record stays
+  // /land-registration/[id]; this tab is a relationship view with navigation.
+  return (
+    <Card>
+      <CardHeader
+        eyebrow="Records"
+        title="Land Registration"
+        description={
+          registrations.length === 0
+            ? "Deeds recorded against this BMR account"
+            : `${registrations.length} registration record(s)`
+        }
+      />
+      {registrations.length === 0 ? (
+        <EmptyState
+          title="No land registration yet"
+          description="The deed recorded against this BMR will appear here once the land registration is completed."
+        />
+      ) : (
+        <ul className="divide-y divide-edge-soft px-4 py-2 sm:px-5">
+          {registrations.map((r) => {
+            const downloadHref = `/api/land-registrations/documents/download?id=${r.id}`;
+            return (
+              <li key={r.id} className="py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <Link
+                    href={`/land-registration/${r.id}`}
+                    className="font-serif text-[16px] text-foreground hover:underline"
+                  >
+                    {r.deed_number}
+                  </Link>
+                  <p className="font-mono text-[10.5px] tracking-[0.6px] text-subtle">
+                    Registered {formatDate(r.registration_date)}
+                  </p>
+                </div>
+                <dl className="mt-2 grid grid-cols-1 gap-x-8 gap-y-1 text-[12.8px] sm:grid-cols-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-muted">Purchaser</dt>
+                    <dd className="text-right text-foreground">{r.purchaser_name}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-muted">Seller</dt>
+                    <dd className="text-right text-foreground">{r.seller_name}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-muted">Plot size</dt>
+                    <dd className="text-right text-foreground">
+                      {Number(r.plot_size)} {r.plot_size_unit}
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/land-registration/${r.id}`}
+                    className="inline-flex h-7 items-center rounded-[4px] border border-edge bg-surface px-3 text-[12px] font-medium text-foreground hover:bg-surface-muted"
+                  >
+                    View Registration
+                  </Link>
+                  {r.document_storage_key ? (
+                    <a
+                      href={downloadHref}
+                      className="inline-flex h-7 items-center rounded-[4px] border border-edge bg-surface px-3 text-[12px] font-medium text-foreground hover:bg-surface-muted"
+                    >
+                      View Deed
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </Card>
   );
