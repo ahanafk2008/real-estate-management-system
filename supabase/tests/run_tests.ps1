@@ -59,6 +59,7 @@ docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${containe
 docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${container}:/tmp/completed_bmr_financial_freeze_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\financial_children_direct_write_guard_test.sql') "${container}:/tmp/financial_children_direct_write_guard_test.sql" | Out-Null
 
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
@@ -202,6 +203,16 @@ if (($rdw -join "`n") -match 'ALL .* REFUND DIRECT-WRITE GUARD TESTS PASSED') {
   Write-Host 'REFUND DIRECT-WRITE GUARD TESTS: PASS'
 } else {
   Write-Host 'REFUND DIRECT-WRITE GUARD TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running financial children direct-write guard tests (F-C) =='
+$fcdw = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/financial_children_direct_write_guard_test.sql 2>&1
+$fcdw | Out-String | Write-Host
+if (($fcdw -join "`n") -match 'ALL .* FINANCIAL CHILDREN DIRECT-WRITE GUARD TESTS PASSED') {
+  Write-Host 'FINANCIAL CHILDREN DIRECT-WRITE GUARD TESTS: PASS'
+} else {
+  Write-Host 'FINANCIAL CHILDREN DIRECT-WRITE GUARD TESTS: FAIL'
   $pass = $false
 }
 
