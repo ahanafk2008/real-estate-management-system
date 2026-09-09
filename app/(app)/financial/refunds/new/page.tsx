@@ -1,4 +1,4 @@
-import { requireStaff } from "@/lib/server/auth";
+import { requireAdmin } from "@/lib/server/auth";
 import { getPayment, listPaymentAllocations, type PaymentRow } from "@/lib/repositories/payment.repository";
 import { getBmr, type BmrRow } from "@/lib/repositories/bmr.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
@@ -20,7 +20,7 @@ export default async function NewRefundPage({
 }: {
   searchParams: Promise<{ payment?: string }>;
 }) {
-  await requireStaff();
+  await requireAdmin();
   const { payment } = await searchParams;
 
   let initial: RefundPaymentData | null = null;

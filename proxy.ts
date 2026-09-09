@@ -7,7 +7,26 @@ import type { Database } from "@/lib/supabase/types";
 // UX-only routing. Authorization is enforced server-side (lib/server/auth.ts)
 // and in the database (RLS + SECURITY DEFINER functions); the proxy never
 // makes money or authorization decisions.
-const ADMIN_ONLY_PATHS: string[] = [];
+const ADMIN_ONLY_PATHS: string[] = [
+  "/land-registration",
+  "/audit-logs",
+  "/trash",
+  // ADMIN-only creation forms (server-side requireAdmin() stays the enforcement
+  // layer; these entries only give STAFF a clean redirect instead of an error).
+  "/customers/new",
+  "/bmrs/new",
+  "/properties/new",
+  "/financial/payments/new",
+  "/financial/refunds/new",
+  "/financial/settlements/new",
+];
+
+// ADMIN-only dynamic mutation routes, e.g. /bmrs/{id}/cancel.
+const ADMIN_ONLY_DYNAMIC_PATHS: RegExp[] = [
+  /^\/financial\/payments\/[^/]+\/edit\/?$/,
+  /^\/bmrs\/[^/]+\/cancel\/?$/,
+  /^\/bmrs\/[^/]+\/link-plot\/?$/,
+];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -65,8 +84,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  if (profile.role !== "ADMIN" && ADMIN_ONLY_PATHS.some((path) => pathname.startsWith(path))) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+  if (profile.role !== "ADMIN") {
+    const isAdminOnly =
+      ADMIN_ONLY_PATHS.some((path) => pathname.startsWith(path)) ||
+      ADMIN_ONLY_DYNAMIC_PATHS.some((pattern) => pattern.test(pathname));
+    if (isAdminOnly) {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
   }
 
   return response;

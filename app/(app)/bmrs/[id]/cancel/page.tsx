@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireStaff } from "@/lib/server/auth";
+import { requireAdmin } from "@/lib/server/auth";
 import { getBmr } from "@/lib/repositories/bmr.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
@@ -9,7 +9,7 @@ import { CancelBmrForm } from "@/components/bmr/cancel-form";
 export const dynamic = "force-dynamic";
 
 export default async function CancelBmrPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireStaff();
+  await requireAdmin();
   const { id } = await params;
   const [bmr, ledger] = await Promise.all([getBmr(id), getLedger(id)]);
   if (!bmr || !ledger) notFound();

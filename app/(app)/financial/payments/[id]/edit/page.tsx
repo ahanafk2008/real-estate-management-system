@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireStaff } from "@/lib/server/auth";
+import { requireAdmin } from "@/lib/server/auth";
 import { getPayment, listPaymentAllocations } from "@/lib/repositories/payment.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
@@ -17,7 +17,7 @@ import type { Target } from "../../types";
 export const dynamic = "force-dynamic";
 
 export default async function EditPaymentPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireStaff();
+  await requireAdmin();
   const { id } = await params;
   const [payment, allocations] = await Promise.all([getPayment(id), listPaymentAllocations(id)]);
   if (!payment) notFound();

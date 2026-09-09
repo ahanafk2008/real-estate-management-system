@@ -21,7 +21,8 @@ export default async function BmrListPage({
 }: {
   searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
-  await requireStaff();
+  const { profile } = await requireStaff();
+  const isAdmin = profile.role === "ADMIN";
   const { q, status, page } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: BmrStatus | undefined =
@@ -50,9 +51,11 @@ export default async function BmrListPage({
         title="BMR Accounts"
         subtitle="Search and manage booking-money accounts"
         actions={
-          <Link href="/bmrs/new">
-            <Button size="sm">New BMR</Button>
-          </Link>
+          isAdmin ? (
+            <Link href="/bmrs/new">
+              <Button size="sm">New BMR</Button>
+            </Link>
+          ) : null
         }
       />
 

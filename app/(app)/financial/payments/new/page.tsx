@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireStaff } from "@/lib/server/auth";
+import { requireAdmin } from "@/lib/server/auth";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
 import { getBmr } from "@/lib/repositories/bmr.repository";
@@ -20,7 +20,7 @@ export default async function RecordPaymentPage({
 }: {
   searchParams: Promise<{ bmr?: string }>;
 }) {
-  await requireStaff();
+  await requireAdmin();
   const { bmr } = await searchParams;
 
   let initial: Awaited<ReturnType<typeof loadBmrData>> | null = null;

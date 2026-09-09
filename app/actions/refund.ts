@@ -1,6 +1,6 @@
 "use server";
 
-import { requireStaff } from "@/lib/server/auth";
+import { requireAdmin, requireStaff } from "@/lib/server/auth";
 import { cancel, create, type CancelRefundInput, type CreateRefundInput } from "@/lib/services/refund.service";
 import { fail, mapError, NotFoundError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
@@ -21,6 +21,7 @@ export async function refundCreateAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
+    await requireAdmin();
     const refundId = await create(input);
     logger.info("refund-create", { paymentId: input.paymentId });
     return ok({ refundId });
@@ -37,6 +38,7 @@ export async function refundCancelAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
+    await requireAdmin();
     await cancel(input);
     logger.info("refund-cancel", { refundId: input.refundId });
     return ok({ refundId: input.refundId });
