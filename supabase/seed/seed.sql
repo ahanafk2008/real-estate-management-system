@@ -42,8 +42,9 @@ on conflict (id) do nothing;
 -- ---------------------------------------------------------------------------
 -- Fake staff profiles
 -- ---------------------------------------------------------------------------
--- The on_auth_user_created trigger (migration 00026) creates profiles with role=ADMIN.
--- Use ON CONFLICT DO UPDATE to ensure the correct role (ADMIN/STAFF) is set.
+-- The on_auth_user_created trigger (migrations 00026 + 00062) auto-creates
+-- profiles; new signups default to role=STAFF (00062). Use ON CONFLICT DO
+-- UPDATE to ensure the correct role (ADMIN/STAFF) is set here.
 insert into public.profiles (id, full_name, role, phone, is_active)
 values
   ('00000000-0000-0000-0000-000000000001', 'Dev Admin', 'ADMIN', '01700000001', true),

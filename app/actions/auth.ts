@@ -9,15 +9,16 @@ import { redirect } from "next/navigation";
 export async function signInAction(
   _prevState: unknown,
   formData: FormData
-): Promise<ActionResult<{ role: string }>> {
+): Promise<ActionResult<{ role: string; mfa: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
     const email = requireString(formData.get("email"), "Email", 320).toLowerCase();
     const password = requireString(formData.get("password"), "Password", 256);
-    const session = await signIn(email, password);
-    logger.info("sign-in", { actorId: session.user.id, role: session.profile.role });
-    return ok({ role: session.profile.role });
+    const result = await signIn(email, password);
+    // Log the MFA OUTCOME only — never any code or secret material.
+    logger.info("sign-in", { actorId: result.user.id, role: result.profile.role, mfa: result.mfa });
+    return ok({ role: result.profile.role, mfa: result.mfa });
   } catch (error) {
     logger.error("sign-in", mapError(error), { email: String(formData.get("email") ?? "").trim() });
     return fail(error);

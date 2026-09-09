@@ -20,13 +20,15 @@ export default async function LoginPage({
       ? "Your account has been deactivated."
       : error === "no-profile"
         ? "This account has no staff profile."
-        : error
-          ? "We couldn't complete Google sign-in. Please try again."
-          : reset_error
-            ? "Your password reset link is invalid or has expired. Please request a new one."
-            : confirm_error
-              ? "Your email confirmation link is invalid or has expired. If your account was already confirmed, sign in below; otherwise sign up again."
-              : null;
+        : error === "server-error"
+          ? "Something went wrong on our side. Please try again."
+          : error
+            ? "We couldn't complete Google sign-in. Please try again."
+            : reset_error
+              ? "Your password reset link is invalid or has expired. Please request a new one."
+              : confirm_error
+                ? "Your email confirmation link is invalid or has expired. If your account was already confirmed, sign in below; otherwise sign up again."
+                : null;
   const resetNotice = reset
     ? "Your password has been updated. Sign in with your new password."
     : null;

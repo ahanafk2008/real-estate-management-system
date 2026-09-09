@@ -3,6 +3,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 export type ErrorCode =
   | "VALIDATION"
   | "AUTH"
+  | "MFA_REQUIRED"
   | "CONFLICT"
   | "NOT_ACTIVE"
   | "NOT_ADMIN"
@@ -59,6 +60,19 @@ export class LimitExceededError extends AppError {
 export class NotFoundError extends AppError {
   constructor(message: string) {
     super("NOT_FOUND", message);
+  }
+}
+
+/**
+ * Raised when a session is authenticated but has not satisfied the MFA
+ * requirement: either no TOTP factor is enrolled (mandatory for ADMIN) or the
+ * session has not completed the second verification step (AAL2 / recovery
+ * grant). proxy.ts mirrors this gate for routing; this class is the
+ * authoritative error for server actions and layouts.
+ */
+export class MfaRequiredError extends AppError {
+  constructor(message = "Two-factor verification is required to continue.") {
+    super("MFA_REQUIRED", message);
   }
 }
 

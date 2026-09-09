@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { signInAction } from "@/app/actions/auth";
 import type { ActionResult } from "@/lib/server/errors";
 
-const initialState: ActionResult<{ role: string }> | null = null;
+const initialState: ActionResult<{ role: string; mfa: string }> | null = null;
 
 /**
  * GoTrue redirects an expired/already-used email confirmation link back to
@@ -45,10 +45,17 @@ export default function LoginForm({ initialError }: { initialError: string | nul
   const linkError = useSyncExternalStore(subscribeToHash, readConfirmationLinkError, getServerSnapshot);
 
   useEffect(() => {
-    if (state?.ok) {
-      router.push("/dashboard");
-      router.refresh();
-    }
+    if (!state?.ok) return;
+    // MFA-aware routing: enrolled users must finish the TOTP challenge;
+    // ADMIN accounts without enrollment are sent to the enrollment flow.
+    const destination =
+      state.data.mfa === "challenge"
+        ? "/auth/mfa-challenge"
+        : state.data.mfa === "enroll"
+          ? "/auth/mfa-enroll"
+          : "/dashboard";
+    router.push(destination);
+    router.refresh();
   }, [state, router]);
 
   const errorMessage =

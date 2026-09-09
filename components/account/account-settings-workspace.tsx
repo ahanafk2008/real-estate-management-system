@@ -11,6 +11,7 @@ import { Input, Field } from "@/components/ui/input";
 import { updateProfileAction } from "@/app/actions/account";
 import { PreferencesPanel } from "./preferences-panel";
 import { ChangePasswordForm, SignOutOtherSessionsButton, RecoveryEmailForm } from "./security-forms";
+import { MfaSecurityCard } from "./mfa-security-card";
 import { ActivityTimeline } from "./activity-timeline";
 import type { Database } from "@/lib/supabase/types";
 
@@ -66,12 +67,15 @@ export interface AccountSettingsWorkspaceProps {
   profile: Profile;
   user: User;
   activity: AuditLogRow[];
+  /** MFA context resolved server-side on the account page. */
+  mfa: { enrolled: boolean; factorId: string | null; recoveryCodesRemaining: number };
 }
 
 export function AccountSettingsWorkspace({
   profile,
   user,
   activity,
+  mfa,
 }: AccountSettingsWorkspaceProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -161,7 +165,7 @@ export function AccountSettingsWorkspace({
               lastLogin={lastLogin}
             />
           )}
-          {section === "security" && <SecuritySection email={user.email} recoveryEmail={profile.recovery_email} recoveryEmailVerifiedAt={profile.recovery_email_verified_at} />}
+          {section === "security" && <SecuritySection email={user.email} recoveryEmail={profile.recovery_email} recoveryEmailVerifiedAt={profile.recovery_email_verified_at} mfa={mfa} />}
           {section === "activity" && <ActivitySection rows={activity} />}
           {section === "preferences" && <PreferencesSection />}
         </div>
@@ -583,10 +587,12 @@ function SecuritySection({
   email,
   recoveryEmail,
   recoveryEmailVerifiedAt,
+  mfa,
 }: {
   email?: string | null;
   recoveryEmail?: string | null;
   recoveryEmailVerifiedAt?: string | null;
+  mfa: { enrolled: boolean; factorId: string | null; recoveryCodesRemaining: number };
 }) {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
@@ -635,6 +641,13 @@ function SecuritySection({
             </div>
           ) : null}
         </SecurityCard>
+
+        {/* Two-factor authentication (MFA) */}
+        <MfaSecurityCard
+          enrolled={mfa.enrolled}
+          factorId={mfa.factorId}
+          recoveryCodesRemaining={mfa.recoveryCodesRemaining}
+        />
 
         {/* Sessions */}
         <SecurityCard
