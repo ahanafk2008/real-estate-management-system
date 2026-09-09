@@ -151,6 +151,10 @@ function getActivityLabel(row: AuditLogRow): string {
     return `${getEntityLabel(entityType)} Purged`;
   }
 
+  if (action === "DATA_EXPORT_CREATED") {
+    if (entityType === "data_export") return "Data Export Created";
+  }
+
   const actionLabel = action?.charAt(0).toUpperCase() + action?.slice(1).toLowerCase();
   return `${actionLabel} ${getEntityLabel(entityType)}`;
 }

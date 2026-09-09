@@ -148,6 +148,41 @@ function RowInfo({
   );
 }
 
+/**
+ * Action row — informational row paired with a button-style link on the right.
+ * Used for the admin data export: the anchor points directly at the export
+ * endpoint, which streams the archive as a download (browser-native, no
+ * client-side JavaScript required).
+ */
+function RowAction({
+  href,
+  icon,
+  title,
+  description,
+  actionLabel,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  title: string;
+  description?: string;
+  actionLabel: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 px-4 py-3 text-sm">
+      <span className={ROW_ICON_CLASSES} aria-hidden>
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-medium text-foreground">{title}</span>
+        {description ? <span className="mt-0.5 block text-xs text-muted">{description}</span> : null}
+      </span>
+      <a href={href} className={buttonVariants("primary", "sm")}>
+        {actionLabel}
+      </a>
+    </div>
+  );
+}
+
 export default async function SettingsPage() {
   const { user, profile } = await requireStaff();
   const admins = await listActiveAdmins();
@@ -302,6 +337,13 @@ export default async function SettingsPage() {
                   title="Trash & Recovery"
                   description="Restore or purge soft-deleted records."
                 />
+                <RowAction
+                  href="/api/export"
+                  icon={<Icon name="download" className="h-4 w-4" />}
+                  title="Data export"
+                  description="Export business records for backup and reporting."
+                  actionLabel="Export data"
+                />
               </>
             ) : null}
             <RowLink
@@ -309,12 +351,6 @@ export default async function SettingsPage() {
               icon={<Icon name="list" className="h-4 w-4" />}
               title="My Activity"
               description="Recent actions recorded under your account."
-            />
-            <RowInfo
-              icon={<Icon name="download" className="h-4 w-4" />}
-              title="Data export"
-              description="Download your records as files is planned for a future release."
-              comingSoon
             />
           </div>
         </Card>
