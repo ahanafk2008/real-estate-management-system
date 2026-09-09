@@ -7,10 +7,10 @@ export const runtime = "nodejs";
 /**
  * GET /api/export
  *
- * Admin-only data export. Returns a ZIP archive of one CSV per business table
- * (customers, bmr_accounts, properties, payments, installments,
- * development_charges, registration_charges, refunds). The archive never
- * contains auth/session/security data.
+ * Admin-only data export. Returns a ZIP archive of joined business reports
+ * (customers, bmr-sales, installments, payments, development-charges,
+ * registration-charges, refunds) as CSV files ready to open in Excel. The
+ * archive never contains auth/session/security data.
  *
  * Authorization lives in the service (requireAdmin), so staff and anonymous
  * users cannot reach this endpoint even when they call it directly.

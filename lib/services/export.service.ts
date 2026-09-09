@@ -1,13 +1,22 @@
 import { requireAdmin } from "@/lib/server/auth";
 import { writeAudit } from "@/lib/repositories/audit.repository";
-import { EXPORT_TABLES, readAllRowsForExport } from "@/lib/repositories/export.repository";
+import {
+  readBmrSalesReport,
+  readCustomersReport,
+  readDevChargesReport,
+  readInstallmentsReport,
+  readPaymentsReport,
+  readRefundsReport,
+  readRegistrationChargesReport,
+  type ExportReport,
+} from "@/lib/repositories/export.repository";
 import { toCsv } from "@/lib/export/csv";
 import { buildZip } from "@/lib/export/zip";
 
 export interface DataExportFile {
   filename: string;
   rowCount: number;
-  /** UTF-8 CSV content (BOM-prefixed), as stored in the database. */
+  /** UTF-8 CSV content (BOM-prefixed) of one business report. */
   bytes: Uint8Array;
 }
 
@@ -29,26 +38,41 @@ function timestampForFilename(date: Date): string {
 }
 
 /**
- * Generates the admin data export: one CSV per business table, packaged into a
- * single ZIP archive. ADMIN-only (requireAdmin); the database additionally
- * enforces this through the admin-only RLS SELECT policies on every table.
+ * Generates the admin business-data export: one joined CSV report per business
+ * area (customers, sales, installments, payments, development/registration
+ * charges, refunds), packaged into a single ZIP archive. ADMIN-only
+ * (requireAdmin); the database additionally enforces this through the
+ * admin-only RLS SELECT policies on every underlying table and view.
  *
- * Financial amounts are exported exactly as stored — no application-side
- * calculations are introduced.
+ * Financial figures come straight from stored columns or the trusted
+ * v_bmr_ledger view — no application-side recalculations are introduced.
  */
 export async function createAdminDataExport(): Promise<DataExportResult> {
   const session = await requireAdmin();
   const now = new Date();
 
+  const reportReaders: readonly (() => Promise<ExportReport>)[] = [
+    readCustomersReport,
+    readBmrSalesReport,
+    readInstallmentsReport,
+    readPaymentsReport,
+    readDevChargesReport,
+    readRegistrationChargesReport,
+    readRefundsReport,
+  ];
+
   const files: DataExportFile[] = [];
   const rowCounts: Record<string, number> = {};
 
-  for (const tableName of EXPORT_TABLES) {
-    const rows = await readAllRowsForExport(tableName);
-    const csv = toCsv(rows);
-    const bytes = new TextEncoder().encode(csv);
-    files.push({ filename: `${tableName}.csv`, rowCount: rows.length, bytes });
-    rowCounts[tableName] = rows.length;
+  for (const readReport of reportReaders) {
+    const report = await readReport();
+    const csv = toCsv(report.columns, report.rows);
+    files.push({
+      filename: report.filename,
+      rowCount: report.rows.length,
+      bytes: new TextEncoder().encode(csv),
+    });
+    rowCounts[report.filename] = report.rows.length;
   }
 
   await writeAudit({
@@ -56,12 +80,12 @@ export async function createAdminDataExport(): Promise<DataExportResult> {
     action: DATA_EXPORT_AUDIT_ACTION,
     entityType: "data_export",
     entityId: session.user.id,
-    summary: `Data export archive generated (${EXPORT_TABLES.length} tables, ${files.reduce((sum, file) => sum + file.rowCount, 0)} rows)`,
+    summary: `Business data export generated (${files.length} reports, ${files.reduce((sum, file) => sum + file.rowCount, 0)} rows)`,
     oldValues: null,
     newValues: { files: rowCounts },
   });
 
-  const archiveName = `rems-data-export-${timestampForFilename(now)}.zip`;
+  const archiveName = `rems-business-export-${timestampForFilename(now)}.zip`;
   const archiveBytes = buildZip(files.map((file) => ({ name: file.filename, data: file.bytes })));
 
   return { archiveName, archiveBytes, files };

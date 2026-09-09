@@ -1,10 +1,9 @@
-import type { ExportRow } from "@/lib/repositories/export.repository";
+import type { ExportColumn, ExportRow } from "@/lib/repositories/export.repository";
 
 /**
- * Minimal CSV serialization for the admin data export (RFC 4180 quoting).
- *
- * Column order is derived from the first row's keys, so values are emitted
- * exactly as stored in the database (no reformatting, no recalculation).
+ * Minimal CSV serialization for the admin business-data export (RFC 4180
+ * quoting). Formatting only: every report passes its explicit business columns
+ * and already-joined rows; this module never queries or interprets data.
  * A UTF-8 BOM is prepended so spreadsheet applications detect the encoding.
  */
 
@@ -15,7 +14,8 @@ function formatCsvField(value: unknown): string {
   if (typeof value === "string") return value;
   if (typeof value === "boolean") return value ? "true" : "false";
   if (typeof value === "number" || typeof value === "bigint") return String(value);
-  // JSONB columns (for example properties.map_polygon) are stored as JSON.
+  // JSONB columns are emitted as JSON (no column in the current report set
+  // uses them, but the serializer stays total).
   try {
     return JSON.stringify(value);
   } catch {
@@ -31,19 +31,17 @@ function quoteField(field: string): string {
 }
 
 /**
- * Serializes rows to CSV text (with UTF-8 BOM). An empty result set produces
- * a BOM-only file — there is no reliable column shape for an empty table via
- * `select("*")`, and every table in the export set has at least one row in a
- * healthy deployment.
+ * Serializes an already-joined report to CSV text (with UTF-8 BOM). Column
+ * order and business-friendly headers come from `columns`; values are emitted
+ * exactly as the repository mapped them (no reformatting, no recalculation).
+ * An empty report still emits its header row, so the file is always
+ * spreadsheet-readable.
  */
-export function toCsv(rows: readonly ExportRow[]): string {
-  if (rows.length === 0) return UTF8_BOM;
-
-  const headers = Object.keys(rows[0]);
-  const lines: string[] = [headers.map(quoteField).join(",")];
+export function toCsv(columns: readonly ExportColumn[], rows: readonly ExportRow[]): string {
+  const lines: string[] = [columns.map((column) => quoteField(column.header)).join(",")];
 
   for (const row of rows) {
-    const values = headers.map((key) => quoteField(formatCsvField(row[key])));
+    const values = columns.map((column) => quoteField(formatCsvField(row[column.key])));
     lines.push(values.join(","));
   }
 

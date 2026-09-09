@@ -341,7 +341,7 @@ export default async function SettingsPage() {
                   href="/api/export"
                   icon={<Icon name="download" className="h-4 w-4" />}
                   title="Data export"
-                  description="Export business records for backup and reporting."
+                  description="Download joined business reports (customers, sales, installments, payments, charges, refunds) as CSV files in a ZIP archive."
                   actionLabel="Export data"
                 />
               </>
