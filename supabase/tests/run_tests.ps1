@@ -56,6 +56,7 @@ docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tm
 docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/tmp/completed_bmr_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${container}:/tmp/profile_self_escalation_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\mfa_enrolled_at_guard_test.sql') "${container}:/tmp/mfa_enrolled_at_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${container}:/tmp/completed_bmr_financial_freeze_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
@@ -173,6 +174,16 @@ if (($prof -join "`n") -match 'ALL .* PROFILE SELF-ESCALATION TESTS PASSED') {
   Write-Host 'PROFILE SELF-ESCALATION TESTS: PASS'
 } else {
   Write-Host 'PROFILE SELF-ESCALATION TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running MFA enrolled-at guard tests (00063) =='
+$mfae = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/mfa_enrolled_at_guard_test.sql 2>&1
+$mfae | Out-String | Write-Host
+if (($mfae -join "`n") -match 'ALL .* MFA ENROLLED-AT GUARD TESTS PASSED') {
+  Write-Host 'MFA ENROLLED-AT GUARD TESTS: PASS'
+} else {
+  Write-Host 'MFA ENROLLED-AT GUARD TESTS: FAIL'
   $pass = $false
 }
 

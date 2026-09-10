@@ -388,12 +388,19 @@ async function issueRecoveryCodes(userId: string): Promise<string[]> {
   }
 
   const service = createServiceClient();
-  const { error: deleteError } = await service.from("mfa_recovery_codes").delete().eq("user_id", userId);
-  if (deleteError) throw new UnknownError(deleteError.message);
-  const { error: insertError } = await service
-    .from("mfa_recovery_codes")
-    .insert(codes.map((code) => ({ user_id: userId, code_hash: hashRecoveryCode(code) })));
-  if (insertError) throw new UnknownError(insertError.message);
+  // Atomic replace of the whole set (migration 00064). The previous shape —
+  // a separate PostgREST DELETE followed by INSERT — could fail between the
+  // halves and leave the user with ZERO recovery codes. The single-statement
+  // RPC commits or rolls back the delete and the insert together, so a failed
+  // regeneration always keeps the previous set intact.
+  const { data: issuedCount, error } = await service.rpc("mfa_regenerate_recovery_codes", {
+    p_user_id: userId,
+    p_code_hashes: codes.map((code) => hashRecoveryCode(code)),
+  });
+  if (error) throw new UnknownError(error.message);
+  if (issuedCount !== RECOVERY_CODE_COUNT) {
+    throw new UnknownError("Recovery code regeneration did not issue the expected code set.");
+  }
 
   return codes;
 }

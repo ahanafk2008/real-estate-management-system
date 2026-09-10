@@ -2068,6 +2068,10 @@ export type Database = {
         }
         Returns: string
       }
+      mfa_regenerate_recovery_codes: {
+        Args: { p_code_hashes: string[]; p_user_id: string }
+        Returns: number
+      }
       owns_bmr: { Args: { p_bmr_id: string }; Returns: boolean }
       owns_customer: { Args: { p_customer_id: string }; Returns: boolean }
       owns_deleted_record: {
