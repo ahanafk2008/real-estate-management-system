@@ -45,7 +45,11 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
   const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
 
-  const trimmedQuery = query.trim();
+  // One search box matches either the BMR number or the customer name:
+  //   * "243" / "BMR 243" / "bmr#243"  -> exact BMR-number match
+  //   * anything else ("Tasnim Akter") -> every BMR of the matching customers
+  const trimmedQuery = query.trim().replace(/^bmr\s*#?\s*/i, "");
+  if (trimmedQuery.length === 0) return { rows: [], total: 0, page, pageSize };
 
   if (/^\d+$/.test(trimmedQuery)) {
     let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" });

@@ -126,6 +126,12 @@ export async function cancelPayment(params: CancelPaymentParams): Promise<void> 
 export interface ListPaymentsOptions extends PageOptions {
   bmrId?: string;
   status?: PaymentStatus;
+  /** Search-layer pre-filter for the refund picker: restrict matches to ACTIVE
+   * payments on ACTIVE BMRs so the page window cannot be filled by ineligible
+   * rows (e.g. payments of a customer's CANCELLED/COMPLETED BMRs crowding out
+   * refundable ones under a customer-name search). Mirrors — never replaces —
+   * the refund_payment guard, which stays the authority. */
+  refundEligible?: boolean;
 }
 
 export async function listPayments(options: ListPaymentsOptions = {}): Promise<PageResult<PaymentRow>> {
@@ -334,11 +340,22 @@ export async function listRegistrationChargeAllocations(
 }
 
 /**
- * Search payments by receipt / cheque / transaction reference, and (for
- * numeric queries) by exact BMR number. The reference matches and the BMR
- * match are combined as one flat OR so numeric queries return payments of that
- * BMR even when their references do not contain the number. Active status
- * filters are applied so a search never silently drops the selected filter.
+ * Search payments by receipt / cheque / transaction reference, by exact BMR
+ * number (numeric queries), and by customer name. The reference matches are
+ * combined as one flat OR so numeric queries return payments of that BMR even
+ * when their references do not contain the number; similarly a customer-name
+ * query adds every BMR owned by the matching customer(s) — including several
+ * BMRs under one customer — so the picker can aggregate across them. The
+ * customer resolution mirrors the verified BMR picker on Record Payment
+ * (searchLedger): customers.full_name ILIKE -> customers.id ->
+ * bmr_accounts.customer_id -> all BMR ids. With `refundEligible`, the same
+ * eligibility the refund RPC enforces (ACTIVE payment on an ACTIVE BMR) is
+ * pushed into the SQL filters so the page window only holds refundable rows —
+ * otherwise payments of a customer's CANCELLED/COMPLETED BMRs could crowd
+ * eligible ones out of the window. The refund_payment RPC remains the sole
+ * authority on refund eligibility; this is display filtering only. Active
+ * status filters are applied so a search never silently drops the selected
+ * filter.
  */
 export async function searchPayments(query: string, options: ListPaymentsOptions = {}): Promise<PageResult<PaymentRow>> {
   const { page, pageSize } = normalizePage(options);
@@ -349,21 +366,42 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
 
   let builder = supabase.from("payments").select("*", { count: "exact" });
   if (options.status) builder = builder.eq("status", options.status);
+  if (options.refundEligible) builder = builder.eq("status", "ACTIVE");
 
   const orParts: string[] = [
     `receipt_number.ilike.${pattern}`,
     `cheque_number.ilike.${pattern}`,
     `transaction_reference.ilike.${pattern}`,
   ];
+  // When pre-filtering for refund eligibility, only ACTIVE BMRs may contribute
+  // their ids below — otherwise ineligible rows consume the page window.
+  const bmrQuery = () => {
+    let q = supabase.from("bmr_accounts").select("id");
+    if (options.refundEligible) q = q.eq("status", "ACTIVE");
+    return q;
+  };
 
   if (/^\d+$/.test(trimmed)) {
-    const { data: bmrs, error: bmrError } = await supabase
-      .from("bmr_accounts")
-      .select("id")
-      .eq("bmr_number", Number(trimmed));
+    const { data: bmrs, error: bmrError } = await bmrQuery().eq("bmr_number", Number(trimmed));
     if (bmrError) throwOnError(bmrError);
     const bmrIds = bmrs?.map((b) => b.id) ?? [];
     if (bmrIds.length > 0) orParts.push(`bmr_id.in.(${bmrIds.join(",")})`);
+  } else {
+    // Customer-name search: every BMR of every customer whose full_name
+    // matches the query (partial names included). Multiple BMRs under one
+    // customer are all added, so their refundable payments surface together.
+    const { data: matchingCustomers, error: custError } = await supabase
+      .from("customers")
+      .select("id")
+      .ilike("full_name", pattern);
+    if (custError) throwOnError(custError);
+    const customerIds = matchingCustomers?.map((c) => c.id) ?? [];
+    if (customerIds.length > 0) {
+      const { data: bmrAccounts, error: bmrError } = await bmrQuery().in("customer_id", customerIds);
+      if (bmrError) throwOnError(bmrError);
+      const bmrIds = bmrAccounts?.map((b) => b.id) ?? [];
+      if (bmrIds.length > 0) orParts.push(`bmr_id.in.(${bmrIds.join(",")})`);
+    }
   }
 
   const { data, count, error } = await builder.or(orParts.join(",")).order("payment_date", { ascending: false }).order("id").range(from, to);

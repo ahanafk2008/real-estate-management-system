@@ -6,7 +6,14 @@ import { searchPaymentsAction } from "@/app/actions/search";
 import { Input, Field, ActionError } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-type Result = { payment_id: string; receipt_number: string | null; bmr_id: string; amount: number };
+type Result = {
+  payment_id: string;
+  receipt_number: string | null;
+  bmr_id: string;
+  amount: number;
+  bmr_number?: number;
+  customer_name?: string | null;
+};
 
 export function PaymentPicker({ initialPaymentId }: { initialPaymentId?: string }) {
   const router = useRouter();
@@ -38,7 +45,7 @@ export function PaymentPicker({ initialPaymentId }: { initialPaymentId?: string 
       <form onSubmit={search} className="flex gap-2">
         <Field label="Select payment" className="flex-1">
           <Input
-            placeholder="Receipt number or BMR number (e.g. RCP-0001, 506)"
+            placeholder="Receipt number, BMR number, or customer name (e.g. RCP-0001, 506, Tasnim Akter)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -57,8 +64,16 @@ export function PaymentPicker({ initialPaymentId }: { initialPaymentId?: string 
                 onClick={() => router.push(`/financial/refunds/new?payment=${r.payment_id}`)}
                 className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-surface-muted"
               >
-                <span className="font-semibold text-foreground">{r.receipt_number ?? "Payment"}</span>
-                <span className="text-xs text-muted">৳{r.amount.toLocaleString("en-IN")}</span>
+                <span className="min-w-0">
+                  <span className="font-semibold text-foreground">{r.receipt_number ?? "Payment"}</span>
+                  {r.bmr_number ? (
+                    <span className="block truncate text-xs text-muted">
+                      BMR {r.bmr_number}
+                      {r.customer_name ? ` · ${r.customer_name}` : ""}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="shrink-0 text-xs text-muted">৳{r.amount.toLocaleString("en-IN")}</span>
               </button>
             </li>
           ))}
