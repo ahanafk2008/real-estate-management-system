@@ -5,11 +5,21 @@ import { useRouter } from "next/navigation";
 import { searchLedgerAction } from "@/app/actions/search";
 import { Input, Field, ActionError } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { StatusPill } from "@/components/ui/status-pill";
+
+type PickerRow = {
+  bmr_id: string;
+  bmr_number: number;
+  remaining: number;
+  customer_name: string | null;
+  project_name: string | null;
+  bmr_status: string;
+};
 
 export function BmrPicker({ initialBmrNumber }: { initialBmrNumber?: number }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<{ bmr_id: string; bmr_number: number; remaining: number }[]>([]);
+  const [results, setResults] = useState<PickerRow[]>([]);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,10 +48,9 @@ export function BmrPicker({ initialBmrNumber }: { initialBmrNumber?: number }) {
       <form onSubmit={search} className="flex gap-2">
         <Field label="Select BMR" className="flex-1">
           <Input
-            placeholder="Enter BMR number (e.g. 506)"
+            placeholder="BMR number or customer name (e.g. 243 or Tasnim Akter)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            inputMode="numeric"
           />
         </Field>
         <Button type="submit" variant="secondary" className="mt-6" disabled={searching}>
@@ -60,14 +69,23 @@ export function BmrPicker({ initialBmrNumber }: { initialBmrNumber?: number }) {
                 }}
                 className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-surface-muted"
               >
-                <span className="font-semibold text-foreground">BMR {r.bmr_number}</span>
-                <span className="text-xs text-muted">Remaining ৳{r.remaining.toLocaleString("en-IN")}</span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2">
+                    <span className="font-semibold text-foreground">BMR {r.bmr_number}</span>
+                    <StatusPill status={r.bmr_status} />
+                  </span>
+                  <span className="block truncate text-xs text-muted">
+                    {r.customer_name ?? "—"}
+                    {r.project_name ? ` · ${r.project_name}` : ""}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs text-muted">Remaining ৳{r.remaining.toLocaleString("en-IN")}</span>
               </button>
             </li>
           ))}
         </ul>
       ) : query.trim() && !searching ? (
-        <p className="text-xs text-muted">No matching BMR.</p>
+        <p className="text-xs text-muted">No matching BMR or customer.</p>
       ) : null}
     </div>
   );

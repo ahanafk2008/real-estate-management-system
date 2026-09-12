@@ -9,7 +9,11 @@ import { getCustomersByIds } from "@/lib/repositories/customer.repository";
 import { getProjectsByIds } from "@/lib/repositories/project.repository";
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
+import { listLedger } from "@/lib/repositories/ledger.repository";
+import { searchProperties } from "@/lib/repositories/property.repository";
 import type { BmrStatus } from "@/lib/supabase/types";
+import { runUniversalSearch } from "@/lib/services/search.service";
+import type { UniversalSearchResult } from "@/lib/search/types";
 
 export async function searchLedgerAction(
   query: string,
@@ -136,6 +140,122 @@ export async function searchPaymentsAction(
   } catch (error) {
     const mapped = mapError(error);
     logger.error("search-payments", mapped, { query });
+    return fail(error);
+  }
+}
+
+export type GlobalSearchResolution =
+  | { kind: "entity"; href: string }
+  | { kind: "results"; href: string };
+
+/**
+ * Context-independent global-search resolver used by the header GlobalSearch.
+ * Every lookup goes through the existing repositories on the cookie-bound
+ * Supabase server client, so the signed-in staff member's RLS visibility is
+ * enforced — a record the user cannot see behaves exactly like a nonexistent
+ * record. Resolution order (first hit wins):
+ *
+ *  1. Explicit BMR number ("BMR 100", "BMR#100", "bmr100") → that BMR.
+ *  2. Bare number ("100") → exact BMR number when one exists; otherwise the
+ *     query continues through normal entity resolution.
+ *  3. Customer match (name / phone / NID) → the customer. Customer names take
+ *     priority over any BMR a customer may own; a single customer opens the
+ *     customer detail page, several customers open the customer list filtered
+ *     by the query (never an arbitrarily chosen BMR).
+ *  4. Payment-reference match ("RCP-231-0002" style receipt / cheque /
+ *     transaction references) and exact plot-number match → a single unique
+ *     match of either kind resolves directly; if both kinds match at once the
+ *     query is genuinely ambiguous and the grouped /search page decides.
+ *  5. Anything else (multi-entity matches, or nothing at all) → the grouped
+ *     results page /search?q=…, which renders a clean no-results state when
+ *     all groups are empty. The resolver never silently redirects to
+ *     /customers.
+ */
+export async function resolveGlobalSearch(query: string): Promise<ActionResult<GlobalSearchResolution>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    await requireStaff();
+    const q = query.trim().slice(0, 100);
+    const searchHref = `/search?q=${encodeURIComponent(q)}`;
+    if (!q) return ok({ kind: "results", href: searchHref });
+
+    // 1 + 2. BMR-number intent: explicit "bmr <n>" forms and bare numbers.
+    // Both resolve to the exact BMR when a visible one has that number; an
+    // unmatched number falls through to normal entity resolution instead of
+    // ending the search.
+    const bmrNumber = parseBmrNumberQuery(q);
+    if (bmrNumber != null) {
+      const ledger = await listLedger({ bmrNumber, pageSize: 1 });
+      if (ledger.rows.length > 0) {
+        return ok({ kind: "entity", href: `/bmrs/${ledger.rows[0].bmr_id}` });
+      }
+    }
+
+    // 3. Customer priority. Name-like queries resolve to the customer — even
+    // when that customer owns several BMRs (which must never be picked
+    // arbitrarily).
+    const customers = await searchCustomers(q, { pageSize: 6 });
+    if (customers.total === 1) {
+      return ok({ kind: "entity", href: `/customers/${customers.rows[0].id}` });
+    }
+    if (customers.total > 1) {
+      return ok({ kind: "entity", href: `/customers?q=${encodeURIComponent(q)}` });
+    }
+
+    // 4. Payment references vs plot numbers. A reference-like query (letters +
+    // separator + alphanumeric segments, e.g. "RCP-231-0002") also matches
+    // plot numbers such as "DEMO-101", so both candidates are fetched and
+    // whichever kind is uniquely matched wins; when both match the query is
+    // ambiguous and goes to the grouped page.
+    const paymentLike = /^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)+$/.test(q);
+    const [payments, properties] = await Promise.all([
+      paymentLike ? searchPayments(q, { pageSize: 6 }) : null,
+      searchProperties(q, { pageSize: 6 }),
+    ]);
+    if (payments && payments.total === 1 && properties.total === 0) {
+      return ok({ kind: "entity", href: `/financial/payments/${payments.rows[0].id}` });
+    }
+    if (properties.total === 1 && (!payments || payments.total === 0)) {
+      return ok({ kind: "entity", href: `/properties/${properties.rows[0].id}` });
+    }
+
+    // 5. Genuinely ambiguous (or empty) → grouped results page.
+    return ok({ kind: "results", href: searchHref });
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("resolve-global-search", mapped, { query });
+    return fail(error);
+  }
+}
+
+/** "bmr 100" / "BMR#100" / "bmr100" → explicit intent; bare "100" → bare number. */
+function parseBmrNumberQuery(q: string): number | null {
+  const explicit = q.match(/^bmr\s*#?\s*(\d+)$/i);
+  if (explicit) return Number(explicit[1]);
+  if (/^\d+$/.test(q)) return Number(q);
+  return null;
+}
+
+/**
+ * Universal Search action — the single entry point for the global header
+ * dropdown AND the /search results page. Delegates entirely to
+ * runUniversalSearch (engine-owned normalization/scoring/ranking); the UI never
+ * touches repositories. requireStaff keeps the action staff-gated and every
+ * read stays on the cookie-bound Supabase client (RLS-scoped).
+ */
+export async function universalSearchAction(
+  query: string
+): Promise<ActionResult<UniversalSearchResult>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    await requireStaff();
+    const result = await runUniversalSearch(query);
+    return ok(result);
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("universal-search", mapped, { query });
     return fail(error);
   }
 }

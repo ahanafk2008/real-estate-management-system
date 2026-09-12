@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/lib/supabase/types";
 import type { PaymentRow } from "./payment.repository";
-import { throwOnError } from "./common";
+import { matchPattern, throwOnError } from "./common";
 
 export interface SettleParams {
   bmrId: string;
@@ -84,30 +84,120 @@ export async function getSettlementCancelAuditForBmr(bmrId: string): Promise<{ i
 }
 
 /**
- * Settlement payment id per BMR id, resolved from the settlement-completion
- * audit rows joined to the payments of the same transactions. One batched
- * query per table for the whole page of BMRs.
+ * Active (not cancelled) settlements, read from the settlement identity: the
+ * settlement-completion audit row paired with the payment written in the same
+ * transaction. A settlement is active while that payment is ACTIVE;
+ * `cancel_settlement` flips the payment to CANCELLED before reopening the BMR,
+ * so a BMR has at most one active settlement at a time. This is the same
+ * read-only identity mechanism `listCancelledSettlements` and the settlement
+ * detail page use — no settlement table exists.
+ *
+ * Listed per audit row rather than per COMPLETED plot link, because a BMR
+ * without linked plots is settled exactly the same way (the property-status
+ * update in early_settlement simply has nothing to update).
  */
-export async function getSettlementPaymentIds(bmrIds: string[]): Promise<Map<string, string>> {
-  if (bmrIds.length === 0) return new Map();
-  const supabase = await createClient();
-  const [audits, payments] = await Promise.all([
-    supabase
-      .from("audit_logs")
-      .select("entity_id, created_at")
-      .match(SETTLEMENT_AUDIT_FILTER)
-      .in("entity_id", bmrIds),
-    supabase.from("payments").select("id, bmr_id, created_at").in("bmr_id", bmrIds),
-  ]);
-  if (audits.error) throwOnError(audits.error);
-  if (payments.error) throwOnError(payments.error);
-  const paymentKey = new Map((payments.data ?? []).map((p) => [`${p.bmr_id}|${p.created_at}`, p.id]));
-  const out = new Map<string, string>();
-  for (const a of audits.data ?? []) {
-    const paymentId = paymentKey.get(`${a.entity_id}|${a.created_at}`);
-    if (paymentId) out.set(a.entity_id, paymentId);
+export interface ActiveSettlementRow {
+  bmrId: string;
+  bmrNumber: number;
+  customerId: string | null;
+  settlementPaymentId: string;
+}
+
+type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
+
+/**
+ * Shared settlement search filter: numeric queries match the BMR number
+ * exactly, text queries match the customer full_name (same convention as the
+ * BMR/ledger search helpers). The customer lookup is a standalone
+ * parameterized `ilike` — never a PostgREST `or=(...)` logic tree — so commas,
+ * quotes and parentheses in the query are matched literally instead of being
+ * parsed as logic-tree syntax. `%`/`_` keep their ILIKE wildcard semantics.
+ */
+async function filterSettlementsByQuery<T extends { bmrNumber: number; customerId: string | null }>(
+  rows: T[],
+  query: string | undefined,
+  supabase: SupabaseClient
+): Promise<T[]> {
+  const trimmed = query?.trim() ?? "";
+  if (!trimmed) return rows;
+  if (/^\d+$/.test(trimmed)) {
+    const number = Number(trimmed);
+    return rows.filter((r) => r.bmrNumber === number);
   }
-  return out;
+  const { data: customers, error: customersError } = await supabase
+    .from("customers")
+    .select("id")
+    .ilike("full_name", matchPattern(trimmed));
+  if (customersError) throwOnError(customersError);
+  const ids = new Set((customers ?? []).map((c) => c.id));
+  return rows.filter((r) => r.customerId != null && ids.has(r.customerId));
+}
+
+export async function listActiveSettlements(
+  query: string | undefined,
+  options: { page: number; pageSize: number }
+): Promise<{ rows: ActiveSettlementRow[]; total: number }> {
+  const { page, pageSize } = options;
+  const supabase = await createClient();
+
+  // All settlement-completion audit rows, newest first.
+  const { data: audits, error: auditsError } = await supabase
+    .from("audit_logs")
+    .select("entity_id, created_at")
+    .match(SETTLEMENT_AUDIT_FILTER)
+    .order("created_at", { ascending: false });
+  if (auditsError) throwOnError(auditsError);
+  if (!audits || audits.length === 0) return { rows: [], total: 0 };
+
+  // Pair every audit with the payment of its transaction (same bmr_id +
+  // created_at); an audit whose payment is still ACTIVE is a live settlement.
+  const allBmrIds = [...new Set(audits.map((a) => a.entity_id))];
+  const { data: allPayments, error: allPaymentsError } = await supabase
+    .from("payments")
+    .select("id, bmr_id, created_at, status")
+    .in("bmr_id", allBmrIds);
+  if (allPaymentsError) throwOnError(allPaymentsError);
+
+  const paymentKey = new Map(
+    (allPayments ?? []).map((p) => [`${p.bmr_id}|${p.created_at}`, p])
+  );
+  const activeByBmr = new Map<string, string>();
+  for (const a of audits) {
+    const payment = paymentKey.get(`${a.entity_id}|${a.created_at}`);
+    if (payment && payment.status === "ACTIVE") {
+      // At most one ACTIVE settlement payment per BMR; the overwrite is
+      // defensive only. Map insertion order keeps the newest-first ordering.
+      activeByBmr.set(a.entity_id, payment.id);
+    }
+  }
+  if (activeByBmr.size === 0) return { rows: [], total: 0 };
+
+  // BMR numbers/customers for the settled BMRs (this read is RLS-scoped like
+  // every other read; BMRs the caller cannot select are dropped).
+  const { data: bmrs, error: bmrsError } = await supabase
+    .from("bmr_accounts")
+    .select("id, bmr_number, customer_id")
+    .in("id", [...activeByBmr.keys()]);
+  if (bmrsError) throwOnError(bmrsError);
+  const bmrMap = new Map((bmrs ?? []).map((b) => [b.id, b]));
+
+  let rows: ActiveSettlementRow[] = [];
+  for (const [bmrId, paymentId] of activeByBmr) {
+    const bmr = bmrMap.get(bmrId);
+    if (bmr) {
+      rows.push({
+        bmrId,
+        bmrNumber: bmr.bmr_number,
+        customerId: bmr.customer_id,
+        settlementPaymentId: paymentId,
+      });
+    }
+  }
+
+  rows = await filterSettlementsByQuery(rows, query, supabase);
+
+  const from = (page - 1) * pageSize;
+  return { rows: rows.slice(from, from + pageSize), total: rows.length };
 }
 
 /**
@@ -124,10 +214,8 @@ export interface CancelledSettlementRow {
   cancelledAt: string; // audit log timestamp for 'settlement cancelled - BMR reopened'
 }
 
-export async function listCancelledSettlements(options: { page: number; pageSize: number }): Promise<{ rows: CancelledSettlementRow[]; total: number }> {
-  const { page, pageSize } = options;
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize - 1;
+export async function listCancelledSettlements(options: { page: number; pageSize: number; query?: string }): Promise<{ rows: CancelledSettlementRow[]; total: number }> {
+  const { page, pageSize, query } = options;
 
   const supabase = await createClient();
 
@@ -168,21 +256,21 @@ export async function listCancelledSettlements(options: { page: number; pageSize
   }
 
   const totalCancelled = cancelledIndices.length;
-  const pageCancelledIndices = cancelledIndices.slice(from, to + 1);
 
-  if (pageCancelledIndices.length === 0) {
-    return { rows: [], total: totalCancelled };
+  if (totalCancelled === 0) {
+    return { rows: [], total: 0 };
   }
 
-  // Get data only for the cancelled settlements on this page
-  const pageAudits = pageCancelledIndices.map((i) => allAudits[i]);
-  const pageBmrIds = pageAudits.map((a) => a.entity_id);
+  // Build rows for ALL cancelled settlements (not just the page) so the
+  // search filter below sees the full set and `total` is the filtered count.
+  const cancelledAudits = cancelledIndices.map((i) => allAudits[i]);
+  const cancelledBmrIds = cancelledAudits.map((a) => a.entity_id);
 
-  // Get BMR numbers and customer IDs for this page's BMRs
+  // Get BMR numbers and customer IDs for the cancelled BMRs
   const { data: bmrs, error: bmrsError } = await supabase
     .from("bmr_accounts")
     .select("id, bmr_number, customer_id")
-    .in("id", pageBmrIds);
+    .in("id", cancelledBmrIds);
 
   if (bmrsError) throwOnError(bmrsError);
   const bmrMap = new Map((bmrs ?? []).map((b) => [b.id, b]));
@@ -192,14 +280,14 @@ export async function listCancelledSettlements(options: { page: number; pageSize
     .from("audit_logs")
     .select("entity_id, created_at")
     .match(SETTLEMENT_CANCEL_AUDIT_FILTER)
-    .in("entity_id", pageBmrIds);
+    .in("entity_id", cancelledBmrIds);
 
   if (cancelAuditsError) throwOnError(cancelAuditsError);
   const cancelAuditMap = new Map((cancelAudits ?? []).map((a) => [a.entity_id, a.created_at]));
 
-  // Build rows for this page
+  // Build the row list for every cancelled settlement
   const rows: CancelledSettlementRow[] = [];
-  for (const a of pageAudits) {
+  for (const a of cancelledAudits) {
     const payment = allPaymentKey.get(`${a.entity_id}|${a.created_at}`);
     if (payment && payment.status === "CANCELLED") {
       const bmr = bmrMap.get(a.entity_id);
@@ -216,5 +304,10 @@ export async function listCancelledSettlements(options: { page: number; pageSize
     }
   }
 
-  return { rows, total: totalCancelled };
+  // Search filter — same convention as the active list (numeric → BMR number,
+  // text → customer name). Without it the query was silently ignored here.
+  const filtered = await filterSettlementsByQuery(rows, query, supabase);
+
+  const total = filtered.length;
+  return { rows: filtered.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize), total };
 }

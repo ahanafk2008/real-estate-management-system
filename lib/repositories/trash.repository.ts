@@ -80,7 +80,11 @@ export async function listDeletedRecords(
   if (options.query && options.query.trim()) {
     // jsonb has no ILIKE; search the identifier keys stored in the payload
     // (same fields recordIdentifier displays) via PostgREST's or= syntax.
-    const pattern = `"*${options.query.trim().replace(/"/g, '""')}*"`;
+    // Quotes inside the value MUST be backslash-escaped: PostgREST's
+    // logic-tree parser accepts `\"` as a literal quote, but the doubling
+    // idiom (`""`) still fails with PGRST100 whenever the value also
+    // contains a comma (e.g. searching `a,b"` breaks the whole page).
+    const pattern = `"*${options.query.trim().replace(/"/g, '\\"')}*"`;
     query = query.or(
       ["full_name", "phone", "nid", "name", "plot_number", "original_filename"]
         .map((key) => `restore_payload->>${key}.ilike.${pattern}`)

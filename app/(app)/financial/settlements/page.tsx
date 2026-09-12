@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
-import { listCompletedBmrIds, searchCompletedBmrIds } from "@/lib/repositories/bmr.repository";
-import { getSettlementPaymentIds, listCancelledSettlements, type CancelledSettlementRow } from "@/lib/repositories/settlement.repository";
+import { listActiveSettlements, listCancelledSettlements, type CancelledSettlementRow } from "@/lib/repositories/settlement.repository";
 import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
 import { getCustomersByIds, type CustomerWithPhones } from "@/lib/repositories/customer.repository";
 import { PageHeader, SearchBar } from "@/components/ui/page-header";
@@ -9,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
 import { EmptyState } from "@/components/ui/feedback";
 import { Pagination } from "@/components/ui/pagination";
-import { StatusPill } from "@/components/ui/status-pill";
 import { SettlementStatusFilter } from "./status-filter";
 import { formatDate } from "@/utils/format";
 
@@ -52,7 +50,7 @@ export default async function SettlementsPage({
   let subtitle = "";
 
   if (filter === "cancelled") {
-    const result = await listCancelledSettlements(opts);
+    const result = await listCancelledSettlements({ ...opts, query });
     cancelledRows = result.rows;
     total = result.total;
     const customers = await getCustomersByIds([
@@ -61,24 +59,21 @@ export default async function SettlementsPage({
     customerMap = new Map(customers.map((c) => [c.id, c]));
     subtitle = `${total} cancelled settlement${total === 1 ? "" : "s"}`;
   } else {
-    const result = query ? await searchCompletedBmrIds(query, opts) : await listCompletedBmrIds(opts);
-    const ledgers = await getLedgersByIds(result.rows);
-    const settlementIds = await getSettlementPaymentIds(result.rows);
-    const bmrIds = result.rows;
+    const result = await listActiveSettlements(query, opts);
+    const ledgers = await getLedgersByIds(result.rows.map((r) => r.bmrId));
     const customers = await getCustomersByIds([
-      ...new Set(ledgers.map((l) => l.customer_id).filter(Boolean) as string[]),
+      ...new Set(result.rows.map((r) => r.customerId).filter(Boolean) as string[]),
     ]);
     customerMap = new Map(customers.map((c) => [c.id, c]));
     const ledgerByBmr = new Map(ledgers.map((l) => [l.bmr_id, l]));
 
-    activeRows = bmrIds.map((id) => {
-      const l = ledgerByBmr.get(id);
-      const settlementId = settlementIds.get(id);
+    activeRows = result.rows.map((r) => {
+      const l = ledgerByBmr.get(r.bmrId);
       return {
-        bmrId: id,
-        bmrNumber: l?.bmr_number ?? 0,
-        customerId: l?.customer_id ?? null,
-        settlementPaymentId: settlementId ?? "",
+        bmrId: r.bmrId,
+        bmrNumber: r.bmrNumber,
+        customerId: r.customerId,
+        settlementPaymentId: r.settlementPaymentId,
         ledger: {
           total_paid: l?.total_paid ?? 0,
           total_payable: l?.total_payable ?? 0,

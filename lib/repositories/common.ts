@@ -24,6 +24,17 @@ export function pageRange(page: number, pageSize: number): { from: number; to: n
   return { from: (page - 1) * pageSize, to: page * pageSize - 1 };
 }
 
+/**
+ * Clamp a requested page against the actual (already-filtered) total. PostgREST
+ * rejects a Range header whose offset is past the row count with PGRST103 /
+ * HTTP 416 ("Requested range not satisfiable"), so a page beyond the last one
+ * must be narrowed down to the final page before a `.range()` is issued.
+ */
+export function clampPageToTotal(page: number, total: number, pageSize: number): number {
+  const maxPage = Math.max(1, Math.ceil(total / pageSize));
+  return Math.min(page, maxPage);
+}
+
 export function throwOnError(error: unknown): never {
   throw mapError(error);
 }

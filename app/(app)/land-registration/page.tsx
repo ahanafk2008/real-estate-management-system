@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/server/auth";
-import { listLandRegistrations } from "@/lib/repositories/landRegistration.repository";
+import {
+  listLandRegistrations,
+  searchLandRegistrations,
+} from "@/lib/repositories/landRegistration.repository";
 import { getBmrsByIds } from "@/lib/repositories/bmr.repository";
 import { getCustomersByIds } from "@/lib/repositories/customer.repository";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHeader, SearchBar } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
@@ -17,13 +20,18 @@ const PAGE_SIZE = 50;
 export default async function LandRegistrationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; q?: string }>;
 }) {
   await requireAdmin();
-  const { page } = await searchParams;
+  const { page, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
+  const query = q?.trim() ?? "";
 
-  const result = await listLandRegistrations({ page: pageNum, pageSize: PAGE_SIZE });
+  // Server-side search scoped to land registrations only; empty q shows the
+  // normal unfiltered list. Same convention as the Refunds/BMRs sections.
+  const result = query
+    ? await searchLandRegistrations(query, { page: pageNum, pageSize: PAGE_SIZE })
+    : await listLandRegistrations({ page: pageNum, pageSize: PAGE_SIZE });
 
   const bmrs = await getBmrsByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
   const bmrMap = new Map(bmrs.map((b) => [b.id, b]));
@@ -42,9 +50,28 @@ export default async function LandRegistrationPage({
         }
       />
 
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchBar defaultValue={query} placeholder="Search deed, BMR, customer or plot…" />
+      </div>
+
       <div className="overflow-hidden rounded-lg border border-edge bg-surface">
         {result.rows.length === 0 ? (
-          <EmptyState title="No land registrations yet" description="Record a completed deed for a BMR account." />
+          query ? (
+            <EmptyState
+              title="No matching registrations"
+              description={`No land registrations found for “${query}”. Try a deed number, BMR number or customer name.`}
+              action={
+                <Link
+                  href="/land-registration"
+                  className="text-[13px] font-medium text-accent hover:underline"
+                >
+                  Clear search
+                </Link>
+              }
+            />
+          ) : (
+            <EmptyState title="No land registrations yet" description="Record a completed deed for a BMR account." />
+          )
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
@@ -108,7 +135,12 @@ export default async function LandRegistrationPage({
             </table>
           </div>
         )}
-        <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath="/land-registration" />
+        <Pagination
+          page={result.page}
+          pageSize={PAGE_SIZE}
+          total={result.total}
+          basePath={query ? `/land-registration?q=${encodeURIComponent(query)}` : "/land-registration"}
+        />
       </div>
     </div>
   );

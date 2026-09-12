@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database, Json } from "@/lib/supabase/types";
-import { normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { clampPageToTotal, matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type AuditLogRow = Database["public"]["Tables"]["audit_logs"]["Row"];
 
@@ -31,17 +31,50 @@ export interface ListAuditLogsOptions extends PageOptions {
   entityId?: string;
   /** Match several entity ids at once (e.g. a BMR + its settlement payment + refunds). */
   entityIds?: string[];
+  /** Free-text search over the columns the Audit Logs table renders as
+   *  Activity/Description: action, entity_type, and summary. */
+  q?: string;
 }
 
 export async function listAuditLogs(options: ListAuditLogsOptions = {}): Promise<PageResult<AuditLogRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
-  let query = supabase.from("audit_logs").select("*", { count: "exact" });
-  if (options.entityType) query = query.eq("entity_type", options.entityType);
-  if (options.entityId) query = query.eq("entity_id", options.entityId);
-  if (options.entityIds && options.entityIds.length > 0) query = query.in("entity_id", options.entityIds);
-  const { data, count, error } = await query.order("created_at", { ascending: false }).range(from, to);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total. Both branches select "*" so the
+  // builder keeps one row type — PostgREST ignores the columns on a head:true
+  // count query (it returns no body), so a single shape is all that is needed.
+  const buildQuery = (head: boolean) => {
+    let query = supabase.from("audit_logs").select("*", { count: "exact", head });
+    if (options.entityType) query = query.eq("entity_type", options.entityType);
+    if (options.entityId) query = query.eq("entity_id", options.entityId);
+    if (options.entityIds && options.entityIds.length > 0) query = query.in("entity_id", options.entityIds);
+    if (options.q?.trim()) {
+      // The or=(...) logic tree parses unquoted values on `(`, `)` and `,`, so
+      // arbitrary user text would corrupt the tree (and raw `"` could hijack
+      // parsing). Quote the pattern as a PostgREST quoted literal — the same
+      // convention as searchPayments (payment.repository.ts) and searchRefunds
+      // (refund.repository.ts) — doubling any embedded quote. Quotes are
+      // stripped by PostgREST before ILIKE, so wildcard semantics and RLS are
+      // unchanged.
+      const orPattern = `"${matchPattern(options.q.trim()).replace(/"/g, '""')}"`;
+      query = query.or(`action.ilike.${orPattern},entity_type.ilike.${orPattern},summary.ilike.${orPattern}`);
+    }
+    return query;
+  };
+  // An offset past the row count makes PostgREST reject the Range header with
+  // PGRST103 / HTTP 416 ("Requested range not satisfiable"). Pages beyond the
+  // first therefore resolve the filtered total via a cheap head-only count and
+  // clamp down to the final page. Page 1 keeps its original single-query path.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildQuery(false)
+    .order("created_at", { ascending: false })
+    .range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }

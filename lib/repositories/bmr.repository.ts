@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
-import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { throwOnError } from "./common";
 
 export type BmrRow = Database["public"]["Tables"]["bmr_accounts"]["Row"];
 export type BmrPropertyRow = Database["public"]["Tables"]["bmr_properties"]["Row"];
@@ -85,53 +85,6 @@ export async function getBmrPropertyByProperty(propertyId: string): Promise<BmrP
     .maybeSingle();
   if (error) throwOnError(error);
   return data;
-}
-
-export interface ListCompletedBmrsOptions extends PageOptions {
-  bmrNumber?: number;
-  customerIds?: string[];
-}
-
-/**
- * BMRs that have at least one COMPLETED bmr_properties link (i.e. settlements).
- * Paginated on the authoritative parent table (bmr_accounts) with an inner
- * join against the COMPLETED property links, so the result count is per-BMR
- * and deterministic, and no unbounded id list is ever fetched into the app.
- */
-export async function listCompletedBmrIds(options: ListCompletedBmrsOptions = {}): Promise<PageResult<string>> {
-  const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
-  const supabase = await createClient();
-  let query = supabase
-    .from("bmr_accounts")
-    .select("id, bmr_properties!inner(id)", { count: "exact" })
-    .eq("bmr_properties.status", "COMPLETED");
-  if (options.bmrNumber != null) query = query.eq("bmr_number", options.bmrNumber);
-  if (options.customerIds && options.customerIds.length > 0) query = query.in("customer_id", options.customerIds);
-  const { data, count, error } = await query.order("bmr_number").range(from, to);
-  if (error) throwOnError(error);
-  return { rows: (data ?? []).map((r) => r.id), total: count ?? 0, page, pageSize };
-}
-
-export async function searchCompletedBmrIds(
-  query: string,
-  options: ListCompletedBmrsOptions = {}
-): Promise<PageResult<string>> {
-  const { page, pageSize } = normalizePage(options);
-  const trimmed = query.trim();
-
-  if (/^\d+$/.test(trimmed)) {
-    return listCompletedBmrIds({ ...options, bmrNumber: Number(trimmed) });
-  }
-
-  const supabase = await createClient();
-  const { data: customers, error } = await supabase.from("customers").select("id").ilike("full_name", matchPattern(trimmed));
-  if (error) throwOnError(error);
-  const customerIds = customers?.map((c) => c.id) ?? [];
-  if (customerIds.length === 0) {
-    return { rows: [], total: 0, page, pageSize };
-  }
-  return listCompletedBmrIds({ ...options, customerIds });
 }
 
 export interface CreateBmrParams {

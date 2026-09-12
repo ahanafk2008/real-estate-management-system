@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { universalSearchAction } from "@/app/actions/search";
+import type { UniversalSearchResult } from "@/lib/search/types";
+import { Spinner } from "@/components/ui/feedback";
 import { cn } from "@/utils/format";
 import { Icon } from "@/components/layout/icons";
 
@@ -85,6 +88,14 @@ export function SearchBar({
   );
 }
 
+interface GlobalSearchState {
+  status: "idle" | "loading" | "done" | "error";
+  result: UniversalSearchResult | null;
+  errorMessage: string | null;
+}
+
+const SEARCH_DEBOUNCE_MS = 250;
+
 export function GlobalSearch({
   placeholder = "Search…",
   shortcut = true,
@@ -96,55 +107,225 @@ export function GlobalSearch({
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const requestSeq = useRef(0);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [state, setState] = useState<GlobalSearchState>({ status: "idle", result: null, errorMessage: null });
 
+  const trimmed = query.trim();
+  const groups = state.result?.groups ?? [];
+  const flatRows = groups.flatMap((g) => g.rows);
+
+  // Debounced universal search with stale-request protection: only the latest
+  // request may publish results, so an older response can never overwrite a
+  // newer query's output. Database failures surface as a real error state —
+  // never as "no results". (Clearing an empty query resets state in the input's
+  // onChange handler, not here, to avoid cascading effect renders.)
+  useEffect(() => {
+    if (!trimmed) return;
+    const seq = ++requestSeq.current;
+    const timer = setTimeout(async () => {
+      setState((s) => ({ ...s, status: "loading" }));
+      const response = await universalSearchAction(trimmed);
+      if (requestSeq.current !== seq) return; // a newer request superseded this one
+      if (!response.ok) {
+        setState({ status: "error", result: null, errorMessage: response.error.message });
+      } else {
+        setState({ status: "done", result: response.data, errorMessage: null });
+      }
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [trimmed]);
+
+  // Ctrl+K / Cmd+K (and the legacy "/") focus the permanent global search from
+  // any route; clicking outside closes the dropdown.
   useEffect(() => {
     if (!shortcut) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key !== "/") return;
-      const t = e.target as HTMLElement | null;
-      const tag = t?.tagName?.toLowerCase();
-      if (tag === "input" || tag === "textarea" || t?.isContentEditable) return;
-      e.preventDefault();
-      inputRef.current?.focus();
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const typing = tag === "input" || tag === "textarea" || target?.isContentEditable;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+        return;
+      }
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    }
+    function onMouseDown(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
   }, [shortcut]);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const q = String(fd.get("q") ?? "").trim();
-    const target = q ? `/customers?q=${encodeURIComponent(q)}` : "/customers";
-    router.push(target);
+  function openResult(href: string) {
+    setOpen(false);
+    setActiveIndex(-1);
+    // The query stays visible in the input after navigation.
+    router.push(href);
   }
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      setActiveIndex((i) => Math.min(i + 1, flatRows.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter") {
+      if (open && activeIndex >= 0 && flatRows[activeIndex]) {
+        e.preventDefault();
+        openResult(flatRows[activeIndex].href);
+      }
+      // Enter without a highlighted result falls through to the form submit,
+      // which routes to the grouped /search results page.
+    } else if (e.key === "Escape") {
+      if (open) {
+        e.preventDefault();
+        setOpen(false);
+        setActiveIndex(-1);
+      }
+    }
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const q = trimmed;
+    setOpen(false);
+    setActiveIndex(-1);
+    if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
+  }
+
+  const loading = state.status === "loading";
+  const showDropdown = open && trimmed.length > 0;
+  const activeId = activeIndex >= 0 ? `gs-option-${activeIndex}` : undefined;
   return (
-    <form
-      role="search"
-      onSubmit={handleSubmit}
-      className={cn("relative w-full", className)}
-    >
-      <Icon
-        name="search"
-        className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
-      />
-      <input
-        ref={inputRef}
-        name="q"
-        placeholder={placeholder}
-        className={cn(
-          "h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 text-[13px] text-foreground",
-          shortcut ? "pr-10" : "pr-3",
-          "placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        )}
-      />
-      {shortcut ? (
-        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-edge bg-surface-muted px-1.5 font-mono text-[10px] text-muted">
-          /
-        </span>
+    <div ref={containerRef} className={cn("relative w-full", className)}>
+      <form role="search" onSubmit={handleSubmit} aria-busy={loading || undefined}>
+        <Icon
+          name="search"
+          className="pointer-events-none absolute left-2.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-subtle"
+        />
+        <input
+          ref={inputRef}
+          value={query}
+          onChange={(e) => {
+            const value = e.target.value;
+            setQuery(value);
+            if (value.trim()) {
+              setOpen(true);
+            } else {
+              setState({ status: "idle", result: null, errorMessage: null });
+              setOpen(false);
+              setActiveIndex(-1);
+            }
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          role="combobox"
+          aria-expanded={showDropdown}
+          aria-controls="global-search-listbox"
+          aria-autocomplete="list"
+          aria-activedescendant={activeId}
+          autoComplete="off"
+          className={cn(
+            "h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 text-[13px] text-foreground",
+            shortcut ? "pr-12" : "pr-3",
+            "placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          )}
+        />
+        {loading ? (
+          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
+            <Spinner className="h-3.5 w-3.5" />
+          </span>
+        ) : shortcut ? (
+          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-edge bg-surface-muted px-1.5 font-mono text-[10px] text-muted">
+            Ctrl K
+          </span>
+        ) : null}
+      </form>
+      {showDropdown ? (
+        <div
+          id="global-search-listbox"
+          role="listbox"
+          aria-label="Search results"
+          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-96 overflow-y-auto rounded-[7px] border border-edge bg-surface shadow-lg"
+        >
+          {state.status === "error" ? (
+            <p className="px-3 py-3 text-[12.5px] text-brick">
+              Search failed: {state.errorMessage ?? "unexpected error"}. Please try again.
+            </p>
+          ) : state.status === "done" && flatRows.length === 0 ? (
+            <p className="px-3 py-3 text-[12.5px] text-muted">
+              No results for “{trimmed}”. Try a name, phone, BMR number, plot or receipt reference.
+            </p>
+          ) : (
+            <>
+              {groups.map((group) => {
+                let base = 0;
+                const before = groups.slice(0, groups.indexOf(group));
+                for (const g of before) base += g.rows.length;
+                return (
+                  <div key={group.entity} className="border-b border-edge-soft last:border-b-0">
+                    <p className="bg-surface-muted px-3 py-1 text-[10px] font-medium uppercase tracking-[1px] text-subtle">
+                      {group.title}
+                      <span className="ml-1.5 font-mono text-[9.5px]">{group.total}</span>
+                    </p>
+                    {group.rows.map((row, i) => {
+                      const index = base + i;
+                      return (
+                        <button
+                          key={row.id}
+                          id={`gs-option-${index}`}
+                          type="button"
+                          role="option"
+                          aria-selected={index === activeIndex}
+                          onMouseEnter={() => setActiveIndex(index)}
+                          onClick={() => openResult(row.href)}
+                          className={cn(
+                            "flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left",
+                            index === activeIndex ? "bg-accent-wash" : "hover:bg-surface-muted"
+                          )}
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-[13px] text-foreground">{row.title}</span>
+                            {row.meta ? (
+                              <span className="block truncate text-[11px] text-muted">{row.meta}</span>
+                            ) : null}
+                          </span>
+                          <span className="shrink-0 text-[10.5px] text-subtle">Open</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => openResult(`/search?q=${encodeURIComponent(trimmed)}`)}
+                className="w-full border-t border-edge-soft bg-surface-muted px-3 py-2 text-left text-[12px] font-medium text-accent hover:underline"
+              >
+                See all results for “{trimmed}”
+              </button>
+            </>
+          )}
+        </div>
       ) : null}
-    </form>
+    </div>
   );
 }
 

@@ -119,7 +119,6 @@ export async function searchProperties(query: string, options: SearchPropertiesO
   const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
   const digits = query.trim().replace(/^bmr[#\s]*/i, "");
-  let propertyIds: string[] | null = null;
   if (/^\d+$/.test(digits)) {
     const { data: accounts, error: accountErr } = await supabase
       .from("bmr_accounts")
@@ -132,15 +131,72 @@ export async function searchProperties(query: string, options: SearchPropertiesO
         .select("property_id")
         .in("bmr_id", accounts.map((a) => a.id));
       if (linkErr) throwOnError(linkErr);
-      propertyIds = propLinks?.map((l) => l.property_id) ?? [];
+      const propertyIds = [...new Set(propLinks?.map((l) => l.property_id) ?? [])];
+      if (propertyIds.length === 0) {
+        return { rows: [], total: 0, page, pageSize };
+      }
+      let builder = supabase
+        .from("properties")
+        .select("*", { count: "exact" })
+        .is("deleted_at", null)
+        .in("id", propertyIds);
+      if (options.projectId) builder = builder.eq("project_id", options.projectId);
+      if (options.status) builder = builder.eq("status", options.status);
+      const { data, count, error } = await builder.order("plot_number").range(from, to);
+      if (error) throwOnError(error);
+      return { rows: data ?? [], total: count ?? 0, page, pageSize };
     }
+    // No BMR matches the number: fall through to the plot-number search below.
   }
-  if (propertyIds !== null && propertyIds.length === 0) {
-    return { rows: [], total: 0, page, pageSize };
+
+  // Non-numeric queries may name the owner: resolve every plot linked through
+  // any BMR of the matching customers, mirroring `searchLedger`'s customer
+  // branch (live customers only, same as the customers list semantics). A
+  // customer owning several BMRs/plots yields every one of their property rows.
+  if (!/^\d+$/.test(digits) && query.trim().length > 0) {
+    const { data: matchingCustomers, error: custError } = await supabase
+      .from("customers")
+      .select("id")
+      .ilike("full_name", matchPattern(query))
+      .is("deleted_at", null);
+    if (custError) throwOnError(custError);
+    const customerIds = matchingCustomers?.map((r) => r.id) ?? [];
+    if (customerIds.length > 0) {
+      const { data: bmrAccounts, error: bmrError } = await supabase
+        .from("bmr_accounts")
+        .select("id")
+        .in("customer_id", customerIds);
+      if (bmrError) throwOnError(bmrError);
+      const bmrIds = bmrAccounts?.map((r) => r.id) ?? [];
+      if (bmrIds.length > 0) {
+        const { data: links, error: linkErr } = await supabase
+          .from("bmr_properties")
+          .select("property_id")
+          .in("bmr_id", bmrIds);
+        if (linkErr) throwOnError(linkErr);
+        const propertyIds = [...new Set(links?.map((l) => l.property_id) ?? [])];
+        if (propertyIds.length > 0) {
+          let builder = supabase
+            .from("properties")
+            .select("*", { count: "exact" })
+            .is("deleted_at", null)
+            .in("id", propertyIds);
+          if (options.projectId) builder = builder.eq("project_id", options.projectId);
+          if (options.status) builder = builder.eq("status", options.status);
+          const { data, count, error } = await builder.order("plot_number").range(from, to);
+          if (error) throwOnError(error);
+          return { rows: data ?? [], total: count ?? 0, page, pageSize };
+        }
+      }
+    }
+    // No matching customer owns plots: fall through to the plot-number search.
   }
-  let queryBuilder = supabase.from("properties").select("*", { count: "exact" }).is("deleted_at", null);
-  if (propertyIds) queryBuilder = queryBuilder.in("id", propertyIds);
-  else queryBuilder = queryBuilder.ilike("plot_number", matchPattern(query));
+
+  let queryBuilder = supabase
+    .from("properties")
+    .select("*", { count: "exact" })
+    .is("deleted_at", null)
+    .ilike("plot_number", matchPattern(query));
   if (options.projectId) queryBuilder = queryBuilder.eq("project_id", options.projectId);
   if (options.status) queryBuilder = queryBuilder.eq("status", options.status);
   const { data, count, error } = await queryBuilder.order("plot_number").range(from, to);

@@ -83,7 +83,11 @@ export default async function PropertiesPage({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <SearchBar defaultValue={q} placeholder="Search plot or BMR number…" />
+          <SearchBar
+            defaultValue={q}
+            placeholder="Search plot, BMR or owner…"
+            hiddenFields={{ status: statusFilter, view: viewMode }}
+          />
           <div className="flex flex-wrap items-center gap-1.5">
             {STATUS_FILTERS.map((f) => {
               const isActive = (statusFilter ?? "") === f.value;

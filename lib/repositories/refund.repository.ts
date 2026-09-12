@@ -39,6 +39,9 @@ export async function searchRefunds(query: string, options: ListRefundsOptions =
   const { page, pageSize } = normalizePage(options);
   const trimmed = query.trim();
   const pattern = matchPattern(trimmed);
+  // Quote as PostgREST literal so commas, parentheses, and quotes in user input
+  // cannot corrupt the or=(...) logic tree. PostgREST strips the quotes before ILIKE.
+  const orPattern = `"${pattern.replace(/"/g, '""')}"`;
   const supabase = await createClient();
 
   const paymentIds = new Set<string>();
@@ -47,7 +50,7 @@ export async function searchRefunds(query: string, options: ListRefundsOptions =
   const { data: payments, error: payError } = await supabase
     .from("payments")
     .select("id")
-    .or(`receipt_number.ilike.${pattern},transaction_reference.ilike.${pattern}`);
+    .or(`receipt_number.ilike.${orPattern},transaction_reference.ilike.${orPattern}`);
   if (payError) throwOnError(payError);
   for (const p of payments ?? []) paymentIds.add(p.id);
 

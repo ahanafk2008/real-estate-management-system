@@ -362,6 +362,13 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
   const { from, to } = pageRange(page, pageSize);
   const trimmed = query.trim();
   const pattern = matchPattern(trimmed);
+  // The or=(...) logic tree below parses unquoted values on `(`, `)` and `,`,
+  // so arbitrary user text would corrupt the tree (and raw `"` could hijack
+  // parsing). Quote each value as a PostgREST quoted literal — the same
+  // convention as listDeletedRecords (trash.repository.ts) — doubling any
+  // embedded quote. Quotes are stripped by PostgREST before ILIKE, so the
+  // %...% wildcard semantics and RLS are unchanged.
+  const orPattern = `"${pattern.replace(/"/g, '""')}"`;
   const supabase = await createClient();
 
   let builder = supabase.from("payments").select("*", { count: "exact" });
@@ -369,9 +376,9 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
   if (options.refundEligible) builder = builder.eq("status", "ACTIVE");
 
   const orParts: string[] = [
-    `receipt_number.ilike.${pattern}`,
-    `cheque_number.ilike.${pattern}`,
-    `transaction_reference.ilike.${pattern}`,
+    `receipt_number.ilike.${orPattern}`,
+    `cheque_number.ilike.${orPattern}`,
+    `transaction_reference.ilike.${orPattern}`,
   ];
   // When pre-filtering for refund eligibility, only ACTIVE BMRs may contribute
   // their ids below — otherwise ineligible rows consume the page window.
