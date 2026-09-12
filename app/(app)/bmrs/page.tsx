@@ -60,7 +60,11 @@ export default async function BmrListPage({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={q} placeholder="Search BMR number…" />
+        <SearchBar
+          defaultValue={q}
+          placeholder="Search BMR number or customer name…"
+          hiddenFields={{ status: statusFilter }}
+        />
         <div className="flex gap-1 rounded-md border border-edge p-0.5">
           {[
             { label: "All", value: "" },

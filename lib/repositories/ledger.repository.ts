@@ -62,10 +62,13 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
   }
 
   const pattern = `%${trimmedQuery}%`;
+  // Match only live customers, mirroring the customers list semantics
+  // (listCustomers/searchCustomers exclude soft-deleted rows).
   const { data: matchingCustomers, error: custError } = await supabase
     .from("customers")
     .select("id")
-    .ilike("full_name", pattern);
+    .ilike("full_name", pattern)
+    .is("deleted_at", null);
   if (custError) throwOnError(custError);
 
   const customerIds = matchingCustomers?.map((r) => r.id) ?? [];
