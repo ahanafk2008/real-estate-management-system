@@ -15,12 +15,15 @@ export function PageHeader({
   actions,
   backHref,
   eyebrow,
+  actionsClassName,
 }: {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   actions?: React.ReactNode;
   backHref?: string;
   eyebrow?: React.ReactNode;
+  /** Extra classes for the actions cluster. Optional per-instance alignment without touching other routes. */
+  actionsClassName?: string;
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -44,7 +47,7 @@ export function PageHeader({
         </h1>
         {subtitle ? <p className="mt-1 text-sm text-muted">{subtitle}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className={cn("flex shrink-0 flex-wrap items-center gap-2", actionsClassName)}>{actions}</div> : null}
     </div>
   );
 }

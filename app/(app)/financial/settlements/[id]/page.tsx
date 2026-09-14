@@ -180,6 +180,7 @@ export default async function SettlementDetailPage({
           </>
         }
         backHref="/financial/settlements"
+        actionsClassName="self-center"
         actions={
           <>
             <StatusPill status={ledger.bmr_status} />
