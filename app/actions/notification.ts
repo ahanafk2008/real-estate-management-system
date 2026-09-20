@@ -2,7 +2,11 @@
 
 import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
-import { markAllMyNotificationsRead, markMyNotificationRead } from "@/lib/services/notification.service";
+import {
+  markAllMyNotificationsRead,
+  markMyNotificationRead,
+  setMyNotificationPreference,
+} from "@/lib/services/notification.service";
 
 export async function markNotificationReadAction(input: {
   notificationId: string;
@@ -30,6 +34,23 @@ export async function markAllNotificationsReadAction(): Promise<ActionResult<{ u
   } catch (error) {
     const mapped = mapError(error);
     logger.error("notification-read-all", mapped);
+    return fail(error);
+  }
+}
+
+export async function updateNotificationPreferenceAction(input: {
+  type: string;
+  enabled: boolean;
+}): Promise<ActionResult<{ saved: boolean }>> {
+  const requestId = newRequestId();
+  const logger = createLogger(requestId);
+  try {
+    await setMyNotificationPreference(input.type, input.enabled);
+    logger.info("notification-preference-updated", { type: input.type, enabled: input.enabled });
+    return ok({ saved: true });
+  } catch (error) {
+    const mapped = mapError(error);
+    logger.error("notification-preference-updated", mapped, { type: input.type, enabled: input.enabled });
     return fail(error);
   }
 }

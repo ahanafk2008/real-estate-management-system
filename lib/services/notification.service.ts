@@ -5,9 +5,12 @@ import type { Json } from "@/lib/supabase/types";
 import {
   countUnreadNotifications,
   createNotification,
+  getNotificationPreference,
+  listNotificationPreferences,
   listNotifications,
   markAllNotificationsRead,
   markNotificationRead,
+  upsertNotificationPreference,
   type NotificationRow,
 } from "@/lib/repositories/notification.repository";
 
@@ -55,8 +58,12 @@ export function resolveNotificationLinkPath(entityType: string, entityId: string
 
 /**
  * Appends one notification. Trusted-server/admin-only by design (RLS gates
- * inserts to ADMIN; service role bypasses RLS): automatic generation stays
- * DISABLED until the client approves trigger conditions and recipients.
+ * inserts to the recipient; service role bypasses RLS): automatic generation
+ * stays DISABLED until the client approves trigger conditions and recipients.
+ *
+ * Returns the created row, or null when the recipient has DISABLED this
+ * notification category in their preferences (00060) — suppression is enforced
+ * here, at the single creation choke point, so the bell needs no filtering.
  */
 export async function createNotificationForRecipient(params: {
   recipientId: string;
@@ -67,7 +74,7 @@ export async function createNotificationForRecipient(params: {
   entityType?: string | null;
   entityId?: string | null;
   metadata?: Json | null;
-}): Promise<NotificationRow> {
+}): Promise<NotificationRow | null> {
   const session = await requireStaff();
   if (params.recipientId !== session.user.id) {
     // In the per-user model, notifications are personal; the recipient is
@@ -78,6 +85,11 @@ export async function createNotificationForRecipient(params: {
   const recipientId = requireUuid(params.recipientId, "Recipient id");
   if (!(NOTIFICATION_TYPES as readonly string[]).includes(params.type)) {
     throw new ValidationError(`Notification type must be one of: ${NOTIFICATION_TYPES.join(", ")}.`);
+  }
+  // Category-level suppression (notification_preferences): disabled categories
+  // are silently skipped — no row is appended to the inbox.
+  if (!(await getNotificationPreference(recipientId, params.type))) {
+    return null;
   }
   const title = requireString(params.title, "Title", 200);
   const message = requireString(params.message, "Message", 500);
@@ -132,4 +144,41 @@ export async function markMyNotificationRead(id: string): Promise<void> {
 export async function markAllMyNotificationsRead(): Promise<number> {
   const session = await requireStaff();
   return markAllNotificationsRead(session.user.id);
+}
+
+export interface NotificationPreferenceState {
+  type: NotificationType;
+  enabled: boolean;
+}
+
+/**
+ * Effective preference for every category in the existing taxonomy: stored
+ * overrides (00060) merged over the default-on semantics — a missing row
+ * means the category is enabled.
+ */
+export async function getMyNotificationPreferences(): Promise<NotificationPreferenceState[]> {
+  const session = await requireStaff();
+  const rows = await listNotificationPreferences(session.user.id);
+  const disabled = new Set(rows.filter((r) => !r.enabled).map((r) => r.type));
+  return NOTIFICATION_TYPES.map((type) => ({
+    type,
+    enabled: !disabled.has(type),
+  }));
+}
+
+/**
+ * Enables/disables one notification category for the signed-in user. The type
+ * must be in the existing allowlist; RLS additionally scopes the write to the
+ * user's own row (server-side authorization is the session identity here, and
+ * the per-user policy is the second enforcement layer).
+ */
+export async function setMyNotificationPreference(type: string, enabled: boolean): Promise<void> {
+  const session = await requireStaff();
+  if (!(NOTIFICATION_TYPES as readonly string[]).includes(type)) {
+    throw new ValidationError(`Notification type must be one of: ${NOTIFICATION_TYPES.join(", ")}.`);
+  }
+  if (typeof enabled !== "boolean") {
+    throw new ValidationError("Enabled must be a boolean.");
+  }
+  await upsertNotificationPreference(session.user.id, type, enabled);
 }

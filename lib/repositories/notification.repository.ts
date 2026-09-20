@@ -85,3 +85,51 @@ export async function markAllNotificationsRead(recipientId: string): Promise<num
   if (error) throwOnError(error);
   return data?.length ?? 0;
 }
+
+export type NotificationPreferenceRow = Database["public"]["Tables"]["notification_preferences"]["Row"];
+
+/** Lists the signed-in user's stored preference overrides (RLS scopes to self). */
+export async function listNotificationPreferences(userId: string): Promise<NotificationPreferenceRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("notification_preferences")
+    .select("*")
+    .eq("user_id", userId);
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
+/**
+ * Reads one category's effective enablement. A missing override row means
+ * ENABLED (default-on), so producers behave unchanged until the user opts out.
+ */
+export async function getNotificationPreference(userId: string, type: string): Promise<boolean> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("notification_preferences")
+    .select("enabled")
+    .eq("user_id", userId)
+    .eq("type", type)
+    .maybeSingle();
+  if (error) throwOnError(error);
+  return data?.enabled ?? true;
+}
+
+/** Upserts one category override for the user (PK user_id + type). */
+export async function upsertNotificationPreference(
+  userId: string,
+  type: string,
+  enabled: boolean
+): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("notification_preferences").upsert(
+    {
+      user_id: userId,
+      type,
+      enabled,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "user_id,type" }
+  );
+  if (error) throwOnError(error);
+}
