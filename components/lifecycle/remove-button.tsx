@@ -14,15 +14,21 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { ActionError } from "@/components/ui/input";
 import { LoadingState } from "@/components/ui/feedback";
 import { cn } from "@/utils/format";
+import { Trash } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 
 interface RemoveButtonProps {
   entityType: "customers" | "projects" | "properties" | "customer_documents" | "bmr_documents";
   entityId: string;
   name?: string;
   label?: string;
+  icon?: ReactNode;
+  ariaLabel?: string;
   title?: string;
   body?: string;
   maxWidth?: string;
+  buttonVariant?: "primary" | "secondary" | "ghost" | "icon" | "danger";
+  buttonClassName?: string;
 }
 
 export function RemoveButton({
@@ -30,9 +36,13 @@ export function RemoveButton({
   entityId,
   name,
   label = "Remove",
+  icon,
+  ariaLabel,
   title,
   body,
   maxWidth,
+  buttonVariant = "danger",
+  buttonClassName,
 }: RemoveButtonProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -154,8 +164,15 @@ export function RemoveButton({
 
   return (
     <>
-      <Button size="sm" variant="danger" onClick={handleOpen} disabled={busy || loadingDeps}>
-        {label}
+      <Button
+        size="sm"
+        variant={buttonVariant}
+        className={buttonClassName}
+        onClick={handleOpen}
+        disabled={busy || loadingDeps}
+        aria-label={ariaLabel}
+      >
+        {icon ?? label}
       </Button>
       <ConfirmDialog
         open={open}
@@ -293,6 +310,10 @@ export function CustomerRemoveButton({ customerId, name }: { customerId: string;
       entityType="customers"
       entityId={customerId}
       name={name}
+      icon={<Trash weight="regular" className="h-[18px] w-[18px] text-brick" />}
+      ariaLabel="Remove customer"
+      buttonVariant="icon"
+      buttonClassName="hover:bg-transparent hover:text-brick border-none p-1.5"
       title="Remove this customer?"
       body="The customer will be removed from active lists and marked as removed. All historical records (BMRs, payments, documents, ownership history) will remain intact and can be restored within 90 days if needed."
     />

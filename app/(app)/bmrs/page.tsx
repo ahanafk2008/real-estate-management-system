@@ -10,6 +10,7 @@ import { Money } from "@/components/ui/money";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
+import { Icon } from "@/components/layout/icons";
 import { capabilitiesFor } from "@/lib/permissions";
 import type { BmrStatus } from "@/lib/supabase/types";
 
@@ -76,7 +77,7 @@ export default async function BmrListPage({
               key={f.value}
               href={`/bmrs?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
               className={
-                "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value
                   ? "bg-accent text-accent-foreground"
                   : "text-muted hover:bg-surface-muted hover:text-foreground")
@@ -92,8 +93,9 @@ export default async function BmrListPage({
         {result.rows.length === 0 ? (
           <EmptyState title="No BMR accounts found" description="Try a different search or filter." />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+          <>
+            <div className="hidden overflow-x-auto lg:block">
+              <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
                   <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">BMR</th>
@@ -138,9 +140,58 @@ export default async function BmrListPage({
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+            <ul className="divide-y divide-edge-soft lg:hidden">
+              {result.rows.map((r) => (
+                <li key={r.bmr_id} className="px-4 py-3 sm:px-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/bmrs/${r.bmr_id}`}
+                      className="min-w-0 font-semibold leading-snug text-foreground hover:underline"
+                    >
+                      BMR {r.bmr_number}
+                    </Link>
+                    <StatusPill status={r.bmr_status} className="mt-px shrink-0" />
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                        {customerMap.get(r.customer_id)?.full_name ?? "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Project</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                        {projectMap.get(r.project_id)?.name ?? "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Plots</dt>
+                      <dd className="mt-0.5 text-[12.5px] text-foreground">{plotCount.get(r.bmr_id) ?? 0}</dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Remaining</dt>
+                      <dd className="mt-0.5 text-[12.5px] font-medium tabular-nums text-foreground">
+                        <Money value={r.remaining} />
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                    <Link
+                      href={`/bmrs/${r.bmr_id}`}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                    >
+                      Open
+                      <Icon name="arrow" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
-        <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
+        <Pagination page={result.page} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
       </div>
     </div>
   );

@@ -76,7 +76,7 @@ export default async function MfaChallengePage({
         <form action={signOutAction} className="mt-6 text-center">
           <button
             type="submit"
-            className="text-xs font-medium text-muted hover:text-foreground hover:underline"
+            className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
           >
             Use a different account — sign out
           </button>

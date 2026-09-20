@@ -103,10 +103,13 @@ export function GlobalSearch({
   placeholder = "Search…",
   shortcut = true,
   className,
+  autoFocus = false,
 }: {
   placeholder?: string;
   shortcut?: boolean;
   className?: string;
+  /** Focus the input on mount. Only used by the mobile header search trigger; desktop usage is unchanged. */
+  autoFocus?: boolean;
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -225,6 +228,7 @@ export function GlobalSearch({
         />
         <input
           ref={inputRef}
+          autoFocus={autoFocus}
           value={query}
           onChange={(e) => {
             const value = e.target.value;

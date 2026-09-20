@@ -106,7 +106,7 @@ export default function MfaChallengeForm({ factorId, next }: { factorId: string;
       <button
         type="button"
         onClick={() => setMode(mode === "totp" ? "recovery" : "totp")}
-        className="text-xs font-medium text-muted hover:text-foreground hover:underline"
+        className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
       >
         {mode === "totp"
           ? "Lost your device? Use a recovery code"

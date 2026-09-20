@@ -38,11 +38,11 @@ export function CardHeader({
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="truncate font-serif text-[16.5px] leading-tight text-foreground">
+        <h2 className="break-words font-serif text-[16.5px] leading-tight text-foreground sm:truncate">
           {title}
         </h2>
         {description ? (
-          <p className="mt-0.5 truncate text-[12.5px] text-muted">{description}</p>
+          <p className="mt-0.5 text-[12.5px] text-muted sm:truncate">{description}</p>
         ) : null}
       </div>
       {actions ? (

@@ -9,6 +9,7 @@ import type { EnrichedAuditLog } from "@/lib/audit-enrichment";
 import { CenteredDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
+import { Icon } from "@/components/layout/icons";
 
 function formatDateSmart(value: string | null | undefined): string {
   if (!value) return "—";
@@ -831,14 +832,17 @@ export function AuditLogsTable({ rows, actorMap, enrichment }: AuditLogsTablePro
   return (
     <>
       <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-        <div className="overflow-x-auto">
+        {/* Desktop table, lg+ only. Mobile users get the card list below so
+            Activity, Description and Performed By all stay visible instead of
+            being hidden behind horizontal scrolling. */}
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-4 py-2.5">Time</th>
-                <th className="px-4 py-2.5">Activity</th>
-                <th className="px-4 py-2.5">Description</th>
-                <th className="px-4 py-2.5">Performed By</th>
+                <th scope="col" className="px-4 py-2.5">Time</th>
+                <th scope="col" className="px-4 py-2.5">Activity</th>
+                <th scope="col" className="px-4 py-2.5">Description</th>
+                <th scope="col" className="px-4 py-2.5">Performed By</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-edge">
@@ -868,6 +872,52 @@ export function AuditLogsTable({ rows, actorMap, enrichment }: AuditLogsTablePro
             </tbody>
           </table>
         </div>
+
+        {/* Mobile card list, below lg. Mirrors the desktop columns so no audit
+            detail (Activity, Description, Performed By) is hidden on small
+            screens. Tapping the activity chip or Details opens the same modal
+            as clicking a desktop row. */}
+        <ul className="divide-y divide-edge-soft lg:hidden">
+          {rows.map((r) => {
+            const { activity, description } = transformAuditLog(r);
+            const actorName = actorMap.get(r.actor_id ?? "")?.full_name ?? "system";
+            return (
+              <li key={r.id} className="px-4 py-3 sm:px-5">
+                <div className="flex items-start justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleRowClick(r)}
+                    aria-label={`View details for ${activity}`}
+                    className="min-w-0 rounded-full bg-surface-muted px-2 py-0.5 text-left text-xs font-medium text-foreground ring-1 ring-inset ring-edge transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {activity}
+                  </button>
+                  <span className="mt-px shrink-0 text-xs text-muted whitespace-nowrap">{formatDateTime(r.created_at)}</span>
+                </div>
+                <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Description</dt>
+                    <dd className="mt-0.5 break-words text-[12.5px] text-muted">{description ?? "—"}</dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Performed By</dt>
+                    <dd className="mt-0.5 break-words text-[12.5px] text-muted">{actorName}</dd>
+                  </div>
+                </dl>
+                <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleRowClick(r)}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                  >
+                    Details
+                    <Icon name="arrow" className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {selectedRow && (

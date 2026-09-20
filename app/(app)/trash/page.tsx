@@ -116,14 +116,15 @@ async function TrashList({ q, type, page }: { q: string; type: string; page: num
 
   return (
     <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-      <div className="overflow-x-auto">
+      {/* Desktop table (>=1024px) */}
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
               <th className="px-3 py-2">Record</th>
               <th className="px-3 py-2">Deleted at</th>
-              <th className="px-3 py-2 max-md:hidden">Deleted by</th>
-              <th className="px-3 py-2 max-lg:hidden">Purges after</th>
+              <th className="px-3 py-2">Deleted by</th>
+              <th className="px-3 py-2">Purges after</th>
               <th className="px-3 py-2" />
             </tr>
           </thead>
@@ -135,17 +136,15 @@ async function TrashList({ q, type, page }: { q: string; type: string; page: num
                     {recordIdentifier(r.entity_type, r.restore_payload)}
                   </span>
                   <span className="block text-xs text-muted">{entityLabel(r.entity_type)}</span>
-                  <span className="block font-mono text-xs text-subtle max-sm:hidden">
+                  <span className="block font-mono text-xs text-subtle">
                     {r.entity_id.slice(0, 8)}…
                   </span>
                 </td>
                 <td className="px-3 py-2.5 text-muted">{formatDateTime(r.deleted_at)}</td>
-                <td className="px-3 py-2.5 text-muted max-md:hidden">
+                <td className="px-3 py-2.5 text-muted">
                   {actorMap.get(r.deleted_by ?? "") ?? "—"}
                 </td>
-                <td className="px-3 py-2.5 text-muted max-lg:hidden">
-                  {formatDateTime(r.purge_after)}
-                </td>
+                <td className="px-3 py-2.5 text-muted">{formatDateTime(r.purge_after)}</td>
                 <td className="px-3 py-2.5 text-right">
                     <TrashRowActions
                       record={r}
@@ -159,6 +158,44 @@ async function TrashList({ q, type, page }: { q: string; type: string; page: num
           </tbody>
         </table>
       </div>
+
+      {/* Mobile cards (<1024px) */}
+      <ul className="divide-y divide-edge-soft lg:hidden">
+        {result.rows.map((r) => (
+          <li key={r.id} className="px-4 py-3 sm:px-5">
+            <div className="min-w-0">
+              <p className="break-words font-medium leading-snug text-foreground">
+                {recordIdentifier(r.entity_type, r.restore_payload)}
+              </p>
+              <p className="mt-0.5 text-xs text-muted">{entityLabel(r.entity_type)}</p>
+            </div>
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Deleted at</dt>
+                <dd className="mt-0.5 text-[12.5px] text-muted">{formatDateTime(r.deleted_at)}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Deleted by</dt>
+                <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                  {actorMap.get(r.deleted_by ?? "") ?? "—"}
+                </dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Purges after</dt>
+                <dd className="mt-0.5 text-[12.5px] text-muted">{formatDateTime(r.purge_after)}</dd>
+              </div>
+            </dl>
+            <div className="mt-3 flex items-center justify-end border-t border-edge-soft pt-2.5">
+              <TrashRowActions
+                record={r}
+                actorName={actorMap.get(r.deleted_by ?? "") ?? "—"}
+                label={entityLabel(r.entity_type)}
+                identifier={recordIdentifier(r.entity_type, r.restore_payload)}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
       <Pagination page={page} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
     </div>
   );

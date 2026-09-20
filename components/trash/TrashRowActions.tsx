@@ -6,8 +6,7 @@ import { trashRestoreAction, trashPurgeAction } from "@/app/actions/trash";
 import type { DeletedRecordRow } from "@/lib/repositories/trash.repository";
 import type { ActionResult } from "@/lib/server/errors";
 import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/dialog";
-import { BottomSheet } from "@/components/ui/dialog";
+import { ConfirmDialog, CenteredDialog } from "@/components/ui/dialog";
 import { ActionError } from "@/components/ui/input";
 import { formatDateTime, titleCase } from "@/utils/format";
 
@@ -194,7 +193,7 @@ export function TrashRowActions({
       </div>
 
       {/* View Details (read-only) */}
-      <BottomSheet
+      <CenteredDialog
         open={detailsOpen}
         onClose={() => setDetailsOpen(false)}
         title="Deleted record"
@@ -203,6 +202,7 @@ export function TrashRowActions({
             Close
           </Button>
         }
+        maxWidth="max-w-2xl"
       >
         <dl className="space-y-2 text-sm">
           <div className="flex items-start justify-between gap-3">
@@ -250,7 +250,7 @@ export function TrashRowActions({
             )}
           </dl>
         </div>
-      </BottomSheet>
+      </CenteredDialog>
 
       {/* Restore confirm */}
       <ActionConfirm

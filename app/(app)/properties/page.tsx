@@ -172,7 +172,7 @@ export default async function PropertiesPage({
         </div>
       ) : (
         <div className="overflow-hidden rounded-[10px] border border-edge-soft bg-surface">
-          <div className="overflow-x-auto">
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-edge-soft">
@@ -237,6 +237,74 @@ export default async function PropertiesPage({
               </tbody>
             </table>
           </div>
+
+          <ul className="divide-y divide-edge-soft lg:hidden">
+            {result.rows.map((p) => {
+              const link = latestByProperty.get(p.id);
+              const bmr = link ? bmrById.get(link.bmr_id) : undefined;
+              const customer = bmr ? customerMap.get(bmr.customer_id) : undefined;
+              return (
+                <li key={p.id} className="px-4 py-3 sm:px-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/properties/${p.id}`}
+                      className="min-w-0 font-mono text-[13px] font-medium leading-snug text-foreground hover:underline"
+                    >
+                      {p.plot_number}
+                    </Link>
+                    <StatusPill status={p.status} className="mt-px shrink-0" />
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Project</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                        {projectMap.get(p.project_id)?.name ?? "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Owner / BMR</dt>
+                      <dd className="mt-0.5 text-[12.5px] text-muted">
+                        {customer ? (
+                          <span className="block break-words text-foreground">{customer.full_name}</span>
+                        ) : (
+                          <span className="block text-subtle">—</span>
+                        )}
+                        {bmr ? (
+                          <Link
+                            href={`/bmrs/${bmr.id}`}
+                            className="font-mono text-[11px] text-muted hover:text-foreground"
+                          >
+                            BMR {bmr.bmr_number}
+                          </Link>
+                        ) : null}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Size</dt>
+                      <dd className="mt-0.5 font-mono text-[12.5px] text-muted">
+                        {p.size != null ? `${p.size}${p.size_unit ? ` ${p.size_unit}` : ""}` : "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Price</dt>
+                      <dd className="mt-0.5 text-[12.5px] font-medium text-foreground">
+                        <Money value={p.price} />
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                    <Link
+                      href={`/properties/${p.id}`}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                    >
+                      Open
+                      <Icon name="arrow" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
 
