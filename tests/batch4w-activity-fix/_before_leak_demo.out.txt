@@ -1,0 +1,205 @@
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+UPDATE 1
+INSERT 0 2
+INSERT 0 2
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+ write_audit 
+-------------
+ 
+(1 row)
+
+ write_audit 
+-------------
+ 
+(1 row)
+
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+ write_audit 
+-------------
+ 
+(1 row)
+
+ write_audit 
+-------------
+ 
+(1 row)
+
+ write_audit 
+-------------
+ 
+(1 row)
+
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+              compa_bmr               
+--------------------------------------
+ 305fd489-0e42-4027-be8f-67d2398b066e
+(1 row)
+
+            compa_payment             
+--------------------------------------
+ 35d35d94-e7ad-414f-bf87-0873e0334601
+(1 row)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+              compb_bmr               
+--------------------------------------
+ 0fe07e94-3381-460d-90a6-550fe670e33e
+(1 row)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+=== BEFORE FIX (buggy 00071 body): Company A member, timeline of CompA customer ===
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+  entity_type   | action |                 summary                  
+----------------+--------+------------------------------------------
+ bmr_accounts   | CREATE | BMR 102 created with 50 installments
+ projects       | CREATE | Added project Scope Project Alpha
+ customers      | CREATE | Added customer CompA Customer Alpha
+ payments       | CREATE | payment of 5000.00 received for BMR 102
+ properties     | CREATE | Added plot plot 102
+ payments       | CREATE | payment of 40000.00 received for BMR 100
+ projects       | CREATE | Added project Fake Alpha Residential
+ bmr_accounts   | CREATE | BMR 100 created with 50 installments
+ bmr_properties | CREATE | plot linked to BMR
+ customers      | CREATE | Added customer Asif Rahman (fake)
+ payments       | CREATE | payment of 8400.00 received for BMR 100
+ customers      | CREATE | Added customer Fatema Begum (fake)
+ properties     | CREATE | Added plot plot 104
+ bmr_properties | CREATE | plot linked to BMR
+ bmr_properties | CREATE | plot linked to BMR
+ properties     | CREATE | Added plot plot 103
+ bmr_accounts   | CREATE | BMR 101 created with 50 installments
+ properties     | CREATE | Added plot plot 101
+ payments       | CREATE | payment of 2800.00 received for BMR 100
+ customers      | CREATE | Added customer Rahim Uddin (fake)
+(20 rows)
+
+RESET
+=== BEFORE FIX (buggy 00071 body): Company B member, timeline of CompB customer ===
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+ entity_type  | action |                summary                
+--------------+--------+---------------------------------------
+ profiles     | CREATE | MFA enrolled for Acts Company B Admin
+ projects     | CREATE | Added project Scope Project Bravo
+ customers    | CREATE | Added customer CompB Customer Bravo
+ bmr_accounts | CREATE | BMR 103 created with 50 installments
+(4 rows)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+=== BEFORE FIX (buggy 00071 body): leak counts (expected: 4 and 4) ===
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+                probe                 | count |                   note                    
+--------------------------------------+-------+-------------------------------------------
+ CompA customer timeline rows (buggy) |    20 | expected 3 after fix; projA + others leak
+(1 row)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+                probe                 | count |                      note                      
+--------------------------------------+-------+------------------------------------------------
+ CompB customer timeline rows (buggy) |     4 | expected 1 after fix; profiles noise row leaks
+(1 row)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+SET
+                            probe                            | count |                  note                  
+-------------------------------------------------------------+-------+----------------------------------------
+ Cross-company probe: CompB member on CompA customer (buggy) |     0 | expected 0 (RLS was never the problem)
+(1 row)
+
+RESET
+ acts_set_session 
+------------------
+ 
+(1 row)
+
+ROLLBACK
+
