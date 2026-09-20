@@ -4,10 +4,8 @@ import {
   listInstallments,
   searchInstallments,
   type InstallmentRow,
+  type InstallmentListRow,
 } from "@/lib/repositories/installment.repository";
-import { getBmrsByIds, type BmrRow } from "@/lib/repositories/bmr.repository";
-import { getCustomersByIds } from "@/lib/repositories/customer.repository";
-import { installmentPaymentState } from "@/lib/installments/display";
 import { PageHeader, SearchBar, FilterBar } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/feedback";
 import { cn } from "@/utils/format";
@@ -15,6 +13,15 @@ import {
   InstallmentsTable,
   type InstallmentTableRowData,
 } from "@/components/installment/installments-table";
+
+// Extended row type with new view columns (generated types not yet updated)
+type InstallmentViewRow = InstallmentListRow & {
+  outstanding: number;
+  payment_priority: number;
+  bmr_number: number | null;
+  customer_id: string | null;
+  customer_name: string | null;
+};
 
 export const dynamic = "force-dynamic";
 
@@ -48,96 +55,110 @@ function SummaryCard({
 export default async function InstallmentsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; status?: string; q?: string }>;
+  searchParams: Promise<{ page?: string; status?: string; paymentState?: string; q?: string }>;
 }) {
   await requireStaff();
-  const { page, status, q } = await searchParams;
+  const { page, status, paymentState, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: InstallmentRow["status"] | undefined =
     status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
+  const paymentStateFilter: "PAID" | "UNPAID" | undefined =
+    paymentState === "PAID" || paymentState === "UNPAID" ? paymentState : undefined;
   const query = q?.trim() ?? "";
 
-  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter };
+  // If lifecycle is CANCELLED, ignore paymentState filter (CANCELLED is lifecycle, not payment state)
+  const effectivePaymentState = statusFilter === "CANCELLED" ? undefined : paymentStateFilter;
+
+  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter, paymentState: effectivePaymentState };
   const fetchRows = () =>
     query ? searchInstallments(query, opts) : listInstallments(opts);
 
-  // Summary counts are server-derived from the existing repository functions
-  // (PostgREST exact count with pageSize 1) — no client-side aggregation.
-  // Only the count complementing the active status filter is needed; the other
-  // side of the split comes from result.total.
-  const counterpartStatus: InstallmentRow["status"] =
-    statusFilter === "ACTIVE" ? "CANCELLED" : "ACTIVE";
-  const fetchCount = () => {
-    const countOpts = { page: 1, pageSize: 1, status: counterpartStatus };
+  // Summary counts must reflect the SAME filtered dataset as the table.
+  // Fetch exact counts for each lifecycle status within the current filter scope
+  // (search query, lifecycle status, and payment state).
+  const fetchStatusCount = (status: InstallmentRow["status"]) => {
+    const countOpts = { page: 1, pageSize: 1, status, paymentState: effectivePaymentState };
     return query ? searchInstallments(query, countOpts) : listInstallments(countOpts);
   };
 
-  const [result, counterpart] = await Promise.all([fetchRows(), fetchCount()]);
+  let activeCount: number;
+  let cancelledCount: number;
 
-  const overallTotal =
-    statusFilter === undefined ? result.total : result.total + counterpart.total;
-  const activeCount =
-    statusFilter === "CANCELLED"
-      ? counterpart.total
-      : statusFilter === "ACTIVE"
-        ? result.total
-        : result.total - counterpart.total;
-  const cancelledCount = overallTotal - activeCount;
+  if (statusFilter === "ACTIVE") {
+    // Only ACTIVE installments are in scope (paymentState further narrows)
+    const activeResult = await fetchStatusCount("ACTIVE");
+    activeCount = activeResult.total;
+    cancelledCount = 0;
+  } else if (statusFilter === "CANCELLED") {
+    // Only CANCELLED installments are in scope (paymentState is ignored for CANCELLED)
+    const cancelledResult = await fetchStatusCount("CANCELLED");
+    activeCount = 0;
+    cancelledCount = cancelledResult.total;
+  } else {
+    // No lifecycle filter: count both statuses within current paymentState/q scope
+    const [activeResult, cancelledResult] = await Promise.all([
+      fetchStatusCount("ACTIVE"),
+      fetchStatusCount("CANCELLED"),
+    ]);
+    activeCount = activeResult.total;
+    cancelledCount = cancelledResult.total;
+  }
 
-  const bmrs = await getBmrsByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
-  const bmrMap = new Map<string, BmrRow>(bmrs.map((b) => [b.id, b]));
-  const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
-  const customerMap = new Map(customers.map((c) => [c.id, c]));
+  const overallTotal = activeCount + cancelledCount;
 
-  // Deterministic display order within the page: installment number, then BMR
-  // number (the repository already paginates on a stable installment_no → bmr_id
-  // database order; PostgREST cannot order by the joined bmr_number).
-  const rows = [...result.rows].sort(
-    (a, b) =>
-      a.installment_no - b.installment_no ||
-      (bmrMap.get(a.bmr_id)?.bmr_number ?? Number.MAX_SAFE_INTEGER) -
-        (bmrMap.get(b.bmr_id)?.bmr_number ?? Number.MAX_SAFE_INTEGER)
-  );
+  const result = await fetchRows();
 
-  // Derive all display values on the server from the authoritative
-  // ledger-maintained columns; the client table only renders them.
-  const tableRows: InstallmentTableRowData[] = rows.map((r) => {
-    const bmr = bmrMap.get(r.bmr_id);
-    return {
-      id: r.id,
-      installmentNo: r.installment_no,
-      status: r.status,
-      amount: r.amount,
-      paidAmount: r.paid_amount,
-      outstanding: r.amount - r.paid_amount,
-      paymentState: installmentPaymentState(r),
-      bmrId: r.bmr_id,
-      bmrNumber: bmr?.bmr_number ?? null,
-      customerName: bmr ? (customerMap.get(bmr.customer_id)?.full_name ?? null) : null,
-    };
-  });
+  // Derive display values directly from the view — server already sorted.
+  const rows = result.rows as InstallmentViewRow[];
+  const tableRows: InstallmentTableRowData[] = rows.map((r) => ({
+    id: r.id,
+    installmentNo: r.installment_no,
+    status: r.status,
+    amount: r.amount,
+    paidAmount: r.paid_amount,
+    outstanding: r.outstanding,
+    paymentState: r.payment_state as "CANCELLED" | "PAID" | "UNPAID",
+    bmrId: r.bmr_id,
+    bmrNumber: r.bmr_number ?? null,
+    customerName: r.customer_name ?? null,
+  }));
 
-  const withParams = (statusValue: string) =>
-    `/financial/installments?q=${encodeURIComponent(query)}&status=${statusValue}`;
+  const withParams = (statusValue: string, paymentStateValue?: string) => {
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    if (statusValue) params.set("status", statusValue);
+    if (paymentStateValue) params.set("paymentState", paymentStateValue);
+    return `/financial/installments?${params.toString()}`;
+  };
 
   const emptyState =
-    query && rows.length === 0 ? (
+    query && tableRows.length === 0 ? (
       <EmptyState
         title="No matching installments"
         description={`No installments found for “${query}”. Try a BMR number or customer name.`}
         action={
           <Link
-            href={statusFilter ? `/financial/installments?status=${statusFilter}` : "/financial/installments"}
+            href={withParams(statusFilter ?? "", paymentStateFilter)}
             className="text-[13px] font-medium text-accent hover:underline"
           >
             Clear search
           </Link>
         }
       />
-    ) : rows.length === 0 ? (
+    ) : tableRows.length === 0 ? (
       <EmptyState
-        title={statusFilter ? `No ${statusFilter === "CANCELLED" ? "cancelled" : "active"} installments` : "No installments"}
-        description={statusFilter ? "No installments match this filter yet." : "Installments appear here once a BMR is created."}
+        title={
+          statusFilter
+            ? `No ${statusFilter === "CANCELLED" ? "cancelled" : "active"} installments`
+            : paymentStateFilter
+            ? `No ${paymentStateFilter.toLowerCase()} installments`
+            : "No installments"
+        }
+        description={
+          statusFilter || paymentStateFilter
+            ? "No installments match this filter yet."
+            : "Installments appear here once a BMR is created."
+        }
       />
     ) : null;
 
@@ -156,9 +177,9 @@ export default async function InstallmentsPage({
             <SummaryCard label="Active" value={activeCount} tone="accent" />
             <SummaryCard label="Cancelled" value={cancelledCount} />
           </div>
-          {query || statusFilter ? (
+          {query || statusFilter || paymentStateFilter ? (
             <p className="mt-1.5 text-[11px] text-subtle">
-              Counts reflect the current search{statusFilter ? " and status filter" : ""}.
+              Counts reflect the current search{statusFilter ? " and status filter" : ""}{paymentStateFilter ? " and payment-state filter" : ""}.
             </p>
           ) : null}
         </div>
@@ -168,33 +189,59 @@ export default async function InstallmentsPage({
         <SearchBar
           defaultValue={query}
           placeholder="Search BMR number or customer…"
-          hiddenFields={{ status: statusFilter }}
+          hiddenFields={{
+            status: statusFilter,
+            paymentState: statusFilter === "CANCELLED" ? undefined : paymentStateFilter,
+          }}
         />
-        <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
-          {[
-            { label: "All", value: "" },
-            { label: "Active", value: "ACTIVE" },
-            { label: "Cancelled", value: "CANCELLED" },
-          ].map((f) => (
-            <Link
-              key={f.value}
-              href={withParams(f.value)}
-              aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
-              className={
-                "rounded px-3 py-1 text-xs font-medium filter-chip " +
-                ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
-              }
-            >
-              {f.label}
-            </Link>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
+            {[
+              { label: "All", value: "" },
+              { label: "Active", value: "ACTIVE" },
+              { label: "Cancelled", value: "CANCELLED" },
+            ].map((f) => (
+              <Link
+                key={f.value}
+                href={withParams(f.value, paymentStateFilter)}
+                aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
+                className={
+                  "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                  ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
+                }
+              >
+                {f.label}
+              </Link>
+            ))}
+          </div>
+          {statusFilter !== "CANCELLED" && (
+            <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
+              {[
+                { label: "All", value: "" },
+                { label: "Paid", value: "PAID" },
+                { label: "Unpaid", value: "UNPAID" },
+              ].map((f) => (
+                <Link
+                  key={f.value}
+                  href={withParams(statusFilter ?? "", f.value)}
+                  aria-current={paymentStateFilter === f.value ? "true" : undefined}
+                  className={
+                    "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                    (paymentStateFilter === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
+                  }
+                >
+                  {f.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </FilterBar>
 
       {emptyState ?? (
         <InstallmentsTable
           rows={tableRows}
-          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
+          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "", paymentStateFilter) }}
         />
       )}
     </div>

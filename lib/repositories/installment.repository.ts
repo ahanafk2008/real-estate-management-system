@@ -4,6 +4,10 @@ import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions,
 
 export type InstallmentRow = Database["public"]["Tables"]["installments"]["Row"];
 
+export type InstallmentPaymentState = "PAID" | "UNPAID" | "CANCELLED";
+
+export type InstallmentListRow = Database["public"]["Views"]["v_installments_with_payment_state"]["Row"];
+
 export async function editInstallmentSchedule(params: {
   actorId: string;
   bmrId: string;
@@ -49,25 +53,51 @@ export async function getInstallmentsByIds(ids: string[]): Promise<InstallmentRo
 
 export interface ListInstallmentsOptions extends PageOptions {
   status?: InstallmentRow["status"];
+  paymentState?: "PAID" | "UNPAID";
   bmrId?: string;
   bmrIds?: string[];
 }
 
-export async function listInstallments(options: ListInstallmentsOptions = {}): Promise<PageResult<InstallmentRow>> {
-  const { page, pageSize } = normalizePage(options);
+const SORT_COLUMN_MAP: Record<string, string> = {
+  installment_no: "installment_no",
+  bmr_number: "bmr_number",
+  customer_name: "customer_name",
+  amount: "amount",
+  paid_amount: "paid_amount",
+  outstanding: "outstanding",
+  status: "status",
+  payment_state: "payment_state",
+};
+
+export async function listInstallments(options: ListInstallmentsOptions = {}): Promise<PageResult<InstallmentListRow>> {
+  const { page, pageSize, sort, sortDir } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
   if (options.bmrIds && options.bmrIds.length === 0) {
     return { rows: [], total: 0, page, pageSize };
   }
   const supabase = await createClient();
-  let query = supabase.from("installments").select("*", { count: "exact" });
+  let query = supabase.from("v_installments_with_payment_state").select("*", { count: "exact" });
   if (options.status) query = query.eq("status", options.status);
+  if (options.paymentState) query = query.eq("payment_state", options.paymentState);
   if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
   if (options.bmrIds) query = query.in("bmr_id", options.bmrIds);
-  // Deterministic order: installment number first, then BMR id as a stable
-  // tiebreak (PostgREST cannot order parents by a joined bmr_number column;
-  // the page applies a bmr_number display sort on top of this).
-  const { data, count, error } = await query.order("installment_no").order("bmr_id").range(from, to);
+
+  const sortColumn = sort && SORT_COLUMN_MAP[sort] ? SORT_COLUMN_MAP[sort] : null;
+  const dir = sortDir === "desc" ? "desc" : "asc";
+
+  if (sortColumn) {
+    query = query.order(sortColumn, { ascending: dir === "asc" });
+    query = query.order("id", { ascending: true });
+  } else {
+    query = query
+      .order("payment_priority", { ascending: true })
+      .order("outstanding", { ascending: false, nullsFirst: true })
+      .order("bmr_number", { ascending: true })
+      .order("installment_no", { ascending: true })
+      .order("id", { ascending: true });
+  }
+
+  const { data, count, error } = await query.range(from, to);
   if (error) throwOnError(error);
   return { rows: data ?? [], total: count ?? 0, page, pageSize };
 }
@@ -75,7 +105,7 @@ export async function listInstallments(options: ListInstallmentsOptions = {}): P
 export async function searchInstallments(
   query: string,
   options: ListInstallmentsOptions = {}
-): Promise<PageResult<InstallmentRow>> {
+): Promise<PageResult<InstallmentListRow>> {
   const supabase = await createClient();
   const trimmed = query.trim();
 

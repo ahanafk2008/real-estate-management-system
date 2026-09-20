@@ -22,7 +22,6 @@ const PAYMENT_STATE_PILL: Record<
 > = {
   CANCELLED: { label: "Cancelled", tone: "cancelled" },
   PAID: { label: "Paid", tone: "completed" },
-  PARTIALLY_PAID: { label: "Partially paid", tone: "pending" },
   UNPAID: { label: "Unpaid", tone: "pending" },
 };
 

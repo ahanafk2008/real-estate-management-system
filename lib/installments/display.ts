@@ -6,15 +6,18 @@ import type { InstallmentRow } from "@/lib/repositories/installment.repository";
  * single definition shared by the Installments table and the details action —
  * the record lifecycle status (ACTIVE/CANCELLED) is a separate concept and is
  * never presented as a payment state.
+ *
+ * Partial installment payment is not supported by REMS business rules —
+ * paid_amount is constrained to either 0 or the full installment amount.
+ * Therefore PARTIALLY_PAID is not a valid installment state.
  */
-export type InstallmentPaymentState = "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
+export type InstallmentPaymentState = "CANCELLED" | "PAID" | "UNPAID";
 
 export function installmentPaymentState(
   installment: Pick<InstallmentRow, "status" | "amount" | "paid_amount">
 ): InstallmentPaymentState {
   if (installment.status === "CANCELLED") return "CANCELLED";
   if (installment.paid_amount >= installment.amount) return "PAID";
-  if (installment.paid_amount > 0) return "PARTIALLY_PAID";
   return "UNPAID";
 }
 
@@ -54,7 +57,7 @@ export interface InstallmentDetails {
   payments: InstallmentPaymentHistoryItem[];
 }
 
-export type InstallmentDisplayState = "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
+export type InstallmentDisplayState = "CANCELLED" | "PAID" | "UNPAID";
 
 export interface InstallmentDisplayRow {
   id: string;

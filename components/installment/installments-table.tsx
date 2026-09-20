@@ -15,7 +15,7 @@ export interface InstallmentTableRowData {
   amount: number;
   paidAmount: number;
   outstanding: number;
-  paymentState: "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
+  paymentState: "CANCELLED" | "PAID" | "UNPAID";
   bmrId: string;
   bmrNumber: number | null;
   customerName: string | null;
@@ -24,7 +24,6 @@ export interface InstallmentTableRowData {
 function PaymentStatusPill({ state }: { state: InstallmentTableRowData["paymentState"] }) {
   if (state === "CANCELLED") return <StatusPill status="CANCELLED" />;
   if (state === "PAID") return <StatusPill status="PAID" />;
-  if (state === "PARTIALLY_PAID") return <StatusPill label="Partially paid" tone="pending" />;
   return <StatusPill status="UNPAID" />;
 }
 
