@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { requireAdmin } from "@/lib/server/auth";
+import { NotAdminError } from "@/lib/server/errors";
 import { createClient } from "@/lib/supabase/server";
 import { attachBmrDocument, attachCustomerDocument } from "@/lib/services/document.service";
 import type { DocumentMimeType } from "@/lib/repositories/document.repository";
@@ -11,7 +12,14 @@ const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "application/pdf"]);
 const MAX_SIZE = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
-  await requireAdmin();
+  try {
+    await requireAdmin();
+  } catch (error) {
+    if (error instanceof NotAdminError) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
+    throw error;
+  }
 
   const { searchParams } = new URL(request.url);
   const kind = searchParams.get("kind");
@@ -68,6 +76,15 @@ export async function POST(request: Request) {
     if (kind === "customer") await attachCustomerDocument(input);
     else await attachBmrDocument(input);
   } catch (error) {
+    // The Storage object was uploaded but the metadata write failed. Remove
+    // the exact object created by this request (best effort) so no orphaned
+    // file is left behind. Cleanup failures must not mask the original
+    // metadata error, so the same failure response is still returned.
+    try {
+      await supabase.storage.from(bucket).remove([prefixedKey]);
+    } catch {
+      // Best-effort only; the original error below is what the user sees.
+    }
     const message = error instanceof Error ? error.message : "Failed to save document metadata.";
     return NextResponse.json({ error: message }, { status: 500 });
   }

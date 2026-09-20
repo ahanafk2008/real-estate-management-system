@@ -28,6 +28,14 @@ export async function GET(request: Request) {
     .from("land-registration-documents")
     .createSignedUrl(registration.document_storage_key, 60);
   if (error || !data?.signedUrl) {
+    // The metadata row exists but the Storage object itself is gone. That is
+    // a user-meaningful "file not found", not an internal server error.
+    // Storage 404 is detected without exposing any storage internals; every
+    // other failure (network, backend) stays a generic upstream error.
+    const status = typeof error?.status === "number" ? error.status : undefined;
+    if (status === 404 || error?.statusCode === "404") {
+      return NextResponse.json({ error: "Document file not found" }, { status: 404 });
+    }
     return NextResponse.json({ error: "Unable to access file" }, { status: 500 });
   }
   return NextResponse.redirect(data.signedUrl);

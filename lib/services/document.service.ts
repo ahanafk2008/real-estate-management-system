@@ -1,14 +1,11 @@
 import { requireAdmin } from "@/lib/server/auth";
 import {
-  getBmrDocument,
-  getCustomerDocument,
   insertBmrDocument,
   insertCustomerDocument,
   type DocumentMimeType,
   type InsertBmrDocumentParams,
   type InsertCustomerDocumentParams,
 } from "@/lib/repositories/document.repository";
-import { NotFoundError } from "@/lib/server/errors";
 import { requireOneOf, requireUuid } from "@/lib/server/validation";
 import type { DocumentTypeBmr, DocumentTypeCustomer } from "@/lib/supabase/types";
 
@@ -54,11 +51,4 @@ export async function attachBmrDocument(input: AttachDocumentInput): Promise<voi
     uploadedBy: session.user.id,
   };
   await insertBmrDocument(params);
-}
-
-export async function remove(input: { kind: "customer" | "bmr"; id: string }): Promise<void> {
-  await requireAdmin();
-  const id = requireUuid(input.id, "Document id");
-  const existing = input.kind === "customer" ? await getCustomerDocument(id) : await getBmrDocument(id);
-  if (!existing) throw new NotFoundError("Document not found.");
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { requireAdmin } from "@/lib/server/auth";
+import { NotAdminError } from "@/lib/server/errors";
 import { createClient } from "@/lib/supabase/server";
 import { attachDocument } from "@/lib/services/landRegistration.service";
 
@@ -10,7 +11,14 @@ const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "application/pdf"]);
 const MAX_SIZE = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
-  await requireAdmin();
+  try {
+    await requireAdmin();
+  } catch (error) {
+    if (error instanceof NotAdminError) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
+    throw error;
+  }
 
   const formData = await request.formData();
   const registrationId = formData.get("registrationId");
@@ -61,6 +69,15 @@ export async function POST(request: Request) {
       mimeType: file.type,
     });
   } catch (error) {
+    // The Storage object was uploaded but the metadata write failed. Remove
+    // the exact object created by this request (best effort) so no orphaned
+    // file is left behind. Cleanup failures must not mask the original
+    // metadata error, so the same failure response is still returned.
+    try {
+      await supabase.storage.from("land-registration-documents").remove([prefixedKey]);
+    } catch {
+      // Best-effort only; the original error below is what the user sees.
+    }
     const message = error instanceof Error ? error.message : "Failed to save document metadata.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
