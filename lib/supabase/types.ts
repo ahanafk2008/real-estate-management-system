@@ -958,6 +958,42 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          enabled: boolean
+          type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          enabled?: boolean
+          type: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          enabled?: boolean
+          type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "v_profile_directory"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string
@@ -1894,6 +1930,95 @@ export type Database = {
           },
           {
             foreignKeyName: "refunds_bmr_id_fkey"
+            columns: ["bmr_id"]
+            isOneToOne: false
+            referencedRelation: "v_bmr_ledger"
+            referencedColumns: ["bmr_id"]
+          },
+        ]
+      }
+      v_development_charges_with_payment_state: {
+        Row: {
+          amount_due: number | null
+          bmr_id: string | null
+          bmr_number: number | null
+          bmr_property_id: string | null
+          created_at: string | null
+          customer_id: string | null
+          customer_name: string | null
+          id: string | null
+          label: string | null
+          outstanding: number | null
+          paid_amount: number | null
+          payment_state: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bmr_accounts_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "development_charges_bmr_id_fkey"
+            columns: ["bmr_id"]
+            isOneToOne: false
+            referencedRelation: "bmr_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "development_charges_bmr_id_fkey"
+            columns: ["bmr_id"]
+            isOneToOne: false
+            referencedRelation: "v_bmr_ledger"
+            referencedColumns: ["bmr_id"]
+          },
+          {
+            foreignKeyName: "development_charges_bmr_property_id_fkey"
+            columns: ["bmr_property_id"]
+            isOneToOne: false
+            referencedRelation: "bmr_properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_installments_with_payment_state: {
+        Row: {
+          amount: number | null
+          bmr_id: string | null
+          bmr_number: number | null
+          created_at: string | null
+          customer_id: string | null
+          customer_name: string | null
+          id: string | null
+          installment_no: number | null
+          outstanding: number | null
+          paid_amount: number | null
+          payment_priority: number | null
+          payment_state: string | null
+          status: Database["public"]["Enums"]["installment_status"] | null
+          updated_at: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bmr_accounts_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "installments_bmr_id_fkey"
+            columns: ["bmr_id"]
+            isOneToOne: false
+            referencedRelation: "bmr_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "installments_bmr_id_fkey"
             columns: ["bmr_id"]
             isOneToOne: false
             referencedRelation: "v_bmr_ledger"
