@@ -485,7 +485,6 @@ export function FinancialTab({
 function DisplayStatusPill({ state }: { state: InstallmentDisplayState }) {
   if (state === "CANCELLED") return <StatusPill status="CANCELLED" />;
   if (state === "PAID") return <StatusPill status="PAID" />;
-  if (state === "PARTIALLY_PAID") return <StatusPill label="Partially paid" tone="pending" />;
   return <StatusPill label="Unpaid" tone="pending" />;
 }
 
