@@ -55,21 +55,23 @@ function SummaryCard({
 export default async function InstallmentsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; status?: string; paymentState?: string; q?: string }>;
+  searchParams: Promise<{ page?: string; status?: string; paymentState?: string; q?: string; sort?: string; sortDir?: string }>;
 }) {
   await requireStaff();
-  const { page, status, paymentState, q } = await searchParams;
+  const { page, status, paymentState, q, sort, sortDir } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: InstallmentRow["status"] | undefined =
     status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
   const paymentStateFilter: "PAID" | "UNPAID" | undefined =
     paymentState === "PAID" || paymentState === "UNPAID" ? paymentState : undefined;
   const query = q?.trim() ?? "";
+  const sortValue = sort ?? "";
+  const sortDirValue: "asc" | "desc" = sortDir === "desc" ? "desc" : "asc";
 
   // If lifecycle is CANCELLED, ignore paymentState filter (CANCELLED is lifecycle, not payment state)
   const effectivePaymentState = statusFilter === "CANCELLED" ? undefined : paymentStateFilter;
 
-  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter, paymentState: effectivePaymentState };
+  const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter, paymentState: effectivePaymentState, sort: sortValue, sortDir: sortDirValue };
   const fetchRows = () =>
     query ? searchInstallments(query, opts) : listInstallments(opts);
 
@@ -123,13 +125,18 @@ export default async function InstallmentsPage({
     customerName: r.customer_name ?? null,
   }));
 
-  const withParams = (statusValue: string, paymentStateValue?: string) => {
+  const withParams = (statusValue: string, paymentStateValue?: string, sortValue?: string, sortDirValue?: string) => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (statusValue) params.set("status", statusValue);
     if (paymentStateValue) params.set("paymentState", paymentStateValue);
+    if (sortValue) params.set("sort", sortValue);
+    if (sortDirValue) params.set("sortDir", sortDirValue);
     return `/financial/installments?${params.toString()}`;
   };
+
+  // Base path without sort params for table column links
+  const tableBasePath = withParams(statusFilter ?? "", paymentStateFilter);
 
   const emptyState =
     query && tableRows.length === 0 ? (
@@ -138,7 +145,7 @@ export default async function InstallmentsPage({
         description={`No installments found for “${query}”. Try a BMR number or customer name.`}
         action={
           <Link
-            href={withParams(statusFilter ?? "", paymentStateFilter)}
+            href={withParams(statusFilter ?? "", paymentStateFilter, sortValue, sortDirValue)}
             className="text-[13px] font-medium text-accent hover:underline"
           >
             Clear search
@@ -203,7 +210,7 @@ export default async function InstallmentsPage({
             ].map((f) => (
               <Link
                 key={f.value}
-                href={withParams(f.value, paymentStateFilter)}
+                href={withParams(f.value, paymentStateFilter, sortValue, sortDirValue)}
                 aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
                 className={
                   "rounded px-3 py-1 text-xs font-medium filter-chip " +
@@ -223,7 +230,7 @@ export default async function InstallmentsPage({
               ].map((f) => (
                 <Link
                   key={f.value}
-                  href={withParams(statusFilter ?? "", f.value)}
+                  href={withParams(statusFilter ?? "", f.value, sortValue, sortDirValue)}
                   aria-current={paymentStateFilter === f.value ? "true" : undefined}
                   className={
                     "rounded px-3 py-1 text-xs font-medium filter-chip " +
@@ -241,7 +248,15 @@ export default async function InstallmentsPage({
       {emptyState ?? (
         <InstallmentsTable
           rows={tableRows}
-          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "", paymentStateFilter) }}
+          pagination={{
+            page: pageNum,
+            pageSize: PAGE_SIZE,
+            total: result.total,
+            basePath: withParams(statusFilter ?? "", paymentStateFilter, sortValue, sortDirValue),
+          }}
+          sort={sortValue}
+          sortDir={sortDirValue}
+          basePath={tableBasePath}
         />
       )}
     </div>

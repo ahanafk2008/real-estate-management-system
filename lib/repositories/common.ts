@@ -3,6 +3,8 @@ import { mapError } from "@/lib/server/errors";
 export interface PageOptions {
   page?: number;
   pageSize?: number;
+  sort?: string;
+  sortDir?: "asc" | "desc";
 }
 
 export interface PageResult<T> {
@@ -14,10 +16,12 @@ export interface PageResult<T> {
 
 const MAX_PAGE_SIZE = 200;
 
-export function normalizePage(options: PageOptions = {}): { page: number; pageSize: number } {
+export function normalizePage(options: PageOptions = {}): { page: number; pageSize: number; sort?: string; sortDir?: "asc" | "desc" } {
   const page = Math.max(1, Math.floor(options.page ?? 1));
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(options.pageSize ?? 50)));
-  return { page, pageSize };
+  const sort = options.sort;
+  const sortDir = options.sortDir === "desc" ? "desc" : "asc";
+  return { page, pageSize, sort, sortDir };
 }
 
 export function pageRange(page: number, pageSize: number): { from: number; to: number } {
