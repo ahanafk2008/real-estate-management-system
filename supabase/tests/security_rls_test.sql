@@ -1,20 +1,24 @@
 -- security_rls_test.sql — real RLS / role authorization tests (Stage 3.5
--- audit #14; scenario 3 rewritten for the per-user model, Phase 7).
+-- audit #14; scenario 3 re-specified for the shared company model, Batch 4S).
 --
 -- Exercises four identities against the seeded database:
 --   * anon               : no session, no profile        -> sees nothing, cannot run functions
 --   * authenticated      : session but NO profile row    -> sees nothing, cannot run functions
---   * authenticated staff: profile role=STAFF, is_active -> per-user model (00020-00030):
---                                          sees/creates ONLY OWN rows, never another
---                                          user's data, never audit data, cannot
---                                          execute financial functions
---   * authenticated admin: profile role=ADMIN, is_active -> reads/writes OWN workspace data,
---                                          executes financial functions (auth.uid() bound)
+--   * authenticated staff: profile role=STAFF, is_active -> sees the SHARED COMPANY business
+--                                          data (Batch 4S read foundation, 00068) and the company's
+--                                          audit ACTIVITY (Batch 4U company scope); can create OWN
+--                                          operational rows; can never modify another member's rows; can
+--                                          never execute financial functions
+--   * authenticated admin: profile role=ADMIN, is_active -> reads the shared company data + company
+--                                          audit activity, writes own rows, executes financial
+--                                          functions (auth.uid() bound)
 --
--- NOTE: since the per-user pivot (00020-00030) every user is the admin of
--- their own ERP; there is no shared company dataset. Seeded rows belong to
--- the dev admin (...0001); the seeded STAFF (...0002) owns nothing until it
--- creates rows itself.
+-- NOTE (Batch 4S): the per-user pivot (00020-00030) has been converted to a
+-- shared company system (00066-00068). The seeded dev admin and dev staff are
+-- members of the same bootstrap company, so business rows are company-shared;
+-- audit_logs is company-scoped as of Batch 4U: same-company STAFF sees its
+-- company's activity (00071); a user with no company (new signup) is still
+-- fail-closed: zero company data AND zero audit activity.
 --
 -- Runs as the instance superuser in a single transaction that ROLLS BACK.
 -- `set role` emulates the PostgREST role; the harness shim `auth.uid()` reads
@@ -147,26 +151,45 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Scenario 3: authenticated STAFF — per-user model (00020-00030): sees ONLY
--- own rows (and owns none of the seed), can create own operational rows,
--- cannot read audit data, cannot touch another user's rows, cannot execute
--- financial functions.
+-- Scenario 3: authenticated STAFF — shared company model (00066-00068):
+-- sees the shared company business data (read foundation) AND its company's
+-- audit ACTIVITY (Batch 4U company scope, 00071); can create own operational
+-- rows; can edit same-company (shared) rows under the 4T company model while
+-- DELETE stays ADMIN-only; CAN call the
+-- normal-operation financial RPCs on same-company records (00070's
+-- require_company_member gate) and is still refused by the require_admin wall
+-- on DESTRUCTIVE financial RPCs (cancel_bmr).
 -- ---------------------------------------------------------------------------
 create or replace function public.rls_scenario_staff() returns void
 language plpgsql as $$
 declare v_pay int; v_cust int; v_audit int; v_lr int; v_lrp int;
-        v_admin_cust uuid; v_bmr uuid; v_upd int;
+        v_admin_cust uuid; v_bmr uuid; v_upd int; v_err text;
 begin
-  -- Every seeded (admin-owned) row is invisible to staff — including audit.
+  -- Shared company visibility (Batch 4S, 00068): staff is a member of the
+  -- same company as the seeded ADMIN, so company business rows are readable.
+  -- Batch 4U (00071): audit_logs is company-scoped, so the staff session also
+  -- sees its OWN company's activity — but never another company's (the
+  -- isolation suites prove that direction).
   v_pay   := public.try_count_sensitive('select count(*) from public.payments');
   v_cust  := public.try_count_sensitive('select count(*) from public.customers');
   v_audit := public.try_count_sensitive('select count(*) from public.audit_logs');
   v_lr    := public.try_count_sensitive('select count(*) from public.land_registrations');
   v_lrp   := public.try_count_sensitive('select count(*) from public.land_registration_plots');
-  perform public.t_assert(4, 'staff sees no other user''s operational or audit data',
-    (v_pay = 0 and v_cust = 0 and v_audit in (0, -1) and v_lr = 0 and v_lrp = 0),
+  perform public.t_assert(4, 'staff sees shared company business data and its company''s audit activity (4U)',
+    (v_pay > 0 and v_cust > 0 and v_audit > 0 and v_lr >= 0 and v_lrp >= 0),
     format('payments=%s customers=%s audit=%s land_registrations=%s land_registration_plots=%s',
       v_pay, v_cust, v_audit, v_lr, v_lrp));
+
+  -- STAFF still cannot DELETE company rows it does not own (destructive
+  -- direct path stays owner-scoped until Batch 4T).
+  begin
+    delete from public.customers where id = public.rls_admin_customer_id();
+    get diagnostics v_upd = row_count;
+    perform public.t_assert(4, 'staff cannot delete another member''s customer', (v_upd = 0),
+      format('rows_deleted=%s', v_upd));
+  exception when others then
+    perform public.t_assert(4, 'staff cannot delete another member''s customer', false, sqlerrm);
+  end;
 
   -- Per-user model: staff creates their OWN operational row (owner_id
   -- defaults to auth.uid()) and reads it back immediately.
@@ -178,15 +201,19 @@ begin
     perform public.t_assert(4, 'staff can create and read OWN operational data', false, sqlerrm);
   end;
 
-  -- ...but cannot modify another user's row (invisible under RLS -> 0 rows).
+  -- Batch 4T company model: same-company rows are SHARED operational data.
+  -- STAFF may edit company records (the owner_id/company_id immutability
+  -- triggers still protect their security columns); cross-company rows stay
+  -- invisible (proven by the company isolation suites), and DELETE is
+  -- ADMIN-only (asserted above).
   v_admin_cust := public.rls_admin_customer_id();
   begin
     update public.customers set phone = '999' where id = v_admin_cust;
     get diagnostics v_upd = row_count;
-    perform public.t_assert(4, 'staff cannot update another user''s customer', (v_upd = 0),
+    perform public.t_assert(4, 'staff can update a same-company customer (4T shared operations)', (v_upd = 1),
       format('rows_updated=%s', v_upd));
   exception when others then
-    perform public.t_assert(4, 'staff cannot update another user''s customer', false, sqlerrm);
+    perform public.t_assert(4, 'staff can update a same-company customer (4T shared operations)', false, sqlerrm);
   end;
 
   -- Direct payments write stays impossible (00044 privilege + 00048 policy).
@@ -198,17 +225,41 @@ begin
     perform public.t_assert(4, 'staff cannot directly INSERT payments', true, sqlerrm);
   end;
 
-  -- Financial RPCs stay out of reach (real BMR id via definer helper, so the
-  -- rejection is the OWNERSHIP check, not an invisible-row artifact).
+  -- Batch 4T contract: record_payment is a NORMAL financial operation, so the
+  -- STAFF session is NO LONGER blocked by a role wall. The call below passes
+  -- an EMPTY allocation plan, so it must fail on BUSINESS validation — and the
+  -- assertion pins the failure REASON: if the require_admin wall ever came
+  -- back, the message would carry 'does not have ADMIN role' and this test
+  -- fails. Fail-closed is also asserted (no payment row was written).
   v_bmr := public.rls_admin_bmr_id();
   begin
     perform public.record_payment(
-      v_bmr, 2800.00, current_date, 'CASH',
+      v_bmr, 1234.56, current_date, 'CASH',
       jsonb_build_array(),
       '00000000-0000-0000-0000-000000000002');
-    perform public.t_assert(4, 'staff cannot execute financial functions (needs ADMIN)', false, 'call succeeded');
+    perform public.t_assert(4, 'staff reaches record_payment business validation (4T: no role wall)', false,
+      'call succeeded with an empty allocation plan');
   exception when others then
-    perform public.t_assert(4, 'staff cannot execute financial functions (needs ADMIN)', true, sqlerrm);
+    v_err := sqlerrm;
+    perform public.t_assert(4, 'staff reaches record_payment business validation (4T: no role wall)',
+      (v_err like 'record_payment: a non-empty allocation plan is required'),
+      v_err);
+  end;
+  perform public.t_assert(4, 'the refused planless call wrote nothing (fail-closed)',
+    (public.try_count_sensitive('select count(*) from public.payments where amount = 1234.56') = 0),
+    'payments_with_amount=1234.56');
+
+  -- Destructive financial RPC stays ADMIN-only (require_admin wall intact).
+  -- Real BMR id via the definer helper, so the rejection is the ROLE wall and
+  -- not an invisible-row artifact.
+  begin
+    perform public.cancel_bmr(v_bmr, '4T security test', '00000000-0000-0000-0000-000000000002');
+    perform public.t_assert(4, 'staff cannot cancel a BMR (destructive RPC stays ADMIN-only)', false,
+      'call succeeded');
+  exception when others then
+    v_err := sqlerrm;
+    perform public.t_assert(4, 'staff cannot cancel a BMR (destructive RPC stays ADMIN-only)',
+      (v_err like '%does not have ADMIN role%'), v_err);
   end;
 end $$;
 
@@ -334,13 +385,13 @@ begin
     from pg_tables t
     join pg_class c on c.oid = format('%I.%I', t.schemaname, t.tablename)::regclass
    where t.schemaname = 'public'
-      and t.tablename in (
-        'profiles','customers','projects','properties','bmr_accounts','bmr_properties',
-        'installments','development_charges','payments','payment_allocations',
-        'refunds','refund_allocations','ownership_history','audit_logs','deleted_records',
-        'land_registrations','land_registration_plots','notifications')
-      and c.relrowsecurity;
-  perform public.t_assert(6, 'RLS enabled on all sensitive tables', (v_n = 18), format('tables_with_rls=%s', v_n));
+and t.tablename in (
+         'profiles','customers','projects','properties','bmr_accounts','bmr_properties',
+         'installments','development_charges','payments','payment_allocations',
+         'refunds','refund_allocations','ownership_history','audit_logs','deleted_records',
+         'land_registrations','land_registration_plots','notifications','settlement_cancellation_marker')
+       and c.relrowsecurity;
+   perform public.t_assert(6, 'RLS enabled on all sensitive tables', (v_n = 19), format('tables_with_rls=%s', v_n));
 end $$;
 
 -- ---------------------------------------------------------------------------

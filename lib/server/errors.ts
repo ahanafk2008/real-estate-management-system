@@ -7,6 +7,7 @@ export type ErrorCode =
   | "CONFLICT"
   | "NOT_ACTIVE"
   | "NOT_ADMIN"
+  | "NOT_COMPANY_MEMBER"
   | "LIMIT_EXCEEDED"
   | "NOT_FOUND"
   | "UNKNOWN";
@@ -48,6 +49,18 @@ export class NotActiveError extends AppError {
 export class NotAdminError extends AppError {
   constructor(message = "You do not have ADMIN access.") {
     super("NOT_ADMIN", message);
+  }
+}
+
+/**
+ * Raised when an authenticated, active session is not attached to a company.
+ * Mirrors `public.require_company_member()` (migration 00070): every normal
+ * company operation requires a company membership; a profile without a
+ * `company_id` is refused exactly like the database refuses it.
+ */
+export class NotCompanyMemberError extends AppError {
+  constructor(message = "Your account is not attached to a company. Ask an ADMIN to add you to the company.") {
+    super("NOT_COMPANY_MEMBER", message);
   }
 }
 

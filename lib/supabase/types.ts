@@ -1996,6 +1996,15 @@ export type Database = {
         }
         Returns: string
       }
+      create_development_charge: {
+        Args: {
+          p_actor_id?: string
+          p_amount_due: number
+          p_bmr_id: string
+          p_label: string | null
+        }
+        Returns: string
+      }
       create_land_registration: {
         Args: {
           p_actor_id?: string

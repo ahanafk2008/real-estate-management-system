@@ -1,6 +1,6 @@
 "use server";
 
-import { requireAdmin } from "@/lib/server/auth";
+import { requireCompanyMember } from "@/lib/server/auth";
 import { editDevCharge } from "@/lib/services/devCharge.service";
 import { correctBmrFinancials, editBmrPropertyBookingMoney } from "@/lib/services/bmr.service";
 import { editInstallmentSchedule } from "@/lib/services/installment.service";
@@ -23,7 +23,8 @@ export async function devChargeEditAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await requireAdmin();
+    // Class A (normal operation): company members edit operational financial data.
+    await requireCompanyMember();
     const chargeId = requireUuid(String(formData.get("chargeId") ?? ""), "Charge id");
     const label = requireOptionalString(String(formData.get("label") ?? ""), 200) ?? "";
     const amountDue = Number(requireAmount(String(formData.get("amountDue") ?? ""), "Amount due"));
@@ -54,7 +55,8 @@ export async function bmrPropertyBookingMoneyEditAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await requireAdmin();
+    // Class A (normal operation): company members edit operational financial data.
+    await requireCompanyMember();
     const bmrPropertyId = requireUuid(String(formData.get("bmrPropertyId") ?? ""), "BMR property id");
     const bookingMoneyAmount = Number(requireAmount(String(formData.get("bookingMoneyAmount") ?? ""), "Booking money amount"));
     const reason = requireOptionalString(String(formData.get("reason") ?? ""), 500) ?? "";
@@ -84,7 +86,8 @@ export async function installmentScheduleEditAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await requireAdmin();
+    // Class A (normal operation): company members edit operational financial data.
+    await requireCompanyMember();
     const bmrId = requireUuid(String(formData.get("bmrId") ?? ""), "BMR id");
     const installmentAmount = Number(requireAmount(String(formData.get("installmentAmount") ?? ""), "Installment amount"));
     const reason = requireOptionalString(String(formData.get("reason") ?? ""), 500) ?? "";
@@ -131,7 +134,8 @@ export async function bmrFinancialCorrectionAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await requireAdmin();
+    // Class A (normal operation): company members edit operational financial data.
+    await requireCompanyMember();
     const input = {
       bmrId: String(formData.get("bmrId") ?? ""),
       bookingMoneyPayable: String(formData.get("bookingMoneyPayable") ?? ""),

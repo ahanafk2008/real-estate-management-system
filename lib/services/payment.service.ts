@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import { notifyPaymentReceived } from "@/lib/services/notification-producers";
 import {
   bouncePayment,
@@ -47,7 +47,8 @@ export interface RecordPaymentInput {
 const METHODS = ["CASH", "CHEQUE", "BANK", "MOBILE_BANKING"] as const;
 
 export async function record(input: RecordPaymentInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): record_payment runs require_company_member (00070).
+  const session = await requireCompanyMember();
 
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const amount = requireAmount(input.amount, "Amount");
@@ -111,7 +112,8 @@ export interface EditPaymentInput {
 }
 
 export async function edit(input: EditPaymentInput): Promise<void> {
-  const session = await requireAdmin();
+  // Class A (normal operation): edit_payment runs require_company_member (00070).
+  const session = await requireCompanyMember();
 
   const paymentId = requireUuid(input.paymentId, "Payment id");
   const amount = requireAmount(input.amount, "Amount");
@@ -152,6 +154,7 @@ export interface CancelPaymentInput {
   reason: string;
 }
 
+/** Class B (destructive): reversing a payment stays ADMIN-only (cancel_payment). */
 export async function cancel(input: CancelPaymentInput): Promise<void> {
   const session = await requireAdmin();
   const paymentId = requireUuid(input.paymentId, "Payment id");
@@ -166,6 +169,7 @@ export interface BouncePaymentInput {
   reason: string;
 }
 
+/** Class B (destructive): reversing a receipt stays ADMIN-only (bounce_cheque). */
 export async function bounce(input: BouncePaymentInput): Promise<void> {
   const session = await requireAdmin();
   const paymentId = requireUuid(input.paymentId, "Payment id");

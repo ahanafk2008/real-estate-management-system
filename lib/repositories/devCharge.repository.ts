@@ -95,15 +95,26 @@ export interface CreateDevChargeParams {
   bmrId: string;
   label: string | null;
   amountDue: number;
+  /** Authenticated ADMIN actor (bound to auth.uid() inside the RPC). */
+  actorId: string;
 }
 
+/**
+ * Create a development charge through the SECURITY DEFINER
+ * `create_development_charge` RPC (00058) — the ONLY application write path.
+ * The RPC validates require_admin + owns_bmr + ACTIVE-BMR status, performs the
+ * INSERT and writes the audit row atomically in ONE transaction, so a COMPLETED
+ * (or CANCELLED) BMR can never acquire a new development charge through the
+ * application, and a financial row can never appear without its audit event.
+ */
 export async function createDevCharge(params: CreateDevChargeParams): Promise<string> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("development_charges")
-    .insert({ bmr_id: params.bmrId, label: params.label, amount_due: params.amountDue })
-    .select("id")
-    .single();
+  const { data, error } = await supabase.rpc("create_development_charge", {
+    p_bmr_id: params.bmrId,
+    p_label: params.label ?? null,
+    p_amount_due: params.amountDue,
+    p_actor_id: params.actorId,
+  });
   if (error) throwOnError(error);
-  return data.id;
+  return data as string;
 }

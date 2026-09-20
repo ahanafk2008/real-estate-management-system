@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import {
   createCustomer,
   getCustomer,
@@ -39,7 +39,8 @@ function phonesFromLegacy(phone: string | undefined, alternatePhone: string | nu
 }
 
 export async function create(input: CreateCustomerInput): Promise<string> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may add a customer.
+  await requireCompanyMember();
   const params: CreateCustomerParams = {
     fullName: requireString(input.fullName, "Full name", 200),
     fatherName: requireOptionalString(input.fatherName, 200),
@@ -69,7 +70,8 @@ export interface UpdateCustomerInput {
 }
 
 export async function update(input: UpdateCustomerInput): Promise<void> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may edit a customer.
+  await requireCompanyMember();
   const { id, phones, ...fields } = input;
   if (!id) throw new NotFoundError("Customer not found.");
   const existing = await getCustomer(id);
@@ -92,11 +94,13 @@ export async function update(input: UpdateCustomerInput): Promise<void> {
   await updateCustomer(id, params);
 }
 
+/** Class B (destructive): dependency probing only feeds the ADMIN delete flow. */
 export async function getCustomerDependencies(id: string): Promise<CustomerDependencyCounts> {
   await requireAdmin();
   return getCustomerDependencyCounts(id);
 }
 
+/** Class B (destructive): deleting a customer stays ADMIN-only. */
 export async function remove(input: { id: string }): Promise<{ dependencyCounts: CustomerDependencyCounts }> {
   await requireAdmin();
   const id = requireUuid(input.id, "Customer id");

@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import { createClient } from "@/lib/supabase/server";
 import { throwOnError } from "@/lib/repositories/common";
 import { getProject } from "@/lib/repositories/project.repository";
@@ -26,7 +26,8 @@ export interface CreatePropertyInput {
 }
 
 export async function create(input: CreatePropertyInput): Promise<string> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may add a property.
+  await requireCompanyMember();
   const projectId = requireUuid(input.projectId, "Project");
   const project = await getProject(projectId);
   if (!project) throw new NotFoundError("Project not found.");
@@ -77,7 +78,8 @@ export interface UpdatePropertyInput {
 }
 
 export async function update(input: UpdatePropertyInput): Promise<void> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may edit a property.
+  await requireCompanyMember();
   const id = requireUuid(input.id, "Property id");
   const existing = await getProperty(id);
   if (!existing) throw new NotFoundError("Property not found.");
@@ -100,6 +102,7 @@ export async function update(input: UpdatePropertyInput): Promise<void> {
   await updateProperty(id, params);
 }
 
+/** Class B (destructive): removing a property stays ADMIN-only. */
 export async function remove(input: { id: string }): Promise<void> {
   await requireAdmin();
   const id = requireUuid(input.id, "Property id");

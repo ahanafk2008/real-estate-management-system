@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireCompanyMember } from "@/lib/server/auth";
 import {
   earlySettlement,
   type SettleParams,
@@ -23,7 +23,9 @@ export interface EarlySettlementInput {
 const METHODS = ["CASH", "BANK"] as const;
 
 export async function earlySettle(input: EarlySettlementInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): early_settlement runs require_company_member
+  // (00070), with the approver check company-scoped inside the RPC.
+  const session = await requireCompanyMember();
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const amount = requireAmount(input.amount, "Settlement amount");
   const paymentDate = requireDate(input.paymentDate, "Payment date");

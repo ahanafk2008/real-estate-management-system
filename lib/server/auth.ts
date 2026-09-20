@@ -1,7 +1,7 @@
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
-import { AuthError, MfaRequiredError, NotActiveError, NotAdminError } from "@/lib/server/errors";
+import { AuthError, MfaRequiredError, NotActiveError, NotAdminError, NotCompanyMemberError } from "@/lib/server/errors";
 import { getAppOrigin } from "@/lib/server/app-origin";
 import { hasSatisfiedMfa, safeNextPath } from "@/lib/server/mfa";
 import { MFA_RECOVERY_COOKIE_NAME } from "@/lib/server/mfa-grant";
@@ -87,6 +87,27 @@ export async function requireAdmin(): Promise<StaffSession> {
       "Two-factor authentication is mandatory for ADMIN accounts. Set up your authenticator app to continue."
     );
   }
+  return session;
+}
+
+/**
+ * Normal-operation gate (Batch 4W) — the application-layer twin of
+ * `public.require_company_member()` (migration 00070).
+ *
+ * Authenticated + active profile + company membership, with NO role check:
+ * STAFF and ADMIN both pass. Every service method that maps to a class-A
+ * normal company operation (create/edit customers, create/link BMRs, edit
+ * operational BMR data, create/edit properties and projects, record/edit
+ * payments, edit installments and charges, early settlement, financial
+ * corrections, land-registration creation) uses this gate.
+ *
+ * Destructive operations keep requireAdmin() — this function never weakens
+ * them, and MFA obligations are unchanged because requireStaff() runs first
+ * (enrolled accounts must satisfy the second factor).
+ */
+export async function requireCompanyMember(): Promise<StaffSession> {
+  const session = await requireStaff();
+  if (!session.profile.company_id) throw new NotCompanyMemberError();
   return session;
 }
 

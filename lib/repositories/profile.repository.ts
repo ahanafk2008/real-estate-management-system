@@ -7,11 +7,19 @@ export type ProfileRow = Pick<
   "id" | "full_name" | "role"
 >;
 
+/**
+ * Directory-safe profile access.
+ *
+ * Reads go through public.v_profile_directory (migration 00052), which exposes
+ * ONLY id, full_name, role, is_active. The base profiles table is owner-only
+ * (RLS: id = auth.uid()), so other users' sensitive columns (phone,
+ * recovery_email, ...) are unreachable here by construction.
+ */
 export async function getProfilesByIds(ids: string[]): Promise<ProfileRow[]> {
   if (ids.length === 0) return [];
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("profiles")
+    .from("v_profile_directory")
     .select("id, full_name, role")
     .in("id", ids);
   if (error) throwOnError(error);
@@ -21,7 +29,7 @@ export async function getProfilesByIds(ids: string[]): Promise<ProfileRow[]> {
 export async function listActiveAdmins(): Promise<ProfileRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("profiles")
+    .from("v_profile_directory")
     .select("id, full_name, role")
     .eq("role", "ADMIN")
     .eq("is_active", true)

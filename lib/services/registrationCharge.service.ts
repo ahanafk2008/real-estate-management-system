@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import { requireAmount, requireOneOf, requireOptionalString, requireUuid } from "@/lib/server/validation";
 import { REGISTRATION_CHARGE_TYPES } from "@/lib/registrations/display";
 import {
@@ -16,7 +16,9 @@ export interface CreateRegistrationChargeInput {
 }
 
 export async function create(input: CreateRegistrationChargeInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): create_registration_charge runs
+  // require_company_member (00070).
+  const session = await requireCompanyMember();
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const chargeType = requireOneOf(input.chargeType, "Charge type", REGISTRATION_CHARGE_TYPES);
   const description = requireOptionalString(input.description, 500);
@@ -43,7 +45,9 @@ export interface EditRegistrationChargeInput {
 }
 
 export async function update(input: EditRegistrationChargeInput): Promise<void> {
-  const session = await requireAdmin();
+  // Class A (normal operation): edit_registration_charge runs
+  // require_company_member (00070).
+  const session = await requireCompanyMember();
   const chargeId = requireUuid(input.chargeId, "Charge id");
   const chargeType = requireOneOf(input.chargeType, "Charge type", REGISTRATION_CHARGE_TYPES);
   const description = requireOptionalString(input.description, 500);
@@ -67,6 +71,7 @@ export interface VoidRegistrationChargeInput {
   reason: string;
 }
 
+/** Class B (destructive): voiding a charge stays ADMIN-only (void_registration_charge). */
 export async function voidCharge(input: VoidRegistrationChargeInput): Promise<void> {
   const session = await requireAdmin();
   const chargeId = requireUuid(input.chargeId, "Charge id");

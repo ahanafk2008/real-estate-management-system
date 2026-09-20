@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireCompanyMember } from "@/lib/server/auth";
 import { editInstallmentSchedule as repoEditInstallmentSchedule } from "@/lib/repositories/installment.repository";
 import { requireAmount, requireOptionalString, requireUuid } from "@/lib/server/validation";
 
@@ -9,7 +9,9 @@ export interface EditInstallmentScheduleInput {
 }
 
 export async function editInstallmentSchedule(input: EditInstallmentScheduleInput): Promise<void> {
-  const session = await requireAdmin();
+  // Class A (normal operation): edit_installment_schedule runs
+  // require_company_member (00070).
+  const session = await requireCompanyMember();
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const installmentAmount = Number(requireAmount(input.installmentAmount, "Installment amount"));
   const reason = requireOptionalString(input.reason, 500) ?? "";

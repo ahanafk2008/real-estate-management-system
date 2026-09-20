@@ -1,4 +1,4 @@
-import { requireAdmin, requireStaff } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember, requireStaff } from "@/lib/server/auth";
 import {
   cancelBmr,
   createBmr,
@@ -24,7 +24,8 @@ export interface CreateBmrInput {
 }
 
 export async function create(input: CreateBmrInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): create_bmr runs require_company_member (00070).
+  const session = await requireCompanyMember();
   const customerId = requireUuid(input.customerId, "Customer id");
   const projectId = requireUuid(input.projectId, "Project id");
   const installmentAmount = requireAmount(input.installmentAmount, "Installment amount");
@@ -46,7 +47,8 @@ export interface LinkPlotInput {
 }
 
 export async function linkPlot(input: LinkPlotInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): link_plot_to_bmr runs require_company_member (00070).
+  const session = await requireCompanyMember();
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const propertyId = requireUuid(input.propertyId, "Property id");
   const bookingDate = requireDate(input.bookingDate, "Booking date");
@@ -67,6 +69,7 @@ export interface CancelBmrInput {
   reason: string;
 }
 
+/** Class B (destructive): cancelling a BMR stays ADMIN-only (cancel_bmr). */
 export async function cancel(input: CancelBmrInput): Promise<void> {
   const session = await requireAdmin();
   const bmrId = requireUuid(input.bmrId, "BMR id");
@@ -142,7 +145,10 @@ export interface CorrectBmrFinancialsInput {
  * refund history is never touched.
  */
 export async function correctBmrFinancials(input: CorrectBmrFinancialsInput): Promise<void> {
-  await requireAdmin();
+  // Class A (normal operation): correct_bmr_financials runs
+  // require_company_member (00070 §2 lists it as a normal operation); the RPC
+  // remains server-authoritative and writes the audit entry itself.
+  await requireCompanyMember();
   const bmrId = requireUuid(input.bmrId, "BMR id");
   const reason = requireString(input.reason, "Correction reason", 500);
 
@@ -180,7 +186,9 @@ export interface EditBmrPropertyBookingMoneyInput {
 export async function editBmrPropertyBookingMoney(
   input: EditBmrPropertyBookingMoneyInput
 ): Promise<string> {
-  await requireAdmin();
+  // Class A (normal operation): edit_bmr_property_booking_money runs
+  // require_company_member (00070).
+  await requireCompanyMember();
   const bmrPropertyId = requireUuid(input.bmrPropertyId, "BMR property id");
   const bookingMoneyAmount = Number(
     requireAmount(input.bookingMoneyAmount, "Booking money amount")

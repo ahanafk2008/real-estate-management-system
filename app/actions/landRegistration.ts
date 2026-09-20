@@ -1,7 +1,7 @@
 "use server";
 
 import { create, type CreateLandRegistrationInput } from "@/lib/services/landRegistration.service";
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { requireUuid } from "@/lib/server/validation";
 import { getBmr, listBmrProperties } from "@/lib/repositories/bmr.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
@@ -37,7 +37,8 @@ export async function landRegistrationBmrPlotsAction(
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    await requireAdmin();
+    // Read-only helper for the land-registration form (class A creation flow).
+    await requireStaff();
     const id = requireUuid(bmrId, "BMR id");
     const bmr = await getBmr(id);
     if (!bmr) throw new NotFoundError("BMR not found.");

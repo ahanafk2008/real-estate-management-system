@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import {
   createProject,
   getProject,
@@ -19,7 +19,8 @@ export interface CreateProjectInput {
 }
 
 export async function create(input: CreateProjectInput): Promise<string> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may create a project.
+  await requireCompanyMember();
   const name = requireString(input.name, "Project name", 200);
   const location = requireOptionalString(input.location, 200);
   const status = requireOneOf(input.status, "Status", PROJECT_STATUSES);
@@ -35,7 +36,8 @@ export interface UpdateProjectInput {
 }
 
 export async function update(input: UpdateProjectInput): Promise<void> {
-  await requireAdmin();
+  // Class A (normal operation): any company member may edit a project.
+  await requireCompanyMember();
   const id = requireUuid(input.id, "Project id");
   const existing = await getProject(id);
   if (!existing) throw new NotFoundError("Project not found.");
@@ -46,11 +48,13 @@ export async function update(input: UpdateProjectInput): Promise<void> {
   await updateProject(id, { name, location, status });
 }
 
+/** Class B (destructive): dependency probing only feeds the ADMIN delete flow. */
 export async function getProjectDependencies(id: string): Promise<ProjectDependencyCounts> {
   await requireAdmin();
   return getProjectDependencyCounts(id);
 }
 
+/** Class B (destructive): removing a project stays ADMIN-only. */
 export async function remove(input: { id: string }): Promise<{ dependencyCounts: ProjectDependencyCounts }> {
   await requireAdmin();
   const id = requireUuid(input.id, "Project id");

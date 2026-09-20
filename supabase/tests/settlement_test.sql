@@ -274,6 +274,162 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- 10. REGRESSION (00056): settlement with an ACTIVE ADJUSTMENT_DISCOUNT.
+--     The discount reduces the ledger payable (00036/00039) and can never
+--     receive money, so the settlement amount is the ledger remaining balance
+--     and the plan must consume the discount by under-allocating the payable
+--     targets (registration charges first). Before 00056 the plan kept the
+--     gross remainders and record_payment rejected the settlement outright
+--     ("plan total (X + discount) must equal the payment amount (X)").
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_pay uuid; v_remaining numeric;
+  v_rc uuid; v_rc_paid numeric; v_disc_paid numeric;
+  v_alloc_total numeric; v_ledger_remaining numeric;
+  v_status public.bmr_status;
+begin
+  v_bmr := public.create_bmr('00000000-0000-0000-0000-000000000200', '00000000-0000-0000-0000-000000000100', 2800.00, v_admin);
+  v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'settlement-test: reg fee', 12000.00, current_date, v_admin);
+  perform public.create_registration_charge(v_bmr, 'ADJUSTMENT_DISCOUNT', 'settlement-test: loyalty discount', 2500.00, null, v_admin);
+
+  -- The customer owes the gross obligations MINUS the discount: the
+  -- authoritative ledger remaining balance.
+  select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  v_pay := public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: discount');
+
+  select remaining into v_ledger_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  select paid_amount into v_rc_paid from registration_charges where id = v_rc;
+  select paid_amount into v_disc_paid from registration_charges
+    where bmr_id = v_bmr and charge_type = 'ADJUSTMENT_DISCOUNT';
+  select coalesce(sum(amount), 0) into v_alloc_total
+    from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select status into v_status from bmr_accounts where id = v_bmr;
+
+  perform t_assert(10, 'ADJUSTMENT_DISCOUNT consumed by the settlement plan',
+    (v_ledger_remaining = 0
+     and v_rc_paid = 12000.00 - 2500.00   -- discount under-allocates the charge
+     and v_disc_paid = 0                  -- discount rows are never funded
+     and v_alloc_total = v_remaining      -- payment/plan/allocations agree
+     and v_status = 'COMPLETED'),
+    format('ledger_remaining=%s rc_paid=%s disc_paid=%s alloc=%s status=%s',
+      v_ledger_remaining, v_rc_paid, v_disc_paid, v_alloc_total, v_status));
+end $$;
+
+
+-- ---------------------------------------------------------------------------
+-- 11. REGRESSION (00056): discount exactly equal to a charge remainder —
+--     the fully-absorbed plan entry must be DROPPED (zero amounts are
+--     rejected by apply_allocation_plan), leaving the charge unpaid and
+--     fully covered by the discount in the ledger.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_pay uuid; v_remaining numeric;
+  v_rc uuid; v_rc_paid numeric; v_rc_status text;
+  v_alloc_total numeric; v_ledger_remaining numeric;
+  v_status public.bmr_status;
+begin
+  v_bmr := public.create_bmr('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000100', 2800.00, v_admin);
+  v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'settlement-test: fully discounted fee', 2500.00, current_date, v_admin);
+  perform public.create_registration_charge(v_bmr, 'ADJUSTMENT_DISCOUNT', 'settlement-test: equal discount', 2500.00, null, v_admin);
+
+  select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  v_pay := public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: equal discount');
+
+  select remaining into v_ledger_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  select paid_amount, status into v_rc_paid, v_rc_status from registration_charges where id = v_rc;
+  select coalesce(sum(amount), 0) into v_alloc_total
+    from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select status into v_status from bmr_accounts where id = v_bmr;
+
+  perform t_assert(11, 'Discount equal to a charge remainder drops the zero entry',
+    (v_ledger_remaining = 0
+     and v_rc_paid = 0 and v_rc_status = 'ACTIVE'
+     and v_alloc_total = v_remaining
+     and v_status = 'COMPLETED'),
+    format('ledger_remaining=%s rc_paid=%s rc_status=%s alloc=%s status=%s',
+      v_ledger_remaining, v_rc_paid, v_rc_status, v_alloc_total, v_status));
+end $$;
+
+
+-- ---------------------------------------------------------------------------
+-- 12. REGRESSION (00056): discount larger than the registration-charge
+--     remainder — the leftover cascades into the other partially-payable
+--     targets (dev charges here) so the plan still totals the ledger
+--     remaining. Installments are NEVER reduced (all-or-nothing by schema:
+--     installments_check requires paid_amount = 0 or the full amount).
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_pay uuid; v_remaining numeric;
+  v_rc uuid; v_rc_paid numeric; v_dc uuid; v_dc_paid numeric; v_inst50_paid numeric;
+  v_ledger_remaining numeric;
+  v_status public.bmr_status;
+begin
+  v_bmr := public.create_bmr('00000000-0000-0000-0000-000000000200', '00000000-0000-0000-0000-000000000100', 2800.00, v_admin);
+  v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'settlement-test: small fee', 1000.00, current_date, v_admin);
+  perform public.create_registration_charge(v_bmr, 'ADJUSTMENT_DISCOUNT', 'settlement-test: large discount', 2500.00, null, v_admin);
+  insert into public.development_charges (bmr_id, label, amount_due, paid_amount, status)
+    values (v_bmr, 'settlement-test: dev charge', 5000.00, 0, 'ACTIVE')
+    returning id into v_dc;
+
+  select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  v_pay := public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: cascade');
+
+  select remaining into v_ledger_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  select paid_amount into v_rc_paid from registration_charges where id = v_rc;
+  select paid_amount into v_dc_paid from development_charges where id = v_dc;
+  select paid_amount into v_inst50_paid from installments
+    where bmr_id = v_bmr and installment_no = 50;
+  select status into v_status from bmr_accounts where id = v_bmr;
+
+  perform t_assert(12, 'Discount larger than charge remainders cascades into dev charges',
+    (v_ledger_remaining = 0
+     and v_rc_paid = 0                                   -- charge fully absorbed
+     and v_dc_paid = 5000.00 - (2500.00 - 1000.00)       -- dev charge funded minus the leftover discount
+     and v_inst50_paid = 2800.00                         -- installments untouched
+     and v_status = 'COMPLETED'),
+    format('ledger_remaining=%s rc_paid=%s dc_paid=%s inst50=%s status=%s',
+      v_ledger_remaining, v_rc_paid, v_dc_paid, v_inst50_paid, v_status));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 13. REGRESSION (00056): a discount that exceeds every remaining
+--     registration charge, dev charge and booking money cannot be balanced
+--     (installments cannot be partially funded) and must be rejected with a
+--     clear exception, leaving the BMR untouched.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_remaining numeric;
+  v_blocked boolean := false; v_payments int; v_status text; v_err text;
+begin
+  v_bmr := public.create_bmr('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000100', 2800.00, v_admin);
+  perform public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'settlement-test: tiny fee', 1000.00, current_date, v_admin);
+  perform public.create_registration_charge(v_bmr, 'ADJUSTMENT_DISCOUNT', 'settlement-test: oversized discount', 50000.00, null, v_admin);
+
+  select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    perform public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: unbalanceable');
+  exception when others then
+    v_blocked := true;
+    v_err := sqlerrm;
+  end;
+  select count(*) into v_payments from payments where bmr_id = v_bmr;
+  select status into v_status from bmr_accounts where id = v_bmr;
+
+  perform t_assert(13, 'Discount exceeding the partially-payable remainders rejected',
+    (v_blocked and v_payments = 0 and v_status = 'ACTIVE' and v_err like '%cannot be balanced%'),
+    format('blocked=%s payments=%s status=%s err=%s', v_blocked, v_payments, v_status, v_err));
+end $$;
+
+
+-- ---------------------------------------------------------------------------
 -- Report + gate
 -- ---------------------------------------------------------------------------
 select test_no, name, case when passed then 'PASS' else 'FAIL' end as result, detail

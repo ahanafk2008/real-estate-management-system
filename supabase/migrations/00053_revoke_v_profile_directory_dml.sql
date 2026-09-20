@@ -1,0 +1,32 @@
+-- 00053: profiles read-privacy follow-up — close the v_profile_directory WRITE path.
+--
+-- PROBLEM (confirmed, live demonstration):
+--   public.v_profile_directory (00052) is an AUTO-UPDATABLE view. Supabase's
+--   platform/default privileges give the `authenticated` role full DML on new
+--   public-schema objects, and 00052 granted SELECT without revoking the
+--   pre-existing INSERT/UPDATE/DELETE/TRUNCATE grants. A STAFF session could
+--   therefore issue
+--
+--     PATCH /rest/v1/v_profile_directory?id=eq.<ADMIN_ID>
+--
+--   and receive HTTP 200. Because a plain view executes with its owner's
+--   privileges, that write reached the base public.profiles row and the
+--   base-table self-only RLS policy (profiles_select_own / profiles_update_self)
+--   never filtered it. That is an unintended write path around the intended
+--   profile-update boundary (profiles_update_self + the 00043 role/is_active
+--   anti-escalation guard).
+--
+-- FIX (smallest explicit SQL):
+--   Revoke the four write privileges from `authenticated`, preserving SELECT.
+--   The view remains a directory-safe READ path. It is deliberately NOT
+--   converted to a security_invoker view: doing so would make it obey the
+--   base-table owner-only SELECT policy and collapse the directory to the
+--   caller's own row, breaking audit-actor resolution, the active-admin
+--   directory and refund-approval selection.
+--
+--   anon already holds no grant on the view (00052 revoke all); service_role
+--   intentionally retains full access (trusted infrastructure that bypasses
+--   RLS). No grant is added for ADMIN: the confirmed architecture has no
+--   ADMIN DML requirement on this directory view.
+
+revoke insert, update, delete, truncate on public.v_profile_directory from authenticated;

@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
 import {
   attachLandRegistrationDocument,
   createLandRegistration,
@@ -37,7 +37,9 @@ export interface CreateLandRegistrationInput {
 }
 
 export async function create(input: CreateLandRegistrationInput): Promise<string> {
-  const session = await requireAdmin();
+  // Class A (normal operation): create_land_registration runs
+  // require_company_member (00070).
+  const session = await requireCompanyMember();
   const deedNumber = requireString(input.deedNumber, "Deed number", 100);
   const registrationDate = requireDate(input.registrationDate, "Registration date");
   const bmrId = requireUuid(input.bmrId, "BMR id");
@@ -114,6 +116,11 @@ export interface AttachLandRegistrationDocumentInput {
   mimeType: string;
 }
 
+/**
+ * Class B: land-registration DOCUMENT writes stay ADMIN-only (document INSERT
+ * policies are `is_company_admin()`; migration 00070 header §2). Only the
+ * registration record itself is a normal operation.
+ */
 export async function attachDocument(input: AttachLandRegistrationDocumentInput): Promise<void> {
   await requireAdmin();
   const registrationId = requireUuid(input.registrationId, "Registration id");

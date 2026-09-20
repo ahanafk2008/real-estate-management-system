@@ -446,6 +446,311 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- F-B: financial CREATION/VOID freeze — the completed-BMR financial freeze is
+-- extended to the previously-unguarded application write paths:
+--   * create_registration_charge : ACTIVE ok / COMPLETED rejected / CANCELLED rejected
+--   * void_registration_charge   : ACTIVE ok / COMPLETED rejected
+--   * create_development_charge  : ACTIVE ok (+ atomic audit) / COMPLETED
+--                                  rejected (no financial row, no audit) /
+--                                  CANCELLED rejected
+-- Every rejected attempt must leave BMR status, charge rows, audit rows and
+-- the authoritative ledger untouched.
+-- ---------------------------------------------------------------------------
+create temp table fb_fixtures (bmr_id uuid primary key, kind text);
+
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_cust uuid; v_proj uuid;
+  v_pa uuid; v_pco uuid; v_pcov uuid; v_pca uuid;
+  v_act uuid; v_com uuid; v_comv uuid; v_canc uuid;
+begin
+  select id into v_cust from public.customers where full_name = 'P3 Freeze Customer';
+  insert into public.projects (id, name, location, status, owner_id)
+  values (gen_random_uuid(), 'P3 FB Freeze Project', 'Fake (disposable)', 'ACTIVE', v_admin)
+  returning id into v_proj;
+  insert into public.properties (id, project_id, plot_number, size, price, status, owner_id)
+  values (gen_random_uuid(), v_proj, 'FB-A', 5, 500000, 'AVAILABLE', v_admin) returning id into v_pa;
+  insert into public.properties (id, project_id, plot_number, size, price, status, owner_id)
+  values (gen_random_uuid(), v_proj, 'FB-CO', 5, 500000, 'AVAILABLE', v_admin) returning id into v_pco;
+  insert into public.properties (id, project_id, plot_number, size, price, status, owner_id)
+  values (gen_random_uuid(), v_proj, 'FB-COV', 5, 500000, 'AVAILABLE', v_admin) returning id into v_pcov;
+  insert into public.properties (id, project_id, plot_number, size, price, status, owner_id)
+  values (gen_random_uuid(), v_proj, 'FB-CA', 5, 500000, 'AVAILABLE', v_admin) returning id into v_pca;
+
+  -- ACTIVE fixture: fresh BMR with a linked plot, no charges yet.
+  v_act := public.create_bmr(v_cust, v_proj, 2800.00, v_admin);
+  perform public.link_plot_to_bmr(v_act, v_pa, current_date, 50000.00, v_admin);
+  insert into fb_fixtures values (v_act, 'ACTIVE');
+
+  -- COMPLETED fixture: fully settled, ledger remaining = 0.
+  v_com := public.create_bmr(v_cust, v_proj, 2800.00, v_admin);
+  perform public.link_plot_to_bmr(v_com, v_pco, current_date, 50000.00, v_admin);
+  perform public.early_settlement(v_com,
+    (select public.settlement_remaining(v_com)), current_date, 'CASH', v_admin,
+    p_notes => 'p3-test: fb completed');
+  insert into fb_fixtures values (v_com, 'COMPLETED');
+
+  -- COMPLETED_VOID fixture: settled, then an unpaid charge restored by the
+  -- file's direct-insert fixture convention (the only way an unpaid charge can
+  -- exist on a completed BMR is the direct-write gap F-C closes later). Its
+  -- status stays ACTIVE so the void guard must be the one rejecting it.
+  v_comv := public.create_bmr(v_cust, v_proj, 2800.00, v_admin);
+  perform public.link_plot_to_bmr(v_comv, v_pcov, current_date, 50000.00, v_admin);
+  perform public.early_settlement(v_comv,
+    (select public.settlement_remaining(v_comv)), current_date, 'CASH', v_admin,
+    p_notes => 'p3-test: fb completed void fixture');
+  insert into public.registration_charges
+    (bmr_id, charge_type, description, amount, due_date, status, created_by, updated_by)
+  values (v_comv, 'OTHER', 'FB legacy unpaid charge', 500.00, null, 'ACTIVE', v_admin, v_admin);
+  insert into fb_fixtures values (v_comv, 'COMPLETED_VOID');
+
+  -- CANCELLED fixture: canonical cancellation of a zero-payment BMR.
+  v_canc := public.create_bmr(v_cust, v_proj, 2800.00, v_admin);
+  perform public.link_plot_to_bmr(v_canc, v_pca, current_date, 50000.00, v_admin);
+  perform public.cancel_bmr(v_canc, 'p3-test: fb cancelled', v_admin);
+  insert into fb_fixtures values (v_canc, 'CANCELLED');
+end $$;
+
+-- 18. REGISTRATION-CHARGE CREATION — ACTIVE succeeds (row + audit + ledger).
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_rc uuid;
+  v_cnt_before int; v_cnt_after int; v_aud int;
+  v_rem_before numeric; v_rem_after numeric;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'ACTIVE';
+  select count(*) into v_cnt_before from public.registration_charges where bmr_id = v_bmr;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'p3-fb: active reg charge', 5000.00, null, v_admin);
+  select count(*) into v_cnt_after from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud from public.audit_logs
+   where action = 'CREATE' and entity_type = 'registration_charges' and entity_id = v_rc;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform t_assert(18, 'ACTIVE: create_registration_charge succeeds (row + audit + ledger +5000)',
+    (v_cnt_after = v_cnt_before + 1 and v_aud = 1 and v_rem_after = v_rem_before + 5000.00),
+    format('rows=%s->%s aud=%s rem=%s->%s', v_cnt_before, v_cnt_after, v_aud, v_rem_before, v_rem_after));
+end $$;
+
+-- 19-20. REGISTRATION-CHARGE CREATION on COMPLETED rejected with zero side effects.
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_rc uuid; v_blocked boolean := false; v_err text;
+  v_cnt_before int; v_cnt_after int; v_aud_before int; v_aud_after int;
+  v_rem_before numeric; v_rem_after numeric; v_st text;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'COMPLETED';
+  select count(*) into v_cnt_before from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_before from public.audit_logs;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'p3-fb: rejected', 5000.00, null, v_admin);
+  exception when others then
+    v_blocked := true; v_err := sqlerrm;
+  end;
+  select count(*) into v_cnt_after from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_after from public.audit_logs;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  select status into v_st from public.bmr_accounts where id = v_bmr;
+  perform t_assert(19, 'COMPLETED: create_registration_charge rejected (ACTIVE required)',
+    (v_blocked and v_err like '%is not ACTIVE%'),
+    format('blocked=%s err=%s', v_blocked, v_err));
+  perform t_assert(20, 'COMPLETED: create_registration_charge zero side effects',
+    (v_cnt_after = v_cnt_before and v_aud_after = v_aud_before and v_rem_after = v_rem_before
+     and v_rem_after = 0 and v_st = 'COMPLETED'),
+    format('rows=%s->%s aud=%s->%s rem=%s->%s status=%s',
+      v_cnt_before, v_cnt_after, v_aud_before, v_aud_after, v_rem_before, v_rem_after, v_st));
+end $$;
+
+-- 21. REGISTRATION-CHARGE CREATION on CANCELLED rejected (ACTIVE-only contract).
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_rc uuid; v_blocked boolean := false; v_err text;
+  v_cnt_before int; v_cnt_after int; v_aud_before int; v_aud_after int;
+  v_rem_before numeric; v_rem_after numeric; v_st text;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'CANCELLED';
+  select count(*) into v_cnt_before from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_before from public.audit_logs;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    v_rc := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'p3-fb: cancelled rejected', 5000.00, null, v_admin);
+  exception when others then
+    v_blocked := true; v_err := sqlerrm;
+  end;
+  select count(*) into v_cnt_after from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_after from public.audit_logs;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  select status into v_st from public.bmr_accounts where id = v_bmr;
+  perform t_assert(21, 'CANCELLED: create_registration_charge rejected + zero side effects',
+    (v_blocked and v_err like '%is not ACTIVE%' and v_cnt_after = v_cnt_before
+     and v_aud_after = v_aud_before and v_rem_after = v_rem_before and v_st = 'CANCELLED'),
+    format('blocked=%s err=%s rows=%s->%s rem=%s status=%s',
+      v_blocked, v_err, v_cnt_before, v_cnt_after, v_rem_after, v_st));
+end $$;
+
+-- 22. REGISTRATION-CHARGE VOID on ACTIVE — existing supported behavior unchanged.
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_rc uuid; v_rc_id uuid; v_st text; v_aud int;
+  v_rem_before numeric; v_rem_after numeric;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'ACTIVE';
+  select id into v_rc_id from public.registration_charges
+   where bmr_id = v_bmr and description = 'p3-fb: active reg charge';
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform public.void_registration_charge(v_rc_id, 'p3-fb: void active', v_admin);
+  select status into v_st from public.registration_charges where id = v_rc_id;
+  select count(*) into v_aud from public.audit_logs
+   where action = 'CANCEL' and entity_type = 'registration_charges' and entity_id = v_rc_id;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform t_assert(22, 'ACTIVE: void_registration_charge still works (CANCELLED + audit + ledger -5000)',
+    (v_st = 'CANCELLED' and v_aud = 1 and v_rem_after = v_rem_before - 5000.00),
+    format('st=%s aud=%s rem=%s->%s', v_st, v_aud, v_rem_before, v_rem_after));
+end $$;
+
+-- 23. REGISTRATION-CHARGE VOID on COMPLETED rejected; charge + ledger untouched.
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_rc_id uuid; v_blocked boolean := false; v_err text;
+  v_st text; v_st_after text; v_aud_before int; v_aud_after int;
+  v_rem_before numeric; v_rem_after numeric;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'COMPLETED_VOID';
+  select id into v_rc_id from public.registration_charges
+   where bmr_id = v_bmr and description = 'FB legacy unpaid charge';
+  select status into v_st from public.registration_charges where id = v_rc_id;
+  select count(*) into v_aud_before from public.audit_logs;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    perform public.void_registration_charge(v_rc_id, 'p3-fb: void rejected', v_admin);
+  exception when others then
+    v_blocked := true; v_err := sqlerrm;
+  end;
+  select status into v_st_after from public.registration_charges where id = v_rc_id;
+  select count(*) into v_aud_after from public.audit_logs;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform t_assert(23, 'COMPLETED: void_registration_charge rejected + zero mutation',
+    (v_blocked and v_err like '%is not ACTIVE%' and v_st_after = v_st
+     and v_st_after = 'ACTIVE' and v_aud_after = v_aud_before and v_rem_after = v_rem_before),
+    format('blocked=%s err=%s st=%s->%s aud=%s->%s rem=%s->%s',
+      v_blocked, v_err, v_st, v_st_after, v_aud_before, v_aud_after, v_rem_before, v_rem_after));
+end $$;
+
+-- 24. DEVELOPMENT-CHARGE CREATION on ACTIVE succeeds + audit exists (atomic).
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_dc uuid;
+  v_cnt_before int; v_cnt_after int; v_aud int;
+  v_st text; v_rem_before numeric; v_rem_after numeric;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'ACTIVE';
+  select count(*) into v_cnt_before from public.development_charges where bmr_id = v_bmr;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  v_dc := public.create_development_charge(v_bmr, 'p3-fb: active dev charge', 2500.00, v_admin);
+  select count(*) into v_cnt_after from public.development_charges where bmr_id = v_bmr;
+  select status into v_st from public.development_charges where id = v_dc;
+  select count(*) into v_aud from public.audit_logs
+   where action = 'CREATE' and entity_type = 'development_charges' and entity_id = v_dc;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform t_assert(24, 'ACTIVE: create_development_charge succeeds + audit exists (atomic)',
+    (v_cnt_after = v_cnt_before + 1 and v_st = 'ACTIVE' and v_aud = 1
+     and v_rem_after = v_rem_before + 2500.00),
+    format('rows=%s->%s st=%s aud=%s rem=%s->%s',
+      v_cnt_before, v_cnt_after, v_st, v_aud, v_rem_before, v_rem_after));
+end $$;
+
+-- 25. DEVELOPMENT-CHARGE CREATION on COMPLETED rejected: no financial row,
+--     no audit row, ledger remains zero, BMR stays COMPLETED.
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_dc_id uuid; v_blocked boolean := false; v_err text;
+  v_cnt_before int; v_cnt_after int; v_aud_before int; v_aud_after int;
+  v_rem_before numeric; v_rem_after numeric; v_st text;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'COMPLETED';
+  select count(*) into v_cnt_before from public.development_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_before from public.audit_logs;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    v_dc_id := public.create_development_charge(v_bmr, 'p3-fb: rejected dev', 2500.00, v_admin);
+  exception when others then
+    v_blocked := true; v_err := sqlerrm;
+  end;
+  select count(*) into v_cnt_after from public.development_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_after from public.audit_logs;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  select status into v_st from public.bmr_accounts where id = v_bmr;
+  perform t_assert(25, 'COMPLETED: create_development_charge rejected; no financial row + no audit row',
+    (v_blocked and v_err like '%is not ACTIVE%' and v_cnt_after = v_cnt_before
+     and v_aud_after = v_aud_before and v_rem_after = v_rem_before
+     and v_rem_after = 0 and v_st = 'COMPLETED'),
+    format('blocked=%s err=%s rows=%s->%s aud=%s->%s rem=%s->%s status=%s',
+      v_blocked, v_err, v_cnt_before, v_cnt_after, v_aud_before, v_aud_after,
+      v_rem_before, v_rem_after, v_st));
+end $$;
+
+-- 26. DEVELOPMENT-CHARGE CREATION on CANCELLED rejected (ACTIVE-only contract).
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_dc_id uuid; v_blocked boolean := false; v_err text;
+  v_cnt_before int; v_cnt_after int; v_aud_before int; v_aud_after int;
+  v_rem_before numeric; v_rem_after numeric; v_st text;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'CANCELLED';
+  select count(*) into v_cnt_before from public.development_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_before from public.audit_logs;
+  select remaining into v_rem_before from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    v_dc_id := public.create_development_charge(v_bmr, 'p3-fb: cancelled dev rejected', 2500.00, v_admin);
+  exception when others then
+    v_blocked := true; v_err := sqlerrm;
+  end;
+  select count(*) into v_cnt_after from public.development_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_after from public.audit_logs;
+  select remaining into v_rem_after from public.v_bmr_ledger where bmr_id = v_bmr;
+  select status into v_st from public.bmr_accounts where id = v_bmr;
+  perform t_assert(26, 'CANCELLED: create_development_charge rejected + zero side effects',
+    (v_blocked and v_err like '%is not ACTIVE%' and v_cnt_after = v_cnt_before
+     and v_aud_after = v_aud_before and v_rem_after = v_rem_before and v_st = 'CANCELLED'),
+    format('blocked=%s err=%s rows=%s->%s rem=%s status=%s',
+      v_blocked, v_err, v_cnt_before, v_cnt_after, v_rem_after, v_st));
+end $$;
+
+-- 27. COMPLETED-BMR LEDGER INVARIANT — after every rejected attempt the frozen
+--     fixture still has: BMR status COMPLETED, authoritative ledger remaining
+--     exactly 0, zero charge rows and zero audit rows for the attempts.
+do $$
+declare
+  v_bmr uuid; v_st text; v_rem numeric;
+  v_dev_cnt int; v_reg_cnt int; v_aud_cnt int;
+begin
+  select bmr_id into v_bmr from fb_fixtures where kind = 'COMPLETED';
+  select status into v_st from public.bmr_accounts where id = v_bmr;
+  select remaining into v_rem from public.v_bmr_ledger where bmr_id = v_bmr;
+  select count(*) into v_dev_cnt from public.development_charges where bmr_id = v_bmr;
+  select count(*) into v_reg_cnt from public.registration_charges where bmr_id = v_bmr;
+  select count(*) into v_aud_cnt from public.audit_logs al
+   where al.actor_id = '00000000-0000-0000-0000-000000000001'
+     and al.entity_type in ('development_charges', 'registration_charges')
+     and al.entity_id in (
+       select id from public.development_charges where bmr_id = v_bmr
+       union all
+       select id from public.registration_charges where bmr_id = v_bmr
+     );
+  perform t_assert(27, 'COMPLETED ledger invariant: status COMPLETED / remaining 0 / no charge / no audit',
+    (v_st = 'COMPLETED' and v_rem = 0 and v_dev_cnt = 0 and v_reg_cnt = 0 and v_aud_cnt = 0),
+    format('st=%s rem=%s dev=%s reg=%s aud=%s', v_st, v_rem, v_dev_cnt, v_reg_cnt, v_aud_cnt));
+end $$;
+-- ---------------------------------------------------------------------------
 -- Report + gate
 -- ---------------------------------------------------------------------------
 select test_no, name, case when passed then 'PASS' else 'FAIL' end as result, detail

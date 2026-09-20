@@ -8,25 +8,22 @@ import type { Database } from "@/lib/supabase/types";
 // UX-only routing. Authorization is enforced server-side (lib/server/auth.ts)
 // and in the database (RLS + SECURITY DEFINER functions); the proxy never
 // makes money or authorization decisions.
+//
+// Batch 4W: normal company operations (create customer/BMR/property, record a
+// payment, early settlement, link a plot, land-registration creation) are
+// class A — STAFF and ADMIN — so they are NOT listed here. Only class B
+// (destructive / administrative) routes remain redirect targets.
 const ADMIN_ONLY_PATHS: string[] = [
-  "/land-registration",
   "/audit-logs",
   "/trash",
-  // ADMIN-only creation forms (server-side requireAdmin() stays the enforcement
-  // layer; these entries only give STAFF a clean redirect instead of an error).
-  "/customers/new",
-  "/bmrs/new",
-  "/properties/new",
-  "/financial/payments/new",
+  // Refunds are destructive (refund_payment / cancel_refund keep
+  // require_admin() in the database).
   "/financial/refunds/new",
-  "/financial/settlements/new",
 ];
 
 // ADMIN-only dynamic mutation routes, e.g. /bmrs/{id}/cancel.
 const ADMIN_ONLY_DYNAMIC_PATHS: RegExp[] = [
-  /^\/financial\/payments\/[^/]+\/edit\/?$/,
   /^\/bmrs\/[^/]+\/cancel\/?$/,
-  /^\/bmrs\/[^/]+\/link-plot\/?$/,
 ];
 
 // MFA flow pages: exempt from the gate below so enrollment and challenges can
