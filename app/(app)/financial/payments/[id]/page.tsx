@@ -17,6 +17,8 @@ import { Money } from "@/components/ui/money";
 import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate, titleCase } from "@/utils/format";
+import { loadRecordActivity } from "@/lib/activity-loader";
+import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { PaymentActions } from "@/components/payment/actions";
 import { derivePaymentState, type PaymentDerivedState } from "@/lib/payments/payment-state";
 
@@ -124,6 +126,11 @@ export default async function PaymentDetailPage({
     details.push(["Bounce reason", payment.bounce_reason ?? "—"]);
   }
 
+  // Activity: the payment's own events plus its refunds and its BMR's history
+  // (00071 record_activity), with human actor names resolved by the shared
+  // loader. Company-safe under RLS.
+  const activityEntries = await loadRecordActivity("payments", payment.id, 100);
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -223,6 +230,12 @@ export default async function PaymentDetailPage({
           ) : null}
         </div>
       </div>
+
+      <ActivityTimeline
+        entries={activityEntries}
+        title="Activity"
+        description="Every recorded action on this payment and its refunds"
+      />
     </div>
   );
 }
