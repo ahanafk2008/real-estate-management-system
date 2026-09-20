@@ -1,0 +1,76 @@
+-- ============================================================================
+-- 00070: STAFF = full normal company operator (Batch 4T).
+--
+-- Converts the authorization model from
+--
+--     ADMIN = only mutation user
+--     STAFF = read-only company member
+--
+-- to the confirmed client contract:
+--
+--     ADMIN = full company operator + destructive authority
+--     STAFF = full normal operator (any company record), never destructive
+--
+-- while preserving the 4S company boundary (00066-00069) and every financial
+-- invariant. The database layer is the enforcement point: the UI change alone
+-- would never stop a direct PostgREST/RPC call.
+--
+-- 1. NORMAL-OPERATION GATE (new public.require_company_member)
+--    Every mutating RPC classified as a NORMAL company operation (create BMR,
+--    link plot, record/edit payment, early settlement, create/edit charges,
+--    edit installment schedule, booking-money correction, BMR financial
+--    correction, create land registration, generate installments, allocation
+--    application) is re-defined below with its require_admin() wall swapped
+--    for require_company_member(): authenticated actor (auth.uid()-bound),
+--    active profile, valid company membership, owner-or-company record scope
+--    (the 4S owns_*() helpers already answer "same company (or own row)?").
+--    The function bodies are otherwise byte-identical to the live definitions
+--    (extracted from the running database at migration time) — no financial
+--    rule, status guard, ledger formula, audit write or lock order changed.
+--
+-- 2. DESTRUCTIVE OPERATIONS (unchanged ADMIN wall)
+--    cancel_bmr, cancel_payment, bounce_cheque, refund_payment, cancel_refund,
+--    cancel_settlement, void_registration_charge, remove_customer/project/
+--    property/customer_document/bmr_document, rebuild_bmr_caches,
+--    promote_staff_to_admin keep require_admin() EXACTLY as-is. A STAFF user
+--    calling them directly still gets the database-level rejection.
+--
+-- 3. COMPANY ATTACHMENT ON CREATE (default-fill trigger)
+--    Every root-business INSERT now automatically carries the actor's company:
+--    BEFORE INSERT, a NULL company_id adopts public.current_company_id()
+--    (SECURITY DEFINER RPCs included — auth.uid() still resolves inside
+--    them). A company-less authenticated session is fail-closed: it cannot
+--    create business rows at all. Trusted infrastructure (superuser /
+--    BYPASSRLS / table owner — migrations, seeds, service-role, SQL editor)
+--    keeps the pre-existing ability to stage rows without a company.
+--    This is what makes "any staff can work on any company record" true for
+--    rows created after 4S (which would otherwise have been born company-less
+--    and invisible to the rest of the company).
+--
+-- 4. WRITE-POLICY RELAXATION / TIGHTENING (root + derived tables)
+--    * UPDATE on the root business tables becomes company-scoped:
+--      USING/WITH CHECK (owner_id = auth.uid() OR company_id =
+--      current_company_id()). This is the core 4T enabling change: a STAFF
+--      member can now edit a record created by another member of the SAME
+--      company. Cross-company updates remain impossible, and the WITH CHECK
+--      half still rejects a forged company_id / owner_id on the new row.
+--    * owner_id becomes immutable via a trigger guard on every root table
+--      (previously only bmr_accounts had one) — REQUIRED because the relaxed
+--      UPDATE policy would otherwise let a member re-point another member's
+--      row at themselves. Trusted infrastructure bypass mirrors 00067.
+--    * deleted_at flips (soft delete AND restore) become ADMIN-only via a
+--      trigger guard: removing a record and restoring it out of the trash
+--      are destructive state changes, so a STAFF member cannot do either
+--      through a direct PostgREST UPDATE.
+--    * bmr_accounts status/cancelled_at flips and property/plot-link status
+--      + booking-money changes become ADMIN-only on the direct path (the app
+--      performs them exclusively through the definer RPCs).
+--    * DELETE on every business table is tightened from "owner" to
+--      "company ADMIN in-scope": a STAFF member can no longer delete even
+--      their own rows over the direct channel; ADMIN still can (the trash
+--      purge path and the definer removal RPCs are unaffected).
+--    * payment_allocations / refund_allocations lose their direct
+--      authenticated INSERT/UPDATE/DELETE grants and policies entirely —
+--      they are ledger internals written exclusively by the definer RPCs
+--      (closes the last financial direct-write channel, same shape as
+--      00048/00059).
