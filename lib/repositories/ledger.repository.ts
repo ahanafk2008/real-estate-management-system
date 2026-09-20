@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { BmrStatus, Database } from "@/lib/supabase/types";
-import { normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { clampPageToTotal, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type LedgerRow = Database["public"]["Views"]["v_bmr_ledger"]["Row"];
 
@@ -28,21 +28,36 @@ export async function getLedgersByIds(bmrIds: string[]): Promise<LedgerRow[]> {
 
 export async function listLedger(options: ListLedgerOptions = {}): Promise<PageResult<LedgerRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
-  let query = supabase.from("v_bmr_ledger").select("*", { count: "exact" });
-  if (options.projectId) query = query.eq("project_id", options.projectId);
-  if (options.bmrStatus) query = query.eq("bmr_status", options.bmrStatus);
-  if (options.customerId) query = query.eq("customer_id", options.customerId);
-  if (options.bmrNumber != null) query = query.eq("bmr_number", options.bmrNumber);
-  const { data, count, error } = await query.order("bmr_number", { ascending: false }).range(from, to);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total.
+  const buildQuery = (head: boolean) => {
+    let query = supabase.from("v_bmr_ledger").select("*", { count: "exact", head });
+    if (options.projectId) query = query.eq("project_id", options.projectId);
+    if (options.bmrStatus) query = query.eq("bmr_status", options.bmrStatus);
+    if (options.customerId) query = query.eq("customer_id", options.customerId);
+    if (options.bmrNumber != null) query = query.eq("bmr_number", options.bmrNumber);
+    return query;
+  };
+  // An offset past the row count makes PostgREST reject the Range header with
+  // PGRST103 / HTTP 416 ("Requested range not satisfiable"). Pages beyond the
+  // first therefore resolve the filtered total via a cheap head-only count and
+  // clamp down to the final page (same convention as listAuditLogs in
+  // audit.repository.ts). Page 1 keeps its original single-query path.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildQuery(false).order("bmr_number", { ascending: false }).range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }
 
 export async function searchLedger(query: string, options: ListLedgerOptions = {}): Promise<PageResult<LedgerRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
 
   // One search box matches either the BMR number or the customer name:
@@ -52,13 +67,27 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
   if (trimmedQuery.length === 0) return { rows: [], total: 0, page, pageSize };
 
   if (/^\d+$/.test(trimmedQuery)) {
-    let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" });
-    builder = builder.eq("bmr_number", Number(trimmedQuery));
-    if (options.projectId) builder = builder.eq("project_id", options.projectId);
-    if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
-    const { data, count, error } = await builder.order("bmr_number", { ascending: false }).range(from, to);
+    const buildNumberQuery = (head: boolean) => {
+      let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact", head });
+      builder = builder.eq("bmr_number", Number(trimmedQuery));
+      if (options.projectId) builder = builder.eq("project_id", options.projectId);
+      if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
+      return builder;
+    };
+    // Same out-of-range clamp as listLedger above (an exact number matches at
+    // most one row, so a stale page param would otherwise hit PGRST103).
+    let effectivePage = page;
+    if (page > 1) {
+      const { count: filteredTotal, error: countError } = await buildNumberQuery(true);
+      if (countError) throwOnError(countError);
+      effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+    }
+    const { from, to } = pageRange(effectivePage, pageSize);
+    const { data, count, error } = await buildNumberQuery(false)
+      .order("bmr_number", { ascending: false })
+      .range(from, to);
     if (error) throwOnError(error);
-    return { rows: data ?? [], total: count ?? 0, page, pageSize };
+    return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
   }
 
   const pattern = `%${trimmedQuery}%`;
@@ -87,10 +116,23 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
     return { rows: [], total: 0, page, pageSize };
   }
 
-  let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact" }).in("bmr_id", bmrIds);
-  if (options.projectId) builder = builder.eq("project_id", options.projectId);
-  if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
-  const { data, count, error } = await builder.order("bmr_number", { ascending: false }).range(from, to);
+  const buildCustomerQuery = (head: boolean) => {
+    let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact", head }).in("bmr_id", bmrIds);
+    if (options.projectId) builder = builder.eq("project_id", options.projectId);
+    if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
+    return builder;
+  };
+  // Same out-of-range clamp as listLedger above.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildCustomerQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildCustomerQuery(false)
+    .order("bmr_number", { ascending: false })
+    .range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }

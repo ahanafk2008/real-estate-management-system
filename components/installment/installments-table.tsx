@@ -29,13 +29,14 @@ function PaymentStatusPill({ state }: { state: InstallmentTableRowData["paymentS
 }
 
 const SORTABLE_COLUMNS: Array<{ key: string; label: string; align?: "left" | "right" }> = [
-  { key: "installment_no", label: "Installment" },
+  { key: "installment_no", label: "No." },
   { key: "bmr_number", label: "BMR" },
   { key: "customer_name", label: "Customer" },
   { key: "amount", label: "Amount", align: "right" },
   { key: "paid_amount", label: "Paid", align: "right" },
   { key: "outstanding", label: "Outstanding", align: "right" },
-  { key: "payment_state", label: "Status" },
+  { key: "status", label: "Status" },
+  { key: "payment_state", label: "Payment state" },
 ];
 
 function SortableHeader({
@@ -64,19 +65,23 @@ function SortableHeader({
     <th
       scope="col"
       className={cn(
-        "px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.6px] text-muted",
-        "cursor-pointer select-none hover:text-foreground"
+        "px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.6px] text-muted",
+        "cursor-pointer select-none hover:text-foreground",
       )}
     >
       <a
         href={href}
-        className={cn("flex items-center gap-1", align === "right" && "justify-end")}
+        className={cn(
+          "flex items-center gap-1",
+          align === "right" && "justify-end"
+        )}
       >
         {label}
         {isActive && (
           <Icon
             name={currentDir === "asc" ? "chevron-up" : "chevron-down"}
             className="h-3.5 w-3.5 text-accent"
+            aria-hidden="true"
           />
         )}
       </a>
@@ -170,6 +175,9 @@ export function InstallmentsTable({
                         value={r.outstanding}
                         tone={cancelled ? "muted" : r.outstanding > 0 ? "brick" : "positive"}
                       />
+                    </td>
+                    <td className="px-5 py-2.5 min-w-[100px]">
+                      <StatusPill status={r.status} withDot={false} className="text-[10px] px-2 py-0.5" />
                     </td>
                     <td className="px-5 py-2.5 min-w-[140px]">
                       <PaymentStatusPill state={r.paymentState} />

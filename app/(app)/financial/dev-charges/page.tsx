@@ -113,49 +113,58 @@ export default async function DevChargesPage({
       <PageHeader title="Development Charges" subtitle={`${result.total} charge${result.total === 1 ? "" : "s"}`} />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={query} placeholder="BMR number or customer…" hiddenFields={{ status: statusFilter, paymentState: statusFilter === "CANCELLED" ? undefined : paymentStateFilter }} />
-        <div className="flex gap-1 rounded-md border border-edge p-0.5">
-          {[
-            { label: "All", value: "" },
-            { label: "Active", value: "ACTIVE" },
-            { label: "Cancelled", value: "CANCELLED" },
-          ].map((f) => (
-            <Link
-              key={f.value}
-              href={withParams(f.value, paymentStateFilter)}
-              className={
-                "rounded px-3 py-1 text-xs font-medium filter-chip " +
-                ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
-              }
-            >
-              {f.label}
-            </Link>
-          ))}
-        </div>
-        {/* Payment filter group — three non-cancelled payment states. Hidden
-            while the lifecycle filter is CANCELLED: CANCELLED is a lifecycle
-            state, not a payment state, so a payment filter would contradict it. */}
-        {statusFilter !== "CANCELLED" && (
+        <SearchBar
+          defaultValue={query}
+          placeholder="BMR number or customer…"
+          hiddenFields={{
+            status: statusFilter,
+            paymentState: statusFilter === "CANCELLED" ? undefined : paymentStateFilter,
+          }}
+        />
+        <div className="flex flex-wrap gap-2">
           <div className="flex gap-1 rounded-md border border-edge p-0.5">
             {[
               { label: "All", value: "" },
-              { label: "Paid", value: "PAID" },
-              { label: "Partially paid", value: "PARTIALLY_PAID" },
-              { label: "Unpaid", value: "UNPAID" },
+              { label: "Active", value: "ACTIVE" },
+              { label: "Cancelled", value: "CANCELLED" },
             ].map((f) => (
               <Link
                 key={f.value}
-                href={withParams(statusFilter ?? "", f.value)}
+                href={withParams(f.value, paymentStateFilter)}
                 className={
-                  "rounded px-3 py-1 text-xs font-medium filter-chip " +
-                  ((paymentStateFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
+                  "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
+                  ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
                 }
               >
                 {f.label}
               </Link>
             ))}
           </div>
-        )}
+          {/* Payment filter group — three non-cancelled payment states. Hidden
+              while the lifecycle filter is CANCELLED: CANCELLED is a lifecycle
+              state, not a payment state, so a payment filter would contradict it. */}
+          {statusFilter !== "CANCELLED" && (
+            <div className="flex gap-1 rounded-md border border-edge p-0.5">
+              {[
+                { label: "All", value: "" },
+                { label: "Paid", value: "PAID" },
+                { label: "Partially paid", value: "PARTIALLY_PAID" },
+                { label: "Unpaid", value: "UNPAID" },
+              ].map((f) => (
+                <Link
+                  key={f.value}
+                  href={withParams(statusFilter ?? "", f.value)}
+                  className={
+                    "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
+                    ((paymentStateFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
+                  }
+                >
+                  {f.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {emptyState ?? (

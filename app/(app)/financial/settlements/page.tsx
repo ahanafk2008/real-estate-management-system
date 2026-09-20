@@ -135,15 +135,18 @@ export default async function SettlementsPage({
 
       {emptyState ?? (
         <div className="overflow-hidden rounded-lg border border-edge bg-surface">
-          <div className="overflow-x-auto">
+          {/* Desktop table, lg+ only. Mobile users get the card list below so
+              that Customer, Total paid (net), and the settlement/cancellation
+              dates stay visible instead of being hidden by responsive classes. */}
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
                   <th scope="col" className="px-4 py-2.5">BMR</th>
-                  <th scope="col" className="px-4 py-2.5 max-md:hidden">Customer</th>
+                  <th scope="col" className="px-4 py-2.5">Customer</th>
                   {filter === "active" ? (
                     <>
-                      <th scope="col" className="px-4 py-2.5 text-right max-md:hidden" title="Net payments received for this BMR, after refunds">
+                      <th scope="col" className="px-4 py-2.5 text-right" title="Net payments received for this BMR, after refunds">
                         Total paid (net)
                       </th>
                       <th scope="col" className="px-4 py-2.5 text-right" title="Original total obligation recorded on the BMR">
@@ -152,8 +155,8 @@ export default async function SettlementsPage({
                     </>
                   ) : (
                     <>
-                      <th scope="col" className="px-4 py-2.5 max-md:hidden">Settlement date</th>
-                      <th scope="col" className="px-4 py-2.5 max-md:hidden">Cancelled</th>
+                      <th scope="col" className="px-4 py-2.5">Settlement date</th>
+                      <th scope="col" className="px-4 py-2.5">Cancelled</th>
                     </>
                   )}
                 </tr>
@@ -175,10 +178,10 @@ export default async function SettlementsPage({
                           </Link>
                         ) : null}
                       </td>
-                      <td className="px-4 py-2.5 text-muted max-md:hidden">
+                      <td className="px-4 py-2.5 text-muted">
                         {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-success max-md:hidden">
+                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-success">
                         <Money value={r.ledger.total_paid} />
                       </td>
                       <td className="px-4 py-2.5 text-right font-medium tabular-nums text-foreground">
@@ -203,13 +206,13 @@ export default async function SettlementsPage({
                           <span className="sr-only">View cancelled settlement details for BMR {r.bmrNumber}</span>
                         </Link>
                       </td>
-                      <td className="px-4 py-2.5 text-muted max-md:hidden">
+                      <td className="px-4 py-2.5 text-muted">
                         {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
                       </td>
-                      <td className="px-4 py-2.5 text-muted font-mono text-[12.5px] max-md:hidden">
+                      <td className="px-4 py-2.5 text-muted font-mono text-[12.5px]">
                         {formatDate(r.settlementPaymentDate)}
                       </td>
-                      <td className="px-4 py-2.5 text-muted font-mono text-[12.5px] max-md:hidden">
+                      <td className="px-4 py-2.5 text-muted font-mono text-[12.5px]">
                         {formatDate(r.cancelledAt)}
                       </td>
                     </tr>
@@ -218,6 +221,96 @@ export default async function SettlementsPage({
               </tbody>
             </table>
           </div>
+          {/* Mobile card list, below lg. Mirrors the Development Charges/Payments
+              pattern and surfaces every column the desktop table shows, so no
+              financial detail is hidden on small screens. */}
+          <ul className="divide-y divide-edge-soft lg:hidden">
+            {filter === "active"
+              ? activeRows.map((r) => (
+                  <li key={r.bmrId} className="px-4 py-3 sm:px-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <Link
+                        href={`/bmrs/${r.bmrId}`}
+                        className="min-w-0 break-words font-semibold leading-snug text-foreground hover:underline"
+                      >
+                        BMR {r.bmrNumber}
+                      </Link>
+                    </div>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                      <div className="min-w-0">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                        <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                          {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
+                        </dd>
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Total paid (net)</dt>
+                        <dd className="mt-0.5 text-[12.5px] font-medium tabular-nums text-success">
+                          <Money value={r.ledger.total_paid} />
+                        </dd>
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Total payable</dt>
+                        <dd className="mt-0.5 text-[12.5px] font-medium tabular-nums text-foreground">
+                          <Money value={r.ledger.total_payable} />
+                        </dd>
+                      </div>
+                    </dl>
+                    {r.settlementPaymentId ? (
+                      <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                        <Link
+                          href={`/financial/settlements/${r.settlementPaymentId}`}
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                        >
+                          Details
+                        </Link>
+                      </div>
+                    ) : null}
+                  </li>
+                ))
+              : (
+                  cancelledRows.map((r) => (
+                    <li key={`${r.bmrId}:${r.settlementPaymentId}`} className="px-4 py-3 sm:px-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <Link
+                          href={`/bmrs/${r.bmrId}`}
+                          className="min-w-0 break-words font-semibold leading-snug text-foreground hover:underline"
+                        >
+                          BMR {r.bmrNumber}
+                        </Link>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                        <div className="min-w-0">
+                          <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                          <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                            {(r.customerId ? customerMap.get(r.customerId)?.full_name : null) ?? "—"}
+                          </dd>
+                        </div>
+                        <div className="min-w-0">
+                          <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Settlement date</dt>
+                          <dd className="mt-0.5 break-words font-mono text-[12.5px] text-muted">
+                            {formatDate(r.settlementPaymentDate)}
+                          </dd>
+                        </div>
+                        <div className="min-w-0">
+                          <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Cancelled</dt>
+                          <dd className="mt-0.5 break-words font-mono text-[12.5px] text-muted">
+                            {formatDate(r.cancelledAt)}
+                          </dd>
+                        </div>
+                      </dl>
+                      <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                        <Link
+                          href={`/financial/settlements/${r.settlementPaymentId}`}
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                        >
+                          Details
+                        </Link>
+                      </div>
+                    </li>
+                  ))
+                )}
+          </ul>
           <Pagination page={pageNum} pageSize={PAGE_SIZE} total={total} basePath={base} />
         </div>
       )}

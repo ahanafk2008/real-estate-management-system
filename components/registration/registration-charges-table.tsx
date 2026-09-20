@@ -154,17 +154,21 @@ export function RegistrationChargesTable({
           />
         ) : (
           <>
-            <div className="overflow-x-auto">
+            {/* Desktop table, lg+ only. Mobile users get the card list below so
+                that every financial column (Customer, Paid, Outstanding, Due
+                date) stays visible instead of being hidden by responsive
+                classes. */}
+            <div className="hidden overflow-x-auto lg:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted">
                     <th scope="col" className="px-4 py-2.5">Charge type</th>
                     {showBmr ? <th scope="col" className="px-4 py-2.5">BMR</th> : null}
-                    {showBmr ? <th scope="col" className="px-4 py-2.5 max-lg:hidden">Customer</th> : null}
+                    {showBmr ? <th scope="col" className="px-4 py-2.5">Customer</th> : null}
                     <th scope="col" className="px-4 py-2.5 text-right">Amount</th>
-                    <th scope="col" className="px-4 py-2.5 text-right max-md:hidden">Paid</th>
-                    <th scope="col" className="px-4 py-2.5 text-right max-md:hidden">Outstanding</th>
-                    <th scope="col" className="px-4 py-2.5 max-sm:hidden">Due date</th>
+                    <th scope="col" className="px-4 py-2.5 text-right">Paid</th>
+                    <th scope="col" className="px-4 py-2.5 text-right">Outstanding</th>
+                    <th scope="col" className="px-4 py-2.5">Due date</th>
                     <th scope="col" className="px-4 py-2.5">Status</th>
                     <th scope="col" className="px-4 py-2.5 text-right">Actions</th>
                   </tr>
@@ -173,8 +177,7 @@ export function RegistrationChargesTable({
                   {rows.map((r) => (
                     <tr
                       key={r.id}
-                      className="cursor-pointer transition-colors hover:bg-surface-muted"
-                      onClick={() => setDetailsTarget(r)}
+                      className="transition-colors hover:bg-surface-muted"
                     >
                       <td className="px-4 py-2.5 font-semibold text-foreground">
                         <span className="block max-w-[220px] truncate">
@@ -198,18 +201,18 @@ export function RegistrationChargesTable({
                         </td>
                       ) : null}
                       {showBmr ? (
-                        <td className="px-4 py-2.5 text-muted max-lg:hidden">{r.customerName ?? "—"}</td>
+                        <td className="px-4 py-2.5 text-muted">{r.customerName ?? "—"}</td>
                       ) : null}
                       <td className="px-4 py-2.5 text-right font-medium tabular-nums text-foreground">
                         <Money value={r.amount} />
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums max-md:hidden">
+                      <td className="px-4 py-2.5 text-right tabular-nums">
                         <Money value={r.paidAmount} tone="positive" />
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums max-md:hidden">
+                      <td className="px-4 py-2.5 text-right tabular-nums">
                         <Money value={r.outstanding} tone={r.outstanding > 0 ? "brick" : "positive"} />
                       </td>
-                      <td className="px-4 py-2.5 text-muted max-sm:hidden">
+                      <td className="px-4 py-2.5 text-muted">
                         {r.dueDate ? formatDate(r.dueDate) : "—"}
                       </td>
                       <td className="px-4 py-2.5">
@@ -247,6 +250,99 @@ export function RegistrationChargesTable({
                 </tbody>
               </table>
             </div>
+            {/* Mobile card list, below lg. Mirrors the Dev-charges/Refunds
+                pattern and surfaces every column the desktop table shows
+                (BMR, Customer, Paid, Outstanding, Due date) plus the same
+                Details/History/Edit/Void actions, so no financial detail is
+                hidden on small screens. */}
+            <ul className="divide-y divide-edge-soft lg:hidden">
+              {rows.map((r) => (
+                <li key={r.id} className="px-4 py-3 sm:px-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setDetailsTarget(r)}
+                      aria-label={`View details for ${r.chargeTypeLabel}${r.bmrNumber != null ? `, BMR ${r.bmrNumber}` : ""}`}
+                      className="min-w-0 text-left font-semibold leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {r.chargeTypeLabel}
+                    </button>
+                    <span className="mt-px shrink-0">
+                      <PaymentStatusPill state={r.paymentState} />
+                    </span>
+                  </div>
+                  {r.description ? (
+                    <p className="mt-1 break-words text-[12.5px] text-muted">{r.description}</p>
+                  ) : null}
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+                    {showBmr ? (
+                      <div className="min-w-0">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMR</dt>
+                        <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                          <Link href={`/bmrs/${r.bmrId}`} className="text-foreground hover:underline">
+                            BMR {r.bmrNumber ?? "—"}
+                          </Link>
+                        </dd>
+                      </div>
+                    ) : null}
+                    {showBmr ? (
+                      <div className="min-w-0">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                        <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                          {r.customerName ?? "—"}
+                        </dd>
+                      </div>
+                    ) : null}
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Due date</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                        {r.dueDate ? formatDate(r.dueDate) : "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Amount</dt>
+                      <dd className="mt-0.5 text-[12.5px] font-medium tabular-nums text-foreground">
+                        <Money value={r.amount} />
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Paid</dt>
+                      <dd className="mt-0.5 text-[12.5px] tabular-nums">
+                        <Money value={r.paidAmount} tone="positive" />
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Outstanding</dt>
+                      <dd className="mt-0.5 text-[12.5px] font-medium tabular-nums">
+                        <Money value={r.outstanding} tone={r.outstanding > 0 ? "brick" : "positive"} />
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                    <RowAction label="Details" onClick={() => setDetailsTarget(r)} />
+                    <RowAction label="History" onClick={() => setDetailsTarget(r)} />
+                    {canEdit && r.status === "ACTIVE" ? (
+                      <>
+                        <RowAction label="Edit" tone="default" onClick={() => setEditTarget(toEditTarget(r))} />
+                        {isAdmin ? (
+                          <RowAction
+                            label="Void"
+                            tone="brick"
+                            disabled={r.paidAmount > 0}
+                            title={
+                              r.paidAmount > 0
+                                ? "A charge with recorded payments cannot be voided; reverse its allocations via a refund first."
+                                : undefined
+                            }
+                            onClick={() => setVoidTarget(r)}
+                          />
+                        ) : null}
+                      </>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
             {pagination ? (
               <Pagination
                 page={pagination.page}
