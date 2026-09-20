@@ -61,6 +61,8 @@ docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${c
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\financial_children_direct_write_guard_test.sql') "${container}:/tmp/financial_children_direct_write_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\promote_staff_to_admin_test.sql') "${container}:/tmp/promote_staff_to_admin_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\concurrency_promote_test.sql') "${container}:/tmp/concurrency_promote_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\company_isolation_test.sql') "${container}:/tmp/company_isolation_test.sql" | Out-Null
 
 
@@ -185,6 +187,16 @@ if (($mfae -join "`n") -match 'ALL .* MFA ENROLLED-AT GUARD TESTS PASSED') {
   Write-Host 'MFA ENROLLED-AT GUARD TESTS: PASS'
 } else {
   Write-Host 'MFA ENROLLED-AT GUARD TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running STAFF -> ADMIN promotion tests (00065) =='
+$pmt = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/promote_staff_to_admin_test.sql 2>&1
+$pmt | Out-String | Write-Host
+if (($pmt -join "`n") -match 'ALL .* PROMOTION TESTS PASSED') {
+  Write-Host 'PROMOTION TESTS: PASS'
+} else {
+  Write-Host 'PROMOTION TESTS: FAIL'
   $pass = $false
 }
 
@@ -399,6 +411,37 @@ if ($srows.Count -ge 2) {
 } else {
   Write-Host 'SETTLEMENT CONCURRENCY TEST: FAIL (could not read state)'
   $pass = $false
+}
+
+Write-Host '== Creating fixtures for the promotion concurrency test (MFA-enrolled ADMIN + STAFF) =='
+$promtarget = '00000000-0000-0000-0000-000000000002'
+$promadmin  = '00000000-0000-0000-0000-000000000001'
+$promfix = docker exec $container psql -tA -U postgres -d postgres -c "update public.profiles set mfa_enrolled_at = now() where id in ('$promadmin', '$promtarget'); select role from public.profiles where id = '$promtarget';"
+if ("$promfix" -notmatch 'STAFF') {
+  Write-Host 'PROMOTION CONCURRENCY TEST: FAIL (fixture STAFF not prepared)'
+  $pass = $false
+} else {
+  Write-Host '== Running promotion concurrency test (2 ADMIN sessions promoting the same STAFF) =='
+  docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_promote_test.sql -U postgres postgres
+  $pstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'ROLE_PROMOTE' and entity_type = 'profiles' and entity_id = '$promtarget'; select role from public.profiles where id = '$promtarget';"
+  $prows = @($pstate | Where-Object { $_ -ne '' })
+  if ($prows.Count -ge 2) {
+    Write-Host "ROLE_PROMOTE audits for target: $($prows[0]) ; target role: $($prows[1])"
+    if ($prows[0] -eq '1' -and $prows[1] -eq 'ADMIN') {
+      Write-Host 'PROMOTION CONCURRENCY TEST: PASS'
+    } else {
+      Write-Host 'PROMOTION CONCURRENCY TEST: FAIL'
+      $pass = $false
+    }
+  } else {
+    Write-Host 'PROMOTION CONCURRENCY TEST: FAIL (could not read state)'
+    $pass = $false
+  }
+  # Hygiene: restore the seeded STAFF fixture (the container is discarded, but
+  # keep state coherent in case later probes read it). audit_logs stays as-is:
+  # it is immutable by design (00010) and the ROLE_PROMOTE row is the expected
+  # evidence of the single successful transition.
+  docker exec $container psql -q -U postgres -d postgres -c "update public.profiles set role = 'STAFF', mfa_enrolled_at = null where id = '$promtarget';" | Out-Null
 }
 
 Write-Host '== Cleaning up =='

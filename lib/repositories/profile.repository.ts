@@ -56,6 +56,43 @@ export async function listCompanyDirectory(): Promise<ProfileRow[]> {
 }
 
 /**
+ * Active STAFF profiles — the promotion candidates surfaced to ADMINs on the
+ * Settings surface. Same directory-safe access path as listActiveAdmins()
+ * (public.v_profile_directory, migration 00052): only id/full_name/role are
+ * readable, never PII or business data.
+ */
+export async function listPromotableStaff(): Promise<ProfileRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("v_profile_directory")
+    .select("id, full_name, role")
+    .eq("role", "STAFF")
+    .eq("is_active", true)
+    .order("full_name");
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
+/**
+ * Promote a STAFF profile to ADMIN.
+ *
+ * The canonical write is the Postgres RPC public.promote_staff_to_admin
+ * (migration 00065) — a SECURITY DEFINER function that performs all
+ * authorization (active ADMIN actor, MFA enrollment, target validation,
+ * self-promotion rejection), the single-column role transition, and the
+ * transactional audit row. This repository deliberately performs NO direct
+ * `profiles` update: the RPC is the only authorized write path for the
+ * transition.
+ */
+export async function promoteStaffToAdmin(targetUserId: string): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("promote_staff_to_admin", {
+    p_target_user_id: targetUserId,
+  });
+  if (error) throwOnError(error);
+}
+
+/**
  * Update ONLY the authenticated user's own profile name and phone.
  *
  * The row id must be resolved server-side from the session (never taken from

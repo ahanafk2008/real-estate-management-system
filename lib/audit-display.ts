@@ -19,6 +19,7 @@ const ENTITY_LABEL: Record<string, string> = {
   land_registrations: "Land Registration",
   deleted_records: "Trash",
   audit_logs: "Audit",
+  profiles: "Profile",
 };
 
 function humanize(value: string): string {
@@ -153,6 +154,10 @@ function getActivityLabel(row: AuditLogRow): string {
 
   if (action === "DATA_EXPORT_CREATED") {
     if (entityType === "data_export") return "Data Export Created";
+  }
+
+  if (action === "ROLE_PROMOTE") {
+    if (entityType === "profiles") return "Promoted to ADMIN";
   }
 
   const actionLabel = action?.charAt(0).toUpperCase() + action?.slice(1).toLowerCase();

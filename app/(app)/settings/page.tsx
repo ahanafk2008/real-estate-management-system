@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
-import { listActiveAdmins } from "@/lib/repositories/profile.repository";
+import { listActiveAdmins, listPromotableStaff } from "@/lib/repositories/profile.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { AppearanceSettings } from "@/components/theme/appearance-settings";
+import { PromoteStaffCard } from "@/components/settings/promote-staff-card";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Icon } from "@/components/layout/icons";
 import { buttonVariants } from "@/components/ui/button-styles";
@@ -187,6 +188,9 @@ export default async function SettingsPage() {
   const { user, profile } = await requireStaff();
   const admins = await listActiveAdmins();
   const isAdmin = profile.role === "ADMIN";
+  // Promotion candidates are only read for ADMIN users (Batch 4Q); STAFF
+  // never sees the promotion surface, so the query is skipped for them.
+  const promotableStaff = isAdmin ? await listPromotableStaff() : [];
 
   return (
     <div className="space-y-5">
@@ -255,6 +259,10 @@ export default async function SettingsPage() {
           <AppearanceSettings />
         </div>
       </Card>
+
+      {isAdmin ? (
+        <PromoteStaffCard staff={promotableStaff} currentUserId={user.id} />
+      ) : null}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
