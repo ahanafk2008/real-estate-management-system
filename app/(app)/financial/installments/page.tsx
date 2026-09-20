@@ -213,7 +213,7 @@ export default async function InstallmentsPage({
                 href={withParams(f.value, paymentStateFilter, sortValue, sortDirValue)}
                 aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
                 className={
-                  "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                  "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
                   ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
                 }
               >
@@ -233,7 +233,7 @@ export default async function InstallmentsPage({
                   href={withParams(statusFilter ?? "", f.value, sortValue, sortDirValue)}
                   aria-current={paymentStateFilter === f.value ? "true" : undefined}
                   className={
-                    "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                    "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
                     (paymentStateFilter === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
                   }
                 >

@@ -102,10 +102,14 @@ export function InstallmentsTable({
   return (
     <>
       <div className="overflow-hidden rounded-[10px] border border-edge bg-surface">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+        {/* Desktop table, lg+ only. Mobile users get the card list below so
+            that every financial column (Customer, Paid, Outstanding) stays
+            visible instead of being hidden by responsive classes while the
+            header cells remained visible and misaligned the row data. */}
+        <div className="hidden overflow-x-auto lg:block">
+          <table className="w-full text-sm min-w-[1050px]">
             <thead>
-              <tr className="border-b border-edge bg-surface-muted text-left text-[11px] font-medium uppercase tracking-[0.6px] text-muted">
+              <tr className="border-b border-edge bg-surface-muted">
                 {SORTABLE_COLUMNS.map((col) => (
                   <SortableHeader
                     key={col.key}
@@ -125,13 +129,12 @@ export function InstallmentsTable({
                 return (
                   <tr
                     key={r.id}
-                    onClick={() => setSelected(r)}
                     className={cn(
-                      "cursor-pointer transition-colors hover:bg-surface-muted",
+                      "transition-colors hover:bg-surface-muted",
                       cancelled && "text-muted"
                     )}
                   >
-                    <td className="px-4 py-2.5">
+                    <td className="px-5 py-2.5 min-w-[100px]">
                       <button
                         type="button"
                         onClick={() => setSelected(r)}
@@ -144,7 +147,7 @@ export function InstallmentsTable({
                         #{r.installmentNo}
                       </button>
                     </td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-5 py-2.5 min-w-[120px]">
                       <Link
                         href={`/bmrs/${r.bmrId}`}
                         onClick={(e) => e.stopPropagation()}
@@ -153,22 +156,22 @@ export function InstallmentsTable({
                         BMR {r.bmrNumber ?? "—"}
                       </Link>
                     </td>
-                    <td className={cn("px-4 py-2.5 max-lg:hidden", cancelled ? "text-muted" : "text-foreground")}>
+                    <td className={cn("px-5 py-2.5 min-w-[160px]", cancelled ? "text-muted" : "text-foreground")}>
                       {r.customerName ?? "—"}
                     </td>
-                    <td className="px-4 py-2.5 text-right">
+                    <td className="px-5 py-2.5 text-right min-w-[110px]">
                       <Money value={r.amount} tone={cancelled ? "muted" : "default"} className={cancelled ? undefined : "font-medium"} />
                     </td>
-                    <td className="px-4 py-2.5 text-right tabular-nums max-md:hidden">
+                    <td className="px-5 py-2.5 text-right tabular-nums min-w-[100px]">
                       <Money value={r.paidAmount} tone={cancelled ? "muted" : r.paidAmount > 0 ? "positive" : "muted"} />
                     </td>
-                    <td className="px-4 py-2.5 text-right tabular-nums max-md:hidden">
+                    <td className="px-5 py-2.5 text-right tabular-nums min-w-[120px]">
                       <Money
                         value={r.outstanding}
                         tone={cancelled ? "muted" : r.outstanding > 0 ? "brick" : "positive"}
                       />
                     </td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-5 py-2.5 min-w-[140px]">
                       <PaymentStatusPill state={r.paymentState} />
                     </td>
                   </tr>
@@ -177,6 +180,80 @@ export function InstallmentsTable({
             </tbody>
           </table>
         </div>
+        {/* Mobile card list, below lg. Mirrors the Dev-charges/Payments pattern
+            and surfaces every column the desktop table shows, so no financial
+            detail is hidden on small screens. Uses the same server-derived row
+            data and Money/StatusPill components as the desktop table. */}
+        <ul className="divide-y divide-edge-soft lg:hidden">
+          {rows.map((r) => {
+            const cancelled = r.paymentState === "CANCELLED";
+            return (
+              <li key={r.id} className="px-4 py-3 sm:px-5">
+                <div className="flex items-start justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(r)}
+                    aria-label={`View details for installment #${r.installmentNo}${r.bmrNumber != null ? `, BMR ${r.bmrNumber}` : ""}`}
+                    className={cn(
+                      "shrink-0 rounded-sm text-left font-mono text-[13px] font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      cancelled ? "text-muted" : "text-foreground"
+                    )}
+                  >
+                    #{r.installmentNo}
+                  </button>
+                  <span className="mt-px flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                    <StatusPill status={r.status} withDot={false} className="text-[10px] px-2 py-0.5" />
+                    <PaymentStatusPill state={r.paymentState} />
+                  </span>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMR</dt>
+                    <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                      <Link href={`/bmrs/${r.bmrId}`} className="text-foreground hover:underline">
+                        BMR {r.bmrNumber ?? "—"}
+                      </Link>
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                    <dd className={cn("mt-0.5 break-words text-[12.5px]", cancelled ? "text-muted" : "text-foreground")}>
+                      {r.customerName ?? "—"}
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Amount</dt>
+                    <dd className="mt-0.5 text-[12.5px]">
+                      <Money value={r.amount} tone={cancelled ? "muted" : "default"} className={cancelled ? undefined : "font-medium"} />
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Paid</dt>
+                    <dd className="mt-0.5 text-[12.5px]">
+                      <Money value={r.paidAmount} tone={cancelled ? "muted" : r.paidAmount > 0 ? "positive" : "muted"} />
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Outstanding</dt>
+                    <dd className="mt-0.5 text-[12.5px]">
+                      <Money value={r.outstanding} tone={cancelled ? "muted" : r.outstanding > 0 ? "brick" : "positive"} />
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(r)}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                  >
+                    Details
+                    <Icon name="arrow" className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
         <Pagination
           page={pagination.page}
           pageSize={pagination.pageSize}
