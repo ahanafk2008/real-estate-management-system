@@ -30,7 +30,13 @@ export type RecordPaymentInitial = {
   targets: Target[];
 };
 
-export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial }) {
+export function RecordPaymentWizard({
+  initial,
+  originatingInstallmentId,
+}: {
+  initial: RecordPaymentInitial;
+  originatingInstallmentId?: string;
+}) {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [amount, setAmount] = useState("");
@@ -349,8 +355,20 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
                 const selected = selection[t.key] !== undefined;
                 const value = selection[t.key] ?? 0;
                 const tooMuch = value > t.available;
+                const isOriginatingInstallment =
+                  originatingInstallmentId &&
+                  t.type === "INSTALLMENT" &&
+                  t.targetId === originatingInstallmentId;
                 return (
-                  <div key={t.key} className="flex items-start gap-3 px-3 py-2.5">
+                  <div
+                    key={t.key}
+                    className={
+                      "flex items-start gap-3 px-3 py-2.5 " +
+                      (isOriginatingInstallment
+                        ? "bg-accent-wash/50 border-l-2 border-accent-strong"
+                        : "")
+                    }
+                  >
                     <input
                       type="checkbox"
                       checked={selected}
@@ -362,6 +380,11 @@ export function RecordPaymentWizard({ initial }: { initial: RecordPaymentInitial
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                         <p className="whitespace-nowrap text-sm font-medium text-foreground">{t.label}</p>
                         <p className="whitespace-nowrap text-xs text-muted">Available {formatTaka(t.available)}</p>
+                        {isOriginatingInstallment && (
+                          <span className="whitespace-nowrap text-[10px] font-medium px-1.5 py-0.5 rounded bg-accent-wash text-accent-strong">
+                            Originating installment
+                          </span>
+                        )}
                       </div>
                       {selected && !t.fixed ? (
                         <div className="mt-1.5 max-w-32">

@@ -12,9 +12,10 @@ interface RecordPaymentSheetProps {
   open: boolean;
   onClose: () => void;
   bmrId: string;
+  originatingInstallmentId?: string;
 }
 
-export function RecordPaymentSheet({ open, onClose, bmrId }: RecordPaymentSheetProps) {
+export function RecordPaymentSheet({ open, onClose, bmrId, originatingInstallmentId }: RecordPaymentSheetProps) {
   const [initialData, setInitialData] = useState<RecordPaymentInitialData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -70,6 +71,7 @@ export function RecordPaymentSheet({ open, onClose, bmrId }: RecordPaymentSheetP
           ledger: initialData.ledger,
           targets: initialData.targets,
         }}
+        originatingInstallmentId={originatingInstallmentId}
       />
     );
   } else {
