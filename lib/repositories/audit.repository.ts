@@ -31,6 +31,14 @@ export interface ListAuditLogsOptions extends PageOptions {
   entityId?: string;
   /** Match several entity ids at once (e.g. a BMR + its settlement payment + refunds). */
   entityIds?: string[];
+  /** Only events performed by this actor (company activity feed "person" filter). */
+  actorId?: string;
+  /** Exact machine action match, e.g. "CREATE" (company activity feed "action" filter). */
+  action?: string;
+  /** Inclusive lower bound on created_at (ISO timestamp). */
+  dateFrom?: string;
+  /** Inclusive upper bound on created_at (ISO timestamp). */
+  dateTo?: string;
   /** Free-text search over the columns the Audit Logs table renders as
    *  Activity/Description: action, entity_type, and summary. */
   q?: string;
@@ -48,6 +56,10 @@ export async function listAuditLogs(options: ListAuditLogsOptions = {}): Promise
     if (options.entityType) query = query.eq("entity_type", options.entityType);
     if (options.entityId) query = query.eq("entity_id", options.entityId);
     if (options.entityIds && options.entityIds.length > 0) query = query.in("entity_id", options.entityIds);
+    if (options.actorId) query = query.eq("actor_id", options.actorId);
+    if (options.action) query = query.eq("action", options.action);
+    if (options.dateFrom) query = query.gte("created_at", options.dateFrom);
+    if (options.dateTo) query = query.lte("created_at", options.dateTo);
     if (options.q?.trim()) {
       // The or=(...) logic tree parses unquoted values on `(`, `)` and `,`, so
       // arbitrary user text would corrupt the tree (and raw `"` could hijack

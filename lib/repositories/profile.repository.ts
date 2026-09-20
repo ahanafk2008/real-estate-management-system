@@ -39,6 +39,23 @@ export async function listActiveAdmins(): Promise<ProfileRow[]> {
 }
 
 /**
+ * The full visible directory (active + inactive members of the session's
+ * company, plus the session's own profile). Reads go through the same
+ * directory-safe view as getProfilesByIds: only id/full_name/role/is_active
+ * are exposed — never PII or business data. Used to populate the "person"
+ * filter on the company Activity feed.
+ */
+export async function listCompanyDirectory(): Promise<ProfileRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("v_profile_directory")
+    .select("id, full_name, role")
+    .order("full_name");
+  if (error) throwOnError(error);
+  return data ?? [];
+}
+
+/**
  * Update ONLY the authenticated user's own profile name and phone.
  *
  * The row id must be resolved server-side from the session (never taken from

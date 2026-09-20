@@ -74,3 +74,31 @@ export function toInputDate(value: string | null | undefined): string {
   if (!value) return "";
   return value.slice(0, 10);
 }
+
+/**
+ * Day-group heading for the Activity feed: "Today" / "Yesterday" for the
+ * recent days, otherwise the shared date format ("17 Sep 2026"). Computed
+ * against calendar days in the server's timezone.
+ */
+export function formatDayGroup(value: string | null | undefined): string {
+  if (!value) return "—";
+  const d = new Date(value);
+  const now = new Date();
+  if (Number.isNaN(d.getTime())) return "—";
+  const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const dayDiff = Math.round((startOf(d) - startOf(now)) / 86_400_000);
+  if (dayDiff === 0) return "Today";
+  if (dayDiff === -1) return "Yesterday";
+  if (dayDiff === 1) return "Tomorrow";
+  return formatDate(value);
+}
+
+/**
+ * Time-of-day only ("11:42 PM") for timeline rows.
+ */
+export function formatTimeOfDay(value: string | null | undefined): string {
+  if (!value) return "—";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "—";
+  return new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+}
