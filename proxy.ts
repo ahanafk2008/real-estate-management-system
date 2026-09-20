@@ -43,6 +43,10 @@ function isPublicAuthRoute(pathname: string): boolean {
     pathname === "/login" ||
     pathname === "/signup" ||
     pathname === "/forgot-password" ||
+    // Batch 4Z Phase 2: the invitation landing page is public — a recipient
+    // without an account must be able to view the safe invitation preview and
+    // choose an auth method. Only the invitation credential is in the URL.
+    pathname === "/invite" ||
     pathname.startsWith("/auth/")
   );
 }
@@ -178,6 +182,7 @@ export async function proxy(request: NextRequest) {
     if (isLoginPage) return response;
     if (pathname.startsWith("/auth/")) return response;
     if (pathname === "/signup") return response;
+    if (pathname === "/invite") return response; // Batch 4Z Phase 2
     // Forgot-password entry point is public (it issues no session by itself).
     if (pathname === "/forgot-password") return response;
     return NextResponse.redirect(new URL("/login", request.url));

@@ -14,7 +14,18 @@ interface FieldErrors {
   confirmPassword?: string;
 }
 
-export default function SignupForm() {
+interface SignupFormProps {
+  /**
+   * Batch 4Z Phase 2: present only when the signup page was reached through
+   * an ADMIN-issued staff invitation. The token is the ONLY extra credential;
+   * there is still no company selector, no company id field and no role
+   * selector — the invitation row decides company + STAFF role server-side.
+   */
+  invited?: boolean;
+  invitationToken?: string;
+}
+
+export default function SignupForm({ invited, invitationToken }: SignupFormProps) {
   const router = useRouter();
   const [state, formAction, pending] = useActionState(signUpAction, initialState);
   const [password, setPassword] = useState("");
@@ -83,6 +94,9 @@ export default function SignupForm() {
 
   return (
     <form action={formAction} onSubmit={handleSubmit} className="space-y-4">
+      {invited && invitationToken ? (
+        <input type="hidden" name="invite" value={invitationToken} />
+      ) : null}
       <div className="space-y-1">
         <label htmlFor="fullName" className="block text-sm font-medium text-muted">
           Full name

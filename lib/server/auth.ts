@@ -3,13 +3,20 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
 import { AuthError, MfaRequiredError, NotActiveError, NotAdminError } from "@/lib/server/errors";
 import { getAppOrigin } from "@/lib/server/app-origin";
-import { hasSatisfiedMfa } from "@/lib/server/mfa";
+import { hasSatisfiedMfa, safeNextPath } from "@/lib/server/mfa";
 import { MFA_RECOVERY_COOKIE_NAME } from "@/lib/server/mfa-grant";
 
 export type Profile = Pick<
   Database["public"]["Tables"]["profiles"]["Row"],
-  "id" | "full_name" | "role" | "phone" | "is_active" | "created_at" | "updated_at" | "recovery_email" | "recovery_email_verified_at" | "mfa_enrolled_at"
+  "id" | "full_name" | "role" | "phone" | "is_active" | "company_id" | "created_at" | "updated_at" | "recovery_email" | "recovery_email_verified_at" | "mfa_enrolled_at"
 >;
+
+/**
+ * Columns every session gate needs. Kept in one place so the two profile
+ * queries (getCurrentProfile, signIn) can never drift from the Profile type.
+ */
+const PROFILE_COLUMNS =
+  "id, full_name, role, phone, is_active, company_id, created_at, updated_at, recovery_email, recovery_email_verified_at, mfa_enrolled_at";
 
 export interface StaffSession {
   user: User;
@@ -35,7 +42,7 @@ export async function getCurrentProfile(): Promise<StaffSession | null> {
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id, full_name, role, phone, is_active, created_at, updated_at, recovery_email, recovery_email_verified_at, mfa_enrolled_at")
+    .select(PROFILE_COLUMNS)
     .eq("id", user.id)
     .maybeSingle();
   if (profileError) {
@@ -119,7 +126,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id, full_name, role, phone, is_active, created_at, updated_at, recovery_email, recovery_email_verified_at, mfa_enrolled_at")
+    .select(PROFILE_COLUMNS)
     .eq("id", data.user.id)
     .maybeSingle();
   if (profileError) {
@@ -160,16 +167,42 @@ export interface SignUpResult {
   ready: boolean;
 }
 
-export async function signUp(email: string, password: string, fullName: string): Promise<SignUpResult> {
+export async function signUp(
+  email: string,
+  password: string,
+  fullName: string,
+  invitationToken?: string
+): Promise<SignUpResult> {
   const supabase = await createClient();
   const trimmedName = fullName.trim();
   if (!trimmedName) throw new AuthError("Please provide your name.");
 
+  // Batch 4Z Phase 2: an invited recipient must carry the invitation
+  // credential in the SIGNUP METADATA ITSELF, because the authoritative
+  // consumer is the AFTER INSERT trigger public.handle_new_user() (migration
+  // 00075). Its invitation branch (Case A) reads
+  // new.raw_user_meta_data->>'invitation_token' and, in the same transaction
+  // that creates the account, provisions the profile as STAFF in the INVITING
+  // company and consumes the invitation exactly once. The invitation row —
+  // never the client — decides the company and the role; invalid, expired,
+  // revoked and already-used tokens are rejected by the trigger.
+  //
+  // Passing it here (rather than in a follow-up updateUser() call) is load
+  // bearing: a post-INSERT metadata write happens AFTER the trigger has
+  // already run, so the token would be ignored and the recipient would be
+  // provisioned as the ADMIN of a brand-new company instead of joining the
+  // inviting one.
+  //
+  // Public signups (no token) keep the default Case-B provisioning: a brand
+  // new private company with the caller as its ADMIN. The client can supply
+  // neither company_name, nor role, nor company_id.
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { full_name: trimmedName },
+      data: invitationToken
+        ? { full_name: trimmedName, invitation_token: invitationToken }
+        : { full_name: trimmedName },
       // The signup confirmation email's link must land on the APPLICATION's
       // own /auth/confirm route (same PKCE exchange pattern as
       // /auth/reset-password) — never on the Supabase API origin. This URL
@@ -178,11 +211,11 @@ export async function signUp(email: string, password: string, fullName: string):
       emailRedirectTo: `${await getAppOrigin()}/auth/confirm`,
     },
   });
-  if (error) throw new AuthError(mapAuthMessage(error.message));
+  if (error) throw new AuthError(describeSignUpError(error.message, !!invitationToken));
   if (!data.user) throw new AuthError("Account creation failed.");
 
-  // The 00026 trigger creates the matching profiles row automatically; if the
-  // trigger is absent for any reason, the user is created without a profile
+  // The 00026/00075 trigger creates the matching profiles row automatically; if
+  // the trigger is absent for any reason, the user is created without a profile
   // and sign-in will fail with a "no staff profile" error. The trigger is the
   // single source of truth; we do not create the profile here.
   return {
@@ -191,12 +224,65 @@ export async function signUp(email: string, password: string, fullName: string):
   };
 }
 
-export async function signInWithGoogle(): Promise<string> {
+/**
+ * Signup failure copy. A rejected invitation surfaces from the database as
+ * GoTrue's opaque "Database error saving new user", so an invited signup is
+ * pointed back at its invitation link, where the safe Phase 1 preview RPC
+ * (get_staff_invitation_details) states the exact status — expired, revoked,
+ * already used or unknown. No token, hash or database detail is echoed.
+ */
+function describeSignUpError(message: string, invited: boolean): string {
+  if (invited && message.toLowerCase().includes("database error saving new user")) {
+    return "This invitation could not be applied to your new account. Open your invitation link again to check whether it has expired, been revoked, or already been used.";
+  }
+  return mapAuthMessage(message);
+}
+
+/**
+ * `loginHint` is a UI convenience ONLY: an optional email address that Google
+ * may pre-select in its account chooser. It is never an authorization input —
+ * the invitation credential (carried in `nextPath`) remains the only source of
+ * company and role, and the DB asserts both regardless of which Google account
+ * the browser eventually uses.
+ */
+export async function signInWithGoogle(nextPath?: string, loginHint?: string): Promise<string> {
   const supabase = await createClient();
+  const hint = typeof loginHint === "string" ? loginHint.trim() : "";
+
+  // Batch 4Z Phase 2 — why the invitation token is deliberately NOT attached
+  // to this OAuth request: GoTrue forwards unrecognised /authorize query
+  // parameters to the PROVIDER (Google), so adding `invitation_token` here
+  // would hand a live, single-use invitation secret to Google's authorization
+  // endpoint and into Google's logs. It would also be ineffective: GoTrue has
+  // no channel that writes caller-supplied metadata into a brand-new OAuth
+  // user (the provider profile is the only metadata source, and /authorize's
+  // reserved `invite_token` is resolved as a GoTrue invitation confirmation
+  // token in auth.users — never our public.company_invitations row).
+  //
+  // How the token actually travels: deliberately NOT as an /authorize query
+  // parameter (see above), but it MAY be present in the OAuth redirect
+  // state/URL flow — it sits inside the same-origin `redirectTo`/`next` path
+  // (/auth/callback?next=/invite?token=...) that GoTrue carries through the
+  // provider's redirect handoff, so the credential appears in the redirect URL
+  // the provider bounces the browser through. It is redeemed AFTER the session
+  // exists, by public.accept_staff_invitation() in /auth/callback.
+  //
+  // Authorization never comes from the OAuth side: the OAuth provider
+  // (Google) performs authentication only. Nothing from the provider profile,
+  // no Google metadata, and no OAuth state can determine company or role —
+  // the server-side invitation ROW (re-validated in the database) remains the
+  // sole authority for company + STAFF role, and the account must be
+  // company-less (an existing membership is never transferred).
+  const queryParams: Record<string, string> = { prompt: "select_account" };
+  if (hint) queryParams.login_hint = hint;
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: await buildOAuthCallbackUrl(),
+      redirectTo: await buildOAuthCallbackUrl(nextPath),
+      // `prompt=select_account` stops a silent reuse of an unrelated Google
+      // session so the recipient can pick the account they were invited with.
+      queryParams,
     },
   });
   if (error) throw new AuthError(mapAuthMessage(error.message));
@@ -206,14 +292,58 @@ export async function signInWithGoogle(): Promise<string> {
 
 /**
  * OAuth lands back on the APPLICATION callback route (/auth/callback), which
- * exchanges the PKCE code for a session cookie and redirects to /dashboard.
- * It must never point at the Supabase API origin: the local Kong gateway has
- * no such route and answers with {"message":"no Route matched with those
- * values"}. The URL must be allow-listed in supabase/config.toml
- * (additional_redirect_urls) / the Supabase dashboard redirect list.
+ * exchanges the PKCE code for a session cookie and redirects to the SAFE
+ * same-origin `next` path (/dashboard by default). safeNextPath() blocks
+ * off-origin and malformed targets (https://evil.com, //evil.com,
+ * backslash/CR/LF tricks, oversized values) so the redirect can never leave
+ * this app.
+ *
+ * Batch 4Z Phase 2: an invited recipient may authenticate with Google. The
+ * invitation credential survives the OAuth round trip inside the same-origin
+ * `next` path (/invite?token=...); the callback route re-validates it against
+ * the invitation row after the session exists. Google metadata can never
+ * determine company or role.
  */
-async function buildOAuthCallbackUrl(): Promise<string> {
-  return `${await getAppOrigin()}/auth/callback`;
+async function buildOAuthCallbackUrl(nextPath?: string): Promise<string> {
+  const next = nextPath ? safeNextPath(nextPath) : "/dashboard";
+  return `${await getAppOrigin()}/auth/callback?next=${encodeURIComponent(next)}`;
+}
+
+/**
+ * The one place that recognises an invitation credential in a same-origin path.
+ *
+ * Batch 4Z Phase 2: the invitation URL carries ONLY the token
+ * (/invite?token=<64 hex chars>); it never carries a company_id or a role, so
+ * parsing it can never confer authority — it only decides whether the
+ * invitation flow is involved at all. The token is then re-validated in the
+ * database (handle_new_user Case A, or public.accept_staff_invitation), which
+ * derives company and role from the invitation ROW.
+ */
+const INVITATION_TOKEN_PATTERN = /[?&]token=([A-Za-z0-9]{64})(?:$|&)/;
+
+export function parseInvitationToken(pathOrUrl: string | undefined | null): string | null {
+  if (typeof pathOrUrl !== "string" || pathOrUrl.length === 0 || pathOrUrl.length > 512) {
+    return null;
+  }
+  const match = INVITATION_TOKEN_PATTERN.exec(pathOrUrl);
+  return match ? match[1] : null;
+}
+
+/**
+ * State of an authenticated account that is NOT attached to a company yet.
+ *
+ * Batch 4Z Phase 2: in the final account model a company-less profile exists
+ * only as the "invitation pending" interim state of a brand-new Google account
+ * (public Google signup and invitation acceptance both attach a company in the
+ * same breath). Reads the caller's OWN profile through RLS with the session
+ * client; returns null when there is no session, no profile, or a company is
+ * already attached.
+ */
+export async function getCompanylessProfile(): Promise<{ id: string; role: string } | null> {
+  const session = await getCurrentProfile();
+  if (!session) return null;
+  if (!session.profile.is_active || session.profile.company_id !== null) return null;
+  return { id: session.user.id, role: session.profile.role };
 }
 
 /**

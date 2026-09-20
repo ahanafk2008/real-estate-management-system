@@ -12,9 +12,16 @@ export default async function LoginPage({
     reset_error?: string;
     confirmed?: string;
     confirm_error?: string;
+    invite?: string;
   }>;
 }) {
-  const { error, reset, reset_error, confirmed, confirm_error } = await searchParams;
+  const { error, reset, reset_error, confirmed, confirm_error, invite } = await searchParams;
+  // Batch 4Z Phase 2: an invited recipient signing in with an existing account
+  // returns here after authentication and completes the invitation (the token
+  // is re-validated by the DB RPC; the invitation row alone decides company +
+  // STAFF role). The token is never an authority for anything else.
+  const invitationToken =
+    typeof invite === "string" && /^[A-Za-z0-9]{64}$/.test(invite) ? invite : null;
   const initialError =
     error === "deactivated"
       ? "Your account has been deactivated."
@@ -54,7 +61,7 @@ export default async function LoginPage({
           <h1 className="font-serif text-[26px] font-normal text-foreground">Sign in</h1>
           <p className="mt-1 text-sm text-muted">Welcome back.</p>
         </div>
-        <GoogleSignInButton />
+        <GoogleSignInButton inviteToken={invitationToken} />
         <div className="relative">
           <div className="absolute inset-0 flex items-center" aria-hidden>
             <div className="w-full border-t border-edge" />
@@ -75,10 +82,10 @@ export default async function LoginPage({
             {confirmedNotice}
           </p>
         ) : null}
-        <LoginForm initialError={initialError} />
+        <LoginForm initialError={initialError} inviteToken={invitationToken} />
         <p className="text-center text-sm text-muted">
           New here?{" "}
-          <a href="/signup" className="font-medium text-foreground hover:underline">
+          <a href="/signup" className="inline-flex min-h-[28px] items-center font-medium text-foreground hover:underline">
             Create an account
           </a>
         </p>

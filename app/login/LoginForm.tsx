@@ -39,7 +39,19 @@ function getServerSnapshot(): string | null {
   return null;
 }
 
-export default function LoginForm({ initialError }: { initialError: string | null }) {
+export default function LoginForm({
+  initialError,
+  inviteToken,
+}: {
+  initialError: string | null;
+  /**
+   * Batch 4Z Phase 2: the invitation credential when sign-in was reached from
+   * an invitation link. After a successful sign-in the invitation is accepted
+   * through the Phase 1 RPC (server-side re-validated; the invitation row —
+   * never this URL — decides company + STAFF role).
+   */
+  inviteToken?: string | null;
+}) {
   const router = useRouter();
   const [state, formAction, pending] = useActionState(signInAction, initialState);
   const linkError = useSyncExternalStore(subscribeToHash, readConfirmationLinkError, getServerSnapshot);
@@ -48,15 +60,49 @@ export default function LoginForm({ initialError }: { initialError: string | nul
     if (!state?.ok) return;
     // MFA-aware routing: enrolled users must finish the TOTP challenge;
     // ADMIN accounts without enrollment are sent to the enrollment flow.
-    const destination =
+    // An invitation pending after authentication rides in the same-origin
+    // `next` of the challenge, so the invite page reappears once the second
+    // factor is verified and its acceptance panel completes the join.
+    let destination =
       state.data.mfa === "challenge"
         ? "/auth/mfa-challenge"
         : state.data.mfa === "enroll"
           ? "/auth/mfa-enroll"
           : "/dashboard";
-    router.push(destination);
-    router.refresh();
-  }, [state, router]);
+    if (inviteToken && destination !== "/dashboard") {
+      destination = `${destination}?next=${encodeURIComponent(`/invite?token=${inviteToken}`)}`;
+    }
+    if (state.data.mfa !== "ok") {
+      router.push(destination);
+      router.refresh();
+      return;
+    }
+    if (!inviteToken) {
+      router.push(destination);
+      router.refresh();
+      return;
+    }
+    // Signed in without MFA and an invitation is pending: accept it, then
+    // enter the app. The invitation is authoritative for company + role and
+    // the RPC re-validates it, so a failure here always means this invitation
+    // cannot be accepted by this account (expired / revoked / already used /
+    // already a member elsewhere). Instead of swallowing the reason, send the
+    // recipient to the invitation page, which shows the exact server-side
+    // state.
+    let cancelled = false;
+    (async () => {
+      const { acceptInvitationAction } = await import("@/app/actions/company");
+      const result = await acceptInvitationAction(inviteToken);
+      if (cancelled) return;
+      router.push(
+        result.ok ? "/dashboard" : `/invite?token=${encodeURIComponent(inviteToken)}&accept=blocked`
+      );
+      router.refresh();
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [state, router, inviteToken]);
 
   const errorMessage =
     (state && !state.ok ? state.error.message : null) ?? initialError ?? linkError;
@@ -83,7 +129,7 @@ export default function LoginForm({ initialError }: { initialError: string | nul
           </label>
           <a
             href="/forgot-password"
-            className="text-xs font-medium text-muted hover:text-foreground hover:underline"
+            className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
           >
             Forgot password?
           </a>

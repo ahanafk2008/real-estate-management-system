@@ -45,8 +45,18 @@ export async function signUpAction(
     if (typeof confirmPassword !== "string" || confirmPassword !== password) {
       throw new ValidationError("Passwords do not match.");
     }
-    const result = await signUp(email, password, fullName);
-    logger.info("sign-up", { actorId: result.user.id, ready: result.ready });
+    // Batch 4Z Phase 2: an invited recipient signs up through the same public
+    // form — the invitation token is the only extra credential. It is a
+    // fixed-length opaque string from the invitation URL; the invitation row
+    // (never the client) decides company and STAFF role server-side. No
+    // company_id and no role are ever accepted here.
+    const rawInvite = formData.get("invite");
+    const invitationToken =
+      typeof rawInvite === "string" && /^[A-Za-z0-9]{64}$/.test(rawInvite.trim())
+        ? rawInvite.trim()
+        : undefined;
+    const result = await signUp(email, password, fullName, invitationToken);
+    logger.info("sign-up", { actorId: result.user.id, ready: result.ready, invited: !!invitationToken });
     return ok({ ready: result.ready, email });
   } catch (error) {
     logger.error("sign-up", mapError(error), { email: String(formData.get("email") ?? "").trim() });
@@ -115,11 +125,22 @@ export async function completePasswordResetAction(
   redirect("/login?reset=1");
 }
 
-export async function signInWithGoogleAction(): Promise<ActionResult<{ url: string }>> {
+export async function signInWithGoogleAction(
+  nextPath?: string,
+  loginHint?: string
+): Promise<ActionResult<{ url: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
   try {
-    const url = await signInWithGoogle();
+    // The Google account hint is a display-only convenience, so it is accepted
+    // ONLY in the shape of an email address and capped in length; anything else
+    // is dropped. It can never influence company or role — the invite callback
+    // re-validates the invitation in the database.
+    const hint =
+      typeof loginHint === "string" && loginHint.length <= 320 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginHint.trim())
+        ? loginHint.trim()
+        : undefined;
+    const url = await signInWithGoogle(nextPath, hint);
     return ok({ url });
   } catch (error) {
     logger.error("google sign-in", mapError(error));

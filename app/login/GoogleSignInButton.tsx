@@ -3,14 +3,26 @@
 import { useState } from "react";
 import { signInWithGoogleAction } from "@/app/actions/auth";
 
-export default function GoogleSignInButton() {
+export default function GoogleSignInButton({
+  inviteToken,
+}: {
+  /**
+   * Batch 4Z Phase 2: the invitation credential when Google sign-in was
+   * reached from an invitation link. It survives the OAuth round trip inside
+   * the same-origin callback `next` path and is re-validated by the Phase 1
+   * RPC after the session exists — Google metadata never decides membership.
+   */
+  inviteToken?: string | null;
+}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function onClick() {
     setPending(true);
     setError(null);
-    const result = await signInWithGoogleAction();
+    const result = await signInWithGoogleAction(
+      inviteToken ? `/invite?token=${encodeURIComponent(inviteToken)}` : undefined
+    );
     if (result.ok) {
       window.location.href = result.data.url;
       return;

@@ -64,3 +64,12 @@ supabase/.temp/
 /current-state.txt
 /opencode-login.html
 /opencode-trash.html
+
+# stale generated artifacts / local tool state (repository stabilization cleanup)
+/test-results/
+/.kilo/
+/tsc-*.txt
+/build-*.txt
+/tmp-*.sql
+/lint-out.txt
+scripts/_mfa_secret.txt

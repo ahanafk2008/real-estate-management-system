@@ -38,6 +38,7 @@ export type Database = {
         Row: {
           action: string
           actor_id: string | null
+          company_id: string | null
           created_at: string
           entity_id: string
           entity_type: string
@@ -50,6 +51,7 @@ export type Database = {
         Insert: {
           action: string
           actor_id?: string | null
+          company_id?: string | null
           created_at?: string
           entity_id: string
           entity_type: string
@@ -62,6 +64,7 @@ export type Database = {
         Update: {
           action?: string
           actor_id?: string | null
+          company_id?: string | null
           created_at?: string
           entity_id?: string
           entity_type?: string
@@ -1331,6 +1334,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          company_id: string | null
           created_at: string
           full_name: string
           id: string
@@ -1343,6 +1347,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          company_id?: string | null
           created_at?: string
           full_name: string
           id: string
@@ -1355,6 +1360,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          company_id?: string | null
           created_at?: string
           full_name?: string
           id?: string
@@ -1771,6 +1777,27 @@ export type Database = {
       }
     }
     Views: {
+      v_profile_directory: {
+        Row: {
+          full_name: string
+          id: string
+          is_active: boolean
+          role: Database["public"]["Enums"]["user_role"]
+        }
+        Insert: {
+          full_name?: never
+          id?: never
+          is_active?: never
+          role?: never
+        }
+        Update: {
+          full_name?: never
+          id?: never
+          is_active?: never
+          role?: never
+        }
+        Relationships: []
+      }
       v_bmr_ledger: {
         Row: {
           bmr_id: string
@@ -1913,7 +1940,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      accept_staff_invitation: {
+        Args: { p_token: string }
+        Returns: string
+      }
       assert_active_admin: { Args: { p_actor_id: string }; Returns: undefined }
+      bootstrap_company: {
+        Args: { p_name: string }
+        Returns: string
+      }
       bounce_cheque: {
         Args: { p_actor_id: string; p_payment_id: string; p_reason: string }
         Returns: undefined
@@ -1947,6 +1982,10 @@ export type Database = {
           p_total_payable: number
         }
         Returns: undefined
+      }
+      create_staff_invitation: {
+        Args: { p_expires_in?: unknown }
+        Returns: string
       }
       create_bmr: {
         Args: {
@@ -2056,6 +2095,10 @@ export type Database = {
         Args: { p_actor_id: string; p_bmr_id: string }
         Returns: undefined
       }
+      get_staff_invitation_details: {
+        Args: { p_token: string }
+        Returns: Json
+      }
       is_admin: { Args: never; Returns: boolean }
       is_staff: { Args: never; Returns: boolean }
       link_plot_to_bmr: {
@@ -2088,9 +2131,34 @@ export type Database = {
         Args: { p_entity_id: string; p_entity_type: string }
         Returns: boolean
       }
+      promote_staff_to_admin: {
+        Args: { p_target_user_id: string }
+        Returns: undefined
+      }
       rebuild_bmr_caches: {
         Args: { p_actor_id?: string; p_bmr_id: string }
         Returns: undefined
+      }
+      record_activity: {
+        Args: {
+          p_entity_id: string
+          p_entity_type: string
+          p_limit?: number
+          p_offset?: number
+        }
+        Returns: {
+          action: string
+          actor_id: string | null
+          company_id: string | null
+          created_at: string
+          entity_id: string
+          entity_type: string
+          id: string
+          new_values: Json | null
+          old_values: Json | null
+          owner_id: string
+          summary: string | null
+        }[]
       }
       record_payment: {
         Args: {
@@ -2150,6 +2218,10 @@ export type Database = {
         Returns: undefined
       }
       require_admin: { Args: { p_actor_id?: string }; Returns: string }
+      revoke_staff_invitation: {
+        Args: { p_invitation_id: string }
+        Returns: undefined
+      }
       transfer_ownership: {
         Args: {
           p_actor_id: string
