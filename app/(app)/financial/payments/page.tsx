@@ -10,6 +10,7 @@ import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
+import { Icon } from "@/components/layout/icons";
 import type { PaymentStatus } from "@/lib/supabase/types";
 import { derivePaymentState } from "@/lib/payments/payment-state";
 
@@ -69,7 +70,7 @@ export default async function PaymentsPage({
               key={f.value}
               href={`/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
               className={
-                "rounded px-3 py-1 text-xs font-medium filter-chip " +
+                "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
               }
             >
@@ -83,7 +84,8 @@ export default async function PaymentsPage({
         {result.rows.length === 0 ? (
           <EmptyState title="No payments found" />
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <div className="hidden overflow-x-auto lg:block">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
@@ -158,6 +160,82 @@ export default async function PaymentsPage({
               </tbody>
             </table>
           </div>
+          <ul className="divide-y divide-edge-soft lg:hidden">
+            {result.rows.map((p) => {
+              const ledger = ledgerMap.get(p.bmr_id);
+              const refund = refundMap.get(p.id);
+              const customer = ledger?.customer_id ? customerMap.get(ledger.customer_id) : undefined;
+              return (
+                <li key={p.id} className="px-4 py-3 sm:px-5">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+                    <Link
+                      href={`/financial/payments/${p.id}`}
+                      className="min-w-0 break-words font-medium leading-snug text-foreground hover:underline"
+                    >
+                      {p.receipt_number ?? "—"}
+                    </Link>
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                      <StatusPill status={p.status} />
+                      {p.status === "ACTIVE" && ledger && ledger.bmr_status !== "ACTIVE" ? (
+                        <StatusPill
+                          status="FINALIZED"
+                          label="Finalized"
+                          tone="neutral"
+                          withDot={false}
+                          title={derivePaymentState(p.status, ledger.bmr_status).reason}
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMR</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
+                        <Link href={`/bmrs/${p.bmr_id}`} className="text-foreground hover:underline">
+                          BMR {ledger?.bmr_number ?? "—"}
+                        </Link>
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">{customer?.full_name ?? "—"}</dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Method</dt>
+                      <dd className="mt-0.5">
+                        <MethodTag method={p.method} />
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Date</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">{formatDate(p.payment_date)}</dd>
+                    </div>
+                    <div className="col-span-2 min-w-0 sm:col-span-4">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Amount</dt>
+                      <dd className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px] font-medium">
+                        <Money value={p.amount} />
+                        {refund && (refund.refunded_amount ?? 0) > 0 ? (
+                          <span className="text-[11px] font-normal text-danger">
+                            Net <Money value={refund.net_received} />
+                          </span>
+                        ) : null}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                    <Link
+                      href={`/financial/payments/${p.id}`}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                    >
+                      Open
+                      <Icon name="arrow" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          </>
         )}
         <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
       </div>
