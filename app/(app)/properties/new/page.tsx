@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { listProjects } from "@/lib/repositories/project.repository";
 import { PageHeader } from "@/components/ui/page-header";
 import PropertyForm from "./PropertyForm";
@@ -6,7 +6,7 @@ import PropertyForm from "./PropertyForm";
 export const dynamic = "force-dynamic";
 
 export default async function NewPropertyPage() {
-  await requireAdmin();
+  await requireStaff();
   const projects = await listProjects({ status: "ACTIVE" });
 
   return (

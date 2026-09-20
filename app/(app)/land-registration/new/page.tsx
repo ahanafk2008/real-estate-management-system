@@ -1,11 +1,11 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { PageHeader } from "@/components/ui/page-header";
 import { CreateLandRegistrationForm } from "@/components/land-registration/create-form";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewLandRegistrationPage() {
-  await requireAdmin();
+  await requireStaff();
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">

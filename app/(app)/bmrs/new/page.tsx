@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { listProjects } from "@/lib/repositories/project.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
 import { PageHeader } from "@/components/ui/page-header";
@@ -11,7 +11,7 @@ export default async function NewBmrPage({
 }: {
   searchParams: Promise<{ customer?: string }>;
 }) {
-  await requireAdmin();
+  await requireStaff();
   const { customer: customerId } = await searchParams;
   const projects = await listProjects({ status: "ACTIVE" });
 

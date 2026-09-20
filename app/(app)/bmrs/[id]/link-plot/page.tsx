@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { getBmr } from "@/lib/repositories/bmr.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { listProperties } from "@/lib/repositories/property.repository";
@@ -9,7 +9,7 @@ import { LinkPlotForm } from "@/components/bmr/link-plot-form";
 export const dynamic = "force-dynamic";
 
 export default async function LinkPlotPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireStaff();
   const { id } = await params;
   const [bmr, ledger] = await Promise.all([getBmr(id), getLedger(id)]);
   if (!bmr || !ledger) notFound();

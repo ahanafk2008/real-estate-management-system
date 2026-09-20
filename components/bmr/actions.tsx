@@ -10,11 +10,15 @@ import { BmrRefundButton, type BmrRefundablePayment } from "./refund-button";
 
 export function BmrActions({
   bmr,
-  isAdmin,
+  canOperate,
+  canDestruct,
   refundablePayments = [],
 }: {
   bmr: BmrRow;
-  isAdmin: boolean;
+  /** Class A: record payment, early settlement and link plot are normal operations. */
+  canOperate: boolean;
+  /** Class B: refund and cancel BMR are destructive (ADMIN-only). */
+  canDestruct: boolean;
   /** ADMIN-only: ACTIVE payments of this BMR with refundable ACTIVE allocations. */
   refundablePayments?: BmrRefundablePayment[];
 }) {
@@ -29,12 +33,14 @@ export function BmrActions({
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  const canAct = isAdmin && bmr.status === "ACTIVE";
+  const bmrActive = bmr.status === "ACTIVE";
+  const canOperateNow = canOperate && bmrActive;
+  const canDestructNow = canDestruct && bmrActive;
   const href = `/bmrs/${bmr.id}`;
 
   return (
     <div className="flex shrink-0 items-center gap-2">
-      {canAct ? (
+      {canOperateNow ? (
         <>
           <RecordPaymentButton bmrId={bmr.id} />
           <Link href={`/financial/settlements/new?bmr=${bmr.id}`}>
@@ -44,7 +50,7 @@ export function BmrActions({
           </Link>
         </>
       ) : null}
-      {canAct ? <BmrRefundButton payments={refundablePayments} /> : null}
+      {canDestructNow ? <BmrRefundButton payments={refundablePayments} /> : null}
       <div className="relative" ref={ref}>
         <Button
           size="sm"
@@ -69,20 +75,21 @@ export function BmrActions({
             <MenuItem href={`${href}?tab=payments`} onClick={() => setOpen(false)}>
               View payments
             </MenuItem>
-            {canAct ? (
+            {canOperateNow || canDestructNow ? (
+              <div className="my-1 border-t border-edge-soft" />
+            ) : null}
+            {canOperateNow ? (
+              <MenuItem href={`${href}/link-plot`} onClick={() => setOpen(false)}>
+                Link plot
+              </MenuItem>
+            ) : null}
+            {canDestructNow ? (
               <>
-                <div className="my-1 border-t border-edge-soft" />
-                <MenuItem href={`${href}/link-plot`} onClick={() => setOpen(false)}>
-                  Link plot
-                </MenuItem>
                 <div className="my-1 border-t border-edge-soft" />
                 <MenuItem href={`${href}/cancel`} onClick={() => setOpen(false)} danger>
                   Cancel BMR…
                 </MenuItem>
               </>
-            ) : null}
-            {!isAdmin ? (
-              <p className="px-3 py-1.5 text-[11px] text-subtle">Staff: read-only</p>
             ) : null}
         </div>
       </div>

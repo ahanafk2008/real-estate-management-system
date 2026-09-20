@@ -10,6 +10,7 @@ import { Money } from "@/components/ui/money";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
+import { capabilitiesFor } from "@/lib/permissions";
 import type { BmrStatus } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function BmrListPage({
   searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
   const { profile } = await requireStaff();
-  const isAdmin = profile.role === "ADMIN";
+  const caps = capabilitiesFor(profile.role);
   const { q, status, page } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: BmrStatus | undefined =
@@ -51,7 +52,7 @@ export default async function BmrListPage({
         title="BMR Accounts"
         subtitle="Search and manage booking-money accounts"
         actions={
-          isAdmin ? (
+          caps.normalOperations ? (
             <Link href="/bmrs/new">
               <Button size="sm">New BMR</Button>
             </Link>

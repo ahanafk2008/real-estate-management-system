@@ -31,6 +31,7 @@ import { BmrActions } from "@/components/bmr/actions";
 import { GenerateBmrPdfButton } from "@/components/pdf/generate-pdf-button";
 import { listBmrsForSelector } from "@/lib/repositories/bmr.repository";
 import { formatDate } from "@/utils/format";
+import { capabilitiesFor } from "@/lib/permissions";
 import {
   OverviewTab,
   PropertiesTab,
@@ -73,7 +74,7 @@ export default async function BmrDetailPage({
   const { id } = await params;
   const { tab } = await searchParams;
   const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  const caps = capabilitiesFor(session.profile.role);
 
   const [
     bmr,
@@ -102,7 +103,7 @@ export default async function BmrDetailPage({
     getOwnershipHistory(id),
     listBmrDocuments(id),
     getBmrRefundSummary(id),
-    isAdmin ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
+    caps.administration ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
     listBmrsForSelector(20),
     listLandRegistrationsByBmr(id),
   ]);
@@ -142,10 +143,10 @@ export default async function BmrDetailPage({
   // currently hold ACTIVE allocations (the refund wizard's refundable source).
   // Refunds are locked once the BMR is no longer ACTIVE (DB-enforced, migration
   // 00042), so ACTIVE payments on a COMPLETED/CANCELLED BMR are NOT listed here.
-  const refundablePaymentIds = isAdmin
+  const refundablePaymentIds = caps.destructiveOperations
     ? await listPaymentIdsWithActiveAllocations(payments.rows.map((p) => p.id))
     : [];
-  const refundablePayments = isAdmin && bmr.status === "ACTIVE"
+  const refundablePayments = caps.destructiveOperations && bmr.status === "ACTIVE"
     ? payments.rows
         .filter((p) => p.status === "ACTIVE" && refundablePaymentIds.includes(p.id))
         .map((p) => ({
@@ -179,7 +180,12 @@ export default async function BmrDetailPage({
         </Link>
         <div className="flex items-center gap-2">
           <GenerateBmrPdfButton bmrId={bmr.id} />
-          <BmrActions bmr={bmr} isAdmin={isAdmin} refundablePayments={refundablePayments} />
+          <BmrActions
+            bmr={bmr}
+            canOperate={caps.normalOperations}
+            canDestruct={caps.destructiveOperations}
+            refundablePayments={refundablePayments}
+          />
         </div>
       </div>
 
@@ -208,7 +214,7 @@ export default async function BmrDetailPage({
                 propertyMap={propertyMap}
                 refundSummary={refundSummary}
                 customer={currentCustomer}
-                isAdmin={isAdmin}
+                canOperate={caps.normalOperations}
               />
             ) : null}
             {tabKey === "properties" ? (
@@ -217,7 +223,7 @@ export default async function BmrDetailPage({
                 propertyMap={propertyMap}
                 bmrId={id}
                 bmrStatus={bmr.status}
-                isAdmin={isAdmin}
+                canOperate={caps.normalOperations}
               />
             ) : null}
             {tabKey === "financial" ? (
@@ -227,7 +233,7 @@ export default async function BmrDetailPage({
                 refundSummary={refundSummary}
                 registrationCharges={registrationCharges}
                 links={links}
-                isAdmin={isAdmin}
+                canOperate={caps.normalOperations}
               />
             ) : null}
             {tabKey === "installments" ? <InstallmentsTab installments={installments} /> : null}
@@ -235,19 +241,25 @@ export default async function BmrDetailPage({
               <PaymentsTab
                 payments={payments.rows}
                 bmrId={id}
-                isAdmin={isAdmin}
+                canOperate={caps.normalOperations}
+                isAdmin={caps.destructiveOperations}
                 refundablePaymentIds={refundablePaymentIds}
                 bmrStatus={bmr.status}
               />
             ) : null}
-            {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} isAdmin={isAdmin} /> : null}
+            {tabKey === "dev-charges" ? <DevChargesTab charges={devCharges} bmrId={id} canOperate={caps.normalOperations} /> : null}
             {tabKey === "registration-charges" ? (
-              <RegistrationChargesTab charges={registrationChargeRows} bmrId={id} isAdmin={isAdmin} />
+              <RegistrationChargesTab
+                charges={registrationChargeRows}
+                bmrId={id}
+                canEdit={caps.normalOperations}
+                isAdmin={caps.destructiveOperations}
+              />
             ) : null}
             {tabKey === "refunds" ? (
               <RefundsTab
                 refunds={refunds.rows}
-                isAdmin={isAdmin}
+                isAdmin={caps.destructiveOperations}
                 refundablePayments={refundablePayments}
                 bmrActive={bmr.status === "ACTIVE"}
               />
@@ -255,10 +267,15 @@ export default async function BmrDetailPage({
             {tabKey === "land-registration" ? <RegistrationsTab registrations={registrations} /> : null}
             {tabKey === "ownership" ? <OwnershipTab history={ownership} ownerMap={ownerMap} /> : null}
             {tabKey === "documents" ? (
-              <DocumentsTab documents={documents} uploaderMap={uploaderMap} bmrId={id} isAdmin={isAdmin} />
+              <DocumentsTab
+                documents={documents}
+                uploaderMap={uploaderMap}
+                bmrId={id}
+                isAdmin={caps.administration}
+              />
             ) : null}
-            {tabKey === "audit" && isAdmin && auditResult ? <AuditTab logs={auditResult.rows} /> : null}
-            {tabKey === "audit" && !isAdmin ? (
+            {tabKey === "audit" && caps.administration && auditResult ? <AuditTab logs={auditResult.rows} /> : null}
+            {tabKey === "audit" && !caps.administration ? (
               <p className="rounded-[10px] border border-edge-soft bg-surface p-4 text-[13px] text-muted">
                 Activity log is visible to administrators only.
               </p>

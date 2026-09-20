@@ -9,6 +9,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
 import { CustomerRemoveButton } from "@/components/lifecycle/remove-button";
+import { capabilitiesFor } from "@/lib/permissions";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export default async function CustomersPage({
   searchParams: Promise<{ q?: string; page?: string }>;
 }) {
   const { profile } = await requireStaff();
-  const isAdmin = profile.role === "ADMIN";
+  const caps = capabilitiesFor(profile.role);
   const { q, page } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
 
@@ -43,7 +44,7 @@ export default async function CustomersPage({
         title="Customers"
         subtitle={`${result.total} customer${result.total === 1 ? "" : "s"}`}
         actions={
-          isAdmin ? (
+          caps.normalOperations ? (
             <Link href="/customers/new">
               <Button size="sm">New Customer</Button>
             </Link>
@@ -94,7 +95,7 @@ export default async function CustomersPage({
                         <Link href={`/customers/${c.id}`} className="text-xs font-medium text-muted hover:text-foreground">
                           Open
                         </Link>
-                        {isAdmin && !c.deleted_at && c.status === "ACTIVE" ? (
+                        {caps.destructiveOperations && !c.deleted_at && c.status === "ACTIVE" ? (
                           <CustomerRemoveButton customerId={c.id} name={c.full_name} />
                         ) : null}
                       </div>

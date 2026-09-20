@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
+import { capabilitiesFor } from "@/lib/permissions";
 import {
   listRegistrationChargesPaged,
   searchRegistrationCharges,
@@ -28,8 +29,10 @@ export default async function RegistrationChargesPage({
 }: {
   searchParams: Promise<{ page?: string; status?: string; q?: string }>;
 }) {
-  const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  // Batch 4W: editing a charge is a class-A normal operation (STAFF + ADMIN);
+  // voiding a charge is class B and stays with ADMIN.
+  const { profile } = await requireStaff();
+  const caps = capabilitiesFor(profile.role);
   const { page, status, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: RegistrationChargeRow["status"] | undefined =
@@ -117,7 +120,8 @@ export default async function RegistrationChargesPage({
       {emptyState ?? (
         <RegistrationChargesTable
           rows={tableRows}
-          isAdmin={isAdmin}
+          canEdit={caps.normalOperations}
+          isAdmin={caps.destructiveOperations}
           pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
         />
       )}

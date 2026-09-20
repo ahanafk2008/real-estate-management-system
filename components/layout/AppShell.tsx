@@ -241,8 +241,10 @@ function getRouteMeta(pathname: string) {
   );
 }
 
-function ContextAction({ pathname, isAdmin }: { pathname: string; isAdmin: boolean }) {
-  if (!isAdmin) return null;
+function ContextAction({ pathname }: { pathname: string }) {
+  // Batch 4W: these quick actions are class-A normal operations, available to
+  // every company member (STAFF and ADMIN alike); destructive actions have no
+  // context shortcut here.
   if (pathname === "/dashboard") {
     return (
       <Link href="/bmrs/new">
@@ -290,7 +292,6 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const isAdmin = profile.role === "ADMIN";
   const meta = getRouteMeta(pathname);
   // Reset transient UI state on navigation (e.g. close the mobile drawer).
   const [lastPathname, setLastPathname] = useState(pathname);
@@ -438,7 +439,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
-            <ContextAction pathname={pathname} isAdmin={isAdmin} />
+            <ContextAction pathname={pathname} />
             <div className="hidden sm:block">
               <ThemeSwitcher compact />
             </div>

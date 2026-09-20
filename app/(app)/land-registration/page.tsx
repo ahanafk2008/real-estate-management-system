@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import {
   listLandRegistrations,
   searchLandRegistrations,
@@ -22,7 +22,7 @@ export default async function LandRegistrationPage({
 }: {
   searchParams: Promise<{ page?: string; q?: string }>;
 }) {
-  await requireAdmin();
+  await requireStaff();
   const { page, q } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const query = q?.trim() ?? "";

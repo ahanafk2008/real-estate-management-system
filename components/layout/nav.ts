@@ -32,7 +32,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Registration Charges", href: "/financial/registration-charges", icon: "charges" },
   { label: "Refunds", href: "/financial/refunds", icon: "refund" },
   { label: "Settlements", href: "/financial/settlements", icon: "settlement" },
-  { label: "Land Registration", href: "/land-registration", icon: "land", adminOnly: true },
+  { label: "Land Registration", href: "/land-registration", icon: "land" },
   { label: "Documents", href: "/documents", icon: "doc" },
   { label: "Audit Logs", href: "/audit-logs", icon: "clock", adminOnly: true },
   { label: "Trash", href: "/trash", icon: "trash", adminOnly: true },

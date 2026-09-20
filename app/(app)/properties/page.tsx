@@ -11,6 +11,8 @@ import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/feedback";
 import { Icon } from "@/components/layout/icons";
 import { PropertyCard } from "@/components/property/property-card";
+import { Button } from "@/components/ui/button";
+import { capabilitiesFor } from "@/lib/permissions";
 import type { PropertyStatus } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +37,8 @@ export default async function PropertiesPage({
 }: {
   searchParams: Promise<{ q?: string; status?: string; page?: string; view?: string }>;
 }) {
-  await requireStaff();
+  const { profile } = await requireStaff();
+  const caps = capabilitiesFor(profile.role);
   const { q, status, page, view } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: PropertyStatus | undefined =
@@ -79,6 +82,13 @@ export default async function PropertiesPage({
         eyebrow="Inventory"
         title="Properties"
         subtitle={`${result.total} plots across all projects`}
+        actions={
+          caps.normalOperations ? (
+            <Link href="/properties/new">
+              <Button size="sm">New Property</Button>
+            </Link>
+          ) : null
+        }
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">

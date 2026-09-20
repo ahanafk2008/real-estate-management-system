@@ -76,7 +76,7 @@ export function OverviewTab({
   propertyMap,
   refundSummary,
   customer,
-  isAdmin,
+  canOperate,
 }: {
   ledger: LedgerRow;
   bmr: BmrRow;
@@ -84,7 +84,8 @@ export function OverviewTab({
   propertyMap: Map<string, PropertyRow>;
   refundSummary: BmrRefundSummary | null;
   customer?: { full_name?: string | null; phone?: string | null } | null;
-  isAdmin?: boolean;
+  /** Class A: editing operational financial data is a normal company operation. */
+  canOperate?: boolean;
 }) {
   const sections: { label: string; payable: number; paid: number }[] = [
     { label: "Booking Money", payable: ledger.booking_money_payable, paid: ledger.booking_money_paid },
@@ -127,7 +128,7 @@ export function OverviewTab({
           <CardHeader
             eyebrow="Ledger"
             title="Financial breakdown"
-            actions={isAdmin ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
+            actions={canOperate ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
           />
           <div className="overflow-x-auto">
             <table className="w-full">
@@ -232,15 +233,16 @@ export function PropertiesTab({
   propertyMap,
   bmrId,
   bmrStatus,
-  isAdmin,
+  canOperate,
 }: {
   links: BmrPropertyRow[];
   propertyMap: Map<string, PropertyRow>;
   bmrId: string;
   bmrStatus: BmrRow["status"];
-  isAdmin: boolean;
+  /** Class A: linking a plot is a normal company operation. */
+  canOperate: boolean;
 }) {
-  const canLink = isAdmin && bmrStatus === "ACTIVE";
+  const canLink = canOperate && bmrStatus === "ACTIVE";
   return (
     <Card>
       <CardHeader
@@ -295,14 +297,15 @@ export function FinancialTab({
   bmr,
   refundSummary,
   registrationCharges,
-  isAdmin,
+  canOperate,
 }: {
   ledger: LedgerRow;
   bmr: BmrRow;
   refundSummary: BmrRefundSummary | null;
   registrationCharges: RegistrationChargeRow[];
   links: BmrPropertyRow[];
-  isAdmin: boolean;
+  /** Class A: financial corrections, charges and payments are normal operations. */
+  canOperate: boolean;
 }) {
   const rows: { label: string; meta?: React.ReactNode; amount: React.ReactNode; tone: "default" | "positive" | "muted" | "brick" }[] = [
     {
@@ -377,7 +380,7 @@ export function FinancialTab({
           eyebrow="Ledger"
           title="Financial"
           description="Authoritative breakdown from the ledger view"
-          actions={isAdmin ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
+          actions={canOperate ? <EditFinancialsButton ledger={ledger} bmr={bmr} /> : null}
         />
         <ul className="divide-y divide-edge-soft">
           {rows.map((r) => (
@@ -397,7 +400,7 @@ export function FinancialTab({
           eyebrow="Charges"
           title="Registration Charges"
           description={`${registrationCharges.filter((c) => c.status !== "CANCELLED").length} charges`}
-          actions={isAdmin ? <RegistrationChargeAddButton bmrId={bmr.id} /> : null}
+          actions={canOperate ? <RegistrationChargeAddButton bmrId={bmr.id} /> : null}
         />
         {registrationCharges.length === 0 ? (
           <EmptyState title="No registration charges" />
@@ -411,7 +414,7 @@ export function FinancialTab({
                   <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
                   <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
                   <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
-                  {isAdmin ? <th aria-label="Actions" /> : null}
+                  {canOperate ? <th aria-label="Actions" /> : null}
                 </tr>
               </thead>
               <tbody>
@@ -427,7 +430,7 @@ export function FinancialTab({
                     <Td align="right"><Amount value={c.paid_amount} tone="positive" /></Td>
                     <Td align="right"><Amount value={registrationChargeOutstanding(c)} /></Td>
                     <Td><StatusPill status={c.status} /></Td>
-                    {isAdmin ? (
+                    {canOperate ? (
                       <Td>
                         {c.status === "ACTIVE" ? (
                           <RegistrationChargeEditButton
@@ -457,7 +460,7 @@ export function FinancialTab({
           eyebrow="Payments"
           title="Payment information"
           description="Record money actually received — allocations land in the authoritative ledger"
-          actions={isAdmin && bmr.status === "ACTIVE" ? <RecordPaymentButton bmrId={bmr.id} /> : null}
+          actions={canOperate && bmr.status === "ACTIVE" ? <RecordPaymentButton bmrId={bmr.id} /> : null}
         />
         <dl className="grid grid-cols-1 gap-0 sm:grid-cols-3">
           <div className="border-b border-edge-soft px-4 py-3 sm:border-b-0 sm:border-r sm:px-5">
@@ -598,12 +601,15 @@ export function InstallmentsTab({ installments }: { installments: InstallmentDis
 export function PaymentsTab({
   payments,
   bmrId,
+  canOperate,
   isAdmin,
   refundablePaymentIds = [],
   bmrStatus,
 }: {
   payments: PaymentRow[];
   bmrId: string;
+  /** Class A: recording a payment is a normal company operation. */
+  canOperate: boolean;
   isAdmin: boolean;
   /** ADMIN-only: payments of this BMR that hold refundable ACTIVE allocations. */
   refundablePaymentIds?: string[];
@@ -618,7 +624,7 @@ export function PaymentsTab({
         eyebrow="Ledger"
         title="Payments"
         description={`${payments.length} payment records`}
-        actions={isAdmin && !paymentsLocked ? <RecordPaymentButton bmrId={bmrId} /> : null}
+        actions={canOperate && !paymentsLocked ? <RecordPaymentButton bmrId={bmrId} /> : null}
       />
       {payments.length === 0 ? (
         <EmptyState title="No payments recorded" />
@@ -694,11 +700,12 @@ export function PaymentsTab({
 export function DevChargesTab({
   charges,
   bmrId,
-  isAdmin,
+  canOperate,
 }: {
   charges: DevChargeRow[];
   bmrId: string;
-  isAdmin: boolean;
+  /** Class A: adding and editing development charges are normal operations. */
+  canOperate: boolean;
 }) {
   return (
     <Card>
@@ -706,7 +713,7 @@ export function DevChargesTab({
         eyebrow="Charges"
         title="Development Charges"
         description={`${charges.length} charges`}
-        actions={isAdmin ? <DevChargeAddButton bmrId={bmrId} /> : null}
+        actions={canOperate ? <DevChargeAddButton bmrId={bmrId} /> : null}
       />
       {charges.length === 0 ? (
         <EmptyState title="No development charges" />
@@ -720,7 +727,7 @@ export function DevChargesTab({
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Paid</th>
                 <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Remaining</th>
                 <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
-                {isAdmin ? <th aria-label="Actions" /> : null}
+                {canOperate ? <th aria-label="Actions" /> : null}
               </tr>
             </thead>
             <tbody>
@@ -731,7 +738,7 @@ export function DevChargesTab({
                   <Td align="right"><Amount value={c.paid_amount} tone="positive" /></Td>
                   <Td align="right"><Amount value={c.amount_due - c.paid_amount} /></Td>
                   <Td><StatusPill status={c.status} /></Td>
-                  {isAdmin ? (
+                  {canOperate ? (
                     <Td>
                       {c.status === "ACTIVE" ? (
                         <DevChargeEditButton
@@ -753,10 +760,14 @@ export function DevChargesTab({
 export function RegistrationChargesTab({
   charges,
   bmrId,
+  canEdit,
   isAdmin,
 }: {
   charges: RegistrationChargeTableRowData[];
   bmrId: string;
+  /** Class A: adding and editing charges are normal operations. */
+  canEdit: boolean;
+  /** Class B: voiding a charge stays ADMIN-only. */
   isAdmin: boolean;
 }) {
   // Server-derived display rows; totals come from the same authoritative
@@ -770,10 +781,11 @@ export function RegistrationChargesTab({
         eyebrow="Charges"
         title="Registration Charges"
         description={`${active.length} active charge${active.length === 1 ? "" : "s"} · ${formatTaka(payable)} payable · ${formatTaka(paid)} paid`}
-        actions={isAdmin ? <RegistrationChargeAddButton bmrId={bmrId} /> : null}
+        actions={canEdit ? <RegistrationChargeAddButton bmrId={bmrId} /> : null}
       />
       <RegistrationChargesTable
         rows={charges}
+        canEdit={canEdit}
         isAdmin={isAdmin}
         showBmr={false}
         emptyDescription="No registration charges for this BMR yet."

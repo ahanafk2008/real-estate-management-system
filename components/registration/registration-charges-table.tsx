@@ -113,14 +113,18 @@ function VoidChargeSheet({
 
 export function RegistrationChargesTable({
   rows,
-  isAdmin,
+  canEdit = false,
+  isAdmin = false,
   showBmr = true,
   pagination,
   addSlot,
   emptyDescription,
 }: {
   rows: RegistrationChargeTableRowData[];
-  isAdmin: boolean;
+  /** Class A: editing a charge is a normal company operation (STAFF + ADMIN). */
+  canEdit?: boolean;
+  /** Class B: voiding a charge stays ADMIN-only. */
+  isAdmin?: boolean;
   showBmr?: boolean;
   pagination?: { page: number; pageSize: number; total: number; basePath: string };
   addSlot?: React.ReactNode;
@@ -218,24 +222,22 @@ export function RegistrationChargesTable({
                         >
                           <RowAction label="Details" onClick={() => setDetailsTarget(r)} />
                           <RowAction label="History" onClick={() => setDetailsTarget(r)} />
-                          {isAdmin && r.status === "ACTIVE" ? (
+                          {canEdit && r.status === "ACTIVE" ? (
                             <>
-                              <RowAction
-                                label="Edit"
-                                tone="default"
-                                onClick={() => setEditTarget(toEditTarget(r))}
-                              />
-                              <RowAction
-                                label="Void"
-                                tone="brick"
-                                disabled={r.paidAmount > 0}
-                                title={
-                                  r.paidAmount > 0
-                                    ? "A charge with recorded payments cannot be voided; reverse its allocations via a refund first."
-                                    : undefined
-                                }
-                                onClick={() => setVoidTarget(r)}
-                              />
+                              <RowAction label="Edit" tone="default" onClick={() => setEditTarget(toEditTarget(r))} />
+                              {isAdmin ? (
+                                <RowAction
+                                  label="Void"
+                                  tone="brick"
+                                  disabled={r.paidAmount > 0}
+                                  title={
+                                    r.paidAmount > 0
+                                      ? "A charge with recorded payments cannot be voided; reverse its allocations via a refund first."
+                                      : undefined
+                                  }
+                                  onClick={() => setVoidTarget(r)}
+                                />
+                              ) : null}
                             </>
                           ) : null}
                         </div>

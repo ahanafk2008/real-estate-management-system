@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getBmr } from "@/lib/repositories/bmr.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
@@ -14,7 +14,7 @@ export default async function NewSettlementPage({
 }: {
   searchParams: Promise<{ bmr?: string }>;
 }) {
-  await requireAdmin();
+  await requireStaff();
   const { bmr } = await searchParams;
 
   let initial: Awaited<ReturnType<typeof loadBmr>> | null = null;

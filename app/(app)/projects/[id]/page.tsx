@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ProjectEditButton } from "@/components/project/project-sheet";
 import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
 import { formatDate } from "@/utils/format";
+import { capabilitiesFor } from "@/lib/permissions";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,8 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  // Batch 4W: editing is class A (both roles); removal is class B (ADMIN).
+  const caps = capabilitiesFor(session.profile.role);
   const { id } = await params;
   const project = await getProject(id);
   if (!project) notFound();
@@ -36,7 +38,7 @@ export default async function ProjectDetailPage({
         actions={
           <div className="flex items-center gap-2">
             <StatusPill status={project.status} />
-            {isAdmin && !project.deleted_at && project.status === "ACTIVE" ? (
+            {caps.destructiveOperations && !project.deleted_at && project.status === "ACTIVE" ? (
               <ProjectRemoveButton projectId={project.id} name={project.name} />
             ) : null}
           </div>
@@ -47,7 +49,8 @@ export default async function ProjectDetailPage({
         <Card>
           <CardHeader
             title="Project information"
-            actions={isAdmin ? <ProjectEditButton project={project} /> : null}
+            // Batch 4W: editing a project is a class-A normal operation.
+            actions={<ProjectEditButton project={project} />}
           />
           <dl className="divide-y divide-edge">
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">

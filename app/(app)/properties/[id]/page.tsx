@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
+import { capabilitiesFor } from "@/lib/permissions";
 import { getProperty } from "@/lib/repositories/property.repository";
 import { listBmrPropertiesByProperties, getBmrsByIds } from "@/lib/repositories/bmr.repository";
 import { getProject } from "@/lib/repositories/project.repository";
@@ -24,7 +25,7 @@ export default async function PropertyDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  const caps = capabilitiesFor(session.profile.role);
   const { id } = await params;
   const property = await getProperty(id);
   if (!property) notFound();
@@ -89,10 +90,12 @@ export default async function PropertyDetailPage({
               <KV label="Status" value={<StatusPill status={property.status} />} />
               <KV label="Notes" value={property.notes ?? "—"} />
             </dl>
-            {isAdmin ? (
+            {caps.normalOperations || caps.destructiveOperations ? (
               <div className="flex items-center justify-end gap-2 border-t border-edge-soft px-4 py-3">
-                <PropertyEditButton property={property} projectName={project?.name ?? null} />
-                {property.status === "AVAILABLE" && !property.deleted_at ? (
+                {caps.normalOperations ? (
+                  <PropertyEditButton property={property} projectName={project?.name ?? null} />
+                ) : null}
+                {caps.destructiveOperations && property.status === "AVAILABLE" && !property.deleted_at ? (
                   <PropertyRemoveButton propertyId={property.id} />
                 ) : null}
               </div>

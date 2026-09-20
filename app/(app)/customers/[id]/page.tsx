@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { CustomerEditButton } from "@/components/customer/customer-edit-button";
 import { CustomerDocumentButton } from "@/components/customer/customer-document-button";
 import { CustomerRemoveButton, DocumentRemoveButton } from "@/components/lifecycle/remove-button";
+import { capabilitiesFor } from "@/lib/permissions";
 import { formatDate, titleCase } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +25,7 @@ export default async function CustomerDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  const caps = capabilitiesFor(session.profile.role);
   const { id } = await params;
   const [customer, bmrResult, documents] = await Promise.all([
     getCustomer(id),
@@ -58,7 +59,7 @@ export default async function CustomerDetailPage({
         actions={
           <div className="flex items-center gap-2">
             <StatusPill status={customer.status} />
-            {isAdmin && !customer.deleted_at && customer.status === "ACTIVE" ? (
+            {caps.destructiveOperations && !customer.deleted_at && customer.status === "ACTIVE" ? (
               <CustomerRemoveButton customerId={customer.id} name={customer.full_name} />
             ) : null}
           </div>
@@ -69,7 +70,7 @@ export default async function CustomerDetailPage({
         <Card>
           <CardHeader
             title="Customer information"
-            actions={isAdmin ? <CustomerEditButton customer={customer} /> : null}
+            actions={caps.normalOperations ? <CustomerEditButton customer={customer} /> : null}
           />
           <dl className="divide-y divide-edge">
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
@@ -115,7 +116,7 @@ export default async function CustomerDetailPage({
             <CardHeader
               title={`BMR accounts (${bmrResult.rows.length})`}
               actions={
-                isAdmin ? (
+                caps.normalOperations ? (
                   <Link href={`/bmrs/new?customer=${customer.id}`} className="text-sm font-medium text-foreground underline-offset-2 hover:underline">
                     New BMR
                   </Link>
@@ -164,7 +165,7 @@ export default async function CustomerDetailPage({
             <CardHeader
               title="Documents"
               description="Current versions"
-              actions={isAdmin ? <CustomerDocumentButton customerId={customer.id} /> : null}
+              actions={caps.administration ? <CustomerDocumentButton customerId={customer.id} /> : null}
             />
             {documents.length === 0 ? (
               <EmptyState title="No documents" />
@@ -186,7 +187,7 @@ export default async function CustomerDetailPage({
                       >
                         Download
                       </a>
-                      {isAdmin ? <DocumentRemoveButton kind="customer" documentId={d.id} /> : null}
+                      {caps.administration ? <DocumentRemoveButton kind="customer" documentId={d.id} /> : null}
                     </div>
                   </li>
                 ))}

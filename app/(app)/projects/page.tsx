@@ -9,12 +9,16 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ProjectCreateButton, ProjectEditButton } from "@/components/project/project-sheet";
 import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
 import { buttonVariants } from "@/components/ui/button-styles";
+import { capabilitiesFor } from "@/lib/permissions";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
-  const session = await requireStaff();
-  const isAdmin = session.profile.role === "ADMIN";
+  const { profile } = await requireStaff();
+  // Batch 4W: creating/editing projects are class-A normal operations (both
+  // roles); removing a project is class B and stays on the destructive
+  // capability. Both come from the shared permissions module.
+  const caps = capabilitiesFor(profile.role);
   const [projects, allProps] = await Promise.all([
     listProjects(),
     listProperties({ pageSize: 200 }),
@@ -35,7 +39,9 @@ export default async function ProjectsPage() {
       <PageHeader
         title="Projects"
         subtitle={`${projects.length} project${projects.length === 1 ? "" : "s"}`}
-        actions={isAdmin ? <ProjectCreateButton /> : null}
+        // Batch 4W: creating and editing projects are class-A normal
+        // operations; removal stays ADMIN-only.
+        actions={<ProjectCreateButton />}
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {projects.length === 0 ? (
@@ -76,8 +82,8 @@ export default async function ProjectsPage() {
                     <Link href={`/properties?status=AVAILABLE`} className={buttonVariants("ghost", "sm")}>
                       View plots
                     </Link>
-                    {isAdmin ? <ProjectEditButton project={p} /> : null}
-                    {isAdmin && p.status === "ACTIVE" ? <ProjectRemoveButton projectId={p.id} name={p.name} /> : null}
+                    <ProjectEditButton project={p} />
+                    {caps.destructiveOperations && p.status === "ACTIVE" ? <ProjectRemoveButton projectId={p.id} name={p.name} /> : null}
                   </div>
                 </div>
               </Card>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
+import { capabilitiesFor } from "@/lib/permissions";
 import { listActiveSettlements, listCancelledSettlements, type CancelledSettlementRow } from "@/lib/repositories/settlement.repository";
 import { getLedgersByIds } from "@/lib/repositories/ledger.repository";
 import { getCustomersByIds, type CustomerWithPhones } from "@/lib/repositories/customer.repository";
@@ -34,7 +35,9 @@ export default async function SettlementsPage({
   searchParams: Promise<{ page?: string; q?: string; status?: string }>;
 }) {
   const { profile } = await requireStaff();
-  const isAdmin = profile.role === "ADMIN";
+  // Batch 4W: early settlement is a class-A normal operation (STAFF + ADMIN) —
+  // it runs through early_settle(), gated by require_company_member().
+  const caps = capabilitiesFor(profile.role);
   const { page, q, status } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const query = q?.trim() ?? "";
@@ -117,7 +120,7 @@ export default async function SettlementsPage({
         title="Settlements"
         subtitle={subtitle}
         actions={
-          isAdmin && filter === "active" ? (
+          caps.normalOperations && filter === "active" ? (
             <Link href="/financial/settlements/new">
               <Button size="sm">New Settlement</Button>
             </Link>
