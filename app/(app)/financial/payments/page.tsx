@@ -23,7 +23,6 @@ export default async function PaymentsPage({
   searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
   const { profile } = await requireStaff();
-  const isAdmin = profile.role === "ADMIN";
   const { q, status, page } = await searchParams;
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: PaymentStatus | undefined =
@@ -49,11 +48,11 @@ export default async function PaymentsPage({
         title="Payments"
         subtitle={`${result.total} payment${result.total === 1 ? "" : "s"}`}
         actions={
-          isAdmin ? (
-            <Link href="/financial/payments/new">
-              <Button size="sm">Record Payment</Button>
-            </Link>
-          ) : null
+          // Batch 4W: recording a payment is a class-A normal operation —
+          // STAFF and ADMIN both reach it (the service and the RPC gate it).
+          <Link href="/financial/payments/new">
+            <Button size="sm">Record Payment</Button>
+          </Link>
         }
       />
 
