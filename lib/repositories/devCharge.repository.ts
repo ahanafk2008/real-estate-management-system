@@ -4,6 +4,19 @@ import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions,
 
 export type DevChargeRow = Database["public"]["Tables"]["development_charges"]["Row"];
 
+/**
+ * Row shape returned by the server-side listing/search path. Queries the
+ * `v_development_charges_with_payment_state` view (security_invoker) which
+ * exposes every development_charges column plus `outstanding`, the derived
+ * `payment_state` (mirroring lib/devcharges/display.ts::devChargePaymentState)
+ * and the BMR/customer fields, so payment-state filtering happens entirely
+ * server-side.
+ */
+export type DevChargeListRow = Database["public"]["Views"]["v_development_charges_with_payment_state"]["Row"];
+
+export type DevChargePaymentStateFilter = "PAID" | "PARTIALLY_PAID" | "UNPAID";
+
+
 export async function listDevelopmentCharges(bmrId: string): Promise<DevChargeRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -17,19 +30,24 @@ export async function listDevelopmentCharges(bmrId: string): Promise<DevChargeRo
 
 export interface ListDevChargesOptions extends PageOptions {
   status?: DevChargeRow["status"];
+  /** Server-side payment-state filter against the view's payment_state column. */
+  paymentState?: DevChargePaymentStateFilter;
   bmrId?: string;
   bmrIds?: string[];
 }
 
-export async function listDevCharges(options: ListDevChargesOptions = {}): Promise<PageResult<DevChargeRow>> {
+export async function listDevCharges(
+  options: ListDevChargesOptions = {}
+): Promise<PageResult<DevChargeListRow>> {
   const { page, pageSize } = normalizePage(options);
   const { from, to } = pageRange(page, pageSize);
   if (options.bmrIds && options.bmrIds.length === 0) {
     return { rows: [], total: 0, page, pageSize };
   }
   const supabase = await createClient();
-  let query = supabase.from("development_charges").select("*", { count: "exact" });
+  let query = supabase.from("v_development_charges_with_payment_state").select("*", { count: "exact" });
   if (options.status) query = query.eq("status", options.status);
+  if (options.paymentState) query = query.eq("payment_state", options.paymentState);
   if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
   if (options.bmrIds) query = query.in("bmr_id", options.bmrIds);
   const { data, count, error } = await query.order("created_at", { ascending: false }).order("id").range(from, to);
@@ -44,7 +62,7 @@ export async function listDevCharges(options: ListDevChargesOptions = {}): Promi
 export async function searchDevCharges(
   query: string,
   options: ListDevChargesOptions = {}
-): Promise<PageResult<DevChargeRow>> {
+): Promise<PageResult<DevChargeListRow>> {
   const { page, pageSize } = normalizePage(options);
   const supabase = await createClient();
   const trimmed = query.trim();
