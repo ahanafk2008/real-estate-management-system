@@ -61,6 +61,7 @@ docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${c
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\financial_children_direct_write_guard_test.sql') "${container}:/tmp/financial_children_direct_write_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\company_isolation_test.sql') "${container}:/tmp/company_isolation_test.sql" | Out-Null
 
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
@@ -275,6 +276,16 @@ if (($rls -join "`n") -match 'ALL .* SECURITY RLS TESTS PASSED') {
   Write-Host 'SECURITY RLS TESTS: PASS'
 } else {
   Write-Host 'SECURITY RLS TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running company isolation tests (Batch 4S: 00066-00069) =='
+$coiso = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/company_isolation_test.sql 2>&1
+$coiso | Out-String | Write-Host
+if (($coiso -join "`n") -match 'ALL .* COMPANY ISOLATION TESTS PASSED') {
+  Write-Host 'COMPANY ISOLATION TESTS: PASS'
+} else {
+  Write-Host 'COMPANY ISOLATION TESTS: FAIL'
   $pass = $false
 }
 

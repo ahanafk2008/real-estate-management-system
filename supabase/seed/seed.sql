@@ -56,6 +56,34 @@ on conflict (id) do update set
   is_active = excluded.is_active;
 
 -- ---------------------------------------------------------------------------
+-- Company bootstrap (Batch 4S, mirrors 00066).
+--
+-- The deployment is a single shared company. Migration 00066 assigns every
+-- profile that already existed when it ran; on a FRESH database (db reset,
+-- throwaway test container) no profiles exist at migration time, so the
+-- bootstrap here provides the same assignment: one company, every profile a
+-- member. Idempotent.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_org uuid;
+begin
+  if not exists (select 1 from public.organizations) then
+    insert into public.organizations (name) values ('Main Company')
+    returning id into v_org;
+    raise notice 'seed: bootstrap company created (%)', v_org;
+  end if;
+
+  update public.profiles p
+     set company_id = (select id from public.organizations order by created_at limit 1)
+   where p.company_id is null;
+
+  if exists (select 1 from public.profiles where company_id is null) then
+    raise exception 'seed: company bootstrap incomplete';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- Fake project
 -- ---------------------------------------------------------------------------
 insert into public.projects (id, name, location, status, owner_id)
