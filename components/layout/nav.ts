@@ -34,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Settlements", href: "/financial/settlements", icon: "settlement" },
   { label: "Land Registration", href: "/land-registration", icon: "land" },
   { label: "Documents", href: "/documents", icon: "doc" },
+  { label: "Activity", href: "/activity", icon: "bell", adminOnly: true },
   { label: "Audit Logs", href: "/audit-logs", icon: "clock", adminOnly: true },
   { label: "Trash", href: "/trash", icon: "trash", adminOnly: true },
   { label: "Settings", href: "/settings", icon: "settings" },
@@ -63,7 +64,7 @@ const SECTIONS: NavSection[] = [
     id: "records",
     label: "Records",
     items: NAV_ITEMS.filter((i) =>
-      ["Documents", "Audit Logs", "Trash"].includes(i.label)
+      ["Documents", "Activity", "Audit Logs", "Trash"].includes(i.label)
     ),
   },
   {

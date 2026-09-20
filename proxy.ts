@@ -16,6 +16,9 @@ import type { Database } from "@/lib/supabase/types";
 const ADMIN_ONLY_PATHS: string[] = [
   "/audit-logs",
   "/trash",
+  // The company-wide Activity feed is an ADMIN administration surface
+  // (record-level timelines remain visible to STAFF on each record page).
+  "/activity",
   // Refunds are destructive (refund_payment / cancel_refund keep
   // require_admin() in the database).
   "/financial/refunds/new",

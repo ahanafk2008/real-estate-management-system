@@ -225,6 +225,7 @@ const ROUTE_TITLES: { test: (p: string) => boolean; eyebrow: string; title: stri
   { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership & Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/land-registration"), eyebrow: "Registration", title: "Land Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/documents"), eyebrow: "Records", title: "Documents", search: "Search documents…" },
+  { test: (p) => p.startsWith("/activity"), eyebrow: "Records", title: "Activity", search: "Search activity…" },
   { test: (p) => p.startsWith("/audit-logs"), eyebrow: "Records", title: "Audit Logs", search: "Search audit logs…" },
   { test: (p) => p.startsWith("/trash"), eyebrow: "Records", title: "Trash", search: "Search trash…" },
   { test: (p) => p.startsWith("/settings"), eyebrow: "System", title: "Settings", search: "Search settings…" },
