@@ -42,6 +42,17 @@ export const SETTLEMENT_PDF_SECTIONS = [
 
 export type SettlementPdfSection = (typeof SETTLEMENT_PDF_SECTIONS)[number]["key"];
 
+export const REFUND_RECEIPT_PDF_SECTIONS = [
+  { key: "header", label: "Receipt Header" },
+  { key: "refund", label: "Refund Details" },
+  { key: "customer", label: "Customer / BMR" },
+  { key: "payment", label: "Original Payment" },
+  { key: "allocations", label: "Reversed Allocations" },
+  { key: "approval", label: "Approval & Record" },
+] as const;
+
+export type RefundReceiptPdfSection = (typeof REFUND_RECEIPT_PDF_SECTIONS)[number]["key"];
+
 export interface PdfResult {
   filename: string;
   base64: string;

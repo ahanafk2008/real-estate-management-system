@@ -8,6 +8,7 @@ import { ConfirmDialog, ChangeBlock } from "@/components/ui/dialog";
 import { Field, Textarea, ActionError } from "@/components/ui/input";
 import type { ActionResult } from "@/lib/server/errors";
 import { formatTaka } from "@/utils/format";
+import { GenerateRefundReceiptButton } from "@/components/pdf/generate-pdf-button";
 
 export function RefundActions({
   refundId,
@@ -55,9 +56,12 @@ export function RefundActions({
 
   return (
     <>
-      <Button size="sm" variant="danger" onClick={() => setOpen(true)}>
-        Cancel refund
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <GenerateRefundReceiptButton refundId={refundId} />
+        <Button size="sm" variant="danger" onClick={() => setOpen(true)}>
+          Cancel refund
+        </Button>
+      </div>
       <ConfirmDialog
         open={open}
         onClose={() => {

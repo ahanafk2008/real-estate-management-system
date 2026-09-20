@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { bmrPdfAction, propertyPdfAction, paymentReceiptPdfAction, settlementPdfAction } from "@/app/actions/pdf";
+import { bmrPdfAction, propertyPdfAction, paymentReceiptPdfAction, settlementPdfAction, refundReceiptPdfAction } from "@/app/actions/pdf";
 import {
   BMR_PDF_SECTIONS,
   PROPERTY_PDF_SECTIONS,
   PAYMENT_RECEIPT_PDF_SECTIONS,
   SETTLEMENT_PDF_SECTIONS,
+  REFUND_RECEIPT_PDF_SECTIONS,
   type BmrPdfSection,
   type PropertyPdfSection,
   type PaymentReceiptPdfSection,
   type SettlementPdfSection,
+  type RefundReceiptPdfSection,
   type PdfResult,
 } from "@/lib/services/pdf/sections";
 import { CenteredDialog } from "@/components/ui/dialog";
@@ -333,6 +335,20 @@ export function GenerateSettlementPdfButton({ settlementPaymentId }: { settlemen
       initialSelected={SETTLEMENT_PDF_SECTIONS.map((s) => s.key)}
       generatePdf={(sections) =>
         settlementPdfAction({ settlementPaymentId, sections: sections as SettlementPdfSection[] })
+      }
+    />
+  );
+}
+
+export function GenerateRefundReceiptButton({ refundId }: { refundId: string }) {
+  return (
+    <PdfSheet
+      label="Generate Refund Receipt"
+      title="Generate Refund Receipt"
+      options={REFUND_RECEIPT_PDF_SECTIONS}
+      initialSelected={REFUND_RECEIPT_PDF_SECTIONS.map((s) => s.key)}
+      generatePdf={(sections) =>
+        refundReceiptPdfAction({ refundId, sections: sections as RefundReceiptPdfSection[] })
       }
     />
   );
