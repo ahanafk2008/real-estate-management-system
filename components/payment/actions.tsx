@@ -34,12 +34,16 @@ export function PaymentActions({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const canMutate = isAdmin && payment.status === "ACTIVE" && bmrStatus === "ACTIVE";
+  // Batch 4W: editing a payment is a class-A normal operation (STAFF + ADMIN).
+  // Bouncing, refunding and cancelling are class-B destructive operations
+  // (cancel_payment / bounce_cheque / refund_payment keep require_admin()).
+  const isActive = payment.status === "ACTIVE" && bmrStatus === "ACTIVE";
+  const canEdit = isActive;
+  const canDestructive = isAdmin && isActive;
   const isCheque = payment.method === "CHEQUE";
 
   function unavailableReason(): string {
     if (payment.status !== "ACTIVE") return "This payment is final";
-    if (!isAdmin) return "Staff: read-only";
     if (isSettlement) {
       return "Settlement payment — editing and refunds are unavailable while the BMR is completed.";
     }
@@ -72,25 +76,12 @@ export function PaymentActions({
     <>
       <div className="flex flex-wrap items-center gap-2">
         <GeneratePaymentReceiptButton paymentId={payment.id} />
-        {canMutate ? (
-          <>
-            <Link href={`/financial/payments/${payment.id}/edit`}>
-              <Button size="sm" variant="secondary">
-                Edit
-              </Button>
-            </Link>
-            <Button size="sm" variant="secondary" onClick={() => setMode("bounce")} disabled={!isCheque}>
-              Bounce cheque
+        {canEdit ? (
+          <Link href={`/financial/payments/${payment.id}/edit`}>
+            <Button size="sm" variant="secondary">
+              Edit
             </Button>
-            <Link href={`/financial/refunds/new?payment=${payment.id}`}>
-              <Button size="sm" variant="secondary">
-                Refund
-              </Button>
-            </Link>
-            <Button size="sm" variant="danger" onClick={() => setMode("cancel")}>
-              Cancel payment
-            </Button>
-          </>
+          </Link>
         ) : (
           <span className="inline-flex flex-wrap items-center gap-2 text-xs text-subtle">
             {/* Derived state: an ACTIVE payment on a closed BMR is valid but
@@ -108,6 +99,21 @@ export function PaymentActions({
             {unavailableReason()}
           </span>
         )}
+        {canDestructive ? (
+          <>
+            <Button size="sm" variant="secondary" onClick={() => setMode("bounce")} disabled={!isCheque}>
+              Bounce cheque
+            </Button>
+            <Link href={`/financial/refunds/new?payment=${payment.id}`}>
+              <Button size="sm" variant="secondary">
+                Refund
+              </Button>
+            </Link>
+            <Button size="sm" variant="danger" onClick={() => setMode("cancel")}>
+              Cancel payment
+            </Button>
+          </>
+        ) : null}
       </div>
 
       <ConfirmDialog
