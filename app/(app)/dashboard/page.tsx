@@ -34,6 +34,23 @@ export default async function DashboardPage() {
   const { profile } = await requireStaff();
   const isAdmin = profile.role === "ADMIN";
 
+  // Batch 4Z Phase 2: the handle_new_user() trigger (migration 00075)
+  // atomically provisions a company + ADMIN at signup, so a company-less
+  // session should never reach the dashboard in normal operation. If it does
+  // (e.g. a pre-4Z account), show a minimal message instead of the old 4Y
+  // "Create my company" form (that second path is retired).
+  if (!profile.company_id) {
+    return (
+      <div className="mx-auto w-full max-w-xl">
+        <EmptyState
+          variant="drawing-board"
+          title="No company associated"
+          description="Your account is not attached to a company. If you were invited, please use the invitation link you received. Otherwise, contact your administrator."
+        />
+      </div>
+    );
+  }
+
   const [
     customerResult,
     bmrResult,
