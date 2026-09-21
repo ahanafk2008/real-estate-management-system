@@ -64,6 +64,8 @@ docker cp (Join-Path $root 'tests\financial_children_direct_write_guard_test.sql
 docker cp (Join-Path $root 'tests\promote_staff_to_admin_test.sql') "${container}:/tmp/promote_staff_to_admin_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\concurrency_promote_test.sql') "${container}:/tmp/concurrency_promote_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\company_isolation_test.sql') "${container}:/tmp/company_isolation_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\batch4x_signup_company_test.sql') "${container}:/tmp/batch4x_signup_company_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\profiles_privacy_test.sql') "${container}:/tmp/profiles_privacy_test.sql" | Out-Null
 
 
 Write-Host '== Applying schema (harness + all migrations) + seed =='
@@ -298,6 +300,26 @@ if (($coiso -join "`n") -match 'ALL .* COMPANY ISOLATION TESTS PASSED') {
   Write-Host 'COMPANY ISOLATION TESTS: PASS'
 } else {
   Write-Host 'COMPANY ISOLATION TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running Batch 4X signup / company provisioning tests (00073–00075) =='
+$b4x = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/batch4x_signup_company_test.sql 2>&1
+$b4x | Out-String | Write-Host
+if (($b4x -join "`n") -match 'ALL .* BATCH 4X SIGNUP COMPANY TESTS PASSED') {
+  Write-Host 'BATCH 4X SIGNUP COMPANY TESTS: PASS'
+} else {
+  Write-Host 'BATCH 4X SIGNUP COMPANY TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running profiles privacy tests (00052/00053 + 00074 directory scoping) =='
+$ppriv = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/profiles_privacy_test.sql 2>&1
+$ppriv | Out-String | Write-Host
+if (($ppriv -join "`n") -match 'ALL .* PROFILES PRIVACY TESTS PASSED') {
+  Write-Host 'PROFILES PRIVACY TESTS: PASS'
+} else {
+  Write-Host 'PROFILES PRIVACY TESTS: FAIL'
   $pass = $false
 }
 

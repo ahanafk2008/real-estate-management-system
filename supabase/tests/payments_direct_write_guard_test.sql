@@ -32,7 +32,9 @@
 --   STAFF                : direct INSERT/UPDATE rejected even on rows the
 --                          STAFF owns (privilege denial, not RLS); profile
 --                          self-escalation still rejected by the 00043 guard;
---                          RPCs still ADMIN-only; RLS SELECT still scoped.
+--                          the 00070/4T normal-operation RPC still refuses a
+--                          forged actor id (no ADMIN-only wall remains for
+--                          record_payment); RLS SELECT still scoped.
 --   Phase 7 (00048)      : the payments INSERT/UPDATE/DELETE RLS write
 --                          policies are DROPPED — direct writes are closed at
 --                          the policy layer too, so the boundary no longer
@@ -124,6 +126,13 @@ begin
   -- 00026 auto-created the profile ADMIN; force it to STAFF through the
   -- privileged (owner) channel — exactly what the 00043 guard permits.
   update public.profiles set role = 'STAFF', phone = '01555555555' where id = v_staff;
+  -- Batch 4X (00073): signup no longer auto-attaches a new account to the
+  -- deployment company. This fixture models a STAFF MEMBER of that company,
+  -- so its membership is provisioned through the same privileged channel â€”
+  -- the documented operator path, exactly as seed.sql provisions the dev staff.
+  update public.profiles
+     set company_id = (select id from public.organizations order by created_at limit 1)
+   where id = v_staff and company_id is null;
   if not exists (select 1 from public.profiles p
                   where p.id = v_staff and p.role = 'STAFF' and p.is_active) then
     raise exception 'pw_setup_fixtures: failed to build STAFF fixture';
@@ -552,13 +561,22 @@ begin
   perform t_assert(73, 'STAFF: self-escalation still rejected (00043 guard intact)',
     r like 'ERR %only an active ADMIN may change role or is_active%', r);
 
-  -- RPC layer unchanged: STAFF still cannot execute financial mutations.
+  -- 00070/4T RPC contract: record_payment is a NORMAL company operation now
+  -- (the old ADMIN-only wall is gone), so the authorization invariant that
+  -- survives at this boundary is require_company_member()'s actor binding —
+  -- the actor must BE the authenticated session. A STAFF session that tries to
+  -- write a payment AS someone else (here: forging the ADMIN's uuid) is
+  -- refused, and nothing is written.
   begin
-    perform public.record_payment(v_bmr_s, 100.00, current_date, 'CASH', jsonb_build_array(), v_staff);
-    perform t_assert(74, 'STAFF: financial RPCs still ADMIN-only (unchanged)', false, 'call succeeded');
+    perform public.record_payment(v_bmr_s, 100.00, current_date, 'CASH', jsonb_build_array(),
+      '00000000-0000-0000-0000-000000000001'::uuid);
+    perform t_assert(74, 'STAFF: financial RPC refuses a forged actor id (00070 actor binding intact)',
+      false, 'call succeeded');
   exception when others then
-    perform t_assert(74, 'STAFF: financial RPCs still ADMIN-only (unchanged)',
-      sqlerrm like 'actor % does not have ADMIN role%', sqlerrm);
+    select count(*) into v_n from public.payments where bmr_id = v_bmr_s and amount = 100.00;
+    perform t_assert(74, 'STAFF: financial RPC refuses a forged actor id (00070 actor binding intact)',
+      sqlerrm like 'actor % does not match the authenticated session%' and v_n = 0,
+      sqlerrm || ' | fabricated_payments=' || v_n);
   end;
 
   -- RLS SELECT unchanged for STAFF.

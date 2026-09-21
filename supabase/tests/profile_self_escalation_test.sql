@@ -21,7 +21,9 @@
 --     silently re-promote (guard is not a no-op).
 --   Privileged channel (superuser ~ SQL editor / service_role):
 --     can promote STAFF -> ADMIN and deactivate a staff profile.
---   Onboarding: auth.users insert auto-creates a profile (00026) and a
+--   Onboarding: auth.users insert auto-creates a profile (00026); after
+--     00075 plain signup provisions a NEW private company and the profile is
+--     an ACTIVE ADMIN of it (forged role/company_id metadata ignored); a
 --     direct SECURITY DEFINER/service-role INSERT still works.
 --
 -- The app has no ADMIN-only profile-management screen/action today (the
@@ -214,25 +216,48 @@ create or replace function public.ps_scenario_onboarding() returns void
 language plpgsql as $$
 declare
   v_new uuid := '33333333-3333-3333-3333-333333333333';
+  v_new_co uuid;
 begin
   -- Signup path: every new auth.users row triggers handle_new_user (SECURITY
-  -- DEFINER INSERT into profiles). The guard is UPDATE-only, so this must
-  -- still create the profile with role ADMIN + is_active true.
+  -- DEFINER). 00075 contract: plain signup provisions a NEW private company,
+  -- so the resulting profile is an ACTIVE ADMIN bound to that brand-new
+  -- company (role ADMIN, is_active true, company_id non-null). Client-supplied
+  -- role/company_id metadata is ignored: the forged ADMIN role and the forged
+  -- deadbeef company_id never reach the provisioned identity, so signup
+  -- metadata cannot self-escalate the onboarding identity.
   insert into auth.users
     (instance_id, id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, aud, role, created_at, updated_at,
      confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, phone_change_token, reauthentication_token)
   values
     ('00000000-0000-0000-0000-000000000000', v_new, 'new.user@rems-dev.test', 'not-used-in-harness', now(),
-     '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"New Signup"}'::jsonb, 'authenticated', 'authenticated', now(), now(),
+     '{"provider":"email","providers":["email"]}'::jsonb,
+     '{"full_name":"New Signup","role":"ADMIN","company_id":"deadbeef-0000-0000-0000-000000000000"}'::jsonb,
+     'authenticated', 'authenticated', now(), now(),
      '', '', '', '', '', '', '');
-  perform public.t_assert(13, 'ONBOARDING: signup auto-creates active ADMIN profile (00026)',
+  perform public.t_assert(13, 'ONBOARDING: signup provisions a NEW private company; profile is an active ADMIN, forged metadata ignored (00075)',
     exists (select 1 from public.profiles p
-             where p.id = v_new and p.role = 'ADMIN' and p.is_active), '');
+             where p.id = v_new
+               and p.role = 'ADMIN'
+               and p.is_active
+               and p.company_id is not null
+               and p.company_id <> 'deadbeef-0000-0000-0000-000000000000'::uuid), '');
+
+  -- Dispose of the provisioning artifacts (the COMPANY_BOOTSTRAP audit row,
+  -- the provisioned profile row and the auto-provisioned private company) so
+  -- the direct-insert shape below can reuse the uuid. 00075's provisioning
+  -- writes an audit row, and the audit trail is immutable (00011), so the
+  -- immutability trigger is briefly disabled here (inside this rollback-only
+  -- transaction) to remove the fixture rows in FK-safe order.
+  select company_id into v_new_co from public.profiles where id = v_new;
+  alter table public.audit_logs disable trigger trg_audit_logs_immutable;
+  delete from public.audit_logs where actor_id = v_new;
+  alter table public.audit_logs enable trigger trg_audit_logs_immutable;
+  delete from public.profiles where id = v_new;
+  delete from public.organizations where id = v_new_co;
 
   -- Direct creation shape (e.g. service role / SECURITY DEFINER tooling
   -- creating a profile before the trigger fires): plain INSERT is unaffected
   -- by the UPDATE-only guard.
-  delete from public.profiles where id = v_new;
   insert into public.profiles (id, full_name, role, is_active)
   values (v_new, 'Pre Created User', 'STAFF', true);
   perform public.t_assert(14, 'ONBOARDING: direct SECURITY DEFINER/service profile insert works',
