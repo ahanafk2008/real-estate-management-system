@@ -12,12 +12,12 @@ import { formatTaka } from "@/utils/format";
 export function CancelBmrForm({
   bmrId,
   bmrNumber,
-  remaining,
+  payable,
   paid,
 }: {
   bmrId: string;
   bmrNumber: number;
-  remaining: number;
+  payable: number;
   paid: number;
 }) {
   const router = useRouter();
@@ -26,6 +26,12 @@ export function CancelBmrForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // The form receives the two authoritative ledger figures (v_bmr_ledger
+  // total_payable / total_paid) and derives the outstanding balance locally
+  // using the view's own definition: remaining = total_payable − total_paid.
+  // The database stays authoritative — the server re-checks the balance when
+  // the cancellation is executed.
+  const remaining = payable - paid;
   const invalid = remaining > 0;
   const valid = reason.trim().length > 0;
 
