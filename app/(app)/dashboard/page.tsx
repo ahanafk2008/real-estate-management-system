@@ -12,6 +12,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
 import { AttentionDot } from "@/components/ui/attention-dot";
+import { PageHeader } from "@/components/ui/page-header";
 import { HeroPanel, HeroCounters, HeroCounter, HeroFigure } from "@/components/dashboard/hero";
 import { DistributionStrip } from "@/components/dashboard/distribution-strip";
 import { LedgerTape } from "@/components/dashboard/ledger-tape";
@@ -114,9 +115,12 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      {/* Page heading (single h1 for the document outline) */}
+      <PageHeader title="Dashboard" />
+
       {/* Hero */}
       <HeroPanel>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0 flex-1">
             <p className="font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
               Portfolio Pulse — {periodLabel()}
@@ -130,7 +134,7 @@ export default async function DashboardPage() {
             <HeroCounters>
               <HeroCounter label="Customers" value={customerResult.total} />
               <HeroCounter label="Active BMRs" value={bmrResult.total} />
-              <HeroCounter label="Properties" value={totalPlots} />
+              <HeroCounter label="Properties" value={totalPlots} className="col-span-2 min-[420px]:col-span-1" />
             </HeroCounters>
           </div>
         </div>
@@ -169,7 +173,7 @@ export default async function DashboardPage() {
             title="Requires Attention"
             description="Active BMR accounts with outstanding balance"
             actions={
-              <Link href="/bmrs?status=ACTIVE" className="text-[12.5px] font-medium text-muted hover:text-foreground">
+              <Link href="/bmrs?status=ACTIVE" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
                 All BMRs
               </Link>
             }
@@ -189,7 +193,7 @@ export default async function DashboardPage() {
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/bmrs/${r.bmr_id}`}
-                        className="block font-serif text-[15.5px] text-foreground hover:underline"
+                        className="-my-1.5 block py-1.5 font-serif text-[15.5px] text-foreground hover:underline"
                       >
                         {customer?.full_name ?? "—"}
                       </Link>
@@ -197,7 +201,7 @@ export default async function DashboardPage() {
                         BMR {r.bmr_number} · {customer?.phone ?? "—"}
                       </p>
                     </div>
-                    <div className="shrink-0 text-right">
+                    <div className="w-[88px] shrink-0 text-right sm:w-auto">
                       <Money value={r.remaining} tone="brick" className="text-[14px] font-medium" />
                       <p className="mt-0.5 font-mono text-[10.5px] text-subtle">
                         Outstanding
@@ -212,7 +216,7 @@ export default async function DashboardPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/financial/payments/${p.id}`}
-                      className="block font-serif text-[15.5px] text-foreground hover:underline"
+                      className="-my-1.5 block py-1.5 font-serif text-[15.5px] text-foreground hover:underline"
                     >
                       Bounced payment
                     </Link>
@@ -220,9 +224,9 @@ export default async function DashboardPage() {
                       {customerByBmr.get(p.bmr_id) ?? "—"} · {titleCase(p.method)} · {formatDate(p.payment_date)}
                     </p>
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className="w-[88px] shrink-0 text-right sm:w-auto">
                     <Money value={p.amount} tone="brick" className="text-[14px] font-medium" />
-                    <p className="mt-0.5 font-mono text-[10.5px] text-subtle">
+                    <p className="mt-0.5 truncate font-mono text-[10.5px] text-subtle">
                       {p.bounce_reason ?? "Bounced"}
                     </p>
                   </div>
@@ -239,7 +243,7 @@ export default async function DashboardPage() {
               eyebrow="Ledger"
               title="Recent Payments"
               actions={
-                <Link href="/financial/payments" className="text-[12.5px] font-medium text-muted hover:text-foreground">
+                <Link href="/financial/payments" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
                   All payments
                 </Link>
               }
@@ -247,8 +251,43 @@ export default async function DashboardPage() {
             {paymentsResult.rows.length === 0 ? (
               <EmptyState title="No payments yet" />
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
+              <>
+                {/* Mobile: stacked payment cards */}
+                <ul className="divide-y divide-edge-soft sm:hidden">
+                  {paymentsResult.rows.map((p) => {
+                    const l = bmrLedgerById.get(p.bmr_id);
+                    const customer = l ? customerMap.get(l.customer_id!) : undefined;
+                    return (
+                      <li key={p.id} className="px-4 py-3 sm:px-5">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                              <Link
+                                href={`/bmrs/${p.bmr_id}`}
+                                className="inline-flex shrink-0 items-center -my-1 py-1 font-mono text-[12.5px] text-foreground hover:underline"
+                              >
+                                BMR {l?.bmr_number ?? "—"}
+                              </Link>
+                              <MethodTag method={p.method} />
+                            </div>
+                            <p className="mt-1 truncate text-[13px] text-foreground">
+                              {customer?.full_name ?? "—"}
+                            </p>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <Money value={p.amount} className="text-[13.5px] font-medium" />
+                            <p className="mt-0.5 font-mono text-[10.5px] text-subtle">
+                              {formatDate(p.payment_date)}
+                            </p>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {/* sm and up: table */}
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className="w-full">
                   <thead>
                     <tr className="border-b border-edge-soft">
                       <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">BMR</th>
@@ -286,7 +325,8 @@ export default async function DashboardPage() {
                     })}
                   </tbody>
                 </table>
-              </div>
+                </div>
+              </>
             )}
           </Card>
 
@@ -295,7 +335,7 @@ export default async function DashboardPage() {
               eyebrow="Workspace"
               title="Recent BMR Accounts"
               actions={
-                <Link href="/bmrs" className="text-[12.5px] font-medium text-muted hover:text-foreground">
+                <Link href="/bmrs" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
                   All BMRs
                 </Link>
               }
@@ -307,20 +347,27 @@ export default async function DashboardPage() {
                 {recentBmrs.map((r) => {
                   const customer = customerMap.get(r.customer_id!);
                   return (
-                    <li key={r.bmr_id} className="flex items-center gap-3 px-4 py-2.5 sm:px-5">
-                      <Link href={`/bmrs/${r.bmr_id}`} className="min-w-0 flex-1">
-                        <span className="font-mono text-[12.5px] text-foreground hover:underline">
+                    <li key={r.bmr_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:flex-nowrap sm:px-5">
+                      <Link href={`/bmrs/${r.bmr_id}`} className="flex min-w-0 flex-1 items-baseline gap-2 -my-2 py-2">
+                        <span className="shrink-0 font-mono text-[12.5px] text-foreground hover:underline">
                           BMR {r.bmr_number}
                         </span>
-                        <span className="ml-2 truncate text-[13px] text-foreground">
+                        <span className="truncate text-[13px] text-foreground">
                           {customer?.full_name ?? "—"}
                         </span>
                       </Link>
-                      <div className="hidden text-right sm:block">
+                      <div className="hidden shrink-0 text-right sm:block">
                         <Money value={r.remaining} className="text-[12.9px] font-medium" />
                         <p className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Balance</p>
                       </div>
-                      <StatusPill status={r.bmr_status ?? "ACTIVE"} />
+                      <StatusPill status={r.bmr_status ?? "ACTIVE"} className="shrink-0" />
+                      {/* Mobile: balance on its own row so name/status/amount never collide */}
+                      <div className="w-full text-right sm:hidden">
+                        <Money value={r.remaining} className="text-[12.9px] font-medium" />
+                        <span className="ml-1.5 font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">
+                          Balance
+                        </span>
+                      </div>
                     </li>
                   );
                 })}
@@ -337,7 +384,7 @@ export default async function DashboardPage() {
             eyebrow="Audit"
             title="Recent Activity"
             actions={
-              <Link href="/audit-logs" className="text-[12.5px] font-medium text-muted hover:text-foreground">
+              <Link href="/audit-logs" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
                 All activity
               </Link>
             }
@@ -346,17 +393,22 @@ export default async function DashboardPage() {
             {auditResult.rows.map((a) => {
               const actor = auditActors?.get(a.actor_id ?? "");
               return (
-                <li key={a.id} className="flex items-center gap-3 px-4 py-2.5 sm:px-5">
+                <li key={a.id} className="flex items-start gap-3 px-4 py-2.5 sm:px-5">
                   <AttentionDot tone="gold" className="!h-2 !w-2" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium text-foreground">
                       {titleCase(a.action)}
                     </p>
-                    <p className="truncate text-[12.5px] text-muted">
+                    <p className="mt-0.5 truncate text-[12.5px] text-muted">
                       {a.summary ?? `${a.entity_type} · ${a.entity_id}`}
                     </p>
+                    {/* Mobile: actor + timestamp on their own wrapping row */}
+                    <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 sm:hidden">
+                      <p className="text-[12.5px] text-foreground">{actor?.full_name ?? "System"}</p>
+                      <p className="font-mono text-[10.5px] text-subtle">{formatDateTime(a.created_at)}</p>
+                    </div>
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className="hidden shrink-0 text-right sm:block">
                     <p className="text-[12.5px] text-foreground">{actor?.full_name ?? "System"}</p>
                     <p className="font-mono text-[10.5px] text-subtle">{formatDateTime(a.created_at)}</p>
                   </div>

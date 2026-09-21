@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { formatDate } from "@/utils/format";
 import { CustomerRemoveButton } from "@/components/lifecycle/remove-button";
 import { capabilitiesFor } from "@/lib/permissions";
+import { Icon } from "@/components/layout/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -58,8 +59,9 @@ export default async function CustomersPage({
         {result.rows.length === 0 ? (
           <EmptyState title="No customers found" />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+          <>
+            <div className="hidden overflow-x-auto lg:block">
+              <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
                   <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Name</th>
@@ -104,7 +106,56 @@ export default async function CustomersPage({
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+            <ul className="divide-y divide-edge-soft lg:hidden">
+              {result.rows.map((c) => (
+                <li key={c.id} className="px-4 py-3 sm:px-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/customers/${c.id}`}
+                      className="min-w-0 font-medium leading-snug text-foreground hover:underline"
+                    >
+                      {c.full_name}
+                    </Link>
+                    <StatusPill status={c.status} className="mt-px shrink-0" />
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Phone</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">{c.phone}</dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">NID</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">{c.nid ?? "—"}</dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMRs</dt>
+                      <dd className="mt-0.5 text-[12.5px] text-foreground">
+                        {bmrCounts.get(c.id) ?? 0}
+                        <span className="text-subtle"> ({activeCounts.get(c.id) ?? 0} active)</span>
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Created</dt>
+                      <dd className="mt-0.5 text-[12.5px] text-muted">{formatDate(c.created_at)}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
+                    <Link
+                      href={`/customers/${c.id}`}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                    >
+                      Open
+                      <Icon name="arrow" className="h-3.5 w-3.5" />
+                    </Link>
+                    {caps.destructiveOperations && !c.deleted_at && c.status === "ACTIVE" ? (
+                      <CustomerRemoveButton customerId={c.id} name={c.full_name} />
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
       </div>
