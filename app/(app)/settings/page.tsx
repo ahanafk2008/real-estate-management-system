@@ -289,11 +289,11 @@ export default async function SettingsPage() {
               title="Sign out other sessions"
               description="Sign out of REMS on your other devices."
             />
-            <RowInfo
+            <RowLink
+              href="/account?section=security"
               icon={<ShieldIcon />}
-              title="MFA / 2FA"
-              description="An extra verification step at sign-in is planned for a future release."
-              comingSoon
+              title="Two-factor authentication"
+              description="Set up an authenticator app (TOTP) and manage recovery codes."
             />
           </div>
         </Card>
