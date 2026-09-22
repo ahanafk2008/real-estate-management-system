@@ -143,78 +143,67 @@ begin
       v_adj_before, v_adj_after, v_led_before, v_led_after));
 end $$;
 
--- 2. edit_development_charge on ACTIVE: documents the PRE-EXISTING defect
---    (development_charges.updated_by does not exist). The Phase 3 COMPLETED
---    freeze is validated separately (tests #8-9) because the status guard
---    executes before the broken UPDATE. Phase 3 does NOT fix this defect.
+-- 2. edit_development_charge works on ACTIVE (repaired by 00070: the phantom
+--    updated_by reference was removed, so the RPC now executes the UPDATE).
+--    The COMPLETED freeze is validated separately (tests #8-9).
 do $$
 declare
-  v_bmr uuid; v_dc uuid; v_amt numeric; v_new numeric;
-  v_blocked boolean := false; v_err text;
+  v_bmr uuid; v_dc uuid; v_amt numeric; v_new numeric; v_label text;
 begin
   select b.id into v_bmr from public.bmr_accounts b
     join public.customers c on c.id = b.customer_id where c.full_name = 'P3 Freeze Customer'
    order by b.created_at limit 1;
   select id, amount_due into v_dc, v_amt from public.development_charges where bmr_id = v_bmr;
-  begin
-    perform public.edit_development_charge(v_dc, 'P3 dev charge (revised)', 15000.00, 'p3-test: active', null);
-  exception when others then
-    v_blocked := true; v_err := sqlerrm;
-  end;
-  select amount_due into v_new from public.development_charges where id = v_dc;
-  perform t_assert(2, 'ACTIVE edit_development_charge: PRE-EXISTING broken (updated_by column missing)',
-    (v_blocked and v_err like '%updated_by%' and v_new = v_amt),
-    format('blocked=%s err=%s amt=%s->%s', v_blocked, v_err, v_amt, v_new));
+  perform public.edit_development_charge(v_dc, 'P3 dev charge (revised)', 15000.00, 'p3-test: active', null);
+  select amount_due, label into v_new, v_label from public.development_charges where id = v_dc;
+  perform t_assert(2, 'ACTIVE: edit_development_charge works (00070 removed the phantom updated_by reference)',
+    (v_new = 15000.00 and v_label = 'P3 dev charge (revised)'),
+    format('old=%s new=%s label=%s', v_amt, v_new, v_label));
 end $$;
 
--- 3. edit_installment_schedule on ACTIVE: documents the PRE-EXISTING defect
---    (installments.updated_by does not exist). The Phase 3 COMPLETED freeze is
---    validated separately (tests #10-11) because the status guard executes
---    before the broken UPDATE. Phase 3 does NOT fix this defect.
+-- 3. edit_installment_schedule works on ACTIVE (repaired by 00070): the
+--    unpaid installments are regenerated at the new amount, paid ones are
+--    preserved. The COMPLETED freeze is validated separately (tests #10-11).
 do $$
 declare
-  v_bmr uuid; v_amt numeric; v_new numeric; v_inst_amt numeric;
-  v_blocked boolean := false; v_err text; v_inst_cnt int; v_inst_cnt_after int;
+  v_bmr uuid; v_amt numeric; v_new numeric; v_inst_cnt int;
+  v_paid_cnt int; v_paid_amt numeric; v_regenerated int;
 begin
   select b.id into v_bmr from public.bmr_accounts b
     join public.customers c on c.id = b.customer_id where c.full_name = 'P3 Freeze Customer'
    order by b.created_at limit 1;
   select installment_amount into v_amt from public.bmr_accounts where id = v_bmr;
   select count(*) into v_inst_cnt from public.installments where bmr_id = v_bmr;
-  begin
-    perform public.edit_installment_schedule(v_bmr, 3000.00, 'p3-test: active', null);
-  exception when others then
-    v_blocked := true; v_err := sqlerrm;
-  end;
-  select installment_amount into v_inst_amt from public.bmr_accounts where id = v_bmr;
-  select count(*) into v_inst_cnt_after from public.installments where bmr_id = v_bmr;
-  perform t_assert(3, 'ACTIVE edit_installment_schedule: PRE-EXISTING broken (installments.updated_by missing)',
-    (v_blocked and v_err like '%updated_by%' and v_inst_cnt_after = v_inst_cnt),
-    format('blocked=%s err=%s inst=%s->%s', v_blocked, v_err, v_inst_cnt, v_inst_cnt_after));
+  select count(*) into v_paid_cnt from public.installments where bmr_id = v_bmr and paid_amount > 0;
+  perform public.edit_installment_schedule(v_bmr, 3000.00, 'p3-test: active', null);
+  select installment_amount into v_new from public.bmr_accounts where id = v_bmr;
+  select count(*) into v_regenerated from public.installments
+   where bmr_id = v_bmr and amount = 3000.00 and status = 'ACTIVE';
+  select min(amount) into v_paid_amt from public.installments
+   where bmr_id = v_bmr and paid_amount > 0;
+  perform t_assert(3, 'ACTIVE: edit_installment_schedule regenerates unpaid rows at 3000.00 (00070 repaired)',
+    (v_new = 3000.00 and v_regenerated = v_inst_cnt - v_paid_cnt
+     and v_paid_cnt = 3 and v_paid_amt = 2800.00),
+    format('amt=%s->%s inst=%s paid=%s regenerated=%s paid_amt=%s',
+      v_amt, v_new, v_inst_cnt, v_paid_cnt, v_regenerated, v_paid_amt));
 end $$;
 
--- 4. edit_bmr_property_booking_money on ACTIVE: documents the PRE-EXISTING
---    defect (bmr_properties.updated_by does not exist). The Phase 3 COMPLETED
---    freeze is validated separately (tests #12-13) because the status guard
---    executes before the broken UPDATE. Phase 3 does NOT fix this defect.
+-- 4. edit_bmr_property_booking_money works on ACTIVE (repaired by 00070: the
+--    phantom updated_by reference was removed). The COMPLETED freeze is
+--    validated separately (tests #12-13).
 do $$
 declare
   v_bmr uuid; v_bp uuid; v_amt numeric; v_new numeric; v_ret uuid;
-  v_blocked boolean := false; v_err text;
 begin
   select b.id into v_bmr from public.bmr_accounts b
     join public.customers c on c.id = b.customer_id where c.full_name = 'P3 Freeze Customer'
    order by b.created_at limit 1;
   select id, booking_money_amount into v_bp, v_amt from public.bmr_properties where bmr_id = v_bmr and status = 'ACTIVE';
-  begin
-    v_ret := public.edit_bmr_property_booking_money(v_bp, 60000.00, 'p3-test: active');
-  exception when others then
-    v_blocked := true; v_err := sqlerrm;
-  end;
+  v_ret := public.edit_bmr_property_booking_money(v_bp, 60000.00, 'p3-test: active');
   select booking_money_amount into v_new from public.bmr_properties where bmr_id = v_bmr and status = 'ACTIVE';
-  perform t_assert(4, 'ACTIVE edit_bmr_property_booking_money: PRE-EXISTING broken (bmr_properties.updated_by missing)',
-    (v_blocked and v_err like '%updated_by%' and v_new = v_amt),
-    format('blocked=%s err=%s amt=%s->%s', v_blocked, v_err, v_amt, v_new));
+  perform t_assert(4, 'ACTIVE: edit_bmr_property_booking_money works (00070 removed the phantom updated_by reference)',
+    (v_ret = v_bp and v_new = 60000.00),
+    format('old=%s new=%s ret_ok=%s', v_amt, v_new, v_ret = v_bp));
 end $$;
 
 -- 5. edit_registration_charge works on ACTIVE

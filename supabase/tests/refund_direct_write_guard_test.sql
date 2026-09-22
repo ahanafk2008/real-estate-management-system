@@ -11,7 +11,10 @@
 --   ACL inventory         : authenticated keeps SELECT, loses INSERT/UPDATE/
 --                           DELETE on both tables; postgres/owner keeps
 --                           everything; RLS stays enabled (and NOT forced);
---                           all four ownership policies per table remain;
+--                           the post-00070 policy inventory remains
+--                           (refunds: select/insert/update own +
+--                           refunds_delete_admin; refund_allocations:
+--                           SELECT-only);
 --                           the refund integrity / guard / no-delete triggers
 --                           remain; refund_payment + cancel_refund stay
 --                           SECURITY DEFINER with search_path = public and
@@ -236,15 +239,42 @@ begin
   perform t_assert(6, 'RLS: enabled and NOT forced on refunds + refund_allocations (owner path intact)',
     (select relrowsecurity and not relforcerowsecurity from pg_class where oid = 'public.refunds'::regclass)
     and (select relrowsecurity and not relforcerowsecurity from pg_class where oid = 'public.refund_allocations'::regclass), '');
+  -- Post-00070 inventory: `refunds_delete_own` was replaced by the ADMIN-only
+  -- `refunds_delete_admin` (destructive delete is an ADMIN operation); the
+  -- select/insert/update own policies remain. Exact set + command are pinned.
   select count(*) into v_count from pg_policies
-   where schemaname = 'public' and tablename = 'refunds'
-     and policyname in ('refunds_select_own', 'refunds_insert_own', 'refunds_update_own', 'refunds_delete_own');
-  perform t_assert(7, 'RLS: all four refunds ownership policies intact', v_count = 4, 'count=' || v_count);
+   where schemaname = 'public' and tablename = 'refunds';
+  perform t_assert(7, 'RLS: post-00070 refunds inventory — select/insert/update own + refunds_delete_admin (refunds_delete_own removed)',
+    v_count = 4
+    and (select array_agg(policyname::text order by policyname) from pg_policies
+          where schemaname = 'public' and tablename = 'refunds')
+        = array['refunds_delete_admin', 'refunds_insert_own', 'refunds_select_own', 'refunds_update_own']
+    and (select cmd from pg_policies
+          where schemaname = 'public' and tablename = 'refunds'
+           and policyname = 'refunds_delete_admin') = 'DELETE'
+    and not exists (select 1 from pg_policies
+          where schemaname = 'public' and tablename = 'refunds'
+           and policyname = 'refunds_delete_own'),
+    'count=' || v_count);
+  -- Post-00070 inventory: the direct refund_allocations INSERT/UPDATE/DELETE
+  -- policies were removed — allocation ledger rows are written exclusively
+  -- through the definer RPCs (refund_payment / cancel_refund) — leaving a
+  -- SELECT-only policy structure.
   select count(*) into v_count from pg_policies
-   where schemaname = 'public' and tablename = 'refund_allocations'
-     and policyname in ('refund_allocations_select_own', 'refund_allocations_insert_own',
-                        'refund_allocations_update_own', 'refund_allocations_delete_own');
-  perform t_assert(8, 'RLS: all four refund_allocations ownership policies intact', v_count = 4, 'count=' || v_count);
+   where schemaname = 'public' and tablename = 'refund_allocations';
+  perform t_assert(8, 'RLS: post-00070 refund_allocations inventory — SELECT-only (direct allocation DML policies removed)',
+    v_count = 1
+    and (select array_agg(policyname::text order by policyname) from pg_policies
+          where schemaname = 'public' and tablename = 'refund_allocations')
+        = array['refund_allocations_select_own']
+    and (select cmd from pg_policies
+          where schemaname = 'public' and tablename = 'refund_allocations'
+           and policyname = 'refund_allocations_select_own') = 'SELECT'
+    and not exists (select 1 from pg_policies
+          where schemaname = 'public' and tablename = 'refund_allocations'
+           and policyname in ('refund_allocations_insert_own', 'refund_allocations_update_own',
+                              'refund_allocations_delete_own')),
+    'count=' || v_count);
 
   -- Triggers (defense-in-depth + integrity) ----------------------------------
   select count(*) into v_count from pg_trigger

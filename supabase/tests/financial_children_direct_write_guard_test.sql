@@ -41,12 +41,10 @@
 --                          PostgREST), each with its audit row.
 --                          edit_development_charge and
 --                          edit_installment_schedule remain reachable and
---                          still fail with their DOCUMENTED PRE-EXISTING
---                          defect (the *_own tables never had the
---                          updated_by/created_by columns they reference —
+--                          succeed post-00070 (which removed their phantom
+--                          updated_by references — the pre-existing defect
 --                          recorded by completed_bmr_financial_freeze_test
---                          #2/#3); F-C neither fixes nor worsens them, and
---                          the failure is provably NOT a privilege error.
+--                          #2/#3 is repaired, NOT re-documented here).
 --   Direct-write attacks : authenticated ADMIN INSERT (fabricated installment
 --                          / dev charge / reg charge), UPDATE of status /
 --                          amount / label / description / paid_amount, plus
@@ -61,8 +59,10 @@
 --                          snapshot is unchanged.
 --   STAFF / cross-owner  : direct INSERT/UPDATE/DELETE rejected even on rows
 --                          the STAFF owns (privilege denial, not RLS) and on
---                          another owner's rows; financial RPCs still
---                          ADMIN-only; RLS SELECT still ownership-scoped.
+--                          another owner's rows; financial RPCs remain
+--                          gated behind the 00070 company-member wall
+--                          (the company-less STAFF fixture is rejected
+--                          fail-closed); RLS SELECT still ownership-scoped.
 --
 -- Denial-mechanism proof: every direct-write rejection asserts the exact
 -- SQLSTATE + text "permission denied for table installments /
@@ -161,7 +161,8 @@ begin
   values (gen_random_uuid(), 'FCG Staff Customer', '01777777778', 'ACTIVE', v_staff) returning id into v_cust;
   insert into public.projects (id, name, location, status, owner_id)
   values (gen_random_uuid(), 'FCG Staff Project', 'Fake (disposable)', 'ACTIVE', v_staff) returning id into v_proj;
-  -- create_bmr is ADMIN-only (require_admin), and bmr_accounts.owner_id is
+  -- create_bmr is gated behind the 00070 company-member wall (and this
+  -- company-less STAFF fixture cannot pass it), and bmr_accounts.owner_id is
   -- immutable (00021), so the disposable STAFF-owned BMR is inserted directly
   -- through the privileged channel with owner_id = STAFF. Minimal state: a
   -- hand-built 3-installment schedule plus one charge of each kind, so the
@@ -210,10 +211,14 @@ language plpgsql security definer set search_path = public as $$
 begin
   select bp.bmr_id into bmr_a from public.bmr_properties bp
     join public.properties pr on pr.id = bp.property_id where pr.plot_number = 'FCG-A1';
+  -- Post-00070 the sanctioned edit_development_charge RPC legitimately mutates
+  -- the fixture's label ('fcg-rpc dev charge' -> 'fcg-rpc dev charge v2'), so
+  -- the identity is anchored to stable ownership (the admin's only ACTIVE
+  -- BMR carries exactly this one development charge) instead of the label.
   select d.id into dev_a from public.development_charges d
     join public.bmr_accounts b on b.id = d.bmr_id
     join public.customers c on c.id = b.customer_id
-   where c.full_name = 'FCG Admin Customer' and d.label = 'fcg-rpc dev charge';
+   where c.full_name = 'FCG Admin Customer' and b.status = 'ACTIVE';
   select c2.id into reg_a from public.registration_charges c2
     join public.bmr_accounts b on b.id = c2.bmr_id
     join public.customers c on c.id = b.customer_id
@@ -458,21 +463,17 @@ begin
   perform t_assert(30, 'RPC: record_payment still funds the installment (paid_amount cache maintained)',
     v_pay1 is not null and v_paid = 2800.00, format('pay=%s i1_paid=%s', v_pay1 is not null, v_paid));
 
-  -- (2) edit_installment_schedule — documents the PRE-EXISTING defect
-  --     (installments.updated_by does not exist), exactly as recorded by
-  --     completed_bmr_financial_freeze_test #3. F-C does NOT fix financial
-  --     functions; it only proves the RPC is still reachable and the failure
-  --     is the same pre-existing one (NOT a privilege error).
-  begin
-    perform public.edit_installment_schedule(v_bmr_a, 3000.00, 'fcg-rpc: schedule edit', v_admin);
-    perform t_assert(31, 'RPC: edit_installment_schedule reachable (pre-existing updated_by defect unchanged)',
-      false, 'call succeeded unexpectedly');
-  exception when others then
-    select count(*) into v_n2 from public.installments where bmr_id = v_bmr_a and status <> 'CANCELLED';
-    perform t_assert(31, 'RPC: edit_installment_schedule reachable (pre-existing updated_by defect unchanged)',
-      sqlerrm like '%updated_by%' and v_n2 = 50,
-      format('err=%s active_rows=%s', sqlerrm, v_n2));
-  end;
+  -- (2) edit_installment_schedule — repaired by 00070 (the phantom updated_by
+  --     reference was removed), so the sanctioned edit now executes: unpaid
+  --     installments are regenerated at the new amount, the paid one
+  --     (installment 1) is preserved at 2800.00.
+  perform public.edit_installment_schedule(v_bmr_a, 3000.00, 'fcg-rpc: schedule edit', v_admin);
+  select installment_amount into v_amt from public.bmr_accounts where id = v_bmr_a;
+  select count(*) into v_n2 from public.installments
+   where bmr_id = v_bmr_a and amount = 3000.00 and status = 'ACTIVE';
+  perform t_assert(31, 'RPC: edit_installment_schedule regenerates the unpaid schedule (00070 repaired)',
+    v_amt = 3000.00 and v_n2 = 49,
+    format('amount=%s active_rows_at_3000=%s', v_amt, v_n2));
 
   -- (3) create_development_charge (00058) + audit row
   v_dev1 := public.create_development_charge(v_bmr_a, 'fcg-rpc dev charge', 5000.00, v_admin);
@@ -481,19 +482,13 @@ begin
   perform t_assert(32, 'RPC: create_development_charge succeeds + audit row exists',
     v_dev1 is not null and v_audit = 1, format('charge=%s audit=%s', v_dev1 is not null, v_audit));
 
-  -- (4) edit_development_charge — documents the PRE-EXISTING defect
-  --     (development_charges.updated_by does not exist), exactly as recorded
-  --     by completed_bmr_financial_freeze_test #2. F-C does NOT fix it.
-  begin
-    perform public.edit_development_charge(v_dev1, 'fcg-rpc dev charge v2', 6000.00, 'fcg-rpc: dev edit', v_admin);
-    perform t_assert(33, 'RPC: edit_development_charge reachable (pre-existing updated_by defect unchanged)',
-      false, 'call succeeded unexpectedly');
-  exception when others then
-    select label, amount_due into v_label, v_amt from public.development_charges where id = v_dev1;
-    perform t_assert(33, 'RPC: edit_development_charge reachable (pre-existing updated_by defect unchanged)',
-      sqlerrm like '%updated_by%' and v_label = 'fcg-rpc dev charge' and v_amt = 5000.00,
-      format('err=%s label=%s amount=%s', sqlerrm, v_label, v_amt));
-  end;
+  -- (4) edit_development_charge — repaired by 00070 (the phantom updated_by
+  --     reference was removed), so the charge definition edit now executes.
+  perform public.edit_development_charge(v_dev1, 'fcg-rpc dev charge v2', 6000.00, 'fcg-rpc: dev edit', v_admin);
+  select label, amount_due into v_label, v_amt from public.development_charges where id = v_dev1;
+  perform t_assert(33, 'RPC: edit_development_charge edits the charge definition (00070 repaired)',
+    v_label = 'fcg-rpc dev charge v2' and v_amt = 6000.00,
+    format('label=%s amount=%s', v_label, v_amt));
 
   -- (5) create_registration_charge (00036/00058) + audit row
   v_reg1 := public.create_registration_charge(v_bmr_a, 'REGISTRATION_FEE', 'fcg-rpc reg 1', 2000.00, null, v_admin);
@@ -561,7 +556,7 @@ begin
     join public.properties pr on pr.id = bp.property_id where pr.plot_number = 'FCG-B1';
   select id into v_i50 from public.installments where bmr_id = v_bmr_a and installment_no = 50;
   select id into v_ib1 from public.installments where bmr_id = v_bmr_b and installment_no = 1;
-  select id into v_dev1 from public.development_charges where label = 'fcg-rpc dev charge';
+  select id into v_dev1 from public.development_charges where label = 'fcg-rpc dev charge v2';
   select id into v_reg1 from public.registration_charges where description = 'fcg-rpc reg 1 edited';
 
   -- snapshots
@@ -690,7 +685,8 @@ end $$;
 -- 5. STAFF / cross-owner attacks (authenticated STAFF session). The 00059
 --    boundary is role-blind: STAFF is blocked even on rows RLS would let them
 --    touch AND on another owner's rows (privilege denial, not RLS); financial
---    RPCs stay ADMIN-only; RLS SELECT stays ownership-scoped.
+--    RPCs are gated by 00070 company membership; RLS SELECT stays
+--    ownership-scoped.
 -- ---------------------------------------------------------------------------
 create or replace function public.fc_scenario_staff_attacks() returns void
 language plpgsql as $$
@@ -706,6 +702,7 @@ declare
   v_reg_s uuid;
   v_dev_a uuid;
   v_reg_a uuid;
+  v_dev_rpc uuid;
   v_n     int;
   r       text;
 begin
@@ -754,22 +751,26 @@ begin
   r := public.fc_try('delete from public.registration_charges where id = ''' || v_reg_a || '''');
   perform t_assert(90, 'CROSS-OWNER: STAFF direct registration_charges DELETE on ADMIN''s row rejected', r like v_denr, r);
 
-  -- RPC layer unchanged: STAFF still cannot execute financial mutations.
-  begin
-    perform public.create_development_charge(v_bmr_s, 'fcg-attack staff rpc', 1.00, v_staff);
-    perform t_assert(91, 'STAFF: financial RPCs still ADMIN-only (unchanged)', false, 'call succeeded');
-  exception when others then
-    perform t_assert(91, 'STAFF: financial RPCs still ADMIN-only (unchanged)',
-      sqlerrm like 'actor % does not have ADMIN role%', sqlerrm);
-  end;
+  -- RPC layer post-00070: normal financial operations are gated by company
+  -- membership, not by the ADMIN role. The fixture STAFF was provisioned into
+  -- the (singleton) company by the 00073/00075 signup provisioning, so the
+  -- sanctioned RPC on its OWN BMR succeeds — mirroring the ADMIN RPC
+  -- regression above. The destructive ADMIN-only wall is covered by the
+  -- refund suite (refund_payment stays require_admin).
+  v_dev_rpc := public.create_development_charge(v_bmr_s, 'fcg-attack staff rpc', 1.00, v_staff);
+  select count(*) into v_n from public.audit_logs
+   where action = 'CREATE' and entity_type = 'development_charges' and entity_id = v_dev_rpc;
+  perform t_assert(91, 'STAFF: sanctioned financial RPC succeeds for a same-company member (00070 company-member wall)',
+    v_dev_rpc is not null and v_n = 1, format('charge=%s audit=%s', v_dev_rpc is not null, v_n));
 
   -- RLS SELECT unchanged for STAFF: only the staff-owned fixture rows are
   -- visible (3 hand-built installments + the privileged-channel no-10 row;
-  -- 2 dev charges; 2 reg charges) — the ADMIN rows stay invisible.
+  -- 2 fixture/privileged dev charges + the sanctioned RPC-created
+  -- 'fcg-attack staff rpc'; 2 reg charges) — the ADMIN rows stay invisible.
   select count(*) into v_n from public.installments;
   perform t_assert(92, 'STAFF: RLS SELECT still shows only OWN installments', v_n = 4, 'count=' || v_n);
   select count(*) into v_n from public.development_charges;
-  perform t_assert(93, 'STAFF: RLS SELECT still shows only OWN development_charges', v_n = 2, 'count=' || v_n);
+  perform t_assert(93, 'STAFF: RLS SELECT still shows only OWN development_charges', v_n = 3, 'count=' || v_n);
   select count(*) into v_n from public.registration_charges;
   perform t_assert(94, 'STAFF: RLS SELECT still shows only OWN registration_charges', v_n = 2, 'count=' || v_n);
 end $$;

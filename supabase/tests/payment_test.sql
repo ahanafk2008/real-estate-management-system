@@ -103,28 +103,38 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 4. STAFF attempting payment rejected (ADMIN required)
+-- 4. STAFF (same-company member) records a payment — allowed since 00070
+--    moved record_payment from require_admin() to require_company_member().
+--    The probe fully funds installment 8, which no later scenario pins
+--    (test 7 only uses it in a plan-total-mismatch attempt that is rejected
+--    before any allocation), so installment 6 — which tests 9+ depend on —
+--    stays untouched. Partial installment allocations are invalid by design
+--    (see test 6), hence the full 2800.00 funding.
 -- ---------------------------------------------------------------------------
 do $$
 declare
   v_staff uuid := '00000000-0000-0000-0000-000000000002';
-  v_bmr uuid; v_i6 uuid;
-  v_blocked boolean := false;
+  v_bmr uuid; v_i8 uuid; v_i6 uuid; v_pay uuid;
+  v_status text; v_alloc int; v_i8_paid numeric; v_i6_paid numeric;
 begin
   select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i8 from installments where bmr_id = v_bmr and installment_no = 8;
   select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
   perform set_config('request.jwt.claim.sub', v_staff::text, true);
-  begin
-    perform public.record_payment(
-      v_bmr, 2800.00, current_date, 'CASH',
-      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',2800.00,'bmr_property_id',null)),
-      v_staff, p_notes => 'payment-test: staff attempt');
-    v_blocked := false;
-  exception when others then
-    v_blocked := true;
-  end;
+  v_pay := public.record_payment(
+    v_bmr, 2800.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i8,'amount',2800.00,'bmr_property_id',null)),
+    v_staff, p_notes => 'payment-test: staff installment');
+  select status into v_status from payments where id = v_pay;
+  select count(*) into v_alloc from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select paid_amount into v_i8_paid from installments where id = v_i8;
   perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
-  perform t_assert(4, 'STAFF payment attempt rejected (ADMIN required)', v_blocked, '');
+  select paid_amount into v_i6_paid from installments where id = v_i6;
+  perform t_assert(4, 'STAFF same-company payment succeeds (post-00070 company-member wall; installment 6 preserved)',
+    (v_pay is not null and v_status = 'ACTIVE' and v_alloc = 1
+     and v_i8_paid = 2800.00 and v_i6_paid = 0.00),
+    format('pay=%s status=%s allocs=%s inst8=%s inst6=%s',
+      v_pay is not null, v_status, v_alloc, v_i8_paid, v_i6_paid));
 end $$;
 
 -- ---------------------------------------------------------------------------

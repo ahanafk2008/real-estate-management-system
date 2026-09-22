@@ -95,14 +95,18 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 3. STAFF attempting to edit rejected (ADMIN required)
+-- 3. STAFF (same-company member) edits the payment — allowed since 00070
+--    moved edit_payment from require_admin() to require_company_member().
+--    The edit retargets the method CASH -> BANK and must be visible on the
+--    row (later tests reference fresh payments, so nothing downstream
+--    depends on the source method).
 -- ---------------------------------------------------------------------------
 do $$
 declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_staff uuid := '00000000-0000-0000-0000-000000000002';
   v_bmr uuid; v_i8 uuid; v_pay uuid;
-  v_blocked boolean := false;
+  v_method text; v_notes text;
 begin
   select id into v_bmr from bmr_accounts where bmr_number = 100;
   select id into v_i8 from installments where bmr_id = v_bmr and installment_no = 8;
@@ -111,17 +115,15 @@ begin
     jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i8,'amount',2800.00,'bmr_property_id',null)),
     v_admin, p_notes => 'edit-test: staff source');
   perform set_config('request.jwt.claim.sub', v_staff::text, true);
-  begin
-    perform public.edit_payment(
-      v_pay, 2800.00, current_date, 'CASH',
-      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i8,'amount',2800.00,'bmr_property_id',null)),
-      v_staff, p_new_notes => 'edit-test: staff attempt');
-    v_blocked := false;
-  exception when others then
-    v_blocked := true;
-  end;
+  perform public.edit_payment(
+    v_pay, 2800.00, current_date, 'BANK',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i8,'amount',2800.00,'bmr_property_id',null)),
+    v_staff, p_new_notes => 'edit-test: staff edit');
   perform set_config('request.jwt.claim.sub', v_admin::text, true);
-  perform t_assert(3, 'STAFF edit attempt rejected (ADMIN required)', v_blocked, '');
+  select method, notes into v_method, v_notes from payments where id = v_pay;
+  perform t_assert(3, 'STAFF same-company edit succeeds and changes the payment (post-00070 company-member wall)',
+    (v_method = 'BANK' and v_notes = 'edit-test: staff edit'),
+    format('method=%s notes=%s', v_method, v_notes));
 end $$;
 
 -- ---------------------------------------------------------------------------
