@@ -18,8 +18,9 @@
 --   * cross-company denial: ZERO rows for the other company across root +
 --     derived tables; organizations table isolated; direct UPDATE denied
 --   * forged data: forged company_id on INSERT/UPDATE rejected; forged
---     owner_id rejected; company-less (fresh signup) users are fail-closed
---     and stay a strictly personal scope
+--     owner_id rejected; a fresh signup (00075) is provisioned its OWN private
+--     workspace as its initial ADMIN and sees/touches nothing of any existing
+--     company (workspace isolation)
 --   * RPC paths: cross-company create_bmr / record_payment / cancel_bmr
 --     rejected by the owns_* company boundary (actor is an ADMIN, proving the
 --     company check — not the role wall — does the rejection)
@@ -99,19 +100,22 @@ exception when others then
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Fixtures (superuser): Company B + its members + a company-less fresh user.
+-- Fixtures (superuser): Company B + its members + a fresh public signup.
 -- Company A is the seeded bootstrap company of the dev admin/dev staff.
 -- This is the documented privileged-provisioning path (operator SQL), the
 -- same step 00066 performs for the initial deployment.
 --
--- Signups never acquire membership on their own (Batch 4X / 00073 retired the
--- pre-4X 00070 section 8 auto-attach to the sole active organization). The
--- company-less user below is therefore company-less because signup NEVER
--- attaches — not because of how many organizations happen to exist. Company B
--- is still provisioned FIRST, so this fixture also documents that provisioning
--- an existing company is the operator path (00066/00069), never a signup.
--- The Company B members are attached by the operator explicitly, exactly as
--- production provisioning does.
+-- Under 00075 EVERY plain signup runs provision_own_company() from
+-- handle_new_user(): the new account receives its OWN private workspace
+-- company and the ADMIN role, atomically — never membership in an existing
+-- company. The fresh-signup user below therefore owns an isolated private
+-- workspace (Scenario F verifies the 00075 shape). Company B is provisioned by
+-- the operator (00066/00069 — provisioning an existing company is never a
+-- signup), and its members are attached by the operator explicitly: the STAFF
+-- member gets role STAFF + the Company B company in ONE privileged operator
+-- UPDATE (the batch4z fixture pattern — the profiles table-owner channel that
+-- 00069 documents), replacing the ADMIN-of-own-private-workspace state that
+-- signup provisioning gave it.
 -- ---------------------------------------------------------------------------
 insert into auth.users
   (instance_id, id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, aud, role, created_at, updated_at,
@@ -125,21 +129,26 @@ values
    '', '', '', '', '', '', '')
 on conflict (id) do nothing;
 
--- Company B provisioning (privileged operator step). With TWO active
--- organizations present, later signups stay company-less (fail-closed).
+-- Company B provisioning (privileged operator step — never a signup path).
 insert into public.organizations (name) values ('Isolation Company B');
 
 update public.profiles
    set role = 'ADMIN', company_id = (select id from public.organizations where name = 'Isolation Company B')
  where id = '33333333-3333-3333-3333-333333333301';
 
+-- Operator attaches the STAFF member to Company B AND establishes the STAFF
+-- role in the same privileged operator step (the batch4z fixture pattern —
+-- the profiles table-owner channel documented by 00069/00075). Signup
+-- provisioning made this user the ADMIN of its own private workspace; the
+-- operator path replaces that with the intended STAFF membership in Company B.
 update public.profiles
-   set company_id = (select id from public.organizations where name = 'Isolation Company B')
+   set role = 'STAFF',
+       company_id = (select id from public.organizations where name = 'Isolation Company B')
  where id = '33333333-3333-3333-3333-333333333303';
 
--- The company-less fresh user: a plain signup with NO membership —
--- 00073's handle_new_user() never consults organizations, so company_id stays
--- NULL (membership is never auto-invented, for any number of companies).
+-- The fresh public signup: under 00075 handle_new_user() runs the
+-- provision_own_company() flow, so this user arrives as the ADMIN of its own
+-- brand-new private workspace company (never a member of any existing company).
 insert into auth.users
   (instance_id, id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, aud, role, created_at, updated_at,
    confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, phone_change_token, reauthentication_token)
@@ -632,15 +641,24 @@ begin
     (v_ins = 1), format('rows_created=%s', v_ins));
 end $$;
 -- ===========================================================================
--- Scenario F — company-less (fresh signup) user: FAIL-CLOSED. No company means
--- zero business data, and no self-serve path to acquire one.
+-- Scenario F — fresh public signup under 00075: provision_own_company() gives
+-- the new account its OWN private workspace company (creator = its initial
+-- ADMIN, atomically) and ZERO access to any pre-existing company.
 -- ===========================================================================
 create or replace function public.co_scenario_companyless() returns void
 language plpgsql as $$
-declare v_company uuid; v_data int; v_orgs int;
+declare v_company uuid; v_role text; v_data int; v_orgs int;
 begin
-  select company_id into v_company from public.profiles where id = auth.uid();
-  perform public.t_assert(33, 'new signup has NO company (membership is not auto-invented)', (v_company is null), '');
+  -- 33. The signup owns a private workspace: a non-null company that is
+  --     NEITHER pre-existing company, plus the ADMIN role the provisioning
+  --     flow grants its creator.
+  select company_id, role into v_company, v_role from public.profiles where id = auth.uid();
+  perform public.t_assert(33, 'new signup provisions its OWN private workspace company and the ADMIN role',
+    (v_company is not null
+     and v_role = 'ADMIN'
+     and v_company <> public.co_org_a_id()
+     and v_company <> public.co_org_b_id()),
+    format('company=%s role=%s', coalesce(v_company::text, 'NULL'), coalesce(v_role, 'NULL')));
 
   v_data := public.co_count('select count(*) from public.customers')
            + public.co_count('select count(*) from public.bmr_accounts')
@@ -648,21 +666,34 @@ begin
            + public.co_count('select count(*) from public.installments')
            + public.co_count('select count(*) from public.payments')
            + public.co_count('select count(*) from public.land_registrations');
-  perform public.t_assert(34, 'company-less user sees ZERO company business data (fail-closed)', (v_data = 0),
+  perform public.t_assert(34, 'new signup sees ZERO rows of any pre-existing company''s business data (workspace isolation)', (v_data = 0),
     format('business_rows_visible=%s', v_data));
 
+  -- 35. The signup sees EXACTLY its own workspace organization — and neither
+  --     Company A nor Company B.
   v_orgs := public.co_count('select count(*) from public.organizations');
-  perform public.t_assert(35, 'company-less user sees no organization rows', (v_orgs in (0, -1)), format('orgs=%s', v_orgs));
+  perform public.t_assert(35, 'new signup sees exactly its own private workspace organization and no other company',
+    (v_orgs = 1
+     and public.co_count(format('select count(*) from public.organizations where id = %L', v_company)) = 1
+     and public.co_count(format('select count(*) from public.organizations where id = %L', public.co_org_a_id())) = 0
+     and public.co_count(format('select count(*) from public.organizations where id = %L', public.co_org_b_id())) = 0),
+    format('orgs=%s', v_orgs));
 
-  perform public.t_assert(36, 'current_company_id() is NULL and is_company_member() is false for a company-less user',
-    (public.current_company_id() is null and not public.is_company_member(public.co_org_a_id())), '');
+  -- 36. Boundary helpers resolve to the private workspace, and the signup is
+  --     NOT a member of any pre-existing company.
+  perform public.t_assert(36, 'current_company_id() is the private workspace; is_company_member() denies both pre-existing companies',
+    (public.current_company_id() = v_company
+     and public.is_company_member(v_company)
+     and not public.is_company_member(public.co_org_a_id())
+     and not public.is_company_member(public.co_org_b_id())), '');
 
-  -- 37. A company-less user cannot join a company by writing its own profile.
+  -- 37. A fresh signup cannot join an existing company by writing its own
+  --     profile (membership stays infrastructure-only).
   begin
     update public.profiles set company_id = public.co_org_a_id() where id = auth.uid();
-    perform public.t_assert(37, 'company-less user cannot self-join a company', false, 'update succeeded');
+    perform public.t_assert(37, 'new signup cannot self-join an existing company', false, 'update succeeded');
   exception when others then
-    perform public.t_assert(37, 'company-less user cannot self-join a company', true, sqlerrm);
+    perform public.t_assert(37, 'new signup cannot self-join an existing company', true, sqlerrm);
   end;
 end $$;
 
@@ -704,7 +735,7 @@ end $$;
 -- ===========================================================================
 do $$
 declare
-  v_n int; v_t text; v_before bigint; v_after bigint; v_staff int;
+  v_n int; v_t text; v_before bigint; v_after bigint; v_staff int; v_ws uuid; v_ws_org int; v_boot int;
 begin
   -- 41. Every root business row carries a company (no company_id IS NULL).
   select count(*) into v_n
@@ -770,22 +801,37 @@ begin
   perform public.t_assert(46, 'financial invariant: active payments are still fully allocated',
     (v_after = v_before), format('payments=%s allocations=%s', v_after, v_before));
 
-  -- 47. Bootstrap completeness: every profile that existed when the company
-  --     model was established has a company. The ONLY active profile without
-  --     one is the deliberate new-signup fixture (a company-less signup is
-  --     fail-closed by design — see test 33/34 — not an incomplete bootstrap).
+  -- 47. Bootstrap completeness: EVERY active profile has a company. Under
+  --     00075 every signup is provisioned its own private workspace and every
+  --     other member arrives through the operator/invitation path, so a
+  --     company-less active profile can no longer exist at all.
   select count(*) into v_n from public.profiles
-   where is_active and company_id is null
-     and id <> '33333333-3333-3333-3333-333333333302';
-  perform public.t_assert(47, 'no ACTIVE profile is left without a company (bootstrap complete)',
+   where is_active and company_id is null;
+  perform public.t_assert(47, 'no ACTIVE profile is left without a company (00075 provisions every signup)',
     (v_n = 0), format('active_companyless_profiles=%s', v_n));
 
-  -- 47b. And the deliberate new-signup fixture is exactly the fail-closed case:
-  --      active, company-less, and holding no business data.
-  select count(*) into v_n from public.profiles
-   where id = '33333333-3333-3333-3333-333333333302' and is_active and company_id is null;
-  perform public.t_assert(49, 'the company-less new-signup profile is active and company-less (fail-closed by design)',
-    (v_n = 1), format('fixture_matches=%s', v_n));
+  -- 47b. The new-signup fixture is exactly the 00075 shape: an active ADMIN of
+  --      its OWN private workspace — a real organization row, distinct from
+  --      every pre-existing company (no accidental membership) — with the
+  --      signup provisioning anchored by its own COMPANY_BOOTSTRAP audit row
+  --      (actor = owner = the new user, entity = the workspace company).
+  select company_id into v_ws from public.profiles
+   where id = '33333333-3333-3333-3333-333333333302' and is_active and role = 'ADMIN';
+  select count(*) into v_ws_org from public.organizations where id = v_ws;
+  select count(*) into v_boot from public.audit_logs
+   where actor_id = '33333333-3333-3333-3333-333333333302'
+     and owner_id = '33333333-3333-3333-3333-333333333302'
+     and action = 'COMPANY_BOOTSTRAP'
+     and entity_type = 'organizations'
+     and entity_id = v_ws;
+  perform public.t_assert(49, 'the new-signup profile is an active ADMIN of its OWN private workspace (00075), not a member of any pre-existing company, with its COMPANY_BOOTSTRAP audit anchor',
+    (v_ws is not null
+     and v_ws_org = 1
+     and v_ws <> public.co_org_a_id()
+     and v_ws <> public.co_org_b_id()
+     and v_boot = 1),
+    format('workspace=%s workspace_org_rows=%s bootstrap_audit_rows=%s',
+      coalesce(v_ws::text, 'NULL'), v_ws_org, v_boot));
 
   -- 48. Batch 4R finding re-verified: the pre-existing development data is
   --     ADMIN-owned and STAFF owned no business rows before this batch
@@ -857,7 +903,7 @@ select set_config('request.jwt.claim.role', 'authenticated', false);
 set role authenticated;
 select public.co_scenario_company_b_staff();
 
--- 8) company-less fresh signup — fail-closed.
+-- 8) fresh public signup — own private workspace, isolated from existing companies.
 reset role;
 select set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333302', false);
 select set_config('request.jwt.claim.role', 'authenticated', false);

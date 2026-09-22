@@ -10,7 +10,11 @@
 --       - derived tables scoped through the parent BMR (bmr_properties),
 --         policy bmr_properties_select_own;
 --       - audit_logs / deleted_records (audit_logs_select_own,
---         deleted_records_select_own).
+--         deleted_records_select_own). Under 00075 the audit category is
+--         ownership-scoped: signup provisioning writes a COMPANY_BOOTSTRAP
+--         audit row for B's own workspace, so the only audit row B can see is
+--         that one provisioning row (owner_id = auth.uid()); every A-owned
+--         audit row stays invisible.
 --   * User B cannot UPDATE any row of User A: the RLS USING clause filters
 --     the statement to 0 affected rows.
 --   * User B cannot invoke the SECURITY DEFINER financial functions against
@@ -153,22 +157,34 @@ begin
     raise exception 'setup: could not resolve User A rows (test defect)';
   end if;
 
-  -- 1. read matrix: RLS must hide every User A row from User B.
-  perform public.t_assert(1, 'B sees 0 rows of A''s data across all tables',
+  -- 1. read matrix: RLS must hide every User A row from User B. The audit
+  --    category is ownership-scoped (00075 writes a COMPANY_BOOTSTRAP row for
+  --    B's OWN signup, which B legitimately sees): B must see ZERO audit rows
+  --    owned by anybody else — A's rows included — and the only audit row
+  --    visible to B at all must be that one provisioning row.
+  perform public.t_assert(1, 'B sees 0 rows of A''s data across all tables (audit matrix ownership-scoped)',
     (public.iso_count('select count(*) from public.projects') = 0)
     and (public.iso_count('select count(*) from public.customers') = 0)
     and (public.iso_count('select count(*) from public.bmr_accounts') = 0)
     and (public.iso_count('select count(*) from public.properties') = 0)
     and (public.iso_count('select count(*) from public.bmr_properties') = 0)
-    and (public.iso_count('select count(*) from public.audit_logs') = 0)
+    -- zero A-owned (or otherwise foreign-owned) audit rows are visible
+    and (public.iso_count('select count(*) from public.audit_logs where owner_id is distinct from auth.uid()') = 0)
+    and (public.iso_count('select count(*) from public.audit_logs where owner_id = ''11111111-1111-1111-1111-111111111111''::uuid') = 0)
+    -- the ONLY audit row visible to B is B's own signup provisioning row
+    and (public.iso_count('select count(*) from public.audit_logs') =
+         public.iso_count('select count(*) from public.audit_logs where owner_id = auth.uid() and action = ''COMPANY_BOOTSTRAP'''))
+    and (public.iso_count('select count(*) from public.audit_logs where owner_id = auth.uid() and action = ''COMPANY_BOOTSTRAP''') = 1)
     and (public.iso_count('select count(*) from public.deleted_records') = 0),
-    format('projects=%s customers=%s bmrs=%s properties=%s bmr_properties=%s audit=%s deleted=%s',
+    format('projects=%s customers=%s bmrs=%s properties=%s bmr_properties=%s audit_foreign=%s audit_a_owned=%s audit_own_bootstrap=%s deleted=%s',
       public.iso_count('select count(*) from public.projects'),
       public.iso_count('select count(*) from public.customers'),
       public.iso_count('select count(*) from public.bmr_accounts'),
       public.iso_count('select count(*) from public.properties'),
       public.iso_count('select count(*) from public.bmr_properties'),
-      public.iso_count('select count(*) from public.audit_logs'),
+      public.iso_count('select count(*) from public.audit_logs where owner_id is distinct from auth.uid()'),
+      public.iso_count('select count(*) from public.audit_logs where owner_id = ''11111111-1111-1111-1111-111111111111''::uuid'),
+      public.iso_count('select count(*) from public.audit_logs where owner_id = auth.uid() and action = ''COMPANY_BOOTSTRAP'''),
       public.iso_count('select count(*) from public.deleted_records')));
 
   -- 2. direct UPDATE against A's project: RLS filters it to 0 rows.
