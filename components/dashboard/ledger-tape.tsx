@@ -17,14 +17,14 @@ export function LedgerTape({
   return (
     <div
       className={cn(
-        "flex w-full snap-x snap-mandatory items-stretch gap-px overflow-x-auto rounded-[10px] border border-edge-soft bg-edge-soft",
+        "grid w-full grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-edge-soft bg-edge-soft sm:flex sm:snap-x sm:snap-mandatory sm:overflow-x-auto",
         className
       )}
     >
       {items.map((item) => (
         <div
           key={item.label}
-          className="flex min-w-[150px] flex-1 snap-start flex-col gap-1 bg-surface px-4 py-3 sm:min-w-[170px]"
+          className="flex min-w-0 flex-col gap-1 bg-surface px-4 py-3 sm:min-w-[170px] sm:flex-1 sm:snap-start"
         >
           <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
             {item.label}

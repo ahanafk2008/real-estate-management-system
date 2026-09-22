@@ -4,7 +4,7 @@ export function HeroPanel({ className, children }: { className?: string; childre
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[10px] border border-edge-soft bg-surface p-6 sm:p-8",
+        "relative overflow-hidden rounded-[10px] border border-edge-soft bg-surface p-5 sm:p-8",
         className
       )}
     >
@@ -81,9 +81,14 @@ export function HeroFigure({
   );
 }
 
-export function HeroCounters({ children }: { children: React.ReactNode }) {
+export function HeroCounters({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[7px] border border-edge-soft bg-edge-soft">
+    <div
+      className={cn(
+        "grid grid-cols-2 gap-px overflow-hidden rounded-[7px] border border-edge-soft bg-edge-soft min-[420px]:grid-cols-3",
+        className
+      )}
+    >
       {children}
     </div>
   );
@@ -92,12 +97,14 @@ export function HeroCounters({ children }: { children: React.ReactNode }) {
 export function HeroCounter({
   label,
   value,
+  className,
 }: {
   label: string;
   value: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="bg-surface px-3 py-2.5">
+    <div className={cn("bg-surface px-3 py-2.5", className)}>
       <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
         {label}
       </p>

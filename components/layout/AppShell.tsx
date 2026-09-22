@@ -13,22 +13,24 @@ import { Button } from "@/components/ui/button";
 import { GlobalSearch } from "@/components/ui/page-header";
 import { StatusPill, MethodTag } from "@/components/ui/status-pill";
 
-function BrandMark({ size = 34 }: { size?: number }) {
+function BrandMark({ size = 34, onClick }: { size?: number; onClick?: () => void }) {
   return (
-    <div
-      className="flex shrink-0 items-center justify-center rounded-[4px] border border-dashed border-edge-strong font-serif text-[15px] font-semibold text-foreground"
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex shrink-0 items-center justify-center rounded-[4px] border border-dashed border-edge-strong font-serif text-[15px] font-semibold text-foreground hover:opacity-80 transition-opacity"
       style={{ width: size, height: size }}
-      aria-hidden
+      aria-label="Reload page"
     >
       RE
-    </div>
+    </button>
   );
 }
 
 function isItemActive(active: string, item: NavItem): boolean {
   if (active === item.href) return true;
   if (item.href === "/dashboard" && active === "/dashboard") return true;
-  if (item.href === "/financial/payments" && active.startsWith("/financial/")) return true;
+  if (item.href === "/financial/payments" && active.startsWith("/financial/payments")) return true;
   if (item.href === "/customers" && active.startsWith("/customers")) return true;
   if (item.href === "/bmrs" && active.startsWith("/bmrs")) return true;
   if (item.href === "/properties" && active.startsWith("/properties")) return true;
@@ -221,15 +223,16 @@ const ROUTE_TITLES: { test: (p: string) => boolean; eyebrow: string; title: stri
   { test: (p) => p.startsWith("/financial/installments"), eyebrow: "Financial", title: "Installments", search: "Search installments…" },
   { test: (p) => p.startsWith("/financial/dev-charges"), eyebrow: "Financial", title: "Development Charges", search: "Search development charges…" },
   { test: (p) => p.startsWith("/financial/refunds"), eyebrow: "Financial", title: "Refunds", search: "Search refunds…" },
+  { test: (p) => p.startsWith("/financial/registration-charges"), eyebrow: "Financial", title: "Registration Charges", search: "Search registration charges…" },
   { test: (p) => p.startsWith("/financial/settlements"), eyebrow: "Financial", title: "Settlements", search: "Search settlements…" },
   { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership & Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/land-registration"), eyebrow: "Registration", title: "Land Registration", search: "Search registrations…" },
   { test: (p) => p.startsWith("/documents"), eyebrow: "Records", title: "Documents", search: "Search documents…" },
-  { test: (p) => p.startsWith("/activity"), eyebrow: "Records", title: "Activity", search: "Search activity…" },
   { test: (p) => p.startsWith("/audit-logs"), eyebrow: "Records", title: "Audit Logs", search: "Search audit logs…" },
   { test: (p) => p.startsWith("/trash"), eyebrow: "Records", title: "Trash", search: "Search trash…" },
   { test: (p) => p.startsWith("/settings"), eyebrow: "System", title: "Settings", search: "Search settings…" },
   { test: (p) => p.startsWith("/account"), eyebrow: "System", title: "Account", search: "Search account…" },
+  { test: (p) => p === "/search", eyebrow: "Workspace", title: "Search", search: "Search customers, BMRs, plots…" },
 ];
 
 function getRouteMeta(pathname: string) {
@@ -293,12 +296,16 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const restoreSearchFocusRef = useRef(false);
   const meta = getRouteMeta(pathname);
   // Reset transient UI state on navigation (e.g. close the mobile drawer).
   const [lastPathname, setLastPathname] = useState(pathname);
   if (lastPathname !== pathname) {
     setLastPathname(pathname);
     setDrawerOpen(false);
+    setMobileSearchOpen(false);
   }
 
   const handleSignOut = useCallback(async () => {
@@ -321,12 +328,34 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
     };
   }, [drawerOpen]);
 
-  const initials = profile.full_name
-    .split(/\s+/)
-    .map((w) => w.charAt(0))
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+  // Mobile header search: Escape dismisses the whole search surface, but only
+  // after the GlobalSearch input has had its own Escape pass (it calls
+  // preventDefault when it closes the dropdown), so the first Escape closes
+  // the result list and a second Escape closes the search itself.
+  useEffect(() => {
+    if (!mobileSearchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        restoreSearchFocusRef.current = true;
+        setMobileSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileSearchOpen]);
+
+  // Return focus to the search trigger when the mobile search is dismissed
+  // without a navigation, so keyboard focus is never stranded on a removed node.
+  useEffect(() => {
+    if (mobileSearchOpen || !restoreSearchFocusRef.current) return;
+    restoreSearchFocusRef.current = false;
+    searchTriggerRef.current?.focus();
+  }, [mobileSearchOpen]);
+
+  function closeMobileSearch() {
+    restoreSearchFocusRef.current = true;
+    setMobileSearchOpen(false);
+  }
 
   return (
     <>
@@ -336,7 +365,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
         aria-label="Primary"
       >
         <div className="flex h-[72px] shrink-0 items-center gap-2.5 border-b border-edge-soft px-4">
-          <BrandMark />
+          <BrandMark onClick={() => window.location.reload()} />
           <div className="min-w-0 leading-tight">
             <p className="truncate font-serif text-[15px] font-semibold text-foreground">
               Meridian
@@ -379,7 +408,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
           >
             <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-edge-soft px-4">
               <div className="flex items-center gap-2.5">
-                <BrandMark />
+                <BrandMark onClick={() => window.location.reload()} />
                 <div className="leading-tight">
                   <p className="font-serif text-[15px] font-semibold text-foreground">Meridian</p>
                   <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
@@ -416,39 +445,62 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
       {/* Main column */}
       <div className="flex min-h-screen flex-col lg:pl-[254px]">
         <header
-          className="sticky top-0 z-20 flex items-center gap-3 border-b border-edge-soft bg-background/95 px-4 py-3.5 backdrop-blur sm:px-6 lg:px-8"
+          className="sticky top-0 z-20 flex items-center gap-1.5 border-b border-edge-soft bg-background/95 px-3 py-3 backdrop-blur sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8"
         >
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
-            className="rounded-[4px] border border-edge bg-surface p-2 text-muted hover:bg-surface-muted hover:text-foreground lg:hidden"
+            className="rounded-[4px] border border-edge bg-surface p-1.5 text-muted hover:bg-surface-muted hover:text-foreground sm:p-2 lg:hidden"
           >
             <Icon name="menu" />
           </button>
-          <div className="min-w-0 flex-1">
-            <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
+          <div
+            className={cn(
+              "min-w-0 flex-1",
+              mobileSearchOpen && "hidden lg:block"
+            )}
+          >
+            <p className="truncate font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">
               {meta.eyebrow}
             </p>
-            <h1 className="truncate font-serif text-[19px] leading-tight text-foreground">
+            <p className="truncate font-serif text-[15.5px] leading-tight text-foreground min-[400px]:text-[17.5px] sm:text-[19px]">
               {meta.title}
-            </h1>
+            </p>
           </div>
 
-          <div className="hidden max-w-[380px] flex-1 md:block">
-            <GlobalSearch placeholder={meta.search} />
+          <div
+            className={cn(
+              "min-w-0 max-w-[380px] flex-1",
+              mobileSearchOpen ? "block" : "hidden md:block"
+            )}
+          >
+            <GlobalSearch
+              key={mobileSearchOpen ? "mobile-open" : "closed"}
+              placeholder={meta.search}
+              autoFocus={mobileSearchOpen}
+            />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
-            <ContextAction pathname={pathname} />
+            <div className={cn(mobileSearchOpen && "hidden lg:block")}>
+              <ContextAction pathname={pathname} />
+            </div>
             <div className="hidden sm:block">
               <ThemeSwitcher compact />
             </div>
             <NotificationBell userId={profile.id} />
             <div className="lg:hidden">
-              <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-edge bg-surface font-serif text-[12.5px] text-foreground">
-                {initials}
-              </div>
+              <button
+                ref={searchTriggerRef}
+                type="button"
+                onClick={() => (mobileSearchOpen ? closeMobileSearch() : setMobileSearchOpen(true))}
+                aria-label={mobileSearchOpen ? "Close search" : "Search"}
+                aria-expanded={mobileSearchOpen}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-edge text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+              >
+                <Icon name={mobileSearchOpen ? "close" : "search"} className="h-4 w-4" />
+              </button>
             </div>
             <div className="hidden lg:block">
               <UserMenu profile={profile} onSignOut={handleSignOut} />
