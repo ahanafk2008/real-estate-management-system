@@ -20,8 +20,10 @@ import type { RegistrationChargeTableRowData } from "@/components/registration/r
 import { listRefunds, getBmrRefundSummary } from "@/lib/repositories/refund.repository";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
 import { listBmrDocuments } from "@/lib/repositories/document.repository";
-import { listAuditLogs } from "@/lib/repositories/audit.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
+import { getRecordActivity } from "@/lib/repositories/activity.repository";
+import { shapeActivity } from "@/lib/activity-loader";
+import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { listLandRegistrationsByBmr } from "@/lib/repositories/landRegistration.repository";
 import { Tabs } from "@/components/ui/page-header";
 import { Icon } from "@/components/layout/icons";
@@ -44,7 +46,6 @@ import {
   RegistrationsTab,
   OwnershipTab,
   DocumentsTab,
-  AuditTab,
 } from "@/components/bmr/tabs";
 
 export const dynamic = "force-dynamic";
@@ -88,7 +89,7 @@ export default async function BmrDetailPage({
     ownership,
     documents,
     refundSummary,
-    auditResult,
+    activityRows,
     selectorBmrs,
     registrations,
   ] = await Promise.all([
@@ -103,7 +104,7 @@ export default async function BmrDetailPage({
     getOwnershipHistory(id),
     listBmrDocuments(id),
     getBmrRefundSummary(id),
-    caps.administration ? listAuditLogs({ entityType: "bmr_accounts", entityId: id, pageSize: 100 }) : Promise.resolve(null),
+    getRecordActivity("bmr_accounts", id),
     listBmrsForSelector(20),
     listLandRegistrationsByBmr(id),
   ]);
@@ -116,6 +117,12 @@ export default async function BmrDetailPage({
     getPropertiesByIds(links.map((l) => l.property_id)),
     getProfilesByIds(documents.map((d) => d.uploaded_by)),
   ]);
+
+  // Activity tab: the BMR's timeline (record + payments, refunds, charges,
+  // plots, documents, ownership, registrations) with human actor names. The
+  // RPC resolves under the caller's RLS, so a session that cannot see the BMR
+  // gets an empty timeline (00071).
+  const activityEntries = await shapeActivity(activityRows, id);
 
   const propertyMap = new Map(properties.map((p) => [p.id, p]));
   const uploaderMap = new Map(uploaders.map((u) => [u.id, u]));
@@ -274,11 +281,12 @@ export default async function BmrDetailPage({
                 isAdmin={caps.administration}
               />
             ) : null}
-            {tabKey === "audit" && caps.administration && auditResult ? <AuditTab logs={auditResult.rows} /> : null}
-            {tabKey === "audit" && !caps.administration ? (
-              <p className="rounded-[10px] border border-edge-soft bg-surface p-4 text-[13px] text-muted">
-                Activity log is visible to administrators only.
-              </p>
+            {tabKey === "audit" ? (
+              <ActivityTimeline
+                entries={activityEntries}
+                title="Activity"
+                description="Every recorded action on this BMR and its related records"
+              />
             ) : null}
           </div>
         </div>

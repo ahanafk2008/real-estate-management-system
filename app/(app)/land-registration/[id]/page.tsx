@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/server/auth";
+import { requireStaff } from "@/lib/server/auth";
 import {
   getLandRegistration,
   getLandRegistrationPlots,
@@ -10,6 +10,8 @@ import { getCustomer } from "@/lib/repositories/customer.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getProject } from "@/lib/repositories/project.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
+import { loadRecordActivity } from "@/lib/activity-loader";
+import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Icon } from "@/components/layout/icons";
@@ -27,7 +29,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 export default async function LandRegistrationDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireStaff();
   const { id } = await params;
 
   const registration = await getLandRegistration(id);
@@ -61,6 +63,11 @@ export default async function LandRegistrationDetailPage({ params }: { params: P
       dag: row.dag_number,
     };
   });
+
+  // Activity: the registration's own events plus its per-plot land
+  // identifiers and its BMR — 00071 record_activity, company-safe under RLS,
+  // with human actor names resolved by the shared loader.
+  const activityEntries = await loadRecordActivity("land_registrations", registration.id, 100);
 
   return (
     <div className="space-y-4">
@@ -258,6 +265,12 @@ export default async function LandRegistrationDetailPage({ params }: { params: P
           </Card>
         </div>
       </div>
+
+      <ActivityTimeline
+        entries={activityEntries}
+        title="Activity"
+        description="Every recorded action on this land registration and its related records"
+      />
     </div>
   );
 }

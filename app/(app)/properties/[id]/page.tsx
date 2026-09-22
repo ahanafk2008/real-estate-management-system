@@ -11,6 +11,8 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
 import { StatusPill } from "@/components/ui/status-pill";
 import { EmptyState } from "@/components/ui/feedback";
+import { loadRecordActivity } from "@/lib/activity-loader";
+import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { PropertyEditButton } from "@/components/property/property-edit-button";
 import { PropertyRemoveButton } from "@/components/lifecycle/remove-button";
 import { PropertySketch } from "@/components/property/property-sketch";
@@ -40,6 +42,11 @@ export default async function PropertyDetailPage({
   const bmrMap = new Map(bmrs.map((b) => [b.id, b]));
   const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
   const customerMap = new Map(customers.map((c) => [c.id, c]));
+
+  // Activity: the plot's own events plus its BMR links (booking money,
+  // link/unlink, ownership) — 00071 record_activity, company-safe under RLS,
+  // with human actor names resolved by the shared loader.
+  const activityEntries = await loadRecordActivity("properties", property.id, 100);
 
   return (
     <div className="space-y-5">
@@ -169,6 +176,12 @@ export default async function PropertyDetailPage({
           </Card>
         </div>
       </div>
+
+      <ActivityTimeline
+        entries={activityEntries}
+        title="Activity"
+        description="Every recorded action on this plot and its related BMRs"
+      />
     </div>
   );
 }

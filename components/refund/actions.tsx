@@ -29,7 +29,9 @@ export function RefundActions({
 
   if (!isAdmin || status !== "ACTIVE") {
     return status === "ACTIVE" ? (
-      <span className="text-xs text-subtle">Staff: read-only</span>
+      // Batch 4W: refund cancellation is a class-B destructive operation and
+      // stays with ADMIN; copy no longer describes STAFF as read-only.
+      <span className="text-xs text-subtle">Refund cancellation is available to administrators</span>
     ) : null;
   }
 

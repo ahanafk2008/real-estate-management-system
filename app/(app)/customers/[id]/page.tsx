@@ -14,7 +14,9 @@ import { EmptyState } from "@/components/ui/feedback";
 import { CustomerEditButton } from "@/components/customer/customer-edit-button";
 import { CustomerDocumentButton } from "@/components/customer/customer-document-button";
 import { CustomerRemoveButton, DocumentRemoveButton } from "@/components/lifecycle/remove-button";
+import { loadRecordActivity } from "@/lib/activity-loader";
 import { capabilitiesFor } from "@/lib/permissions";
+import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { formatDate, titleCase } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +35,10 @@ export default async function CustomerDetailPage({
     listCustomerDocuments(id),
   ]);
   if (!customer) notFound();
+
+  // Activity: the customer's timeline (00071 record_activity — company-safe
+  // under the caller's RLS) with human actor names.
+  const activityEntries = await loadRecordActivity("customers", customer.id, 100);
 
   const projects = await getProjectsByIds([...new Set(bmrResult.rows.map((r) => r.project_id))]);
   const projectMap = new Map(projects.map((p) => [p.id, p]));
@@ -196,6 +202,12 @@ export default async function CustomerDetailPage({
           </Card>
         </div>
       </div>
+
+      <ActivityTimeline
+        entries={activityEntries}
+        title="Activity"
+        description="Every recorded action on this customer and their related records"
+      />
     </div>
   );
 }

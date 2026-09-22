@@ -156,6 +156,22 @@ function getActivityLabel(row: AuditLogRow): string {
     if (entityType === "data_export") return "Data Export Created";
   }
 
+  if (action === "MFA_ENROLL") {
+    return "MFA Enabled";
+  }
+  if (action === "MFA_DISABLE") {
+    return "MFA Disabled";
+  }
+  if (action === "MFA_CHALLENGE_TOTP") {
+    return "MFA Sign-in Verified";
+  }
+  if (action === "MFA_RECOVERY_CODE_USED") {
+    return "MFA Recovery Code Used";
+  }
+  if (action === "MFA_RECOVERY_CODES_REGENERATED") {
+    return "MFA Recovery Codes Regenerated";
+  }
+
   if (action === "ROLE_PROMOTE") {
     if (entityType === "profiles") return "Promoted to ADMIN";
   }
