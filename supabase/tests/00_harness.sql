@@ -4,6 +4,36 @@
 -- On real Supabase these schemas/roles already exist and this file is NOT
 -- needed. It only guarantees that `auth.uid()`, `auth.users`, `storage.buckets`
 -- and the `authenticated` role exist so the migrations validate cleanly.
+--
+-- Supabase parity: pgcrypto lives in the `extensions` schema on real Supabase,
+-- and later migrations (e.g. 00075) call `extensions.digest(...)` /
+-- `extensions.gen_random_bytes(...)` with
+-- `search_path = public, extensions, pg_catalog`. Vanilla PostgreSQL has no
+-- `extensions` schema, so 00001 would install pgcrypto into `public` and the
+-- fully-qualified `extensions.*` calls would fail. Reproduce the Supabase
+-- layout here, before any migration runs. Guarded so an already-installed
+-- pgcrypto (in any schema) is left exactly where it is — never relocated.
+
+create schema if not exists extensions;
+
+do $$
+begin
+  if not exists (select 1 from pg_extension where extname = 'pgcrypto') then
+    create extension pgcrypto with schema extensions;
+  end if;
+end $$;
+
+-- Supabase parity (search_path): hosted Supabase includes `extensions` in the
+-- database default search_path, which is why unqualified pgcrypto calls in
+-- seed.sql and the test fixtures (crypt()/gen_salt()) resolve there. Vanilla
+-- PostgreSQL's default ("$user", public) does not. ALTER DATABASE only affects
+-- future sessions; every migration/seed/test runs in its own psql session.
+do $$
+begin
+  execute format(
+    'alter database %I set search_path = "$user", public, extensions',
+    current_database());
+end $$;
 
 create schema if not exists auth;
 
