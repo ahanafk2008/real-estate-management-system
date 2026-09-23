@@ -30,7 +30,6 @@ spec.loader.exec_module(h)
 # NOTE: settlement-runtime-verify.py already replaced sys.stdout with a UTF-8
 # wrapper at import time; do NOT wrap it again.
 
-SUPA = "http://localhost:54321"
 ENV = {}
 with open(".env.local", "r", encoding="utf-8-sig") as fh:
     for line in fh:
@@ -39,6 +38,10 @@ with open(".env.local", "r", encoding="utf-8-sig") as fh:
             k, v = line.split("=", 1)
             ENV[k.strip()] = v.strip()
 SVC_KEY = ENV["SUPABASE_SERVICE_ROLE_KEY"]
+# API host port from supabase/config.toml [api] (the CLI default 54321 is
+# WinNAT-reserved on this machine); derived from the same .env.local entry the
+# Next.js app uses instead of hard-coding a port.
+SUPA = (ENV.get("NEXT_PUBLIC_SUPABASE_URL") or "http://127.0.0.1:54999").rstrip("/")
 
 APP_URL = h.APP_URL
 results = []

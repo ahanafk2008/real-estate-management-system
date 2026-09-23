@@ -42,6 +42,8 @@ import os
 import re
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 import requests
 spec = importlib.util.spec_from_file_location(
@@ -61,8 +63,12 @@ with open(".env.local", "r", encoding="utf-8-sig") as fh:
         if line and "=" in line and not line.startswith("#"):
             k, v = line.split("=", 1)
             ENV[k.strip()] = v.strip()
-SUPA_URL = ENV["NEXT_PUBLIC_SUPABASE_URL"].rstrip("/")
+# API host port from supabase/config.toml [api] (the CLI default 54321 is
+# WinNAT-reserved on this machine); derived from the same .env.local entry the
+# Next.js app uses instead of hard-coding a port.
+SUPA_URL = (ENV.get("NEXT_PUBLIC_SUPABASE_URL") or "http://127.0.0.1:54999").rstrip("/")
 ANON = ENV["NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+SVC_KEY = ENV["SUPABASE_SERVICE_ROLE_KEY"]
 ADMIN_EMAIL = h.EMAIL
 ADMIN_PASSWORD = h.PASSWORD
 MARK = f"NT-PROD-{int(time.time())}"
@@ -78,6 +84,16 @@ results = []
 def record(name, ok, detail=""):
     print(f"  {'PASS' if ok else 'FAIL'} {name}" + (f": {detail}" if detail else ""), flush=True)
     results.append((name, ok, detail))
+def rest(path):
+    """Service-role GET against this file's environment-derived REST base."""
+    url = SUPA_URL + path
+    req = urllib.request.Request(url, headers={"apikey": SVC_KEY, "Authorization": f"Bearer {SVC_KEY}"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        print(f"REST {e.code} for {path}: {e.read().decode('utf-8', 'replace')[:400]}")
+        raise
 def msg_has_amount(msg, amount):
     """True when the given amount appears in a formatted (৳ + grouping)
     notification message, tolerant of currency symbols/grouping commas."""
@@ -104,19 +120,19 @@ def new_notifs(ntype=None):
     )
     if ntype:
         q += f"&type=eq.{ntype}"
-    return rw.rest(q)
+    return rest(q)
 def pick_fixture(admin_id, admin_token):
     """ACTIVE BMR with >= 2 fully-unpaid installments (>= 100 each): the wizard
     auto-distributes across INSTALLMENT targets and the DB rejects partial
     installment allocations, so each payment must equal one installment's
     exact remaining amount. total_paid must be 0 so the final BMR cancellation
     is accepted by cancel_bmr."""
-    ledgers = rw.rest(
+    ledgers = rest(
         "/rest/v1/v_bmr_ledger?select=bmr_id,bmr_number,bmr_status,total_paid,remaining"
         "&bmr_status=eq.ACTIVE&total_paid=eq.0&remaining=gt.5000&order=bmr_number.asc"
     )
     for L in ledgers:
-        insts = rw.rest(
+        insts = rest(
             f"/rest/v1/installments?select=id,installment_no,status,amount,paid_amount"
             f"&bmr_id=eq.{L['bmr_id']}&status=eq.ACTIVE&order=installment_no.asc"
         )
@@ -129,7 +145,7 @@ def pick_fixture(admin_id, admin_token):
     # function the Create BMR flow calls — so the test is self-contained and
     # rerunnable. The business mutations under test still run exclusively
     # through the real UI/server actions.
-    any_bmr = rw.rest("/rest/v1/bmr_accounts?select=customer_id,project_id&limit=1")
+    any_bmr = rest("/rest/v1/bmr_accounts?select=customer_id,project_id&limit=1")
     assert any_bmr, "no existing BMR to borrow customer/project ids from"
     customer_id = any_bmr[0]["customer_id"]
     project_id = any_bmr[0]["project_id"]
@@ -152,7 +168,7 @@ def pick_fixture(admin_id, admin_token):
     data = resp.json()
     bmr_id = data.get("create_bmr") if isinstance(data, dict) else data
     assert isinstance(bmr_id, str) and len(bmr_id) > 30, f"create_bmr returned {data!r}"
-    bmr = rw.rest(f"/rest/v1/bmr_accounts?select=id,bmr_number&id=eq.{bmr_id}")
+    bmr = rest(f"/rest/v1/bmr_accounts?select=id,bmr_number&id=eq.{bmr_id}")
     assert bmr, "seeded BMR not found"
     print(f"seeded fixture BMR via create_bmr RPC: number {bmr[0]['bmr_number']}", flush=True)
     return {"bmr_id": bmr[0]["id"], "bmr_number": bmr[0]["bmr_number"]}, 2800.0, 2800.0
@@ -217,7 +233,7 @@ def wait_for_failed_payment(cdp, timeout=30):
 def wait_refund_cancelled(refund_id, timeout=40):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        rows = rw.rest(f"/rest/v1/refunds?select=id,status&id=eq.{refund_id}")
+        rows = rest(f"/rest/v1/refunds?select=id,status&id=eq.{refund_id}")
         if rows and rows[0]["status"] == "CANCELLED":
             return True
         time.sleep(1.0)
@@ -225,7 +241,7 @@ def wait_refund_cancelled(refund_id, timeout=40):
 def wait_bmr_cancelled(bmr_id, timeout=40):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        rows = rw.rest(f"/rest/v1/bmr_accounts?select=id,status&id=eq.{bmr_id}")
+        rows = rest(f"/rest/v1/bmr_accounts?select=id,status&id=eq.{bmr_id}")
         if rows and rows[0]["status"] == "CANCELLED":
             return True
         time.sleep(1.0)
@@ -326,7 +342,7 @@ def main():
         cdp.send("Log.enable")
         h.login(cdp)
         admin_id, admin_token = auth_admin()
-        prefs0 = rw.rest(
+        prefs0 = rest(
             f"/rest/v1/notification_preferences?select=type,enabled&user_id=eq.{admin_id}"
         )
         pay_pref0 = next((p for p in prefs0 if p["type"] == "PAYMENT_RECEIVED"), None)
@@ -347,7 +363,7 @@ def main():
         cdp.listen()
         record("failed payment: server rejected it (wizard bounced back, no redirect)",
                bounced)
-        payF = rw.rest(
+        payF = rest(
             f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPTF}"
         )
         record("failed payment: no payment row committed", len(payF) == 0, f"{len(payF)} row(s)")
@@ -363,7 +379,7 @@ def main():
         payment1_id = h.js(cdp, "window.location.pathname.split('/').filter(Boolean).pop()")
         record("successful payment: wizard redirected to payment detail",
                bool(UUID_RE.match(payment1_id or "")), payment1_id)
-        pay_rows = rw.rest(
+        pay_rows = rest(
             f"/rest/v1/payments?select=id,receipt_number,amount,bmr_id&id=eq.{payment1_id}"
         )
         record("successful payment: business row committed",
@@ -399,7 +415,7 @@ def main():
         time.sleep(1.0)
         cdp.listen()
         payment2_id = h.js(cdp, "window.location.pathname.split('/').filter(Boolean).pop()")
-        pay2 = rw.rest(f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPT2}")
+        pay2 = rest(f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPT2}")
         record("suppressed payment: business row still committed",
                len(pay2) == 1 and pay2[0]["id"] == payment2_id, payment2_id)
         rows = new_notifs("PAYMENT_RECEIVED")
