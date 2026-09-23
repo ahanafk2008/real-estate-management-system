@@ -3,6 +3,7 @@ import { requireStaff } from "@/lib/server/auth";
 import {
   listDevCharges,
   searchDevCharges,
+  type DevChargeListRow,
   type DevChargeRow,
 } from "@/lib/repositories/devCharge.repository";
 import { getBmrsByIds, type BmrRow } from "@/lib/repositories/bmr.repository";
@@ -18,6 +19,26 @@ import {
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 30;
+
+/**
+ * View row with the schema-guaranteed columns narrowed to non-null.
+ *
+ * The generated view Row (lib/supabase/types.ts) marks EVERY column nullable
+ * because the type generator cannot prove view-column nullability, but the
+ * underlying development_charges table guarantees NOT NULL for exactly the
+ * columns DevChargeTableRowData requires non-null — id (primary key), bmr_id,
+ * status, amount_due, paid_amount and created_at
+ * (supabase/migrations/00006_bmr_accounts.sql). `label` and the denormalized
+ * BMR/customer columns stay nullable: they can genuinely be null.
+ */
+type DevChargeViewRow = DevChargeListRow & {
+  id: string;
+  bmr_id: string;
+  status: "ACTIVE" | "CANCELLED";
+  amount_due: number;
+  paid_amount: number;
+  created_at: string;
+};
 
 export default async function DevChargesPage({
   searchParams,
@@ -43,14 +64,18 @@ export default async function DevChargesPage({
   const opts = { page: pageNum, pageSize: PAGE_SIZE, status: statusFilter, paymentState: effectivePaymentState };
   const result = query ? await searchDevCharges(query, opts) : await listDevCharges(opts);
 
-  const bmrs = await getBmrsByIds([...new Set(result.rows.map((r) => r.bmr_id))]);
+  // Narrow the schema-guaranteed columns (see DevChargeViewRow) once, before
+  // the batch lookups and the table mapping below.
+  const rows = result.rows as DevChargeViewRow[];
+
+  const bmrs = await getBmrsByIds([...new Set(rows.map((r) => r.bmr_id))]);
   const bmrMap = new Map<string, BmrRow>(bmrs.map((b) => [b.id, b]));
   const customers = await getCustomersByIds([...new Set(bmrs.map((b) => b.customer_id))]);
   const customerMap = new Map(customers.map((c) => [c.id, c]));
 
   // Derive all display values on the server from the authoritative
   // ledger-maintained columns; the client table only renders them.
-  const tableRows: DevChargeTableRowData[] = result.rows.map((r) => {
+  const tableRows: DevChargeTableRowData[] = rows.map((r) => {
     const bmr = bmrMap.get(r.bmr_id);
     return {
       id: r.id,

@@ -14,13 +14,25 @@ import {
   type InstallmentTableRowData,
 } from "@/components/installment/installments-table";
 
-// Extended row type with new view columns (generated types not yet updated)
+// Extended row type with new view columns (generated types not yet updated).
+// It also narrows the columns the installments table declares NOT NULL — id
+// (primary key), bmr_id, installment_no, amount, status, paid_amount
+// (supabase/migrations/00006_bmr_accounts.sql) — because the generated view
+// Row marks every column nullable (it cannot prove view-column nullability)
+// while InstallmentTableRowData requires these non-null. customer_id /
+// bmr_number / customer_name stay nullable: they can genuinely be null.
 type InstallmentViewRow = InstallmentListRow & {
   outstanding: number;
   payment_priority: number;
   bmr_number: number | null;
   customer_id: string | null;
   customer_name: string | null;
+  id: string;
+  bmr_id: string;
+  installment_no: number;
+  amount: number;
+  paid_amount: number;
+  status: "ACTIVE" | "CANCELLED";
 };
 
 export const dynamic = "force-dynamic";
