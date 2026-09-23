@@ -329,7 +329,7 @@ export function GeneratePaymentReceiptButton({ paymentId }: { paymentId: string 
 export function GenerateSettlementPdfButton({ settlementPaymentId }: { settlementPaymentId: string }) {
   return (
     <PdfSheet
-      label="Generate Settlement PDF"
+      label="Generate PDF"
       title="Generate Settlement Statement"
       options={SETTLEMENT_PDF_SECTIONS}
       initialSelected={SETTLEMENT_PDF_SECTIONS.map((s) => s.key)}
