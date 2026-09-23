@@ -54,6 +54,7 @@ docker cp (Join-Path $root 'tests\bmr_cancel_test.sql') "${container}:/tmp/bmr_c
 docker cp (Join-Path $root 'tests\concurrency_bmr_cancel_test.sql') "${container}:/tmp/concurrency_bmr_cancel_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\land_registration_test.sql') "${container}:/tmp/land_registration_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\notification_test.sql') "${container}:/tmp/notification_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\notification_preferences_test.sql') "${container}:/tmp/notification_preferences_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\completed_bmr_guard_test.sql') "${container}:/tmp/completed_bmr_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\profile_self_escalation_test.sql') "${container}:/tmp/profile_self_escalation_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\mfa_enrolled_at_guard_test.sql') "${container}:/tmp/mfa_enrolled_at_guard_test.sql" | Out-Null
@@ -61,6 +62,8 @@ docker cp (Join-Path $root 'tests\completed_bmr_financial_freeze_test.sql') "${c
 docker cp (Join-Path $root 'tests\payments_direct_write_guard_test.sql') "${container}:/tmp/payments_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\refund_direct_write_guard_test.sql') "${container}:/tmp/refund_direct_write_guard_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\financial_children_direct_write_guard_test.sql') "${container}:/tmp/financial_children_direct_write_guard_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\personal_erp_bmr_numbering_test.sql') "${container}:/tmp/personal_erp_bmr_numbering_test.sql" | Out-Null
+docker cp (Join-Path $root 'tests\personal_erp_isolation_test.sql') "${container}:/tmp/personal_erp_isolation_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\promote_staff_to_admin_test.sql') "${container}:/tmp/promote_staff_to_admin_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\concurrency_promote_test.sql') "${container}:/tmp/concurrency_promote_test.sql" | Out-Null
 docker cp (Join-Path $root 'tests\company_isolation_test.sql') "${container}:/tmp/company_isolation_test.sql" | Out-Null
@@ -283,6 +286,16 @@ if (($notif -join "`n") -match 'ALL .* NOTIFICATION TESTS PASSED') {
   $pass = $false
 }
 
+Write-Host '== Running notification preference tests =='
+$notifpref = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/notification_preferences_test.sql 2>&1
+$notifpref | Out-String | Write-Host
+if (($notifpref -join "`n") -match 'ALL .* NOTIFICATION PREFERENCE TESTS PASSED') {
+  Write-Host 'NOTIFICATION PREFERENCE TESTS: PASS'
+} else {
+  Write-Host 'NOTIFICATION PREFERENCE TESTS: FAIL'
+  $pass = $false
+}
+
 Write-Host '== Running RLS / role authorization tests =='
 $rls = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/security_rls_test.sql 2>&1
 $rls | Out-String | Write-Host
@@ -320,6 +333,26 @@ if (($ppriv -join "`n") -match 'ALL .* PROFILES PRIVACY TESTS PASSED') {
   Write-Host 'PROFILES PRIVACY TESTS: PASS'
 } else {
   Write-Host 'PROFILES PRIVACY TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running personal-ERP BMR numbering tests =='
+$pnum = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/personal_erp_bmr_numbering_test.sql 2>&1
+$pnum | Out-String | Write-Host
+if (($pnum -join "`n") -match 'ALL .* NUMBERING TESTS PASSED') {
+  Write-Host 'PER-USER BMR NUMBERING TESTS: PASS'
+} else {
+  Write-Host 'PER-USER BMR NUMBERING TESTS: FAIL'
+  $pass = $false
+}
+
+Write-Host '== Running personal-ERP RLS isolation tests =='
+$piso = docker exec $container psql -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/personal_erp_isolation_test.sql 2>&1
+$piso | Out-String | Write-Host
+if (($piso -join "`n") -match 'ALL .* ISOLATION TESTS PASSED') {
+  Write-Host 'PER-USER RLS ISOLATION TESTS: PASS'
+} else {
+  Write-Host 'PER-USER RLS ISOLATION TESTS: FAIL'
   $pass = $false
 }
 
@@ -401,21 +434,30 @@ if ($brows.Count -ge 2) {
   $pass = $false
 }
 
-Write-Host '== Running BMR cancellation concurrency test (2 sessions cancelling the same BMR) =='
-docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_bmr_cancel_test.sql -U postgres postgres
-$cstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'CANCEL' and entity_type = 'bmr_accounts' and entity_id = (select id from bmr_accounts where bmr_number = 100); select status from bmr_accounts where bmr_number = 100;"
-$crows = @($cstate | Where-Object { $_ -ne '' })
-if ($crows.Count -ge 2) {
-  Write-Host "Cancel audits for BMR 100: $($crows[0]) ; BMR status: $($crows[1])"
-  if ($crows[0] -eq '1' -and $crows[1] -eq 'CANCELLED') {
-    Write-Host 'BMR CANCEL CONCURRENCY TEST: PASS'
+Write-Host '== Creating the zero-payment fixture BMR for the BMR cancellation concurrency test (F-A: money-holding BMRs must not cancel) =='
+$cfix = docker exec $container psql -tA -U postgres -d postgres -c "select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true); select set_config('request.jwt.claim.role', 'authenticated', true); create temp table fa_fixture_bmr (id uuid); insert into fa_fixture_bmr select public.create_bmr('00000000-0000-0000-0000-000000000200', '00000000-0000-0000-0000-000000000100', 2800.00, '00000000-0000-0000-0000-000000000001'); select bmr_number from bmr_accounts where id in (select id from fa_fixture_bmr);"
+$cnrNo = ($cfix | Where-Object { $_ -match '^\s*[0-9]+\s*$' } | Select-Object -Last 1)
+if ("$cnrNo" -eq '') {
+  Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL (could not create the fixture BMR)'
+  $pass = $false
+} else {
+  Write-Host "BMR cancellation concurrency fixture number: $cnrNo"
+  Write-Host '== Running BMR cancellation concurrency test (2 sessions cancelling the same BMR) =='
+  docker exec $container pgbench -n -c 2 -j 2 -t 1 -D bmr_no=$cnrNo -f /tmp/concurrency_bmr_cancel_test.sql -U postgres postgres
+  $cstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'CANCEL' and entity_type = 'bmr_accounts' and entity_id = (select id from bmr_accounts where bmr_number = $cnrNo); select status from bmr_accounts where bmr_number = $cnrNo;"
+  $crows = @($cstate | Where-Object { $_ -ne '' })
+  if ($crows.Count -ge 2) {
+    Write-Host "Cancel audits for BMR ${cnrNo}: $($crows[0]) ; BMR status: $($crows[1])"
+    if ($crows[0] -eq '1' -and $crows[1] -eq 'CANCELLED') {
+      Write-Host 'BMR CANCEL CONCURRENCY TEST: PASS'
+    } else {
+      Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL'
+      $pass = $false
+    }
   } else {
-    Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL'
+    Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL (could not read state)'
     $pass = $false
   }
-} else {
-  Write-Host 'BMR CANCEL CONCURRENCY TEST: FAIL (could not read state)'
-  $pass = $false
 }
 
 Write-Host '== Running settlement concurrency test (2 sessions settling the same BMR) =='
