@@ -32,21 +32,6 @@ SELLER = "DEMO Land Development Ltd."
 UNIT = "Katha"
 
 
-def login(cdp):
-    h.navigate(cdp, h.APP_URL + "/login")
-    h.wait_for(cdp, "document.querySelector('#email') !== null")
-    h.js(
-        cdp,
-        """
-        document.querySelector('#email').value = 'admin@rems-dev.test';
-        document.querySelector('#password').value = 'password123';
-        document.querySelector('form').requestSubmit();
-        """,
-    )
-    h.wait_for(cdp, "window.location.pathname === '/dashboard'", timeout=25)
-    print("  logged in as ADMIN", flush=True)
-
-
 def body(cdp):
     return h.js(cdp, "document.body ? document.body.innerText : ''")
 
@@ -69,7 +54,7 @@ def main():
         cdp.send("Runtime.enable")
         cdp.send("Page.enable")
         cdp.send("Log.enable")
-        login(cdp)
+        h.login(cdp)
 
         # --- 1. forward direction: deed detail -> related BMR -------------
         h.navigate(cdp, h.APP_URL + "/land-registration")

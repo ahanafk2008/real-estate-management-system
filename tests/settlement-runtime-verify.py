@@ -14,10 +14,13 @@ Drives a real (headless) Chrome via CDP against the local dev server:
 Modelled on tests/refund-settlement-verify.py.
 """
 import base64
+import hashlib
+import hmac
 import io
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -144,6 +147,78 @@ def navigate(cdp, url):
     cdp.listen()
 
 
+# The seeded admin is MFA-mandatory (00061+), so a plain credential sign-in
+# lands on /auth/mfa-challenge. The TOTP secret is the one persisted by an
+# earlier enrollment run (same file and convention as the settlement scripts
+# under scripts/ and tests/reg-charge-runtime-verify.py); no factor state is
+# created, changed or bypassed here, and the secret is never printed.
+MFA_SECRET_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "..", "scripts", "_mfa_secret.txt")
+
+
+def totp_code(secret):
+    """RFC 6238 TOTP (SHA-1, 30s step) from a base32 secret — stdlib only."""
+    s = secret.replace(" ", "").replace("-", "").upper()
+    key = base64.b32decode(s + "=" * ((8 - len(s) % 8) % 8))
+    counter = int(time.time()) // 30
+    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+    idx = digest[-1] & 0xF
+    val = ((digest[idx] & 0x7F) << 24) | (digest[idx + 1] << 16) | \
+          (digest[idx + 2] << 8) | digest[idx + 3]
+    return "%06d" % (val % 1000000)
+
+
+def read_mfa_secret():
+    try:
+        with open(MFA_SECRET_FILE, "r", encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:
+        return ""
+
+
+def set_field(cdp, sel, value):
+    """Set an input through the native value setter (React-controlled safe)."""
+    expr = f"""(() => {{
+      const el = document.querySelector({json.dumps(sel)});
+      if (!el) return false;
+      const proto = el instanceof HTMLTextAreaElement ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, {json.dumps(value)});
+      el.dispatchEvent(new Event('input', {{ bubbles: true }}));
+      el.dispatchEvent(new Event('change', {{ bubbles: true }}));
+      return true;
+    }})()"""
+    return js(cdp, expr)
+
+
+def solve_challenge(cdp):
+    """Drive the real /auth/mfa-challenge form with a fresh persisted-secret TOTP.
+
+    Returns True only after the browser has left the challenge (and /login).
+    Retries with a freshly computed code because a code generated at the window
+    boundary can be rejected. Never modifies factor state; raises nothing
+    itself — login() fails loudly when this returns False.
+    """
+    secret = read_mfa_secret()
+    if not secret:
+        return False
+    try:
+        wait_for(cdp, "document.querySelector('#totp-code') !== null", timeout=15)
+    except Exception:
+        return False
+    for _ in range(4):
+        if not set_field(cdp, "#totp-code", totp_code(secret)):
+            return False
+        js(cdp, "document.querySelector('form').requestSubmit()")
+        deadline = time.time() + 25
+        while time.time() < deadline:
+            path = js(cdp, "window.location.pathname") or ""
+            if path not in ("/auth/mfa-challenge", "/login"):
+                return True
+            time.sleep(0.5)
+        time.sleep(2)
+    return False
+
+
 def login(cdp):
     navigate(cdp, f"{APP_URL}/login")
     wait_for(cdp, "document.querySelector('#email') !== null")
@@ -152,6 +227,26 @@ def login(cdp):
         document.querySelector('#password').value = {json.dumps(PASSWORD)};
         document.querySelector('form').requestSubmit();
     """)
+    # MFA-aware: wait for the post-password route. The enrolled admin must be
+    # routed to /auth/mfa-challenge and complete the real TOTP challenge; a
+    # non-MFA account keeps the original straight-through behaviour. Any
+    # unexpected state fails loudly below — an MFA failure is never success.
+    deadline = time.time() + 90
+    path = ""
+    while time.time() < deadline:
+        path = js(cdp, "window.location.pathname") or ""
+        if path == "/auth/mfa-challenge":
+            break
+        if path not in ("/login", ""):
+            break
+        time.sleep(0.5)
+    if path == "/auth/mfa-challenge":
+        if not solve_challenge(cdp):
+            raise Exception(
+                "MFA challenge failed: persisted TOTP code rejected or challenge never completed")
+    else:
+        # No challenge routed: only an authenticated continuation is acceptable.
+        wait_for(cdp, "window.location.pathname !== '/login'", timeout=5)
     wait_for(cdp, "window.location.pathname === '/dashboard'", timeout=25)
     print("logged in", flush=True)
 
