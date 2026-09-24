@@ -32,8 +32,11 @@ The single documented exception is fixture selection: when no existing BMR
 satisfies the wizard's requirements, the fixture-selection path calls the
 existing `create_bmr` RPC through `/rest/v1/rpc/create_bmr` — the same
 authoritative function the Create BMR flow calls — to seed a fresh fixture so
-the test stays rerunnable. Every business mutation under verification still
-runs exclusively through the real UI/server actions.
+the test stays rerunnable. Fixture discovery is additionally scoped to the
+acting admin's company (profiles.company_id of the authenticated session), so
+a cross-company BMR the acting admin's UI cannot open is never selected.
+Every business mutation under verification still runs exclusively through the
+real UI/server actions.
 Run with the local dev stack up:  python tests/notification-producers-verify.py
 """
 import importlib.util
@@ -94,6 +97,20 @@ def rest(path):
     except urllib.error.HTTPError as e:
         print(f"REST {e.code} for {path}: {e.read().decode('utf-8', 'replace')[:400]}")
         raise
+def authed_rest(path, admin_token):
+    """Authenticated (acting-admin) GET against this file's REST base — used to
+    prove a row is retrievable under the app's own RLS visibility, exactly like
+    the SSR repositories read it with the signed-in session's token."""
+    url = SUPA_URL + path
+    req = urllib.request.Request(
+        url, headers={"apikey": ANON, "Authorization": f"Bearer {admin_token}"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        print(f"authed REST {e.code} for {path}: {e.read().decode('utf-8', 'replace')[:400]}")
+        raise
 def msg_has_amount(msg, amount):
     """True when the given amount appears in a formatted (৳ + grouping)
     notification message, tolerant of currency symbols/grouping commas."""
@@ -121,17 +138,96 @@ def new_notifs(ntype=None):
     if ntype:
         q += f"&type=eq.{ntype}"
     return rest(q)
+def verify_fixture_scope(fixture, fixture_company_id, admin_company_id, admin_token,
+                         skipped_qualifying):
+    """Batch 49B fixture-scope proofs — the defect was selecting a BMR the acting
+    admin's UI could not open through RLS/current-company visibility:
+      A. the selected fixture's bmr_accounts.company_id equals the acting
+         admin's company (profiles.company_id of the authenticated session);
+      B. the acting admin's authenticated REST session can actually retrieve
+         the selected BMR — the same bmr_accounts-by-id read the BMR page's
+         getBmr() performs — so an RLS-hidden row can never reach the UI;
+      C. every qualifying cross-company candidate was skipped, never selected
+         (lower-numbered ones in particular).
+    """
+    record(
+        "fixture scope: selected fixture belongs to the acting admin's company",
+        fixture_company_id == admin_company_id,
+        f"BMR {fixture['bmr_number']} company {fixture_company_id}"
+        f" == admin company {admin_company_id}",
+    )
+    assert fixture_company_id == admin_company_id, (
+        f"cross-company fixture refused: BMR {fixture['bmr_number']} belongs to"
+        f" company {fixture_company_id}, acting admin to {admin_company_id}"
+    )
+    visible = authed_rest(
+        f"/rest/v1/bmr_accounts?select=id,bmr_number&id=eq.{fixture['bmr_id']}",
+        admin_token,
+    )
+    record(
+        "fixture scope: selected fixture retrievable by the acting admin (authenticated REST)",
+        len(visible) == 1,
+        f"authenticated GET returned {len(visible)} row(s)",
+    )
+    assert visible, (
+        f"fixture BMR {fixture['bmr_number']} is invisible to the acting admin"
+        " under the app's RLS; the UI could not open it"
+    )
+    lower_skips = [n for n in skipped_qualifying if n < fixture["bmr_number"]]
+    record(
+        "fixture scope: qualifying cross-company candidates skipped, never selected",
+        fixture["bmr_number"] not in skipped_qualifying,
+        f"skipped={skipped_qualifying} (lower-numbered={lower_skips}),"
+        f" selected=BMR {fixture['bmr_number']}",
+    )
 def pick_fixture(admin_id, admin_token):
     """ACTIVE BMR with >= 2 fully-unpaid installments (>= 100 each): the wizard
     auto-distributes across INSTALLMENT targets and the DB rejects partial
     installment allocations, so each payment must equal one installment's
     exact remaining amount. total_paid must be 0 so the final BMR cancellation
-    is accepted by cancel_bmr."""
+    is accepted by cancel_bmr.
+
+    Batch 49B fixture scoping: candidate discovery stays on the service-role
+    REST GET (broad set), but every candidate is resolved against
+    bmr_accounts — v_bmr_ledger exposes no company_id — and candidates the
+    acting admin cannot see under the app's own visibility rule
+    (owner_id = auth.uid() OR company_id = current_company_id(), migration
+    00068) are skipped, never selected. The acting admin's company comes from
+    profiles.company_id through the authenticated session; it is never
+    hard-coded. Financial predicates and bmr_number ordering are unchanged
+    among the surviving (same-company) candidates.
+    """
+    # Acting admin's company: profiles.company_id — the verified source of truth
+    # for auth.uid() — read through the authenticated profile path (RLS
+    # profiles_select_own allows id = auth.uid()). No secrets are logged.
+    prof = authed_rest(
+        f"/rest/v1/profiles?select=company_id&id=eq.{admin_id}", admin_token
+    )
+    admin_company_id = prof[0]["company_id"] if prof else None
+    assert admin_company_id, (
+        f"acting admin {admin_id} has no profiles.company_id; cannot scope fixture discovery"
+    )
+    print(f"fixture scope: acting admin company {admin_company_id}", flush=True)
     ledgers = rest(
         "/rest/v1/v_bmr_ledger?select=bmr_id,bmr_number,bmr_status,total_paid,remaining"
         "&bmr_status=eq.ACTIVE&total_paid=eq.0&remaining=gt.5000&order=bmr_number.asc"
     )
+    # Qualifying cross-company candidates are recorded as evidence for
+    # assertion C but can never be selected.
+    skipped_qualifying = []
     for L in ledgers:
+        # v_bmr_ledger exposes no company_id: resolve ownership/company from
+        # the base row (service-role) and apply the app's visibility boundary
+        # (owner OR same-company, migration 00068 root SELECT).
+        accts = rest(
+            f"/rest/v1/bmr_accounts?select=company_id,owner_id&id=eq.{L['bmr_id']}"
+        )
+        acct = accts[0] if accts else None
+        operator_visible = acct is not None and (
+            acct["company_id"] == admin_company_id or acct["owner_id"] == admin_id
+        )
+        # Existing financial predicates, evaluated unchanged for every
+        # candidate (also on skipped rows, to prove their qualification).
         insts = rest(
             f"/rest/v1/installments?select=id,installment_no,status,amount,paid_amount"
             f"&bmr_id=eq.{L['bmr_id']}&status=eq.ACTIVE&order=installment_no.asc"
@@ -139,16 +235,43 @@ def pick_fixture(admin_id, admin_token):
         remaining = [round(i["amount"] - (i["paid_amount"] or 0), 2) for i in insts]
         remaining = [r for r in remaining if r >= 100]
         if len(remaining) >= 2:
-            return L, remaining[0], remaining[1]
+            if not operator_visible:
+                skipped_qualifying.append(L["bmr_number"])
+                continue
+            fixture = {"bmr_id": L["bmr_id"], "bmr_number": L["bmr_number"]}
+            verify_fixture_scope(
+                fixture, acct["company_id"], admin_company_id, admin_token,
+                skipped_qualifying,
+            )
+            return fixture, remaining[0], remaining[1]
     # No existing fixture (previous run cancelled the last one): seed a fresh
     # BMR through the app's own create_bmr RPC — the same authoritative
     # function the Create BMR flow calls — so the test is self-contained and
     # rerunnable. The business mutations under test still run exclusively
     # through the real UI/server actions.
-    any_bmr = rest("/rest/v1/bmr_accounts?select=customer_id,project_id&limit=1")
-    assert any_bmr, "no existing BMR to borrow customer/project ids from"
-    customer_id = any_bmr[0]["customer_id"]
-    project_id = any_bmr[0]["project_id"]
+    # Batch 49B: the borrow basis is constrained to the acting admin's company,
+    # so a cross-company customer/project/BMR basis is never borrowed; with no
+    # same-company basis rows the fallback fails loudly instead of silently
+    # widening scope to cross-company data (assertion D below).
+    basis = rest(
+        "/rest/v1/bmr_accounts?select=customer_id,project_id,company_id"
+        f"&company_id=eq.{admin_company_id}&limit=1"
+    )
+    assert basis, (
+        f"no same-company (company {admin_company_id}) BMR basis rows to borrow"
+        " customer/project ids from — refusing a cross-company fixture fallback"
+    )
+    record(
+        "fixture scope: fallback borrow basis is same-company",
+        basis[0]["company_id"] == admin_company_id,
+        f"borrowed BMR basis company {basis[0]['company_id']}",
+    )
+    assert basis[0]["company_id"] == admin_company_id, (
+        f"cross-company fallback basis refused: {basis[0]['company_id']}"
+        f" != {admin_company_id}"
+    )
+    customer_id = basis[0]["customer_id"]
+    project_id = basis[0]["project_id"]
     resp = requests.post(
         f"{SUPA_URL}/rest/v1/rpc/create_bmr",
         headers={
@@ -168,10 +291,17 @@ def pick_fixture(admin_id, admin_token):
     data = resp.json()
     bmr_id = data.get("create_bmr") if isinstance(data, dict) else data
     assert isinstance(bmr_id, str) and len(bmr_id) > 30, f"create_bmr returned {data!r}"
-    bmr = rest(f"/rest/v1/bmr_accounts?select=id,bmr_number&id=eq.{bmr_id}")
+    bmr = rest(
+        f"/rest/v1/bmr_accounts?select=id,bmr_number,company_id&id=eq.{bmr_id}"
+    )
     assert bmr, "seeded BMR not found"
     print(f"seeded fixture BMR via create_bmr RPC: number {bmr[0]['bmr_number']}", flush=True)
-    return {"bmr_id": bmr[0]["id"], "bmr_number": bmr[0]["bmr_number"]}, 2800.0, 2800.0
+    fixture = {"bmr_id": bmr[0]["id"], "bmr_number": bmr[0]["bmr_number"]}
+    verify_fixture_scope(
+        fixture, bmr[0]["company_id"], admin_company_id, admin_token,
+        skipped_qualifying,
+    )
+    return fixture, 2800.0, 2800.0
 def open_record_wizard(cdp, bmr_id):
     h.navigate(cdp, f"{APP_URL}/bmrs/{bmr_id}?tab=payments")
     h.wait_for(cdp, "document.body.innerText.includes('Record Payment')", timeout=90)
