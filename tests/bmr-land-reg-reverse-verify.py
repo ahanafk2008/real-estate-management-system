@@ -46,6 +46,36 @@ def anchors(cdp, href_prefix):
     return h.js(cdp, "JSON.stringify(" + expr + ")") or "[]"
 
 
+def related_bmr(cdp):
+    """Resolve the BMR link of the deed detail page's "Related BMR" card.
+
+    The document carries BMR links in earlier DOM regions (the notification
+    panel), so the global first a[href^="/bmrs/"] anchor is NOT the
+    relationship. Contract (app/(app)/land-registration/[id]/page.tsx +
+    components/ui/card.tsx): the CardHeader renders an <h2> whose text is
+    exactly "Related BMR"; its nearest ancestor container that holds a
+    /bmrs/ anchor is the card itself, and that link is the relationship.
+    """
+    expr = (
+        "JSON.stringify((function(){"
+        "var heads=[...document.querySelectorAll('h2')].filter(function(x){"
+        "return (x.textContent||'').trim()==='Related BMR'"
+        "&&x.getClientRects().length>0;});"
+        "if(!heads.length) return {found:false, reason:'no visible Related BMR heading'};"
+        "var node=heads[0];"
+        "while(node&&!node.querySelector('a[href^=\"/bmrs/\"]')) node=node.parentElement;"
+        "if(!node) return {found:false, reason:'Related BMR card holds no BMR link'};"
+        "var links=[...node.querySelectorAll('a[href^=\"/bmrs/\"]')];"
+        "var a=links[0];"
+        "return {found:true, headings:heads.length, links:links.length,"
+        " href:a.getAttribute('href'),"
+        " text:(a.textContent||'').trim().replace(/\\s+/g,' ')};"
+        "})())"
+    )
+    raw = h.js(cdp, expr)
+    return json.loads(raw) if raw else {"found": False, "reason": "no JS result"}
+
+
 def main():
     chrome = h.launch_chrome()
     cdp = None
@@ -71,11 +101,16 @@ def main():
         h.record("deed detail reached", path.startswith("/land-registration/"), path)
         reg_id = path.rsplit("/", 1)[-1]
 
-        bmr_links = json.loads(anchors(cdp, "/bmrs/"))
-        related = [a for a in bmr_links if a["href"].startswith("/bmrs/")]
-        h.record("deed detail links to its BMR", len(related) >= 1, json.dumps(related[:3]))
-        bmr_id = related[0]["href"].rsplit("/", 1)[-1]
-        bmr_text = related[0]["text"]
+        related = related_bmr(cdp)
+        h.record(
+            "deed detail links to its BMR",
+            bool(related.get("found")),
+            json.dumps({k: v for k, v in related.items() if k != "found"}),
+        )
+        if not related.get("found"):
+            raise Exception(f"Related BMR link not resolved: {json.dumps(related)}")
+        bmr_id = related["href"].rsplit("/", 1)[-1]
+        bmr_text = related["text"]
         h.record("BMR 220 is the related BMR", "220" in bmr_text, bmr_text)
 
         # --- 2. reverse direction: BMR tab -> registrations ---------------
