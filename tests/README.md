@@ -59,6 +59,22 @@ clean up / restore what they touch, so they can be re-run on the live stack:
 | `scripts/e2e-mfa-auth-matrix.py` | Sign-in / MFA routing matrix (CDP) | Creates temporary probe accounts, then retires them (hard-deleted where the 00075 audit-anchoring schema allows, otherwise deactivated/inert — never falsely reported as deleted) |
 | `tests/financial-correction-verify.py` | `correct_bmr_financials` full-correction invariants (REST, as the seeded admin) | Corrects BMRs 100/101 relative to their **current** ledger baseline, then restores it |
 | `tests/search-global-verify.py` | Global `/search` smoke test, read-only (CDP) | No |
+| `tests/receipt-record-verify.py` | Record Payment wizard receipt-number field end-to-end: payment detail, payments list, receipt PDF, DB rows (CDP) | Creates two payments on a dynamically discovered ACTIVE BMR — one with receipt `TEST-REC-001`, one with the field empty; recorded as normal behavior (no cleanup) |
+| `tests/notification-producers-verify.py` | Tier-1 synchronous notification producers — PAYMENT_RECEIVED / REFUND_STATUS_CHANGED / BMR_STATUS_CHANGED (CDP + read-only REST) | Creates payments and refunds through the real UI, then cancels the chosen BMR (the terminal state it verifies); seeds a fresh fixture via the app's `create_bmr` RPC only when no eligible BMR exists |
+
+### Script dependency chain
+
+`tests/notification-producers-verify.py` is **not self-contained**: it
+dynamically imports `tests/receipt-record-verify.py` and reuses that module's
+exported Record Payment wizard helpers (`h`, `MAIN`, `RECORD_SHEET`,
+`click_button`, `set_value`, `run_wizard`). The receipt helper itself reuses
+the shared `tests/settlement-runtime-verify.py` harness (login incl. MFA, CDP
+plumbing, navigation). Keep all three files together — a fresh checkout needs
+the whole chain:
+
+    notification-producers-verify.py
+        → receipt-record-verify.py
+            → settlement-runtime-verify.py
 
 ### Recommended run order (Batch 13 scripts)
 
