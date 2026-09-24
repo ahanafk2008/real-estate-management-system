@@ -61,6 +61,7 @@ clean up / restore what they touch, so they can be re-run on the live stack:
 | `tests/search-global-verify.py` | Global `/search` smoke test, read-only (CDP) | No |
 | `tests/receipt-record-verify.py` | Record Payment wizard receipt-number field end-to-end: payment detail, payments list, receipt PDF, DB rows (CDP) | Creates two payments on a dynamically discovered ACTIVE BMR — one with receipt `TEST-REC-001`, one with the field empty; recorded as normal behavior (no cleanup) |
 | `tests/notification-producers-verify.py` | Tier-1 synchronous notification producers — PAYMENT_RECEIVED / REFUND_STATUS_CHANGED / BMR_STATUS_CHANGED (CDP + read-only REST) | Creates payments and refunds through the real UI, then cancels the chosen BMR (the terminal state it verifies); seeds a fresh fixture via the app's `create_bmr` RPC only when no eligible BMR exists |
+| `tests/documents-reliability-verify.py` | Documents reliability — dead-code removal (static), upload orphan cleanup, download missing-object 404 handling (CDP + REST) | Creates scratch `customer_documents` rows (`RELIABILITY-SCRATCH-*`, `is_current=false`) and scratch upload prefixes, all removed in `finally`; never mutates DEMO rows/objects; requires DEMO BMR/customer/deed fixtures (`demo_seed.sql` + `demo_documents.ps1`) for the download phase; prints per-check PASS/FAIL plus a final `DOCUMENTS RELIABILITY VERIFY: PASS/FAIL` and exits non-zero on failure |
 
 ### Script dependency chain
 
