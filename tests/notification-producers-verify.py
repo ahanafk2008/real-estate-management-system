@@ -288,6 +288,71 @@ def confirm_dialog(cdp, title_text, confirm_label, timeout=25):
         "if(!b||b.disabled) return false; b.click(); return true;})()"
     )
     return h.wait_for(cdp, expr, timeout=timeout)
+# Selector contract of the shipped refund wizard (components/refund/wizard.tsx):
+# the "Approving admin" control is NOT a native <select> any more. It is a
+# trigger button with aria-haspopup=listbox (main button[aria-label="Approving
+# admin"]), a portalled div[role=listbox] of button[role=option] rows whose text
+# is the admin's full_name, and a leading placeholder row ("Select…"). The
+# chosen value lives in the wizard's own component state, is reflected in the
+# trigger text, and is exactly what the server action receives as `approvedBy`
+# — the wizard's `valid` gate still requires it (!!approvedBy), so a refund
+# cannot be issued without an approving admin. Mirrors the maintained listbox
+# pattern in tests/reg-charge-runtime-verify.py (select_charge_type).
+APPROVER_TRIGGER = 'main button[aria-label="Approving admin"]'
+APPROVER_OPTIONS = '[role=listbox][aria-label="Approving admin options"] button[role=option]'
+APPROVER_PLACEHOLDER = "Select\u2026"
+def select_approving_admin(cdp):
+    """Pick an active admin through the shipped custom listbox control.
+
+    The option row is clicked for real (open the trigger, click the row labelled
+    with an admin's full_name): the trigger label, the wizard state and the
+    server-action payload all stay the app's own behaviour. When the wizard
+    already carries an approver (the single-active-admin default) that same row
+    is re-picked, so an existing choice is preserved — the old `if (!s.value)`
+    semantics. Returns the admin name the trigger reflects.
+    """
+    assert h.js(
+        cdp, "document.querySelector(" + json.dumps(APPROVER_TRIGGER) + ") !== null"
+    ), "approving admin trigger not found"
+    current = h.js(
+        cdp,
+        "(()=>{const t=document.querySelector(" + json.dumps(APPROVER_TRIGGER) + ");"
+        "return t ? (t.innerText||'').trim() : '';})()",
+    ) or ""
+    h.js(cdp, "document.querySelector(" + json.dumps(APPROVER_TRIGGER) + ").click()")
+    h.wait_for(
+        cdp,
+        "document.querySelector(" + json.dumps(APPROVER_OPTIONS) + ") !== null",
+        timeout=30,
+    )
+    picked = h.js(
+        cdp,
+        "(()=>{const cur=" + json.dumps(current) + ";"
+        "const ph=" + json.dumps(APPROVER_PLACEHOLDER) + ";"
+        "const opts=[...document.querySelectorAll(" + json.dumps(APPROVER_OPTIONS) + ")];"
+        # Re-pick the already-selected admin only when one really is selected:
+        # the placeholder is an option row too, so it must never count as one.
+        "const keep=(cur.length > 0 && cur !== ph)"
+        "  ? opts.find(o=>(o.innerText||'').trim()===cur) : null;"
+        "const row=keep || opts.find(o=>{const t=(o.innerText||'').trim();"
+        "return t.length > 0 && t !== ph;});"
+        "if(!row) return null;row.click();return (row.innerText||'').trim();})()",
+    )
+    assert picked, "no approving admin option available"
+    # The list closes and the trigger reflects the picked admin — that reflected
+    # name is the selection the wizard submits as `approvedBy`.
+    reflected = h.wait_for(
+        cdp,
+        "(()=>{const t=document.querySelector(" + json.dumps(APPROVER_TRIGGER) + ");"
+        "const s=t ? (t.innerText||'').trim() : '';"
+        "return (s.length > 0 && s !== " + json.dumps(APPROVER_PLACEHOLDER) + ") ? s : null;})()",
+        timeout=15,
+    )
+    assert reflected == picked, f"trigger shows {reflected!r}, expected {picked!r}"
+    assert h.js(
+        cdp, "document.querySelector(" + json.dumps(APPROVER_OPTIONS) + ") === null"
+    ), "approving admin listbox stayed open"
+    return reflected
 def create_refund_via_wizard(cdp, payment_id, reason):
     """Full refund of the payment's ACTIVE allocations via the refund wizard."""
     h.navigate(cdp, f"{APP_URL}/financial/refunds/new?payment={payment_id}")
@@ -302,19 +367,7 @@ def create_refund_via_wizard(cdp, payment_id, reason):
     time.sleep(0.4)
     ok = rw.set_value(cdp, "document.querySelector('main textarea')", reason)
     assert ok, "refund reason textarea not found"
-    approver = h.js(
-        cdp,
-        "(()=>{const s=[...document.querySelectorAll('main select')]"
-        ".find(x=>[...x.options].some(o=>/^[0-9a-f-]{36}$/.test(o.value)));"
-        "if(!s) return null;"
-        "if(!s.value){"
-        "  const opt=[...s.options].find(o=>/^[0-9a-f-]{36}$/.test(o.value));"
-        "  if(!opt) return null;"
-        "  Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value')"
-        "    .set.call(s,opt.value);"
-        "  s.dispatchEvent(new Event('change',{bubbles:true}));"
-        "} return s.value;})()",
-    )
+    approver = select_approving_admin(cdp)
     assert approver, "no approving admin option available"
     time.sleep(0.3)
     ok = rw.click_button(cdp, MAIN, "Review refund")

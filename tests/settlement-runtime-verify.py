@@ -271,40 +271,103 @@ def main():
         # --- 1. Settlement list loads without the runtime error -----------
         navigate(cdp, f"{APP_URL}/financial/settlements")
         record("settlements: page loads", not body_has_rsc_error(cdp), "no RSC onChange boundary error")
+        # The status filter is no longer a native <select>: the shipped control
+        # (app/(app)/financial/settlements/status-filter.tsx) is a trigger button
+        # with aria-haspopup=listbox (aria-label="Settlement status"), a portalled
+        # div[role=listbox] of button[role=option] rows, and a hidden
+        # input[name=status] that carries the submitted value. The GET form and
+        # the ?status= contract it drives are unchanged. The status field is read
+        # from the filter form itself — the search bar preserves its own hidden
+        # `status` field on submit, so the selector is scoped to the filter form.
+        STATUS_TRIGGER = 'button[aria-label="Settlement status"]'
+        STATUS_OPTIONS = '[role=listbox][aria-label="Settlement status options"] button[role=option]'
+        STATUS_FIELD = 'form[aria-label="Filter settlements by status"] input[type=hidden][name=status]'
+
+        def status_control_state():
+            """Trigger label + submitted value of the shipped status control."""
+            return js(
+                cdp,
+                "(()=>{const t=document.querySelector(" + json.dumps(STATUS_TRIGGER) + ");"
+                "const i=document.querySelector(" + json.dumps(STATUS_FIELD) + ");"
+                "return {trigger: t ? (t.innerText||'').trim() : null,"
+                " submitted: i ? i.value : null};})()",
+            )
+
+        def pick_status(label):
+            """Open the Meridian listbox and click the row labelled `label`."""
+            js(cdp, "document.querySelector(" + json.dumps(STATUS_TRIGGER) + ").click()")
+            wait_for(
+                cdp,
+                "document.querySelector(" + json.dumps(STATUS_OPTIONS) + ") !== null",
+                timeout=15,
+            )
+            return bool(
+                js(
+                    cdp,
+                    "(()=>{const row=[...document.querySelectorAll(" + json.dumps(STATUS_OPTIONS) + ")]"
+                    ".find(o=>(o.innerText||'').trim()===" + json.dumps(label) + ");"
+                    "if(!row) return false;row.click();return true;})()",
+                )
+            )
+
         record(
-            "settlements: status select rendered",
-            bool(js(cdp, "document.querySelector('select[name=\"status\"]') !== null")),
+            "settlements: status control rendered",
+            bool(js(cdp, "document.querySelector(" + json.dumps(STATUS_TRIGGER) + ") !== null")),
         )
         record(
             "settlements: active default",
-            js(cdp, "document.querySelector('select[name=\"status\"]').value") == "active",
+            status_control_state() == {"trigger": "Active settlements", "submitted": "active"},
+            str(status_control_state()),
         )
 
-        # --- 2. Switch to Cancelled via the GET-form select ----------------
-        js(cdp, """
-            const sel = document.querySelector('select[name="status"]');
-            sel.value = 'cancelled';
-            sel.dispatchEvent(new Event('change', { bubbles: true }));
-        """)
-        wait_for(cdp, "window.location.search.includes('status=cancelled')", timeout=15)
+        # --- 2. Switch to Cancelled through the shipped listbox ------------
+        picked = pick_status("Cancelled settlements")
+        record("filter: cancelled option selected", picked, "Cancelled settlements")
+        if picked:
+            wait_for(cdp, "window.location.search.includes('status=cancelled')", timeout=15)
         time.sleep(1.0)
         cdp.listen()
-        record("filter: URL switched to ?status=cancelled", True, js(cdp, "window.location.search"))
+        url_after_pick = js(cdp, "window.location.search") or ""
+        record(
+            "filter: URL switched to ?status=cancelled",
+            "status=cancelled" in url_after_pick,
+            url_after_pick,
+        )
         record("filter: page re-rendered (server response)", not body_has_rsc_error(cdp))
         cancelled_rows = js(cdp, "document.querySelectorAll('tbody tr').length")
-        record("filter: cancelled list rendered", True, f"{cancelled_rows} rows")
+        record(
+            "filter: cancelled list rendered",
+            status_control_state() == {"trigger": "Cancelled settlements", "submitted": "cancelled"}
+            and bool(
+                js(
+                    cdp,
+                    "(()=>{return document.querySelector('tbody tr') !== null"
+                    " || document.body.innerText.includes('No cancelled settlements');})()",
+                )
+            ),
+            f"{cancelled_rows} rows",
+        )
 
-        # --- 3. Switch back to Active --------------------------------------
-        js(cdp, """
-            const sel = document.querySelector('select[name="status"]');
-            sel.value = 'active';
-            sel.dispatchEvent(new Event('change', { bubbles: true }));
-        """)
-        wait_for(cdp, "window.location.search.includes('status=active')", timeout=15)
+        # --- 3. Switch back to Active through the shipped listbox ----------
+        picked = pick_status("Active settlements")
+        record("filter: active option selected", picked, "Active settlements")
+        if picked:
+            wait_for(cdp, "window.location.search.includes('status=active')", timeout=15)
         time.sleep(1.0)
         cdp.listen()
         active_rows = js(cdp, "document.querySelectorAll('tbody tr').length")
-        record("filter: back to active list", True, f"{active_rows} rows")
+        record(
+            "filter: back to active list",
+            status_control_state() == {"trigger": "Active settlements", "submitted": "active"}
+            and bool(
+                js(
+                    cdp,
+                    "(()=>{return document.querySelector('tbody tr') !== null"
+                    " || document.body.innerText.includes('No settlements yet');})()",
+                )
+            ),
+            f"{active_rows} rows",
+        )
 
         # --- 4. Navigate to a settlement detail page ------------------------
         detail_href = js(cdp, """
