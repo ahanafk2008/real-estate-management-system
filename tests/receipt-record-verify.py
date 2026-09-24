@@ -212,7 +212,25 @@ def find_download(dl_dir, timeout=25):
 
 def pdf_contains(path, needle):
     data = open(path, "rb").read()
-    if needle.encode("latin-1") in data:
+    n = needle.encode("latin-1")
+
+    def hex_text_hit(buf):
+        # pdf-lib writes content-stream text as PDF hex strings, e.g.
+        # <544553542D5245432D303031> == "TEST-REC-001". Decode every hex
+        # string found in buf and search the decoded latin-1 text.
+        for hm in re.finditer(rb"<([0-9A-Fa-f\s]+)>", buf):
+            hexstr = re.sub(rb"\s", b"", hm.group(1))
+            if len(hexstr) % 2 != 0 or len(hexstr) < 4:
+                continue
+            try:
+                text = bytes.fromhex(hexstr.decode("ascii")).decode("latin-1", errors="replace")
+            except Exception:
+                continue
+            if needle in text:
+                return True
+        return False
+
+    if n in data or hex_text_hit(data):
         return True
     for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S):
         blob = m.group(1).rstrip(b"\r\n")
@@ -221,7 +239,7 @@ def pdf_contains(path, needle):
                 dec = zlib.decompress(blob, wbits)
             except Exception:
                 continue
-            if needle.encode("latin-1") in dec:
+            if n in dec or hex_text_hit(dec):
                 return True
     return False
 
