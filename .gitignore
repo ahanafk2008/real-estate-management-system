@@ -26,6 +26,9 @@
 
 # temporary files
 *.log
+*.out
+*.err
+*.pid
 *.tmp
 .tmp/
 *.swp
