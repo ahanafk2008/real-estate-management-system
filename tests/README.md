@@ -128,6 +128,7 @@ They must be run in exactly this order:
 migrations
 → seed.sql
 → demo_seed.sql
+→ demo_seed_expansion.sql
 → demo_documents.ps1
 → demo_verify.sql
 → demo_cleanup.sql
@@ -181,8 +182,8 @@ buckets:
   * notifications generated for DEMO entities are not removed;
   * `land_registration_plots` is not currently produced by tracked DEMO seed
     paths.
-* `demo_seed_expansion.sql` is not part of the supported workflow yet and
-  remains separately unadopted.
+* `demo_seed_expansion.sql` is part of the supported workflow and runs
+  immediately after `demo_seed.sql`.
 
 ## Known live-stack probe residue
 
