@@ -119,6 +119,71 @@ Two verification modes therefore coexist:
 * **fresh database** — `run_tests.ps1` SQL suites; these prove the schema,
   policies and RPC contracts from scratch.
 
+## DEMO companion workflow
+
+The canonical DEMO dataset has tracked companion files in `supabase/seed/`.
+They must be run in exactly this order:
+
+```text
+migrations
+→ seed.sql
+→ demo_seed.sql
+→ demo_documents.ps1
+→ demo_verify.sql
+→ demo_cleanup.sql
+```
+
+### `demo_documents.ps1` prerequisites
+
+* Local Supabase running (canonical ports above).
+* PowerShell
+  (`powershell -ExecutionPolicy Bypass -File supabase\seed\demo_documents.ps1`).
+* `curl.exe` available on `PATH` (the uploader shells out to it per object).
+* `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` — read from the
+  process environment first, otherwise from the git-ignored `.env.local`,
+  which is where local credentials/config live (see `.env.example`).
+* DEMO seed already present: every storage key is read from the live DEMO
+  metadata rows, so `demo_seed.sql` must have run first.
+
+### `demo_cleanup.sql` prerequisites
+
+* Local **development** Supabase.
+* Superuser/postgres execution (it briefly sets
+  `session_replication_role = replica` to bypass the no-delete triggers).
+* DEMO data already seeded.
+* **Development-only**: cleanup refuses to run unless the database GUC
+  `app.environment` is `development` (same safety gate as `seed.sql` /
+  `demo_seed.sql`). It only ever removes DEMO-marker rows, never base
+  `seed.sql` data.
+
+### Storage buckets
+
+Both the uploader and the cleanup operate on exactly these three private
+buckets:
+
+* `customer-documents`
+* `bmr-documents`
+* `land-registration-documents`
+
+### Contracts and known limitations
+
+* The uploader is **idempotent**: deterministic DB-derived object keys plus
+  `x-upsert=true` mean a re-run overwrites the same objects instead of
+  creating duplicates or stale objects.
+* The uploader and cleanup operate **only** on the DEMO storage namespace
+  defined by the seed contract (`*/DEMO-*` keys); non-DEMO documents are
+  never uploaded over or deleted.
+* `demo_cleanup.sql` **intentionally retains `audit_logs` and `profiles`** —
+  the architecture has no audit delete path; do not broaden the cleanup to
+  remove them.
+* Known current limitations (Batch 54 — recorded here, deliberately not
+  solved by the adoption batch):
+  * notifications generated for DEMO entities are not removed;
+  * `land_registration_plots` is not currently produced by tracked DEMO seed
+    paths.
+* `demo_seed_expansion.sql` is not part of the supported workflow yet and
+  remains separately unadopted.
+
 ## Known live-stack probe residue
 
 The current local database is **not** a pristine canonical seed database. The
