@@ -33,16 +33,20 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
   const paymentAllocations = payment ? await listPaymentAllocations(payment.id) : [];
   const allocMap = new Map(paymentAllocations.map((a) => [a.id, a]));
 
-  const allocs = allocations.filter((a) => a.status === "ACTIVE");
+  // Refund lines are never dropped from the page: an ACTIVE refund's rows
+  // reverse the payment allocations now, and a CANCELLED refund's rows are the
+  // same records marked REVERSED by cancel_refund. Keeping both states visible
+  // preserves the allocation history instead of blanking the table, and the
+  // label lookups below must resolve REVERSED rows too.
   const [installments, devCharges, bmrProps] = await Promise.all([
     getInstallmentsByIds(
-      allocs.map((a) => allocMap.get(a.payment_allocation_id)?.installment_id ?? "").filter(Boolean)
+      allocations.map((a) => allocMap.get(a.payment_allocation_id)?.installment_id ?? "").filter(Boolean)
     ),
     getDevChargesByIds(
-      allocs.map((a) => allocMap.get(a.payment_allocation_id)?.development_charge_id ?? "").filter(Boolean)
+      allocations.map((a) => allocMap.get(a.payment_allocation_id)?.development_charge_id ?? "").filter(Boolean)
     ),
     getBmrPropertiesByIds(
-      allocs.map((a) => allocMap.get(a.payment_allocation_id)?.bmr_property_id ?? "").filter(Boolean)
+      allocations.map((a) => allocMap.get(a.payment_allocation_id)?.bmr_property_id ?? "").filter(Boolean)
     ),
   ]);
   const properties = await getPropertiesByIds(bmrProps.map((p) => p.property_id));
@@ -73,6 +77,13 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
         title={`Refund of ${formatDate(refund.refund_date)}`}
         subtitle={customer?.full_name ?? "—"}
         backHref="/financial/refunds"
+        // The two admin actions (PDF + cancel) keep their max-content width in
+        // PageHeader while `shrink-0` is set; at 320px their cluster is wider
+        // than the content column and pushed the page into horizontal scroll.
+        // Giving the cluster its own full-width row on small screens lets the
+        // buttons wrap instead of overflowing, and `sm:w-auto` restores the
+        // original single-row header from 640px up.
+        actionsClassName="w-full sm:w-auto"
         actions={
           <RefundActions refundId={refund.id} status={refund.status} isAdmin={isAdmin} amount={refund.amount} />
         }
@@ -139,9 +150,16 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
 
         <div className="lg:col-span-2">
           <Card>
-            <CardHeader title="Allocations reversed" />
-            {allocs.length === 0 ? (
-              <EmptyState title="No active allocations" />
+            <CardHeader
+              title="Allocations reversed"
+              description={
+                refund.status === "CANCELLED"
+                  ? "Kept as history — this refund was cancelled, so every line is reversed."
+                  : undefined
+              }
+            />
+            {allocations.length === 0 ? (
+              <EmptyState title="No allocation lines" />
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -153,7 +171,7 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-edge">
-                    {allocs.map((a) => (
+                    {allocations.map((a) => (
                       <tr key={a.id}>
                         <td className="px-3 py-2.5 font-medium text-foreground">{allocLabel(a.payment_allocation_id)}</td>
                         <td className="px-3 py-2.5 text-right font-medium tabular-nums text-danger">

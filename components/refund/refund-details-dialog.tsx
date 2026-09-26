@@ -200,6 +200,11 @@ function RefundDetailsBody({ details }: { details: RefundDetails }) {
 
       <section>
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Allocations reversed</p>
+        {details.status === "CANCELLED" ? (
+          <p className="mb-2 text-[12px] text-muted">
+            Kept as history — this refund was cancelled, so every line is reversed.
+          </p>
+        ) : null}
         {details.allocations.length === 0 ? (
           <p className="rounded-lg border border-dashed border-edge px-4 py-6 text-center text-[12.5px] text-muted">
             No allocation lines recorded for this refund.

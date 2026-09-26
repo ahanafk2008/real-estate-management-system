@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database, PaymentMethod } from "@/lib/supabase/types";
-import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { clampPageToTotal, matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type RefundRow = Database["public"]["Tables"]["refunds"]["Row"];
 export type RefundAllocationRow = Database["public"]["Tables"]["refund_allocations"]["Row"];
@@ -15,19 +15,38 @@ export interface ListRefundsOptions extends PageOptions {
 
 export async function listRefunds(options: ListRefundsOptions = {}): Promise<PageResult<RefundRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
-  let query = supabase.from("refunds").select("*", { count: "exact" });
-  if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
-  if (options.paymentId) query = query.eq("payment_id", options.paymentId);
-  if (options.status) query = query.eq("status", options.status);
-  const orParts: string[] = [];
-  if (options.bmrIds && options.bmrIds.length > 0) orParts.push(`bmr_id.in.(${options.bmrIds.join(",")})`);
-  if (options.paymentIds && options.paymentIds.length > 0) orParts.push(`payment_id.in.(${options.paymentIds.join(",")})`);
-  if (orParts.length > 0) query = query.or(orParts.join(","));
-  const { data, count, error } = await query.order("refund_date", { ascending: false }).order("id").range(from, to);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total (same convention as listAuditLogs
+  // in audit.repository.ts and listLedger in ledger.repository.ts).
+  const buildQuery = (head: boolean) => {
+    let query = supabase.from("refunds").select("*", { count: "exact", head });
+    if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
+    if (options.paymentId) query = query.eq("payment_id", options.paymentId);
+    if (options.status) query = query.eq("status", options.status);
+    const orParts: string[] = [];
+    if (options.bmrIds && options.bmrIds.length > 0) orParts.push(`bmr_id.in.(${options.bmrIds.join(",")})`);
+    if (options.paymentIds && options.paymentIds.length > 0) orParts.push(`payment_id.in.(${options.paymentIds.join(",")})`);
+    if (orParts.length > 0) query = query.or(orParts.join(","));
+    return query;
+  };
+  // An offset past the row count makes PostgREST reject the Range header with
+  // PGRST103 / HTTP 416 ("Requested range not satisfiable"). Pages beyond the
+  // first therefore resolve the filtered total via a cheap head-only count and
+  // clamp down to the final page. Page 1 keeps its original single-query path.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildQuery(false)
+    .order("refund_date", { ascending: false })
+    .order("id")
+    .range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }
 
 /**

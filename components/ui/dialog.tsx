@@ -42,8 +42,40 @@ function Sheet({
       first?.focus({ preventScroll: true });
     });
 
+    // Dependency-free focus trap: keep Tab / Shift+Tab cycling inside the
+    // panel so keyboard users cannot tab into the background document while a
+    // modal dialog is open. Vanilla listeners keep this working for every
+    // dialog variant (Sheet / BottomSheet / CenteredDialog / ConfirmDialog)
+    // without a new dependency.
+    const isVisible = (el: HTMLElement) =>
+      !el.hasAttribute("disabled") &&
+      el.getAttribute("aria-hidden") !== "true" &&
+      el.offsetParent !== null;
+    const focusables = () =>
+      [...(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])].filter(isVisible);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
+      if (e.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        // Nothing to cycle through — hold focus on the panel itself.
+        e.preventDefault();
+        panelRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !panelRef.current?.contains(active))) {
+        e.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";

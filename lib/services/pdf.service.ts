@@ -636,16 +636,19 @@ export async function generateRefundReceiptPdf(refundId: string, sections: Refun
 
   if (sections.includes("allocations")) {
     pdf.heading("Reversed Allocations");
-    const activeAllocs = allocations.filter((a) => a.status === "ACTIVE");
-    if (activeAllocs.length === 0) {
-      pdf.note("No active reversed allocations recorded for this refund.");
+    // The receipt mirrors the refund's full line history: an ACTIVE refund's
+    // lines are ACTIVE, and a cancelled refund's lines stay on the receipt as
+    // REVERSED rows (cancel_refund flips their status) instead of vanishing
+    // from the document and leaving the section empty.
+    if (allocations.length === 0) {
+      pdf.note("No reversed allocations recorded for this refund.");
     } else {
-      const rows = activeAllocs.map((a) => [
+      const rows = allocations.map((a) => [
         allocationLabel(a.payment_allocation_id),
         money(a.amount),
         titleCase(a.status),
       ]);
-      rows.push(["", "Total Reversed", money(activeAllocs.reduce((sum, a) => sum + a.amount, 0))]);
+      rows.push(["", "Total Reversed", money(allocations.reduce((sum, a) => sum + a.amount, 0))]);
       pdf.table({
         headers: ["Target", "Amount", "Status"],
         aligns: [undefined, "right", undefined],

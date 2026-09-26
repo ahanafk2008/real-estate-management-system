@@ -77,16 +77,18 @@ export async function getRefundDetailsAction(input: {
     ]);
     const allocMap = new Map(paymentAllocations.map((a) => [a.id, a]));
 
-    const activeAllocs = allocations.filter((a) => a.status === "ACTIVE");
+    // Label lookups span every refund line, including the REVERSED rows of a
+    // cancelled refund — otherwise a cancelled refund's history lines all
+    // degrade to the generic "Allocation" fallback label.
     const [installments, devCharges, bmrProps, profiles] = await Promise.all([
       getInstallmentsByIds(
-        activeAllocs.map((a) => allocMap.get(a.payment_allocation_id)?.installment_id ?? "").filter(Boolean)
+        allocations.map((a) => allocMap.get(a.payment_allocation_id)?.installment_id ?? "").filter(Boolean)
       ),
       getDevChargesByIds(
-        activeAllocs.map((a) => allocMap.get(a.payment_allocation_id)?.development_charge_id ?? "").filter(Boolean)
+        allocations.map((a) => allocMap.get(a.payment_allocation_id)?.development_charge_id ?? "").filter(Boolean)
       ),
       getBmrPropertiesByIds(
-        activeAllocs.map((a) => allocMap.get(a.payment_allocation_id)?.bmr_property_id ?? "").filter(Boolean)
+        allocations.map((a) => allocMap.get(a.payment_allocation_id)?.bmr_property_id ?? "").filter(Boolean)
       ),
       getProfilesByIds([refund.approved_by, refund.recorded_by]),
     ]);

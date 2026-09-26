@@ -115,7 +115,7 @@ export default async function RefundsPage({
       {emptyState ?? (
         <RefundsTable
           rows={rows}
-          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
+          pagination={{ page: result.page, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
         />
       )}
     </div>

@@ -4,7 +4,10 @@ Live browser verification for the Refund payment picker on /financial/refunds/ne
 The "Select payment" picker must support ONE search box that finds payments by
 BMR number, receipt/payment identifier, or customer name (exact and partial),
 aggregating payments across ALL of a customer's BMRs, while still applying the
-existing refund eligibility rules (ACTIVE payment on an ACTIVE BMR) and RLS:
+existing refund eligibility rules (ACTIVE payment on an ACTIVE BMR) and RLS.
+Results are the picker's FIRST page (the picker requests pageSize: 8 and shows
+no pager) in the documented searchPayments sort order — payment_date DESC,
+id ASC — so expectations beyond 8 rows must be windowed accordingly:
 
   A. BMR-number search        -> "213" returns that BMR's ACTIVE payments
                                  (DEMO-RCP-0001..0006); "100" returns its
@@ -36,11 +39,13 @@ import hmac
 import importlib.util
 import json
 import os
+import re
 import struct
 import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 spec = importlib.util.spec_from_file_location("srv", os.path.join(os.path.dirname(__file__), "settlement-runtime-verify.py"))
 h = importlib.util.module_from_spec(spec)
@@ -110,7 +115,7 @@ def eligible(pay, bmr_map):
 def fetch_fixtures():
     """Expected values computed from the DB **as the staff user** (RLS enforced),
     so the picker's expected results mirror what the operator can actually see."""
-    payments = rest("/payments?select=id,bmr_id,receipt_number,amount,status")
+    payments = rest("/payments?select=id,bmr_id,receipt_number,amount,status,payment_date")
     bmrs = rest("/bmr_accounts?select=id,bmr_number,status,customer_id")
     customers = rest("/customers?select=id,full_name")
     bmr_map = {b["id"]: b for b in bmrs}
@@ -125,6 +130,26 @@ def fetch_fixtures():
     def elig_receipts(bmr_ids):
         return sorted({p["receipt_number"] for p in payments
                        if p["bmr_id"] in bmr_ids and p.get("receipt_number") and eligible(p, bmr_map)})
+
+    def pdate(s):
+        if not s:
+            return datetime.min.replace(tzinfo=timezone.utc)
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return datetime.min.replace(tzinfo=timezone.utc)
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+    def elig_payments(bmr_ids):
+        return [p for p in payments if p["bmr_id"] in bmr_ids and eligible(p, bmr_map)]
+
+    def ordered_window(bmr_ids, limit=8):
+        """First `limit` eligible payments in the picker's documented sort:
+        payment_date DESC, id ASC (searchPayments in payment.repository.ts).
+        Titles mirror the picker row title (receipt number or "Payment")."""
+        rows = sorted(elig_payments(bmr_ids), key=lambda p: p["id"])
+        rows.sort(key=lambda p: pdate(p.get("payment_date")), reverse=True)
+        return [p["receipt_number"] or "Payment" for p in rows[:limit]]
 
     cases = {}
     # A: first ACTIVE BMR whose eligible payments carry receipt numbers, plus a
@@ -151,11 +176,17 @@ def fetch_fixtures():
             cases["receipt"] = p["receipt_number"]
             cases["receipt_bmr"] = bmr_map[p["bmr_id"]]["bmr_number"]
             break
-    # C/D: Tanvir Ahmed (visible record): only BMR 219 for this operator.
-    cases["tanvir_receipts"] = elig_receipts(ids_for_name("Tanvir Ahmed"))
+    # C/D: Tanvir Ahmed owns several visible BMRs (e.g. 219 + 232); all of
+    # their eligible payments surface, ordered by payment_date DESC.
+    tanvir_ids = ids_for_name("Tanvir Ahmed")
+    cases["tanvir_receipts"] = elig_receipts(tanvir_ids)
+    cases["tanvir_ordered"] = ordered_window(tanvir_ids)
     # E: Rezaul Karim: BMR 213 (ACTIVE) + BMR 217 (COMPLETED) under one visible
     # customer record — multi-BMR aggregation with the eligibility rule applied.
-    cases["rezaul_eligible"] = elig_receipts(ids_for_name("Rezaul Karim"))
+    rezaul_ids = ids_for_name("Rezaul Karim")
+    cases["rezaul_eligible"] = elig_receipts(rezaul_ids)
+    cases["rezaul_total"] = len(elig_payments(rezaul_ids))
+    cases["rezaul_ordered"] = ordered_window(rezaul_ids)
     cases["rezaul_excluded"] = sorted({
         p["receipt_number"] for p in payments
         if p.get("receipt_number") and p["status"] == "ACTIVE"
@@ -163,9 +194,13 @@ def fetch_fixtures():
         and p["bmr_id"] in ids_for_name("Rezaul Karim")
     })
     # E (extra): Asif Rahman owns several BMRs, only one ACTIVE — searching a
-    # partial name must return exactly the ACTIVE BMR's payment rows.
+    # partial name must surface exactly the ACTIVE BMR's payment rows within
+    # the picker's first page (pageSize 8).
     asif_bmr_ids = ids_for_name("Asif Rahman (fake)")
     cases["asif_rows"] = len([p for p in payments if p["bmr_id"] in asif_bmr_ids and eligible(p, bmr_map)])
+    cases["asif_ordered"] = ordered_window(asif_bmr_ids)
+    cases["asif_bmr_numbers"] = {b["bmr_number"] for b in bmrs
+                                 if b["id"] in asif_bmr_ids and b["status"] == "ACTIVE"}
     # H (RLS): a receipt number that exists in the DB but belongs to ANOTHER
     # user's BMR — must never surface through this operator's session.
     svc_key = ENV["SUPABASE_SERVICE_ROLE_KEY"]
@@ -226,6 +261,25 @@ def receipts(rows):
             if line and not line.startswith("৳") and not line.startswith("BMR"):
                 out.add(line)
     return out
+
+
+def titles(rows):
+    """First line of each picker row — its payment title (receipt or 'Payment'),
+    preserving the rendered (payment_date DESC) order."""
+    out = []
+    for r in rows:
+        lines = r.splitlines()
+        out.append(lines[0].strip() if lines else "")
+    return out
+
+
+def row_bmr(row):
+    """BMR number displayed on a picker row, or None."""
+    for line in row.splitlines():
+        m = re.match(r"BMR (\d+)", line.strip())
+        if m:
+            return int(m.group(1))
+    return None
 
 # ---------------------------------------------------------------------------
 # MFA-aware login (the admin account is TOTP-enrolled). Mirrors the helper in
@@ -335,8 +389,14 @@ def main():
         record("C: exact name returns payments from all visible eligible BMRs",
                got == set(fixtures["tanvir_receipts"]),
                f"got={sorted(got)} want={sorted(fixtures['tanvir_receipts'])}")
-        both = len(rows) > 1 and "BMR 219" in rows[0] and "BMR 219" in rows[1]
-        record("C: results show their BMRs", both, repr(rows[:3]))
+        # Ordering contract: searchPayments sorts payment_date DESC, id ASC, so
+        # rows may lead with a different BMR (e.g. BMR 232's newer payment)
+        # instead of grouping by BMR number.
+        got_titles = titles(rows)
+        both = (len(rows) > 1 and all("BMR " in r for r in rows)
+                and got_titles == fixtures["tanvir_ordered"])
+        record("C: results show their BMRs in payment_date DESC order",
+               both, f"got={got_titles} want={fixtures['tanvir_ordered']} rows={rows[:3]}")
 
         # ---- D. Partial customer name --------------------------------------
         rows = run_picker_search(cdp, "Tanvir")
@@ -346,18 +406,32 @@ def main():
 
         # ---- E. Multiple BMRs under one customer + eligibility --------------
         rows = run_picker_search(cdp, "Rezaul Karim")
-        got = receipts(rows)
-        record("E: multi-BMR name returns all eligible payments",
-               got == set(fixtures["rezaul_eligible"]),
-               f"got={sorted(got)} want={sorted(fixtures['rezaul_eligible'])}")
+        # Picker contract: ONE page (pageSize 8) in payment_date DESC order —
+        # eligible payments beyond the first page are not rendered (the picker
+        # has no pager), so the expectation is the first-page window, not the
+        # full eligible set.
+        got_titles = titles(rows)
+        record("E: multi-BMR name returns eligible first page (payment_date DESC, pageSize 8)",
+               got_titles == fixtures["rezaul_ordered"]
+               and len(rows) == min(fixtures["rezaul_total"], 8),
+               f"got={got_titles} want={fixtures['rezaul_ordered']} total={fixtures['rezaul_total']}")
         record("E: COMPLETED BMR 217 payments excluded",
-               not (set(fixtures["rezaul_excluded"]) & got),
+               not (set(fixtures["rezaul_excluded"]) & receipts(rows)),
                f"excluded={sorted(fixtures['rezaul_excluded'])}")
         # E-extra: Asif Rahman owns BMRs 100/222/223/224 — only 100 is ACTIVE;
-        # a partial-name search must surface exactly its payment rows.
+        # a partial-name search must surface exactly its payment rows within
+        # the first page, and every rendered row must belong to an ACTIVE
+        # BMR (so CANCELLED/COMPLETED rows can never crowd the window).
         rows = run_picker_search(cdp, "Asif")
+        want = min(fixtures["asif_rows"], 8)
+        shown = {row_bmr(r) for r in rows}
         record("E: partial name returns only ACTIVE-BMR rows (CANCELLED/COMPLETED excluded)",
-               len(rows) == fixtures["asif_rows"], f"rows={len(rows)} want={fixtures['asif_rows']}")
+               titles(rows) == fixtures["asif_ordered"]
+               and len(rows) == want
+               and shown and None not in shown
+               and shown <= fixtures["asif_bmr_numbers"],
+               f"rows={len(rows)} want={want} bmrs={sorted(n for n in shown if n is not None)} "
+               f"active_bmrs={sorted(fixtures['asif_bmr_numbers'])}")
         # ---- F. No results --------------------------------------------------
         rows = run_picker_search(cdp, "Zxqj NoName 42424271")
         nores = h.js(cdp, "document.body.innerText.includes('No matching payment')")
