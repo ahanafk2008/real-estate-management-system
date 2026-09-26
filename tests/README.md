@@ -60,6 +60,7 @@ clean up / restore what they touch, so they can be re-run on the live stack:
 | `tests/financial-correction-verify.py` | `correct_bmr_financials` full-correction invariants (REST, as the seeded admin) | Corrects BMRs 100/101 relative to their **current** ledger baseline, then restores it |
 | `tests/search-global-verify.py` | Global `/search` smoke test, read-only (CDP) | No |
 | `tests/receipt-record-verify.py` | Record Payment wizard receipt-number field end-to-end: payment detail, payments list, receipt PDF, DB rows (CDP) | Creates two payments on a dynamically discovered ACTIVE BMR — one with receipt `TEST-REC-001`, one with the field empty; recorded as normal behavior (no cleanup) |
+| `tests/partial-installment-verify.py` | Partial installment payments (D-2) end-to-end: ৳1,000 manually allocated to one installment, then the remainder completing the same installment — payment detail, ACTIVE allocations, installment cache, `v_installments_with_payment_state`, `v_bmr_ledger`, BMR Installments tab display, and the "no target without a remaining balance" guard (CDP + REST) | Records two real payments on the earliest **untouched** ACTIVE installment of a dynamically discovered ACTIVE BMR, leaving it fully paid — recorded as normal behavior (no cleanup); re-runnable because the next run picks the following installment. Shares CDP port `9227` with the settlement/reg-charge scripts, so run one at a time |
 | `tests/notification-producers-verify.py` | Tier-1 synchronous notification producers — PAYMENT_RECEIVED / REFUND_STATUS_CHANGED / BMR_STATUS_CHANGED (CDP + read-only REST) | Creates payments and refunds through the real UI, then cancels the chosen BMR (the terminal state it verifies); seeds a fresh fixture via the app's `create_bmr` RPC only when no eligible BMR exists |
 | `tests/documents-reliability-verify.py` | Documents reliability — dead-code removal (static), upload orphan cleanup, download missing-object 404 handling (CDP + REST) | Creates scratch `customer_documents` rows (`RELIABILITY-SCRATCH-*`, `is_current=false`) and scratch upload prefixes, all removed in `finally`; never mutates DEMO rows/objects; requires DEMO BMR/customer/deed fixtures (`demo_seed.sql` + `demo_documents.ps1`) for the download phase; prints per-check PASS/FAIL plus a final `DOCUMENTS RELIABILITY VERIFY: PASS/FAIL` and exits non-zero on failure |
 
@@ -86,11 +87,12 @@ the whole chain:
 4. `python scripts/e2e-settlement-create-verify.py`
 5. `python tests/reg-charge-runtime-verify.py`
 6. `python tests/financial-correction-verify.py`
-7. `python scripts/e2e-mfa-auth-matrix.py`
-8. `npx playwright test tests/settlements-search.spec.ts`
+7. `python tests/partial-installment-verify.py`
+8. `python scripts/e2e-mfa-auth-matrix.py`
+9. `npx playwright test tests/settlements-search.spec.ts`
 
 Every script prints a per-check `PASS`/`FAIL` line and a summary, and exits
-non-zero on failure. Items 2–6 are the ones designed to be repeatable; run the
+non-zero on failure. Items 2–7 are the ones designed to be repeatable; run the
 read-only/least-mutating ones first so a failure in a mutating step cannot mask
 a UI regression.
 

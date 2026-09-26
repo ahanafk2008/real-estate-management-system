@@ -7,9 +7,13 @@ import type { InstallmentRow } from "@/lib/repositories/installment.repository";
  * the record lifecycle status (ACTIVE/CANCELLED) is a separate concept and is
  * never presented as a payment state.
  *
- * Partial installment payment is not supported by REMS business rules —
- * paid_amount is constrained to either 0 or the full installment amount.
- * Therefore PARTIALLY_PAID is not a valid installment state.
+ * Partial installment payment is supported (BUSINESS_RULES "Installments";
+ * apply_allocation_plan caps each allocation at the installment's remaining
+ * balance, and the obsolete all-or-nothing CHECK was dropped by migration
+ * 00077). An installment that is partially funded therefore stays UNPAID while
+ * it carries an outstanding remainder; the view
+ * v_installments_with_payment_state (00050) derives the same state, so server
+ * filters and this table never disagree.
  */
 export type InstallmentPaymentState = "CANCELLED" | "PAID" | "UNPAID";
 

@@ -71,12 +71,13 @@ tables.
 
 - `bmr_number` UNIQUE (immutable, never reused); unique `(bmr_id, installment_no)`;
   unique `(bmr_id, property_id)`.
-- Partial uniques: `uq_active_installment_alloc (installment_id) WHERE status='ACTIVE'`,
-  `uq_active_bp_property (property_id) WHERE status='ACTIVE'`,
+- Partial uniques: `uq_active_bp_property (property_id) WHERE status='ACTIVE'`,
   `uq_current_owner (bmr_id) WHERE valid_to IS NULL`,
   `uq_cust_doc_current` / `uq_bmr_doc_current`, `idx_customers_nid`/`idx_prop_project_plot`
-  (live rows only).
-- CHECKs: positive amounts; `paid_amount ∈ {0, amount}` on installments; booking
+  (live rows only). (`uq_active_installment_alloc` — one ACTIVE allocation per
+  installment — was dropped by 00078: partial installments are completed by a
+  later payment, and over-funding is prevented by the allocation cap.)
+- CHECKs: positive amounts; `0 ≤ paid_amount ≤ amount` on installments (00077); booking
   received ≤ booking amount; dev-charge paid ≤ due; method-detail requirements
   (CHEQUE → number+bank; MOBILE_BANKING → provider+reference); refund sum deferred
   constraint; `chk_alloc_reversed_pointer`; cancelled_at/status coupling;
@@ -205,7 +206,8 @@ implemented with explicit sentinel behavior where noted):
 ## 11. Assumptions
 
 - One shared 50-installment schedule per BMR across all of its plots; no due dates (client pays on demand).
-- Installments are wholly unpaid or wholly paid; no partial installment funding.
+- Installments may be partially funded: a payment funds each installment's remaining balance (amount − paid_amount) in schedule order, and a later payment completes it (client-confirmed change of the earlier all-or-nothing rule; 00034, 00077).
+  A settlement **discount** is the one exception: the early-settlement absorber (00056) reserves discounts for registration charges, development charges and booking money and never reduces an INSTALLMENT entry, so an oversized discount is still rejected — and since 00079 that rejection message states this rule instead of the obsolete "installments cannot be partially funded" claim (the behaviour is unchanged; only the wording was corrected).
 - A BMR's financials are project-scoped; cross-project movement requires a new BMR.
 - Ownership is a period history; the current owner cache (`bmr_accounts.customer_id`) is always consistent with `ownership_history`.
 - The acting staff profile must be an active ADMIN for every financial function; the API layer will supply the actor id from the session.

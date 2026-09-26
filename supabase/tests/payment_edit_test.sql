@@ -189,30 +189,57 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 6. Invalid allocation (partial installment) rejected
+-- 6. Partial installment allocation through the edit path (00034 + 00077):
+--    the source payment funds all of installment 14 (2800); the edit reduces
+--    it to a 1000 partial allocation. paid_amount must become exactly 1000
+--    with 1800 remaining. A separate payment then tries to redirect its full
+--    2800 onto i14 through the edit path: only 1800 is available, so the edit
+--    must be rejected and roll back completely, leaving the partial state
+--    (amount 1000 / paid 1000 / one ACTIVE allocation) and the second
+--    payment's own allocation on a clean installment intact.
 -- ---------------------------------------------------------------------------
 do $$
 declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
-  v_bmr uuid; v_i14 uuid; v_pay uuid;
+  v_bmr uuid; v_i14 uuid; v_i22 uuid; v_pay uuid; v_pay2 uuid;
   v_blocked boolean := false;
+  v_amount numeric; v_paid numeric; v_paid22 numeric; v_alloc int; v_alloc2 int;
 begin
   select id into v_bmr from bmr_accounts where bmr_number = 100;
   select id into v_i14 from installments where bmr_id = v_bmr and installment_no = 14;
+  select id into v_i22 from installments where bmr_id = v_bmr and installment_no = 22;
   v_pay := public.record_payment(
     v_bmr, 2800.00, current_date, 'CASH',
     jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i14,'amount',2800.00,'bmr_property_id',null)),
-    v_admin, p_notes => 'edit-test: invalid-alloc source');
+    v_admin, p_notes => 'edit-test: partial-alloc source');
+  perform public.edit_payment(
+    v_pay, 1000.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i14,'amount',1000.00,'bmr_property_id',null)),
+    v_admin, p_new_notes => 'edit-test: partial allocation');
+  v_pay2 := public.record_payment(
+    v_bmr, 2800.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i22,'amount',2800.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'edit-test: over-alloc source');
   begin
+    -- i14 already holds 1000 of 2800, so its remaining 1800 cannot take 2800
     perform public.edit_payment(
-      v_pay, 2800.00, current_date, 'CASH',
-      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i14,'amount',1000.00,'bmr_property_id',null)),
-      v_admin, p_new_notes => 'edit-test: invalid allocation');
+      v_pay2, 2800.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i14,'amount',2800.00,'bmr_property_id',null)),
+      v_admin, p_new_notes => 'edit-test: over-allocation');
     v_blocked := false;
   exception when others then
     v_blocked := true;
   end;
-  perform t_assert(6, 'Invalid allocation (partial installment) rejected', v_blocked, '');
+  select amount into v_amount from payments where id = v_pay;
+  select paid_amount into v_paid from installments where id = v_i14;
+  select paid_amount into v_paid22 from installments where id = v_i22;
+  select count(*) into v_alloc from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select count(*) into v_alloc2 from payment_allocations where payment_id = v_pay2 and status = 'ACTIVE';
+  perform t_assert(6, 'Edit to a partial installment allocation accepted (paid 1000 / remaining 1800); over-allocation edit rejected with full rollback',
+    (v_amount = 1000.00 and v_paid = 1000.00 and v_alloc = 1
+     and v_blocked and v_paid22 = 2800.00 and v_alloc2 = 1),
+    format('amount=%s paid=%s allocs=%s over_alloc_blocked=%s i22=%s pay2_allocs=%s',
+      v_amount, v_paid, v_alloc, v_blocked, v_paid22, v_alloc2));
 end $$;
 
 -- ---------------------------------------------------------------------------

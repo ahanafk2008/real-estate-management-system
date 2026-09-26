@@ -359,8 +359,9 @@ end $$;
 -- 12. REGRESSION (00056): discount larger than the registration-charge
 --     remainder — the leftover cascades into the other partially-payable
 --     targets (dev charges here) so the plan still totals the ledger
---     remaining. Installments are NEVER reduced (all-or-nothing by schema:
---     installments_check requires paid_amount = 0 or the full amount).
+--     remaining. Installments are NEVER reduced by the 00056 absorber
+--     (discounts are consumed by under-funding dev charges / booking money /
+--     registration charges only, never INSTALLMENT plan entries).
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -400,8 +401,12 @@ end $$;
 -- ---------------------------------------------------------------------------
 -- 13. REGRESSION (00056): a discount that exceeds every remaining
 --     registration charge, dev charge and booking money cannot be balanced
---     (installments cannot be partially funded) and must be rejected with a
---     clear exception, leaving the BMR untouched.
+--     (the 00056 absorber never under-funds INSTALLMENT plan entries) and must
+--     be rejected with a clear exception, leaving the BMR untouched.
+--     The message itself is pinned since 00079: it must keep the 'cannot be
+--     balanced' wording AND state the real rule (a discount is never applied to
+--     installments — partial installments are allowed since 00077, so the old
+--     'installments cannot be partially funded' claim is gone).
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -426,6 +431,35 @@ begin
   perform t_assert(13, 'Discount exceeding the partially-payable remainders rejected',
     (v_blocked and v_payments = 0 and v_status = 'ACTIVE' and v_err like '%cannot be balanced%'),
     format('blocked=%s payments=%s status=%s err=%s', v_blocked, v_payments, v_status, v_err));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 14. REGRESSION (00079): that rejection message tells the truth — it names the
+--     real rule (a settlement discount is never applied to installments) and no
+--     longer claims installments cannot be partially funded, which 00077 made
+--     legal. Reads the same call again so the assertion covers the live
+--     function definition, not a stale copy.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_remaining numeric; v_err text;
+begin
+  v_bmr := public.create_bmr('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000100', 2800.00, v_admin);
+  perform public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'settlement-test: tiny fee (message)', 1000.00, current_date, v_admin);
+  perform public.create_registration_charge(v_bmr, 'ADJUSTMENT_DISCOUNT', 'settlement-test: oversized discount (message)', 50000.00, null, v_admin);
+
+  select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
+  begin
+    perform public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: message wording');
+  exception when others then
+    v_err := sqlerrm;
+  end;
+
+  perform t_assert(14, 'Discount rejection message states the real rule (00079)',
+    (v_err like '%never applied to installments%'
+     and v_err not like '%cannot be partially funded%'),
+    format('err=%s', v_err));
 end $$;
 
 

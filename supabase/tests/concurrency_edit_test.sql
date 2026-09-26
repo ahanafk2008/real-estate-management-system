@@ -5,8 +5,10 @@
 -- and re-allocates it to installments 6 + 7. Client 1 RECORDS a new payment
 -- targeting installment 6. edit_payment locks the payment row then the BMR;
 -- record_payment locks the BMR first. Whichever commits first funds
--- installment 6; the loser is rejected by apply_allocation_plan (installment
--- already paid / double-funding blocked by uq_active_installment_alloc).
+-- installment 6; the loser is rejected by apply_allocation_plan, whose cap
+-- (installment row lock + transactionally maintained paid_amount cache;
+-- 00034/00070) refuses to over-fund an installment. The obsolete
+-- uq_active_installment_alloc index was dropped by 00078.
 --
 -- Run with:
 --   pgbench -n -c 2 -j 2 -t 1 -f concurrency_edit_test.sql postgres

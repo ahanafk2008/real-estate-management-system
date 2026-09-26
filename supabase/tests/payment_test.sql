@@ -108,8 +108,9 @@ end $$;
 --    The probe fully funds installment 8, which no later scenario pins
 --    (test 7 only uses it in a plan-total-mismatch attempt that is rejected
 --    before any allocation), so installment 6 — which tests 9+ depend on —
---    stays untouched. Partial installment allocations are invalid by design
---    (see test 6), hence the full 2800.00 funding.
+--    stays untouched. The full 2800.00 funding is deliberate (a partial
+--    allocation is equally valid since 00077 — see test 6) so this case
+--    asserts the completed-installment cache.
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -158,26 +159,32 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 6. Invalid allocation target (partial installment) rejected
+-- 6. Partial installment allocation accepted (BUSINESS_RULES "Installments";
+--    00034 relaxed the function layer, 00077 dropped the obsolete table CHECK
+--    installments_check that still rejected it). 1000 of installment 20's
+--    2800 is funded; the remaining balance and the cache must reflect exactly
+--    that. Installment 20 is used by no other scenario in this file, so the
+--    partial state is left for tests 15-17 (over-allocation, follow-up
+--    completion, cache/ledger consistency).
 -- ---------------------------------------------------------------------------
 do $$
 declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
-  v_bmr uuid; v_i6 uuid;
-  v_blocked boolean := false;
+  v_bmr uuid; v_i20 uuid; v_pay uuid;
+  v_status text; v_alloc int; v_paid numeric; v_amount numeric;
 begin
   select id into v_bmr from bmr_accounts where bmr_number = 100;
-  select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
-  begin
-    perform public.record_payment(
-      v_bmr, 1000.00, current_date, 'CASH',
-      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i6,'amount',1000.00,'bmr_property_id',null)),
-      v_admin, p_notes => 'payment-test: partial installment');
-    v_blocked := false;
-  exception when others then
-    v_blocked := true;
-  end;
-  perform t_assert(6, 'Invalid allocation target rejected (partial installment)', v_blocked, '');
+  select id into v_i20 from installments where bmr_id = v_bmr and installment_no = 20;
+  v_pay := public.record_payment(
+    v_bmr, 1000.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i20,'amount',1000.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: partial installment');
+  select status into v_status from payments where id = v_pay;
+  select count(*) into v_alloc from payment_allocations where payment_id = v_pay and status = 'ACTIVE';
+  select paid_amount, amount into v_paid, v_amount from installments where id = v_i20;
+  perform t_assert(6, 'Partial installment allocation accepted: paid 1000, remaining 1800',
+    (v_status = 'ACTIVE' and v_alloc = 1 and v_paid = 1000.00 and v_amount - v_paid = 1800.00),
+    format('status=%s allocs=%s paid=%s remaining=%s', v_status, v_alloc, v_paid, v_amount - v_paid));
 end $$;
 
 -- ---------------------------------------------------------------------------
@@ -376,6 +383,116 @@ begin
     where action = 'CREATE' and entity_type = 'payments' and entity_id = v_pay;
   perform t_assert(14, 'Audit entry written for recorded payment', (v_audits = 1),
     format('audits=%s', v_audits));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 15. Over-allocation beyond the remaining balance rejected (the 00077 upper
+--     bound plus apply_allocation_plan's cap). Installment 20 holds 1000 of
+--     2800 (test 6), so 2000 more must be refused and leave no ledger row.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i20 uuid;
+  v_blocked boolean := false;
+  v_paid numeric; v_alloc int;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i20 from installments where bmr_id = v_bmr and installment_no = 20;
+  begin
+    perform public.record_payment(
+      v_bmr, 2000.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i20,'amount',2000.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: partial over-allocation');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  select paid_amount into v_paid from installments where id = v_i20;
+  select count(*) into v_alloc from payment_allocations
+   where installment_id = v_i20 and status = 'ACTIVE';
+  perform t_assert(15, 'Over-allocation beyond the remaining balance rejected (no partial rows)',
+    (v_blocked and v_paid = 1000.00 and v_alloc = 1),
+    format('blocked=%s paid=%s active_allocs=%s', v_blocked, v_paid, v_alloc));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 16. Follow-up payment completes the partially paid installment; a further
+--     allocation on the now-completed installment is rejected.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i20 uuid; v_pay uuid;
+  v_paid numeric; v_remaining numeric; v_alloc int;
+  v_blocked boolean := false;
+  v_status text;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i20 from installments where bmr_id = v_bmr and installment_no = 20;
+  v_pay := public.record_payment(
+    v_bmr, 1800.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i20,'amount',1800.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: partial completion');
+  select status into v_status from payments where id = v_pay;
+  select paid_amount, amount - paid_amount into v_paid, v_remaining
+    from installments where id = v_i20;
+  select count(*) into v_alloc from payment_allocations
+   where installment_id = v_i20 and status = 'ACTIVE';
+  begin
+    perform public.record_payment(
+      v_bmr, 100.00, current_date, 'CASH',
+      jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i20,'amount',100.00,'bmr_property_id',null)),
+      v_admin, p_notes => 'payment-test: completion overflow');
+    v_blocked := false;
+  exception when others then
+    v_blocked := true;
+  end;
+  perform t_assert(16, 'Follow-up payment completes the partial installment; further allocation rejected',
+    (v_status = 'ACTIVE' and v_paid = 2800.00 and v_remaining = 0.00 and v_alloc = 2 and v_blocked),
+    format('status=%s paid=%s remaining=%s allocs=%s blocked=%s',
+      v_status, v_paid, v_remaining, v_alloc, v_blocked));
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 17. Partial installment cache/view consistency: paid_amount equals the sum
+--     of the installment's ACTIVE allocations (1000 of 2800 on installment 30)
+--     and the view keeps the installment UNPAID with the exact outstanding
+--     balance, while the BMR ledger counts the partial as paid money.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_admin uuid := '00000000-0000-0000-0000-000000000001';
+  v_bmr uuid; v_i30 uuid;
+  v_inst_alloc_sum numeric; v_bmr_alloc_sum numeric; v_bmr_inst_alloc_sum numeric;
+  v_paid numeric; v_outstanding numeric;
+  v_state text; v_ledger_paid numeric; v_ledger_inst_paid numeric;
+begin
+  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_i30 from installments where bmr_id = v_bmr and installment_no = 30;
+  perform public.record_payment(
+    v_bmr, 1000.00, current_date, 'CASH',
+    jsonb_build_array(jsonb_build_object('type','INSTALLMENT','target_id',v_i30,'amount',1000.00,'bmr_property_id',null)),
+    v_admin, p_notes => 'payment-test: partial consistency');
+  select coalesce(sum(amount), 0) into v_inst_alloc_sum
+    from payment_allocations where installment_id = v_i30 and status = 'ACTIVE';
+  select coalesce(sum(amount), 0) into v_bmr_alloc_sum
+    from payment_allocations where bmr_id = v_bmr and status = 'ACTIVE';
+  select coalesce(sum(amount), 0) into v_bmr_inst_alloc_sum
+    from payment_allocations
+   where bmr_id = v_bmr and status = 'ACTIVE' and allocation_type = 'INSTALLMENT';
+  select paid_amount, outstanding, payment_state
+    into v_paid, v_outstanding, v_state
+    from public.v_installments_with_payment_state where id = v_i30;
+  select total_paid, installments_paid into v_ledger_paid, v_ledger_inst_paid
+    from public.v_bmr_ledger where bmr_id = v_bmr;
+  perform t_assert(17, 'Partial installment: cache = ACTIVE allocations, UNPAID state, ledger counts it as paid',
+    (v_paid = 1000.00 and v_paid = v_inst_alloc_sum
+     and v_outstanding = 1800.00 and v_state = 'UNPAID'
+     and v_ledger_paid = v_bmr_alloc_sum and v_ledger_inst_paid = v_bmr_inst_alloc_sum),
+    format('paid=%s inst_allocs=%s outstanding=%s state=%s ledger_paid=%s/%s installments_paid=%s/%s',
+      v_paid, v_inst_alloc_sum, v_outstanding, v_state,
+      v_ledger_paid, v_bmr_alloc_sum, v_ledger_inst_paid, v_bmr_inst_alloc_sum));
 end $$;
 
 -- ---------------------------------------------------------------------------

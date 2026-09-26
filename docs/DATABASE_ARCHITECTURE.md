@@ -498,8 +498,7 @@ indexing/constraint checks.
 - Check:
   - `installment_no BETWEEN 1 AND 50`
   - `amount > 0`
-  - **`paid_amount IN (0, amount)`** — an installment is either wholly unpaid
-    or wholly paid (confirmed rule: no partial installment payments).
+  - **`0 ≤ paid_amount ≤ amount`** (`installments_paid_amount_check` + `installments_paid_within_amount`, 00077) — an installment may be **partially paid** (client-confirmed change; `apply_allocation_plan` funds each remaining balance, 00034) but can never be over-paid or negative.
 - Indexes: `bmr_id`, `(bmr_id, installment_no)`.
 
 ### Relationship to payment rules
@@ -686,17 +685,21 @@ of the same BMR** (REQ 2, REQ 9) and safe, auditable reversal.
 - **Over-allocation prevented by design** (DB-enforced, not just app code):
   - a `BOOKING` allocation can never push `bmr_properties.booking_money_received`
     above its `booking_money_amount`;
-  - an `INSTALLMENT` allocation is created only for the full `amount` of the
-    target installment;
+  - an `INSTALLMENT` allocation can never exceed the installment's remaining
+    balance (`amount - paid_amount`); partial allocations are allowed and are
+    capped by `apply_allocation_plan` (00034/00070);
   - a `DEV_CHARGE` allocation can never push `paid_amount` above `amount_due`.
   These are enforced by `CHECK`s on the cached columns plus a trigger that
   rejects inserts that would exceed them.
-- **Partial unique index:** `(installment_id) WHERE status = 'ACTIVE'` — at
-  most one active allocation per installment. This is the hard database-level
-  guard that two concurrent admin allocations can never fund the same
-  installment twice (REQ 14, REQ 19 CASE 12). Reversals/refunds drop out of
-  the index (they become `REVERSED`), so a later payment may fund the same
-  installment again.
+- **Race guard:** `apply_allocation_plan` locks the target row (`for update`) and
+  reads the transactionally maintained `paid_amount` cache (= Σ ACTIVE
+  allocations), so two concurrent admins serialize and the loser re-reads the
+  winner's cache and is rejected when its allocation no longer fits. The
+  obsolete `uq_active_installment_alloc` partial unique index (one ACTIVE
+  allocation per installment) was dropped by 00078 — with partial installments
+  a later payment must be able to complete an earlier one. Reversals/refunds
+  drop out of the ACTIVE set, so a later payment may fund the same installment
+  again.
 - Indexes: `payment_id`, `bmr_property_id`, `installment_id`,
   `development_charge_id`, `(status)`.
 
@@ -1136,7 +1139,8 @@ recalculates everything.
   remaining     = total_payable − total_paid
   ```
 - Per installment: paid iff net active allocations ≥ amount (cached in
-  `paid_amount`, `CHECK paid_amount IN (0, amount)`).
+  `paid_amount`, `CHECK 0 ≤ paid_amount ≤ amount` — a partially funded
+  installment keeps its remaining balance until the balance reaches zero).
 - Per development charge: paid = Σ active allocations, checked ≤ `amount_due`.
 - Per plot (`bmr_properties`): booking money received = Σ ACTIVE `BOOKING`
   allocations, checked ≤ `booking_money_amount`.
@@ -1280,9 +1284,14 @@ the "money went back out" narrative and audit trail. Either expression agrees.
   belongs to the BMR, this serializes all concurrent allocation attempts for
   that BMR — two admins cannot simultaneously allocate the same remaining
   balance.
-- **Partial unique index** on `payment_allocations(installment_id) WHERE
-  status='ACTIVE'`: even if a race somehow reached the INSERT, the second
-  insert fails rather than double-funding an installment (REQ 19 CASE 12).
+- **Installment row lock + cache cap:** `apply_allocation_plan` locks the target
+  installment `FOR UPDATE` and re-reads the transactionally maintained
+  `paid_amount`, so a race that reached the INSERT still cannot over-fund it;
+  the `paid_amount <= amount` CHECK and the cache verifier reject any
+  allocation whose cache update would exceed the installment amount (REQ 19
+  CASE 12). The obsolete one-ACTIVE-allocation-per-installment partial unique
+  index was dropped by 00078 — a partial installment must be completable by a
+  later payment.
 - **Cap CHECKs + triggers** on booking money, dev charges, and installments
   provide the final backstop.
 - **BMR-number sequence:** `create_bmr` obtains the next number via

@@ -176,13 +176,16 @@ FUNCTION record_payment(bmr_id, amount, payment_date, method, ...,
    3. CHECK SUM(plan.amount) = :amount                    -- fully allocated
    4. FOR each entry e IN plan:
         a. validate target belongs to this BMR:
-             INSTALLMENT → installment.bmr_id = :bmr_id, e.amount = installment.amount
+             INSTALLMENT → installment.bmr_id = :bmr_id,
+                           e.amount <= installment.amount - installment.paid_amount
+                           (partial allocations are allowed: fund the remaining
+                            balance; the row is locked FOR UPDATE so racing
+                            payments serialize and the loser re-reads the cache)
              DEV_CHARGE  → development_charge.bmr_id = :bmr_id,
                            e.amount <= amount_due - paid_amount
              BOOKING     → bmr_properties.bmr_id = :bmr_id,
                            e.amount <= booking_money_amount - booking_money_received
-           (CHECKs + triggers block any violation; installments take full
-            amount only — no partial installment)
+           (CHECKs + triggers block any violation)
         b. INSERT payment_allocations (payment_id, bmr_id, bmr_property_id,
              allocation_type, installment_id | development_charge_id, amount,
              status='ACTIVE');
@@ -202,9 +205,11 @@ Notes:
 - **One payment, many purposes, many plots.** Because each allocation carries an
   optional `bmr_property_id`, a single payment can fund obligations tagged to
   Plot 101 and Plot 102 in one transaction (REQ 9).
-- **Partial installments are impossible**: an `INSTALLMENT` allocation must
-  equal the installment's full `amount` (DB CHECK `paid_amount IN (0, amount)`
-  on the cache, plus the allocation-side check).
+- **Partial installments are supported**: an `INSTALLMENT` allocation may be
+  less than the installment's `amount`; it is capped at the remaining balance
+  (`amount - paid_amount`) and the installment stays payable until the balance
+  reaches zero (client-confirmed change of the earlier all-or-nothing rule;
+  00034 / 00077). The cache CHECK is `0 ≤ paid_amount ≤ amount`.
 - Over-allocation is blocked by target caps; if the admin submits a plan that
   over-allocates, the transaction rolls back.
 
@@ -212,8 +217,9 @@ Notes:
 
 ## 6. Paying multiple installments at once
 
-Identical to §5 — multiple `INSTALLMENT` allocations in one payment, each for a
-full installment amount, for whatever installment numbers the admin selects.
+Identical to §5 — multiple `INSTALLMENT` allocations in one payment, each
+funding an installment's remaining balance (partial amounts allowed), for
+whatever installment numbers the admin selects.
 There is no implicit "floor(amount / installment)" rule; the admin decides
 which installments (e.g. 1–5, or 3, 7, 12) and any remainder is allocated
 explicitly to dev charges / booking money or left to another payment.
@@ -544,8 +550,8 @@ FUNCTION edit_payment(payment_id, new_fields, new_plan?, actor)  -- ONE transact
         b. Re-allocate :new_amount using the admin's plan (or, if the admin
              re-submits an adjusted plan, that plan) via §5.             -- admin-driven
         c. If the new amount cannot be allocated to a valid plan
-             (e.g. it is smaller than any remaining full installment and no
-             dev-charge/booking target is chosen), the whole transaction
+             (e.g. it exceeds the total remaining balance of the chosen targets,
+             or no target is chosen), the whole transaction
              ROLLS BACK and the admin must provide a valid plan.
    5. audit the full before/after (original value already captured in step 2).
 COMMIT
@@ -585,12 +591,15 @@ result            : every balance consistent; history shows 20,000 → 15,000
 - **BMR-number sequence:** `create_bmr` calls `nextval('bmr_number_seq')` in the
   same transaction; the atomic next + unique index means concurrent BMR creation
   never collides on a number (REQ 4 final).
-- **Partial unique index** on `payment_allocations(installment_id) WHERE
-  status='ACTIVE'` is the unconditional backstop: a second transaction that
-  races to fund an already-funded installment fails at INSERT instead of
-  double-funding it.
-- **Cap CHECKs + triggers** (booking money, dev charge, full-installment rule)
-  are the final guard against over-allocation.
+- **Installment row lock + cache cap:** `apply_allocation_plan` locks the target
+  installment `FOR UPDATE` and re-reads the transactionally maintained
+  `paid_amount` cache, so a second transaction that races to fund an
+  installment is rejected when its amount no longer fits the remaining
+  balance. Partial allocations are allowed (00034 / 00077), so the obsolete
+  one-ACTIVE-allocation-per-installment unique index was dropped (00078).
+- **Cap CHECKs + triggers** (booking money, dev charge, and
+  `paid_amount <= amount` on installments) are the final guard against
+  over-allocation.
 
 ---
 
@@ -694,13 +703,15 @@ Admin A and Admin B both attempt to allocate the same unpaid installment
 A: BEGIN; LOCK bmr506 FOR UPDATE; ...  -- A holds the lock
 B: BEGIN; LOCK bmr506 FOR UPDATE; ...  -- B blocks (waits on the lock)
 A: allocates installment 5, commits.
-B: acquires lock, re-checks target → installment 5 already ACTIVE-allocated;
-   B's plan is invalid → B's transaction fails/rolls back cleanly.
+B: acquires lock, re-checks target → installment 5's remaining balance can no
+   longer take B's amount; B's plan is invalid → B's transaction fails/rolls
+   back cleanly.
 ```
 
-Even if both somehow passed the lock (impossible here), the **partial unique
-index** `(installment_id) WHERE status='ACTIVE'` makes B's second INSERT fail.
-Installments can never be double-funded; balances stay consistent (REQ 14).
+Even if both somehow passed the lock (impossible here), the **`paid_amount`
+CHECK + cache verifier** make B's second INSERT fail: the cache update would
+exceed the installment amount. Installments can never be over-funded; balances
+stay consistent (REQ 14).
 
 ---
 
@@ -710,10 +721,10 @@ Installments can never be double-funded; balances stay consistent (REQ 14).
 |---|-----------|----------------|
 | 1 | `total_payable = Σ booking money + Σ dev charges + Σ installments` | definition, derivation only |
 | 2 | `Σ ACTIVE payment_allocations(bmr_id) ≤ total_payable` | sum of target caps |
-| 3 | `installments.paid_amount ∈ {0, amount}` | `CHECK` |
+| 3 | `0 ≤ installments.paid_amount ≤ amount` (partials allowed) | `CHECK` + allocation cap |
 | 4 | `bmr_properties.booking_money_received ≤ booking_money_amount` | `CHECK` |
 | 5 | `development_charges.paid_amount ≤ amount_due` | `CHECK` |
-| 6 | At most one ACTIVE allocation per installment (no double-funding by racing admins) | partial unique index `(installment_id) WHERE status='ACTIVE'` |
+| 6 | An installment's ACTIVE allocations never exceed its amount (partials allowed; racing admins serialize on the locked installment row and the loser is rejected) | `apply_allocation_plan` `FOR UPDATE` cap + `paid_amount` cache CHECK |
 | 7 | One shared schedule per BMR: `UNIQUE (bmr_id, installment_no)` | unique index |
 | 8 | Payments never hard-deleted; status ∈ ACTIVE \| CANCELLED \| BOUNCED | app + enum |
 | 9 | Refunds never hard-deleted; `Σ refund_allocations = refunds.amount`; refund ≤ net received | trigger + app |

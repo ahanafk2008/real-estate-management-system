@@ -480,14 +480,21 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- 18. Concurrent-safety backstops exist (partial unique indexes)
+-- 18. Concurrent-safety backstops exist (partial unique indexes), and direct
+--     over-funding of an installment is blocked WITHOUT the obsolete
+--     one-ACTIVE-allocation-per-installment index (00078 dropped it so partial
+--     installments can be completed by a later payment).
 -- ---------------------------------------------------------------------------
 do $$
 declare v_i int; v_bmr uuid; v_i5 uuid; v_pay uuid; v_alloc_fail boolean := false;
+        v_paid numeric;
 begin
+  -- The remaining partial unique indexes: one ACTIVE plot link per plot and one
+  -- current ownership period per BMR.
   select count(*) into v_i from pg_indexes
-   where indexname in ('uq_active_installment_alloc','uq_active_bp_property','uq_current_owner');
-  perform t_assert(18, 'Partial unique indexes present', (v_i = 3), format('indexes=%s', v_i));
+   where indexname in ('uq_active_bp_property','uq_current_owner');
+  perform t_assert(18, 'Partial unique indexes present (all-or-nothing installment index dropped by 00078)',
+    (v_i = 2), format('indexes=%s', v_i));
 
   select b.id into v_bmr from bmr_accounts b where b.bmr_number = 100;
   select i.id into v_i5 from installments i where i.bmr_id = v_bmr and i.installment_no = 5;
@@ -499,7 +506,11 @@ begin
   exception when others then
     v_alloc_fail := true;
   end;
-  perform t_assert(18, 'Direct double-ACTIVE allocation blocked', v_alloc_fail, '');
+  -- The blocked insert must leave the cache untouched: the payment-allocations
+  -- total guard / cache verifier / paid_amount CHECK are the money backstops.
+  select paid_amount into v_paid from installments where id = v_i5;
+  perform t_assert(18, 'Direct double-ACTIVE allocation blocked (cache guards + paid_amount CHECK)',
+    (v_alloc_fail and v_paid = 2800.00), format('blocked=%s paid=%s', v_alloc_fail, v_paid));
 end $$;
 
 -- ---------------------------------------------------------------------------

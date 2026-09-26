@@ -1,0 +1,41 @@
+-- ---------------------------------------------------------------------------
+-- 00078: payment_allocations — drop the obsolete one-ACTIVE-allocation-per-
+--        installment unique index (partial installment payments, D-2).
+--
+-- DEFECT (found by the D-2 follow-up completion case):
+--   00007 created
+--       create unique index uq_active_installment_alloc
+--         on public.payment_allocations (installment_id) where status = 'ACTIVE';
+--   as the "hard race guard" of the all-or-nothing installment model (at most
+--   one ACTIVE allocation per installment). 00034 (partial allocations) and
+--   00077 (relaxed installments CHECK) removed the business rule, but this
+--   index still made the documented lifecycle impossible: a 2,500 partial
+--   payment followed by the 300 remainder payment aborted with
+--       duplicate key value violates unique constraint "uq_active_installment_alloc"
+--   because the second payment's ACTIVE allocation collided with the first.
+--
+-- FIX (drop only; the money invariant is enforced elsewhere and is stronger):
+--   * apply_allocation_plan (00034 -> 00070) is the write-path guard: it locks
+--     the installment row (`for update`), reads the transactionally maintained
+--     paid_amount cache (= Σ ACTIVE allocations, 00036) and rejects any
+--     allocation above (amount - paid_amount). Two concurrent payments are
+--     serialized by that row lock and the loser re-reads the winner's
+--     paid_amount, so no over-allocation is possible — the same pattern
+--     development_charges / registration_charges use, which never had a
+--     per-target unique index and have always supported partial payments;
+--   * installments_paid_within_amount (00077) rejects any paid_amount above
+--     the installment amount, and trg_sync_allocation_caches (00036) derives
+--     paid_amount from the ACTIVE allocation sum on EVERY allocation write —
+--     so even a direct (non-RPC) allocation that would over-fund an
+--     installment fails when the cache update violates the CHECK;
+--   * trg_verify_installment_cache (00011) additionally rejects any write whose
+--     paid_amount disagrees with the ACTIVE allocation sum;
+--   * payment_allocations_total_guard (00011) keeps Σ ACTIVE allocations of a
+--     payment at or below the payment amount.
+--   Legitimate sequential partials (partial now, remainder later) are therefore
+--   allowed, while over-funding stays impossible at every layer.
+--
+-- The index is dropped by name and is NOT recreated: it is an all-or-nothing
+-- artefact, not a general integrity requirement.
+-- ---------------------------------------------------------------------------
+drop index if exists public.uq_active_installment_alloc;

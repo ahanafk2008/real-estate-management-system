@@ -370,10 +370,10 @@ Read-only aggregates over the canonical views, fetched in Server Components:
   function; the function locks `bmr_accounts FOR UPDATE` first, validates the
   plan, writes allocations + caches + audit, and commits or rolls back. The
   app never issues `BEGIN/COMMIT` and never batches statements.
-- **Concurrency is the DB's job:** row locks, the partial unique index on
-  `payment_allocations(installment_id) WHERE status='ACTIVE'`, and cap CHECKs
-  prevent double-funding. The concurrency test suite (2 racing sessions) proves
-  this.
+- **Concurrency is the DB's job:** row locks (BMR + target installment), the
+  transactionally maintained `paid_amount` cap in `apply_allocation_plan`, and
+  cap CHECKs prevent over-funding (installments, dev charges, booking money).
+  The concurrency test suite (2 racing sessions) proves this.
 - **Multi-call workflows** (create BMR + link plots; transfer + documents) are
   orchestrated by a service with compensating actions: on failure of a later
   step, the service rolls the earlier step back through its own function

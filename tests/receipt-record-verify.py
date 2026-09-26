@@ -276,12 +276,12 @@ def main():
         record("console: clean at login", not cdp.console_errors, "; ".join(cdp.console_errors[:2]))
 
         # ---- Pick an ACTIVE BMR with plenty remaining and an ACTIVE installment.
-        # NOTE: full-installment payments are required here. The live database
-        # still enforces installments_check (paid_amount = 0 or paid_amount =
-        # amount) — migration 00034 relaxed apply_allocation_plan but the table
-        # CHECK was never dropped, so partial installment allocations are
-        # rejected by the DB. Paying full installment amounts avoids that
-        # pre-existing rule while exercising the same receipt-number flow.
+        # NOTE: this probe deliberately pays a full installment amount. Partial
+        # installment allocations are supported (00034 relaxed
+        # apply_allocation_plan; migration 00077 dropped the obsolete
+        # installments_check that still rejected them), so the constraint is no
+        # longer a reason to avoid them — a whole-installment allocation simply
+        # keeps the receipt-number flow's amount assertions simple.
         PAY_AMOUNT = "2800"
         ledgers = rest(
             "/rest/v1/v_bmr_ledger?select=bmr_id,bmr_number,bmr_status,remaining"
