@@ -10,8 +10,9 @@ import {
   type EditPaymentInput,
   type RecordPaymentInput,
 } from "@/lib/services/payment.service";
-import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
+import { AppError, fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
+import { paymentRecordFailureMessage } from "@/lib/services/payment-failure";
 import { getBmr } from "@/lib/repositories/bmr.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
@@ -33,8 +34,10 @@ export async function paymentRecordAction(
     return ok({ paymentId });
   } catch (error) {
     const mapped = mapError(error);
+    // D-3: the log keeps the raw message for diagnostics; the client only
+    // ever receives the sanitized user-facing copy built below.
     logger.error("payment-record", mapped, { bmrId: input.bmrId });
-    return fail(error);
+    return fail(new AppError(mapped.code, paymentRecordFailureMessage(mapped)));
   }
 }
 

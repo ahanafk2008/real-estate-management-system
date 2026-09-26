@@ -53,7 +53,7 @@ export function FinancialSummary({
 }) {
   if (compact) {
     return (
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <KvRow label="Total payable" value={<Money value={payable} />} />
         <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
         <KvRow
