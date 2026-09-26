@@ -280,8 +280,12 @@ function ContextAction({ pathname }: { pathname: string }) {
     );
   }
   if (pathname === "/customers" || pathname.startsWith("/customers?")) {
+    /* The Customers page renders its own page-level "New Customer" CTA, so the
+       header shortcut is a duplicate on phones — and at 320–390px it squeezed
+       the route identity (eyebrow/title) down to ~34px. Keep the shortcut from
+       `sm` up, where the header has room; narrow screens use the page CTA. */
     return (
-      <Link href="/customers/new">
+      <Link href="/customers/new" className="hidden sm:block">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
           New Customer

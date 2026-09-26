@@ -59,7 +59,7 @@ export default async function CustomerDetailPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        title={customer.full_name}
+        title={<span className="break-words">{customer.full_name}</span>}
         subtitle={customer.phones.find((p) => p.is_primary)?.phone_number ?? "—"}
         backHref="/customers"
         actions={
@@ -111,7 +111,7 @@ export default async function CustomerDetailPage({
             {details.map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
                 <dt className="text-muted">{label}</dt>
-                <dd className="text-right font-medium text-foreground">{value}</dd>
+                <dd className="min-w-0 break-words text-right font-medium text-foreground">{value}</dd>
               </div>
             ))}
           </dl>

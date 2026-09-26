@@ -113,7 +113,7 @@ export default async function CustomersPage({
                   <div className="flex items-start justify-between gap-3">
                     <Link
                       href={`/customers/${c.id}`}
-                      className="min-w-0 font-medium leading-snug text-foreground hover:underline"
+                      className="min-w-0 break-words font-medium leading-snug text-foreground hover:underline"
                     >
                       {c.full_name}
                     </Link>

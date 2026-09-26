@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { universalSearchAction } from "@/app/actions/search";
 import type { UniversalSearchResult } from "@/lib/search/types";
@@ -99,6 +99,16 @@ interface GlobalSearchState {
 
 const SEARCH_DEBOUNCE_MS = 250;
 
+/* Results-listbox geometry. The previous fixed `max-h-96` (384px) exceeded the
+   room left under the mobile header on short landscape viewports (568×320 etc.)
+   and the bottom results sat physically below the viewport. The cap is now
+   measured against the viewport, following the viewport-aware dropdown menus
+   used elsewhere (document upload, TrashFilters, TrashRowActions). */
+const SEARCH_MENU_MAX_HEIGHT = 384; // desktop cap — matches the previous max-h-96
+const SEARCH_MENU_GAP = 4; // input → listbox spacing (mt-1)
+const SEARCH_MENU_GUTTER = 12; // clearance kept from the viewport bottom
+const SEARCH_MENU_MIN_HEIGHT = 44; // never collapse below one result row
+
 export function GlobalSearch({
   placeholder = "Search…",
   shortcut = true,
@@ -119,6 +129,21 @@ export function GlobalSearch({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [state, setState] = useState<GlobalSearchState>({ status: "idle", result: null, errorMessage: null });
+  const [menuMaxHeight, setMenuMaxHeight] = useState(SEARCH_MENU_MAX_HEIGHT);
+
+  /* Viewport-aware budget for the results listbox: measured from the input so
+     the list can never extend past the bottom of the viewport — on short
+     landscape screens the list scrolls inside this budget instead of hanging
+     below the fold. Called before opening so the first paint is already
+     positioned, and re-run on resize while the list is open. The listbox is
+     anchored to the sticky header, so scrolling cannot invalidate it. */
+  const measureMenuHeight = useCallback(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    const rect = input.getBoundingClientRect();
+    const available = window.innerHeight - rect.bottom - SEARCH_MENU_GAP - SEARCH_MENU_GUTTER;
+    setMenuMaxHeight(Math.max(Math.min(SEARCH_MENU_MAX_HEIGHT, available), SEARCH_MENU_MIN_HEIGHT));
+  }, []);
 
   const trimmed = query.trim();
   const groups = state.result?.groups ?? [];
@@ -187,6 +212,7 @@ export function GlobalSearch({
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
+      measureMenuHeight();
       setOpen(true);
       setActiveIndex((i) => Math.min(i + 1, flatRows.length - 1));
     } else if (e.key === "ArrowUp") {
@@ -219,6 +245,17 @@ export function GlobalSearch({
   const loading = state.status === "loading";
   const showDropdown = open && trimmed.length > 0;
   const activeId = activeIndex >= 0 ? `gs-option-${activeIndex}` : undefined;
+
+  /* Rotation / window resize while the listbox is open: the available space
+     under the input changes, so re-measure to keep the menu inside the
+     viewport (e.g. 568×320 landscape → portrait). */
+  useEffect(() => {
+    if (!showDropdown) return;
+    measureMenuHeight();
+    window.addEventListener("resize", measureMenuHeight);
+    return () => window.removeEventListener("resize", measureMenuHeight);
+  }, [showDropdown, measureMenuHeight]);
+
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
       <form role="search" onSubmit={handleSubmit} aria-busy={loading || undefined}>
@@ -234,6 +271,7 @@ export function GlobalSearch({
             const value = e.target.value;
             setQuery(value);
             if (value.trim()) {
+              measureMenuHeight();
               setOpen(true);
             } else {
               setState({ status: "idle", result: null, errorMessage: null });
@@ -270,7 +308,8 @@ export function GlobalSearch({
           id="global-search-listbox"
           role="listbox"
           aria-label="Search results"
-          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-96 overflow-y-auto rounded-[7px] border border-edge bg-surface shadow-lg"
+          className="absolute left-0 right-0 top-full z-40 mt-1 overflow-y-auto overscroll-contain rounded-[7px] border border-edge bg-surface shadow-lg"
+          style={{ maxHeight: menuMaxHeight }}
         >
           {state.status === "error" ? (
             <p className="px-3 py-3 text-[12.5px] text-brick">
