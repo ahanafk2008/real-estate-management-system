@@ -7,6 +7,7 @@ import { paymentRecordAction } from "@/app/actions/payment";
 import type { Target } from "@/app/(app)/financial/payments/types";
 import type { PaymentMethod } from "@/lib/supabase/types";
 import { PAYMENT_RECORD_FAILURE } from "@/lib/services/payment-failure";
+import { isPositiveAmount } from "@/lib/payments/amount";
 import { Stepper } from "@/components/ui/stepper";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
@@ -334,7 +335,26 @@ function PaymentMethodSelect({
   );
 }
 
-type Selection = Record<string, number>;
+/* What the Allocation step currently holds: which targets this payment funds,
+   and — as the raw text of the row's amount field — how much goes to each.
+   Key presence is the selection (the checkbox); the text is the editable
+   amount. The text is kept verbatim so an in-progress edit ("" after clearing
+   the field, "0" on the way to "0.5", …) is never mistaken for a deselection:
+   the amount input must behave like any other form field. Numbers are parsed
+   from the text wherever one is needed (totals, validation, submission), so
+   the allocation still has exactly one source of truth. */
+type Selection = Record<string, string>;
+
+/** The amount a raw allocation text currently names, or null while it names
+ *  none yet ("", "0.", "1e", "-" …). Such a text contributes nothing to the
+ *  allocated total and keeps the step incomplete, but it never touches the
+ *  row's selection or the input that holds it. */
+function parseAmount(text: string): number | null {
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  const num = Number(trimmed);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
 
 export type RecordPaymentInitial = {
   bmrId: string;
@@ -355,6 +375,10 @@ export function RecordPaymentWizard({
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [amount, setAmount] = useState("");
+  /* D-5: whether the admin has edited the amount at all. A pristine empty
+     field leaves Continue disabled without shouting; once touched, clearing it
+     is explained by the same validation message as any other bad value. */
+  const [amountTouched, setAmountTouched] = useState(false);
   const [paymentDate, setPaymentDate] = useState(new Date().toISOString().slice(0, 10));
   const [method, setMethod] = useState<PaymentMethod>("CASH");
   const [methodFields, setMethodFields] = useState<Record<string, string>>({});
@@ -364,6 +388,8 @@ export function RecordPaymentWizard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const methodSelectId = useId();
+  /** D-5: the id the amount input's aria-describedby resolves to. */
+  const amountErrorId = useId();
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const wizardActionsRef = useRef<HTMLDivElement>(null);
   const previousButtonRef = useRef<HTMLButtonElement>(null);
@@ -415,10 +441,24 @@ export function RecordPaymentWizard({
 
   const steps = ["Payment information", "Method details", "Allocation", "Review"];
   const paymentAmount = Number(amount) || 0;
+  /* D-5: the Payment information step answers exactly the question the server's
+     requireAmount will ask — positive amount, at most 2 decimal places — using
+     the same shared rule (lib/payments/amount) against the raw text the admin
+     typed. "1500.005" / "0.001" are therefore refused here, before Method
+     details, instead of walking into an unusable Allocation step or surfacing
+     as a server error at submission time. */
+  const amountIsValid = isPositiveAmount(amount);
+  /* The message appears as soon as the touched text is not a valid amount and
+     clears the moment it is, so both entering and correcting a value get
+     immediate feedback. */
+  const amountError =
+    amountIsValid || (!amountTouched && amount === "")
+      ? null
+      : "Enter a positive amount with no more than 2 decimal places.";
   // Temporary allocation UI state only — after submission the database ledger
   // (payments + payment_allocations) remains authoritative.
   const allocatedPaymentAmount = Object.values(selection).reduce(
-    (s, v) => s + (Number(v) || 0),
+    (s, v) => s + (parseAmount(v) ?? 0),
     0
   );
   const unallocatedPaymentAmount = paymentAmount - allocatedPaymentAmount;
@@ -451,10 +491,10 @@ export function RecordPaymentWizard({
         // The allocation state may only ever contain amounts the current
         // payment can cover: cap the assignment at the unallocated remainder
         // so Allocated <= Payment always holds.
-        const allocated = Object.values(sel).reduce((s, v) => s + (Number(v) || 0), 0);
+        const allocated = Object.values(sel).reduce((s, v) => s + (parseAmount(v) ?? 0), 0);
         const room = round2(paymentAmount - allocated);
         if (room <= 0.005) return sel;
-        next[key] = round2(Math.min(available, room));
+        next[key] = String(round2(Math.min(available, room)));
       }
       return next;
     });
@@ -474,7 +514,7 @@ export function RecordPaymentWizard({
         if (t.type !== "INSTALLMENT" || t.available <= 0) continue;
         const allocation = round2(Math.min(remainingPayment, t.available));
         if (allocation > 0) {
-          next[t.key] = allocation;
+          next[t.key] = String(allocation);
           remainingPayment = round2(remainingPayment - allocation);
         }
       }
@@ -482,21 +522,29 @@ export function RecordPaymentWizard({
     });
   }
 
+  /* D-4: an amount edit stores exactly what the field reports — empty and
+     half-typed values included. The row keeps its selection, so its input,
+     its focus and its place in the tab order all survive a clear-and-retype.
+     Validity is derived on read; it is never enforced by destroying the
+     control. */
   function setTargetAmount(key: string, value: string) {
-    setSelection((sel) => {
-      const next = { ...sel };
-      const num = Number(value);
-      if (!value || Number.isNaN(num) || num <= 0) {
-        delete next[key];
-      } else {
-        next[key] = num;
-      }
-      return next;
-    });
+    setSelection((sel) => (sel[key] === undefined ? sel : { ...sel, [key]: value }));
+  }
+
+  /* D-4 commit point: once the field is left, park an unusable entry as ""
+     (the row stays selected and the input stays mounted) and normalise a
+     usable one to the ≤ 2-decimal shape the server accepts — the same
+     precision the previous number-valued state produced at submit time. */
+  function commitTargetAmount(key: string, value: string) {
+    const parsed = parseAmount(value);
+    const normalized = parsed === null ? "" : String(round2(parsed));
+    setSelection((sel) =>
+      sel[key] === undefined || sel[key] === normalized ? sel : { ...sel, [key]: normalized }
+    );
   }
 
   const canNext = useMemo(() => {
-    if (step === 0) return paymentAmount > 0 && !!paymentDate && !amountExceedsBalance;
+    if (step === 0) return amountIsValid && !!paymentDate && !amountExceedsBalance;
     if (step === 1) {
       if (method === "CHEQUE") return !!(methodFields.chequeNumber && methodFields.bankName);
       if (method === "MOBILE_BANKING")
@@ -505,24 +553,38 @@ export function RecordPaymentWizard({
     }
     if (step === 2) {
       const overAllocated = initial.targets.some(
-        (t) => selection[t.key] !== undefined && (selection[t.key] ?? 0) > t.available + 0.005
+        (t) => (parseAmount(selection[t.key] ?? "") ?? 0) > t.available + 0.005
+      );
+      // An empty or half-typed amount makes the step incomplete (Continue
+      // stays disabled) without disturbing the row that is being edited.
+      const incomplete = initial.targets.some(
+        (t) => selection[t.key] !== undefined && parseAmount(selection[t.key] ?? "") === null
       );
       return (
         paymentAmount > 0 &&
         Object.keys(selection).length > 0 &&
+        !incomplete &&
         Math.abs(unallocatedPaymentAmount) < 0.005 &&
         !overAllocated
       );
     }
     return true;
-  }, [step, paymentAmount, paymentDate, method, methodFields, selection, unallocatedPaymentAmount, amountExceedsBalance, initial.targets]);
+  }, [step, amountIsValid, paymentAmount, paymentDate, method, methodFields, selection, unallocatedPaymentAmount, amountExceedsBalance, initial.targets]);
 
   async function submit() {
     setBusy(true);
     setError(null);
     const plan = initial.targets
       .filter((t) => selection[t.key] !== undefined)
-      .map((t) => ({ type: t.type, targetId: t.targetId, amount: String(selection[t.key]), bmrPropertyId: t.bmrPropertyId }));
+      .map((t) => ({
+        type: t.type,
+        targetId: t.targetId,
+        // canNext (step 2) only lets the wizard reach Review with every
+        // selection naming a positive amount; the normalised value sent here
+        // matches the ≤ 2-decimal precision the server requires.
+        amount: String(round2(parseAmount(selection[t.key] ?? "") ?? 0)),
+        bmrPropertyId: t.bmrPropertyId,
+      }));
     /* D-1 + D-3: the action resolves failures with sanitized, user-facing
      copy (raw diagnostics stay in the server log), and a rejected promise —
      network drop, server restart — is folded into the same generic message
@@ -530,7 +592,11 @@ export function RecordPaymentWizard({
      focus lands on the alert; only success navigates away. */
     const result = await paymentRecordAction({
       bmrId: initial.bmrId,
-      amount: String(paymentAmount),
+      // D-5: only an amount the server rule accepts can reach Review, so the
+      // validated text itself is submitted — the server checks byte-for-byte
+      // what the admin typed (no Number → String round-trip that could rename
+      // a valid value, e.g. an exponent or an out-of-range float).
+      amount: amount.trim(),
       paymentDate,
       method,
       plan,
@@ -593,14 +659,19 @@ export function RecordPaymentWizard({
         </h2>
         {step === 0 ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Amount (৳) *">
+            <Field label="Amount (৳) *" error={amountError} errorId={amountErrorId}>
               <Input
                 type="number"
                 min="0.01"
                 step="0.01"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => {
+                  setAmountTouched(true);
+                  setAmount(e.target.value);
+                }}
                 placeholder="0.00"
+                aria-invalid={amountError ? true : undefined}
+                aria-describedby={amountError ? amountErrorId : undefined}
               />
             </Field>
             <Field label="Payment date *">
@@ -624,7 +695,7 @@ export function RecordPaymentWizard({
             <Field label="Notes">
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
             </Field>
-            {paymentAmount > 0 && amountExceedsBalance ? (
+            {amountIsValid && amountExceedsBalance ? (
               <div className="rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger sm:col-span-2">
                 {hasNoOutstandingBalance
                   ? "This BMR has no outstanding balance. A payment cannot be recorded because there are no unpaid obligations."
@@ -750,9 +821,10 @@ export function RecordPaymentWizard({
               className="divide-y divide-edge overflow-hidden rounded-md border border-edge list-none m-0 p-0"
             >
               {initial.targets.map((t) => {
-                const selected = selection[t.key] !== undefined;
-                const value = selection[t.key] ?? 0;
-                const tooMuch = value > t.available;
+                const amountText = selection[t.key];
+                const selected = amountText !== undefined;
+                const amount = parseAmount(amountText ?? "");
+                const tooMuch = (amount ?? 0) > t.available;
                 const isOriginatingInstallment =
                   originatingInstallmentId &&
                   t.type === "INSTALLMENT" &&
@@ -786,12 +858,17 @@ export function RecordPaymentWizard({
                       </div>
                       {selected && !t.fixed ? (
                         <div className="mt-1.5 max-w-32">
+                          {/* D-4: the input mirrors the raw amount text, so the
+                              field stays mounted, keeps focus and keeps the
+                              browser's own in-progress number editing ("0" on
+                              the way to "0.5") while the admin retypes. */}
                           <Input
                             type="number"
                             min="0.01"
                             step="0.01"
-                            value={value || ""}
+                            value={amountText ?? ""}
                             onChange={(e) => setTargetAmount(t.key, e.target.value)}
+                            onBlur={(e) => commitTargetAmount(t.key, e.target.value)}
                             className="h-8 w-full"
                             aria-label={`Amount for ${t.label}`}
                           />
@@ -835,7 +912,7 @@ export function RecordPaymentWizard({
                 {selectedTargets.map((t) => (
                   <li key={t.key} className="flex items-center justify-between px-4 py-2 text-sm">
                     <span className="text-foreground">{t.label}</span>
-                    <span className="font-medium tabular-nums text-foreground">{formatTaka(selection[t.key])}</span>
+                    <span className="font-medium tabular-nums text-foreground">{formatTaka(parseAmount(selection[t.key] ?? "") ?? 0)}</span>
                   </li>
                 ))}
               </ul>

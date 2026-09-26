@@ -45,6 +45,7 @@ export function Field({
   htmlFor,
   hint,
   error,
+  errorId,
   children,
   className,
 }: {
@@ -52,6 +53,13 @@ export function Field({
   htmlFor?: string;
   hint?: string;
   error?: string | null;
+  /**
+   * Optional id for the error paragraph, so a caller can point the control's
+   * `aria-describedby` at the message it belongs to (Record Payment amount
+   * validation, D-5). Callers that do not pass it keep the previous markup
+   * exactly — the paragraph renders without an id.
+   */
+  errorId?: string;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -85,7 +93,7 @@ export function Field({
         </label>
       ) : null}
       {control}
-      {error ? <p className="text-xs text-danger">{error}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null}
+      {error ? <p id={errorId} className="text-xs text-danger">{error}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null}
     </div>
   );
 }

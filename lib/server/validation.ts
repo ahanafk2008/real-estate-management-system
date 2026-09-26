@@ -1,7 +1,7 @@
 import { ValidationError } from "@/lib/server/errors";
+import { isPositiveAmount } from "@/lib/payments/amount";
 import type { AllocationType, PaymentMethod } from "@/lib/supabase/types";
 
-const AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -34,8 +34,14 @@ export function requireDate(value: unknown, field: string): string {
   return value;
 }
 
+/**
+ * Server-side name of the shared positive-amount rule. The implementation
+ * lives in `lib/payments/amount` so the Record Payment wizard's Payment
+ * information step validates against this exact rule (D-5) instead of a
+ * parallel client copy that could drift.
+ */
 export function isAmount(value: unknown): value is string {
-  return typeof value === "string" && AMOUNT_RE.test(value.trim()) && Number(value) > 0;
+  return isPositiveAmount(value);
 }
 
 export function requireAmount(value: unknown, field: string): string {

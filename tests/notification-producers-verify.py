@@ -7,8 +7,11 @@ tests/receipt-record-verify.py, whose payment-wizard helpers are reused — and
 proves, end to end through the REAL UI flows (every business mutation goes
 through the app's own server actions; the notification producers run inside
 them on the server):
-  1. FAILED payment (amount with 3 decimals passes the wizard's client checks
-     but the server's requireAmount rejects it before any DB write)
+  1. FAILED payment (a valid Step-1 amount paired with a whitespace-only
+     Receipt number — legal through the wizard's client checks, rejected by
+     the server's requireOptionalString before any DB write; since D-5 the old
+     trigger, a 3-decimal amount, is refused client-side at Step 1 and is
+     covered by tests/d5-step1-amount-verify.py instead)
         -> NO notification row of any type is created
   2. SUCCESSFUL payment (full-installment allocation, unique receipt marker)
         -> exactly ONE PAYMENT_RECEIVED row for that payment id, no duplicates
@@ -77,8 +80,12 @@ ADMIN_PASSWORD = h.PASSWORD
 MARK = f"NT-PROD-{int(time.time())}"
 RECEIPT1 = f"{MARK}-P1"
 RECEIPT2 = f"{MARK}-P2"
-RECEIPTF = f"{MARK}-FAIL"
-FAIL_AMOUNT = "1.009"  # 3 decimals: client accepts, server requireAmount rejects
+# Server-failure fixture (D-1/D-3 pattern): an amount that passes Step 1 plus
+# a whitespace-only optional Receipt number, which the server's
+# requireOptionalString rejects before any DB write. D-5 refuses a 3-decimal
+# amount client-side at Step 1, so it can no longer reach the server.
+FAIL_AMOUNT = "1"
+FAIL_RECEIPT = "   "
 REFUND_REASON_R1 = f"{MARK} refund created (producer verify)"
 REFUND_REASON_CANCEL = f"{MARK} refund cancelled (producer verify)"
 BMR_CANCEL_REASON = f"{MARK} BMR cancelled (producer verify)"
@@ -340,9 +347,9 @@ def bell_wait_for_text(cdp, needle, timeout=40):
         time.sleep(1.0)
     return False
 def wait_for_failed_payment(cdp, timeout=30):
-    """A failed submission bounces the Record Payment wizard back to a
-    non-final step (Continue present, Record Payment gone) and never
-    redirects to /financial/payments. Returns True only for that state."""
+    """A failed submission keeps the admin on the sheet's Review step with the
+    friendly role="alert" banner (D-1) and never redirects to
+    /financial/payments. Returns True only for that state."""
     deadline = time.time() + timeout
     while time.time() < deadline:
         path = h.js(cdp, "window.location.pathname") or ""
@@ -353,10 +360,12 @@ def wait_for_failed_payment(cdp, timeout=30):
             "(()=>{const ds=Array.from(document.querySelectorAll('[role=\"dialog\"]'));"
             "const d=ds.find(x=>(x.innerText||'').includes('Payment information'));"
             "if(!d) return null;"
-            "const ts=[...d.querySelectorAll('button')].map(b=>(b.innerText||'').trim());"
-            "return {cont:ts.includes('Continue'), rec:ts.includes('Record Payment')};})()",
+            "const t=d.innerText||'';"
+            "const a=d.querySelector('[role=\"alert\"]');"
+            "return {review:t.includes('Total allocated')&&t.includes('Current Payment'),"
+            "alert:!!a&&(a.innerText||'').trim().length>0};})()",
         )
-        if state and state.get("cont") is True and state.get("rec") is False:
+        if state and state.get("review") is True and state.get("alert") is True:
             return True
         time.sleep(0.5)
     return False
@@ -539,17 +548,18 @@ def main():
         bmr_id, bmr_number = fixture["bmr_id"], fixture["bmr_number"]
         print(f"fixture: BMR {bmr_number} ({bmr_id}) installments {amount1} / {amount2}", flush=True)
         # ============ 1. FAILED payment -> no notification =================
+        pay_before = rest(f"/rest/v1/payments?select=id&bmr_id=eq.{bmr_id}")
         open_record_wizard(cdp, bmr_id)
-        rw.run_wizard(cdp, FAIL_AMOUNT, receipt=RECEIPTF)
+        rw.run_wizard(cdp, FAIL_AMOUNT, receipt=FAIL_RECEIPT)
         bounced = wait_for_failed_payment(cdp, timeout=30)
         time.sleep(1.0)
         cdp.listen()
-        record("failed payment: server rejected it (wizard bounced back, no redirect)",
+        record("failed payment: server rejected it (stayed on Review with the "
+               "friendly alert, no redirect)",
                bounced)
-        payF = rest(
-            f"/rest/v1/payments?select=id,receipt_number&receipt_number=eq.{RECEIPTF}"
-        )
-        record("failed payment: no payment row committed", len(payF) == 0, f"{len(payF)} row(s)")
+        payF = rest(f"/rest/v1/payments?select=id&bmr_id=eq.{bmr_id}")
+        record("failed payment: no payment row committed",
+               len(payF) == len(pay_before), f"{len(payF)} row(s), was {len(pay_before)}")
         rows = new_notifs()
         record("failed payment: NO notification rows created", len(rows) == 0,
                f"{len(rows)} row(s)")

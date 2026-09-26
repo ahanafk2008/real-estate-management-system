@@ -2,7 +2,10 @@
 Live browser verification for the Record Payment failure experience
 (defects D-1 + D-3) against the local dev server in a real (headless) Chrome.
 
-  A. FAILED SUBMISSION — user-facing validation failure (3-decimal amount),
+  A. FAILED SUBMISSION — user-facing validation failure (whitespace-only
+     Receipt number — the server rejects it with a validation error. Since
+     D-5 the old trigger, a 3-decimal amount, is refused client-side at
+     Step 1 and is covered by tests/d5-step1-amount-verify.py instead),
      driven entirely from the KEYBOARD (Tab to Record Payment, Enter):
        1. the wizard stays on Review (no jump to Allocation) and the review
           summary is still on screen
@@ -157,6 +160,21 @@ def sheet_set(cdp, selector, value):
     return set_value(cdp, sheet_finder(selector), value)
 
 
+# The Receipt number Field wires its label to the input (htmlFor), so the
+# control is addressable without a dedicated aria-label.
+RECEIPT_FINDER = (
+    f"(() => {{ const sheet = {RECORD_SHEET};"
+    " const l = sheet"
+    " ? [...sheet.querySelectorAll('label')].find(x => (x.textContent || '').trim().startsWith('Receipt number'))"
+    " : null;"
+    " return l && l.htmlFor ? document.getElementById(l.htmlFor) : null; })()"
+)
+
+
+def set_receipt(cdp, value):
+    return set_value(cdp, RECEIPT_FINDER, value)
+
+
 def press_key(cdp, key, code, vk):
     """A real CDP key event so the browser performs its default action
     (Tab moves focus, Enter activates the focused button)."""
@@ -181,9 +199,15 @@ def open_record_wizard(cdp, bmr_id):
     time.sleep(0.4)
 
 
-def advance_to_allocation(cdp, amount):
-    """Step 1 (amount + Cash) -> step 2 (method details) -> step 3 (allocation)."""
+def advance_to_allocation(cdp, amount, receipt=None):
+    """Step 1 (amount + Cash) -> step 2 (method details) -> step 3 (allocation).
+
+    `receipt` optionally fills the Receipt number field on Step 1 — used to
+    provoke a server-side validation failure now that D-5 refuses a
+    3-decimal amount before it can leave the browser."""
     assert sheet_set(cdp, "input[type=number]", amount), "amount input missing"
+    if receipt is not None:
+        assert set_receipt(cdp, receipt), "receipt input missing"
     time.sleep(0.4)
     assert click_button(cdp, RECORD_SHEET, "Continue"), "step 1 Continue unavailable"
     h.wait_for(cdp, f"({RECORD_SHEET}).innerText.includes('No additional details required for Cash')", timeout=25)
@@ -272,10 +296,10 @@ def active_info(cdp):
         "(() => { const el = document.activeElement; return { tag: el.tagName, text: ((el.innerText || '') + ' ' + (el.getAttribute('aria-label') || '')).trim().slice(0, 60) }; })()",
     )
 
-def run_failure_flow(cdp, bmr_id, inst_no, amount_str):
-    """Wizard → Review with an amount the server rejects."""
+def run_failure_flow(cdp, bmr_id, inst_no, amount_str, receipt=None):
+    """Wizard → Review with input the server rejects (`receipt` optional)."""
     open_record_wizard(cdp, bmr_id)
-    advance_to_allocation(cdp, amount_str)
+    advance_to_allocation(cdp, amount_str, receipt=receipt)
     allocate_manual(cdp, inst_no, amount_str)
     continue_to_review(cdp)
 
@@ -376,7 +400,10 @@ def main():
         )
         record("A (regression D1/C1): Amount label points at the amount input", label_target == "INPUT|number", str(label_target))
 
-        advance_to_allocation(cdp, "100.123")
+        # D-5: a 3-decimal amount can no longer leave Step 1, so the server-side
+        # validation failure is provoked by the whitespace-only Receipt number
+        # (requireOptionalString -> ValidationError -> canonical INPUT_CHECK).
+        advance_to_allocation(cdp, "100.12", receipt="   ")
         focus_after_continue = active_info(cdp)
         record(
             "A (regression C2): step heading takes focus after Continue",
@@ -386,7 +413,7 @@ def main():
         skip_link = h.js(cdp, f"({RECORD_SHEET}).querySelector('a[href=\\\"#wizard-actions\\\"]') !== null")
         record("A (regression D3): allocation skip link present", skip_link is True, str(skip_link))
 
-        allocate_manual(cdp, inst_no, "100.123")
+        allocate_manual(cdp, inst_no, "100.12")
         continue_to_review(cdp)
         focus_on_review = active_info(cdp)
         record(
@@ -444,6 +471,9 @@ def main():
             assert click_button(cdp, RECORD_SHEET, "Previous"), "Previous unavailable while retreating"
             time.sleep(0.3)
         assert sheet_set(cdp, "input[type=number]", "100.12"), "amount input missing on step 1"
+        # The retry must also clear the whitespace-only receipt that produced
+        # the original failure, or the server would reject again.
+        assert set_receipt(cdp, ""), "receipt input missing while retreating"
         time.sleep(0.4)
         assert click_button(cdp, RECORD_SHEET, "Continue"), "step 1 Continue unavailable (retry)"
         time.sleep(0.4)
@@ -565,7 +595,7 @@ def main():
             h.wait_for(cdp, "document.body.innerText.includes('Record Payment')", timeout=60)
             baseline_w = h.js(cdp, "Math.max(document.documentElement.scrollWidth, window.innerWidth)")
             count_w = payments_count(bmr_d)
-            run_failure_flow(cdp, bmr_d, inst_no_d, "100.123")
+            run_failure_flow(cdp, bmr_d, inst_no_d, "100.12", receipt="   ")
             assert click_button(cdp, RECORD_SHEET, "Record Payment"), f"Record Payment unavailable @{w}"
             alert_w = wait_alert(cdp)
             record(f"D@{w}: canonical message", bool(alert_w) and alert_w["text"] == INPUT_CHECK, str(alert_w))
