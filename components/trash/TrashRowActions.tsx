@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { trashRestoreAction, trashPurgeAction } from "@/app/actions/trash";
 import type { DeletedRecordRow } from "@/lib/repositories/trash.repository";
@@ -64,6 +65,21 @@ function ActionConfirm({ label, title, body, variant, open, onClose, busy, error
   );
 }
 
+const MOBILE_MENU_WIDTH = 176; // w-44 — matches the previous absolute menu width
+const MOBILE_MENU_GAP = 4; // trigger → menu spacing (previous mt-1)
+const MOBILE_MENU_GUTTER = 8; // smallest safe margin kept from the viewport edge
+const MOBILE_MENU_EST_HEIGHT = 134; // 3 rows × 44px min-height + 1px border × 2
+
+/** Viewport-anchored geometry for the portalled mobile menu. */
+type MobileMenuCoords = {
+  left: number;
+  width: number;
+  /** Trigger edge the menu is attached to (its top edge when placed below). */
+  top: number;
+  placement: "top" | "bottom";
+  maxHeight: number;
+};
+
 export function TrashRowActions({
   record,
   actorName,
@@ -80,14 +96,47 @@ export function TrashRowActions({
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [purgeOpen, setPurgeOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuCoords, setMenuCoords] = useState<MobileMenuCoords | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  /* The mobile menu is portalled to <body> and anchored to the viewport (same
+     pattern as TrashFilters): the Trash card container uses overflow-hidden
+     for its rounded boundary, which would otherwise clip an
+     absolutely-positioned menu on the last card. The menu flips above the
+     trigger when there is not enough room below and is clamped inside the
+     viewport horizontally. */
+  const measureMobileMenu = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const height = mobileMenuRef.current?.offsetHeight ?? MOBILE_MENU_EST_HEIGHT;
+    const width = Math.min(MOBILE_MENU_WIDTH, window.innerWidth - MOBILE_MENU_GUTTER * 2);
+    const below = window.innerHeight - rect.bottom - MOBILE_MENU_GAP - MOBILE_MENU_GUTTER;
+    const above = rect.top - MOBILE_MENU_GAP - MOBILE_MENU_GUTTER;
+    const placement = below < height && above > below ? "top" : "bottom";
+    const available = placement === "top" ? above : below;
+    const maxLeft = window.innerWidth - width - MOBILE_MENU_GUTTER;
+    setMenuCoords({
+      left: Math.min(Math.max(rect.right - width, MOBILE_MENU_GUTTER), Math.max(maxLeft, MOBILE_MENU_GUTTER)),
+      width,
+      top: placement === "top" ? rect.top - MOBILE_MENU_GAP : rect.bottom + MOBILE_MENU_GAP,
+      placement,
+      maxHeight: Math.max(Math.min(height, available), 44),
+    });
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+      const target = e.target as Node;
+      /* The menu lives in a portal, so it is not inside menuRef. */
+      if (menuRef.current?.contains(target)) return;
+      if (mobileMenuRef.current?.contains(target)) return;
+      setMenuOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -99,6 +148,31 @@ export function TrashRowActions({
       document.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
+
+  /* Re-measure with the real menu height once mounted, then keep the
+     portalled menu glued to its trigger on scroll/resize. A trigger scrolled
+     clear of the viewport dismisses the menu rather than anchoring it
+     off-screen. */
+  useEffect(() => {
+    if (!menuOpen) return;
+    measureMobileMenu();
+    function reposition(event?: Event) {
+      const target = event?.target;
+      if (target instanceof Node && mobileMenuRef.current?.contains(target)) return;
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (rect && (rect.bottom < 0 || rect.top > window.innerHeight)) {
+        setMenuOpen(false);
+        return;
+      }
+      measureMobileMenu();
+    }
+    document.addEventListener("scroll", reposition, true);
+    window.addEventListener("resize", reposition);
+    return () => {
+      document.removeEventListener("scroll", reposition, true);
+      window.removeEventListener("resize", reposition);
+    };
+  }, [menuOpen, measureMobileMenu]);
 
   async function run(action: () => Promise<ActionResult<unknown>>, onOk: () => void) {
     setBusy(true);
@@ -137,8 +211,16 @@ export function TrashRowActions({
       {/* Mobile kebab */}
       <div className="relative sm:hidden" ref={menuRef}>
         <button
+          ref={triggerRef}
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => {
+            if (menuOpen) {
+              setMenuOpen(false);
+              return;
+            }
+            measureMobileMenu();
+            setMenuOpen(true);
+          }}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent"
@@ -150,47 +232,60 @@ export function TrashRowActions({
             <circle cx="15" cy="12" r="1.75" />
           </svg>
         </button>
-        {menuOpen && (
-          <div
-            role="menu"
-            className="absolute top-full right-0 z-50 mt-1 w-44 rounded-md border border-edge bg-surface shadow-lg ring-1 ring-black/5"
-          >
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                setDetailsOpen(true);
-              }}
-              className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-foreground hover:bg-surface-muted"
-            >
-              View details
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                setRestoreOpen(true);
-              }}
-              className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-foreground hover:bg-surface-muted"
-            >
-              Restore
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                setPurgeOpen(true);
-              }}
-              className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-danger hover:bg-surface-muted"
-            >
-              Permanently delete
-            </button>
-          </div>
-        )}
       </div>
+      {menuOpen && menuCoords
+        ? createPortal(
+            <div
+              ref={mobileMenuRef}
+              role="menu"
+              className="fixed z-[60] overflow-y-auto overscroll-contain rounded-md border border-edge bg-surface shadow-lg ring-1 ring-black/5 sm:hidden"
+              style={{
+                left: menuCoords.left,
+                width: menuCoords.width,
+                maxHeight: menuCoords.maxHeight,
+                transformOrigin: menuCoords.placement === "top" ? "bottom right" : "top right",
+                ...(menuCoords.placement === "top"
+                  ? { bottom: window.innerHeight - menuCoords.top }
+                  : { top: menuCoords.top }),
+              }}
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setDetailsOpen(true);
+                }}
+                className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-foreground hover:bg-surface-muted"
+              >
+                View details
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setRestoreOpen(true);
+                }}
+                className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-foreground hover:bg-surface-muted"
+              >
+                Restore
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setPurgeOpen(true);
+                }}
+                className="block w-full min-h-[44px] px-3 py-2 text-left text-sm text-danger hover:bg-surface-muted"
+              >
+                Permanently delete
+              </button>
+            </div>,
+            document.body
+          )
+        : null}
 
       {/* View Details (read-only) */}
       <CenteredDialog
