@@ -73,7 +73,7 @@ export function CancelBmrForm({
       <ActionError error={error} />
 
       <div className="flex justify-end border-t border-edge pt-4">
-        <Button type="button" variant="danger" onClick={() => setConfirm(true)} disabled={!valid}>
+        <Button type="button" variant="danger" className="min-h-11 sm:min-h-0" onClick={() => setConfirm(true)} disabled={!valid}>
           Cancel BMR
         </Button>
       </div>

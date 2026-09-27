@@ -936,16 +936,17 @@ export function RecordPaymentWizard({
           ref={previousButtonRef}
           type="button"
           variant="secondary"
+          className="min-h-11 sm:min-h-0"
           onClick={() => (step === 0 ? router.back() : setStep(step - 1))}
         >
           {step === 0 ? "Back" : "Previous"}
         </Button>
         {step < 3 ? (
-          <Button type="button" onClick={() => setStep(step + 1)} disabled={!canNext}>
+          <Button type="button" className="min-h-11 sm:min-h-0" onClick={() => setStep(step + 1)} disabled={!canNext}>
             Continue
           </Button>
         ) : (
-          <Button type="button" onClick={submit} disabled={busy || !canNext}>
+          <Button type="button" className="min-h-11 sm:min-h-0" onClick={submit} disabled={busy || !canNext}>
             {busy ? "Recording…" : "Record Payment"}
           </Button>
         )}

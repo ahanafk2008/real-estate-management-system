@@ -8,6 +8,12 @@ import { cn } from "@/utils/format";
 import { RecordPaymentButton } from "./record-payment-button";
 import { BmrRefundButton, type BmrRefundablePayment } from "./refund-button";
 
+/* More-menu geometry: w-56 (224px) menu, mt-1 (4px) trigger gap and the
+   smallest safe 8px gutter kept from the viewport edge while clamping. */
+const POPOVER_WIDTH = 224;
+const POPOVER_MARGIN = 4;
+const POPOVER_GUTTER = 8;
+
 export function BmrActions({
   bmr,
   canOperate,
@@ -24,6 +30,69 @@ export function BmrActions({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  /* Viewport-aware anchoring for the More menu (no portal — the codebase keeps
+     menus in place). The default is the usual right-0 anchoring, which stays
+     verbatim whenever it fits. On narrow viewports the action cluster wraps and
+     the trigger can sit far enough left that right-0 would push the menu past
+     the left edge (or the trigger near the right edge past the right edge), so
+     while open the menu is clamped inside the viewport with an 8px gutter and
+     flipped above the trigger when the space below is insufficient — the same
+     rules the Trash row menu uses. */
+  const [menuAnchor, setMenuAnchor] = useState<{
+    left?: number;
+    width?: number;
+    top?: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      /* Reset-on-close keeps the next open on the default right-0 anchoring;
+         intentional sync-on-open state (same rule disabled for the dialog
+         primitive's mount-on-open effect, components/ui/dialog.tsx). */
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMenuAnchor(null);
+      return;
+    }
+    const measure = () => {
+      const trigger = ref.current?.getBoundingClientRect();
+      if (!trigger) return;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const width = Math.min(POPOVER_WIDTH, vw - POPOVER_GUTTER * 2);
+      const height = menuRef.current?.offsetHeight ?? 0;
+
+      const fitsHorizontally =
+        trigger.right - width >= POPOVER_GUTTER && trigger.right <= vw - POPOVER_GUTTER;
+      const left = fitsHorizontally
+        ? undefined
+        : Math.min(
+            Math.max(trigger.right - width, POPOVER_GUTTER),
+            vw - POPOVER_GUTTER - width
+          ) - trigger.left;
+
+      const fitsBelow = trigger.bottom + POPOVER_MARGIN + height + POPOVER_GUTTER <= vh;
+      let top: number | undefined;
+      if (!fitsBelow) {
+        const above = trigger.top - POPOVER_MARGIN - POPOVER_GUTTER;
+        const below = vh - trigger.bottom - POPOVER_MARGIN - POPOVER_GUTTER;
+        top =
+          above >= height || above >= below
+            ? trigger.top - POPOVER_MARGIN - height
+            : Math.max(POPOVER_GUTTER, vh - POPOVER_GUTTER - height);
+      }
+
+      setMenuAnchor({
+        left,
+        top,
+        width: left === undefined && top === undefined ? undefined : width,
+      });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [open]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -39,7 +108,7 @@ export function BmrActions({
   const href = `/bmrs/${bmr.id}`;
 
   return (
-    <div className="flex shrink-0 items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {canOperateNow ? (
         <>
           <RecordPaymentButton bmrId={bmr.id} />
@@ -66,8 +135,14 @@ export function BmrActions({
         <div
             aria-hidden={!open}
             data-open={open}
+            ref={menuRef}
             className="popover absolute right-0 z-30 mt-1 w-56 overflow-hidden rounded-[7px] border border-edge bg-surface-raised py-1"
-            style={{ boxShadow: "var(--shadow-card)" }}
+            style={{
+              boxShadow: "var(--shadow-card)",
+              ...(menuAnchor?.left !== undefined ? { left: menuAnchor.left, right: "auto" } : null),
+              ...(menuAnchor?.width !== undefined ? { width: menuAnchor.width } : null),
+              ...(menuAnchor?.top !== undefined ? { top: menuAnchor.top } : null),
+            }}
           >
             <MenuItem href={`${href}?tab=properties`} onClick={() => setOpen(false)}>
               View properties

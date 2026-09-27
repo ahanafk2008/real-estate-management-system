@@ -185,7 +185,7 @@ export default async function BmrDetailPage({
           <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" />
           BMR Accounts
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <GenerateBmrPdfButton bmrId={bmr.id} />
           <BmrActions
             bmr={bmr}
@@ -208,7 +208,7 @@ export default async function BmrDetailPage({
         <BmrSelector currentId={bmr.id} items={selectorBmrs} />
       ) : null}
 
-      <Tabs tabs={tabs} active={tabKey} />
+      <Tabs tabs={tabs} active={tabKey} scrollFade />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-4">

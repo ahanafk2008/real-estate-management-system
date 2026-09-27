@@ -302,7 +302,7 @@ export function CreateBmrWizard({
                       onChange={(e) => setCustomerQuery(e.target.value)}
                     />
                   </Field>
-                  <Button type="submit" variant="secondary" className="mt-6" disabled={searching}>
+                  <Button type="submit" variant="secondary" className="mt-6 min-h-11 sm:min-h-0" disabled={searching}>
                     {searching ? "Searching…" : "Find"}
                   </Button>
                 </form>
@@ -358,19 +358,20 @@ export function CreateBmrWizard({
 
       <ActionError error={error} />
       <div className="mt-6 flex items-center justify-between border-t border-edge pt-4">
-        <Button type="button" variant="secondary" onClick={() => (step === 0 ? router.back() : setStep(step - 1))}>
+        <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => (step === 0 ? router.back() : setStep(step - 1))}>
           {step === 0 ? "Back" : "Previous"}
         </Button>
         {step < 2 ? (
           <Button
             type="button"
+            className="min-h-11 sm:min-h-0"
             onClick={() => setStep(step + 1)}
             disabled={(step === 0 && !customer) || (step === 1 && (!projectId || amount <= 0))}
           >
             Continue
           </Button>
         ) : (
-          <Button type="button" onClick={submit} disabled={busy}>
+          <Button type="button" className="min-h-11 sm:min-h-0" onClick={submit} disabled={busy}>
             {busy ? "Creating…" : "Create BMR"}
           </Button>
         )}

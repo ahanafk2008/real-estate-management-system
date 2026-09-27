@@ -391,13 +391,59 @@ export function FilterBar({ children, className }: { children: React.ReactNode; 
 export function Tabs({
   tabs,
   active,
+  scrollFade = false,
 }: {
   tabs: { key: string; label: string; href: string; count?: number }[];
   active: string;
+  /**
+   * Opt-in horizontal-scroll affordance: fades the strip edges while more tabs
+   * are reachable in that direction. Off by default so routes that do not opt in
+   * render byte-identically; enabled for BMR Accounts where the tab row is wide
+   * enough to overflow a 320px viewport.
+   */
+  scrollFade?: boolean;
 }) {
   const pathname = usePathname();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    if (!scrollFade) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setEdge({ start: el.scrollLeft > 1, end: el.scrollLeft < max - 1 });
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      ro.disconnect();
+    };
+  }, [scrollFade]);
+
+  /* Edge fades: right while more tabs follow, both mid-scroll, left at the end.
+     No mask at all when the row fits (or scrollFade is off). */
+  const maskImage =
+    edge.start && edge.end
+      ? "linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent)"
+      : edge.end
+        ? "linear-gradient(to right, #000 calc(100% - 20px), transparent)"
+        : edge.start
+          ? "linear-gradient(to left, #000 calc(100% - 20px), transparent)"
+          : undefined;
+
   return (
-    <div className="flex items-center gap-0 overflow-x-auto border-b border-edge-soft">
+    <div
+      ref={scrollerRef}
+      className="flex items-center gap-0 overflow-x-auto border-b border-edge-soft"
+      style={maskImage ? { WebkitMaskImage: maskImage, maskImage } : undefined}
+    >
       {tabs.map((t) => {
         const isActive = t.key === active;
         return (
