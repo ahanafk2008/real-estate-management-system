@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useCallback, useEffect, useId, useRef, useState } from "react";
 import { propertyCreateAction } from "@/app/actions/property";
 import type { ActionResult } from "@/lib/server/errors";
 import type { ProjectRow } from "@/lib/repositories/project.repository";
@@ -43,8 +43,12 @@ function CheckIcon(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-const OPTION_HEIGHT = 44;
-const LIST_MAX_HEIGHT = 264;
+const OPTION_HEIGHT = 44; // listbox row height
+const LIST_PADDING = 8; // popup py-1 (top + bottom)
+const LIST_BORDER = 2; // popup 1px border × 2 — `maxHeight` is border-box, so it must be budgeted
+const LIST_GAP = 4; // trigger → popup spacing (mt-1 / mb-1)
+const LIST_MAX_HEIGHT = 264; // cap for long lists; anything longer scrolls inside
+const VIEWPORT_GUTTER = 12; // shallowest clearance kept from the viewport edge
 
 /**
  * Custom Meridian dropdown: accessible button trigger + listbox popover.
@@ -71,6 +75,7 @@ function MeridianSelect({
 }) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
+  const [listMaxHeight, setListMaxHeight] = useState(LIST_MAX_HEIGHT);
   const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -78,14 +83,29 @@ function MeridianSelect({
   const listboxId = useId();
   const selected = options.find((o) => o.value === value) ?? null;
 
+  /* Space is measured on the trigger before the list paints — so the first
+     paint is already positioned — and re-measured on scroll/resize. The list
+     flips above the trigger only when that side really has more room, and it
+     never exceeds the room left on the chosen side: a short landscape viewport
+     scrolls the list internally instead of pushing the menu off-screen. */
+  const measure = useCallback(() => {
+    const rect = buttonRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const target = Math.min(
+      options.length * OPTION_HEIGHT + LIST_PADDING + LIST_BORDER,
+      LIST_MAX_HEIGHT
+    );
+    const below = window.innerHeight - rect.bottom - LIST_GAP - VIEWPORT_GUTTER;
+    const above = rect.top - LIST_GAP - VIEWPORT_GUTTER;
+    const nextDropUp = below < target && above > below;
+    const available = nextDropUp ? above : below;
+    setDropUp(nextDropUp);
+    setListMaxHeight(Math.max(Math.min(target, available), OPTION_HEIGHT));
+  }, [options.length]);
+
   function openDropdown() {
     if (options.length === 0) return;
-    const rect = buttonRef.current?.getBoundingClientRect();
-    if (rect) {
-      const popupHeight = Math.min(options.length * OPTION_HEIGHT + 8, LIST_MAX_HEIGHT) + 12;
-      const spaceBelow = window.innerHeight - rect.bottom;
-      setDropUp(spaceBelow < popupHeight && rect.top > popupHeight);
-    }
+    measure();
     const currentIndex = options.findIndex((o) => o.value === value);
     setActiveIndex(currentIndex >= 0 ? currentIndex : 0);
     setOpen(true);
@@ -156,6 +176,31 @@ function MeridianSelect({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
+  /* While the list is open every scroll, resize or orientation change
+     re-measures it (the popup is anchored to the trigger, so it follows the
+     local scroll on its own — only the available room can change). A trigger
+     scrolled clear of the viewport dismisses the list rather than anchoring a
+     cramped sliver to it. */
+  useEffect(() => {
+    if (!open) return;
+    function reposition(event?: Event) {
+      const target = event?.target;
+      if (target instanceof Node && listRef.current?.contains(target)) return;
+      const rect = buttonRef.current?.getBoundingClientRect();
+      if (rect && (rect.bottom < 0 || rect.top > window.innerHeight)) {
+        closeDropdown(false);
+        return;
+      }
+      measure();
+    }
+    document.addEventListener("scroll", reposition, true);
+    window.addEventListener("resize", reposition);
+    return () => {
+      document.removeEventListener("scroll", reposition, true);
+      window.removeEventListener("resize", reposition);
+    };
+  }, [open, measure]);
+
   // Keep the active option visible inside the scrolling list.
   useEffect(() => {
     if (!open || activeIndex < 0 || !listRef.current) return;
@@ -193,9 +238,10 @@ function MeridianSelect({
           id={listboxId}
           role="listbox"
           aria-label={listboxLabel}
-          className={`absolute left-0 z-40 w-full max-h-[264px] overflow-y-auto rounded-[7px] border border-edge bg-surface py-1 shadow-lg motion-safe:animate-[slide-up_120ms_var(--ease-default)] ${
+          className={`absolute left-0 z-40 w-full overflow-y-auto overscroll-contain rounded-[7px] border border-edge bg-surface py-1 shadow-lg motion-safe:animate-[slide-up_120ms_var(--ease-default)] ${
             dropUp ? "bottom-full mb-1" : "top-full mt-1"
           }`}
+          style={{ maxHeight: listMaxHeight }}
         >
           {options.map((o, i) => {
             const isSelected = o.value === value;
