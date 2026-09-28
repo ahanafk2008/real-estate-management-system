@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
+import { isUuid } from "@/lib/server/validation";
 import { getPayment, listPaymentAllocations, getPaymentRefundSummary } from "@/lib/repositories/payment.repository";
 import { getSettlementAuditForPayment } from "@/lib/repositories/settlement.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
@@ -32,6 +33,10 @@ export default async function PaymentDetailPage({
   const { profile } = await requireStaff();
   const isAdmin = profile.role === "ADMIN";
   const { id } = await params;
+  // Malformed ids would otherwise reach PostgREST as invalid UUID syntax
+  // ("invalid input syntax for type uuid") and surface the generic error
+  // boundary; resolve through the standard 404 path instead.
+  if (!isUuid(id)) notFound();
 
   const [payment, allocations, refundSummary, refundsResult] = await Promise.all([
     getPayment(id),
@@ -137,6 +142,15 @@ export default async function PaymentDetailPage({
         title={payment.receipt_number ?? "Payment"}
         subtitle={`BMR ${ledger?.bmr_number ?? "—"} · ${customer?.full_name ?? "—"} · ${formatDate(payment.payment_date)}`}
         backHref="/financial/payments"
+        // The five detail actions (Receipt / Edit / Bounce / Refund / Cancel)
+        // measure ~533px at max-content, wider than a 320px content column.
+        // PageHeader keeps `shrink-0` on the cluster, so without its own row
+        // the buttons push the document into horizontal scroll. Giving the
+        // cluster its own full-width row on small screens lets the inner
+        // flex-wrap engage, and `min-w-0` lets it shrink below max-content;
+        // `sm:w-auto` restores the original single-row header from 640px up
+        // (same per-instance pattern as the refund detail page).
+        actionsClassName="w-full min-w-0 sm:w-auto"
         actions={
           <PaymentActions
             payment={payment}

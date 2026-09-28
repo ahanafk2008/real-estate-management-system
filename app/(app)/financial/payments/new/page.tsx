@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
+import { isUuid } from "@/lib/server/validation";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
 import { getBmr } from "@/lib/repositories/bmr.repository";
@@ -22,6 +23,10 @@ export default async function RecordPaymentPage({
 }) {
   await requireStaff();
   const { bmr } = await searchParams;
+
+  // A malformed ?bmr= value would hit PostgREST as invalid UUID syntax;
+  // unknown ids already 404 via loadBmrData, so malformed ones do too.
+  if (bmr && !isUuid(bmr)) notFound();
 
   let initial: Awaited<ReturnType<typeof loadBmrData>> | null = null;
   if (bmr) initial = await loadBmrData(bmr);

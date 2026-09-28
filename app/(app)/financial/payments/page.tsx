@@ -237,7 +237,7 @@ export default async function PaymentsPage({
           </ul>
           </>
         )}
-        <Pagination page={pageNum} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
+        <Pagination page={result.page} pageSize={PAGE_SIZE} total={result.total} basePath={base} />
       </div>
     </div>
   );

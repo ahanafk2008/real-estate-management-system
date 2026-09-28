@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
+import { isUuid } from "@/lib/server/validation";
 import { getPayment, listPaymentAllocations } from "@/lib/repositories/payment.repository";
 import { getLedger } from "@/lib/repositories/ledger.repository";
 import { getCustomer } from "@/lib/repositories/customer.repository";
@@ -19,6 +20,9 @@ export const dynamic = "force-dynamic";
 export default async function EditPaymentPage({ params }: { params: Promise<{ id: string }> }) {
   await requireStaff();
   const { id } = await params;
+  // Same malformed-UUID guard as the detail page: avoid leaking the raw
+  // Postgres UUID-syntax error through the error boundary.
+  if (!isUuid(id)) notFound();
   const [payment, allocations] = await Promise.all([getPayment(id), listPaymentAllocations(id)]);
   if (!payment) notFound();
 

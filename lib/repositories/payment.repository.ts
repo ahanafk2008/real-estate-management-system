@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database, Json, PaymentMethod, PaymentStatus } from "@/lib/supabase/types";
-import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { clampPageToTotal, matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type PaymentRow = Database["public"]["Tables"]["payments"]["Row"];
 export type PaymentAllocationRow = Database["public"]["Tables"]["payment_allocations"]["Row"];
@@ -136,14 +136,30 @@ export interface ListPaymentsOptions extends PageOptions {
 
 export async function listPayments(options: ListPaymentsOptions = {}): Promise<PageResult<PaymentRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const supabase = await createClient();
-  let query = supabase.from("payments").select("*", { count: "exact" });
-  if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
-  if (options.status) query = query.eq("status", options.status);
-  const { data, count, error } = await query.order("payment_date", { ascending: false }).order("id").range(from, to);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total (same convention as listAuditLogs
+  // in audit.repository.ts and listLedger in ledger.repository.ts).
+  const buildQuery = (head: boolean) => {
+    let query = supabase.from("payments").select("*", { count: "exact", head });
+    if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
+    if (options.status) query = query.eq("status", options.status);
+    return query;
+  };
+  // An offset past the row count makes PostgREST reject the Range header with
+  // PGRST103 / HTTP 416 ("Requested range not satisfiable"). Pages beyond the
+  // first therefore resolve the filtered total via a cheap head-only count and
+  // clamp down to the final page. Page 1 keeps its original single-query path.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildQuery(false).order("payment_date", { ascending: false }).order("id").range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }
 
 export async function getPayment(id: string): Promise<PaymentRow | null> {
@@ -359,7 +375,6 @@ export async function listRegistrationChargeAllocations(
  */
 export async function searchPayments(query: string, options: ListPaymentsOptions = {}): Promise<PageResult<PaymentRow>> {
   const { page, pageSize } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   const trimmed = query.trim();
   const pattern = matchPattern(trimmed);
   // The or=(...) logic tree below parses unquoted values on `(`, `)` and `,`,
@@ -370,10 +385,6 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
   // %...% wildcard semantics and RLS are unchanged.
   const orPattern = `"${pattern.replace(/"/g, '""')}"`;
   const supabase = await createClient();
-
-  let builder = supabase.from("payments").select("*", { count: "exact" });
-  if (options.status) builder = builder.eq("status", options.status);
-  if (options.refundEligible) builder = builder.eq("status", "ACTIVE");
 
   const orParts: string[] = [
     `receipt_number.ilike.${orPattern}`,
@@ -411,7 +422,27 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
     }
   }
 
-  const { data, count, error } = await builder.or(orParts.join(",")).order("payment_date", { ascending: false }).order("id").range(from, to);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total (same convention as listPayments
+  // above). The BMR/customer id resolution above runs first so both branches
+  // share the identical OR tree.
+  const buildQuery = (head: boolean) => {
+    let builder = supabase.from("payments").select("*", { count: "exact", head });
+    if (options.status) builder = builder.eq("status", options.status);
+    if (options.refundEligible) builder = builder.eq("status", "ACTIVE");
+    return builder.or(orParts.join(","));
+  };
+  // Same PGRST103 / HTTP 416 guard as listPayments: pages beyond the first
+  // resolve the filtered total via a head-only count and clamp to the final
+  // page instead of issuing an unsatisfiable Range.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  const { data, count, error } = await buildQuery(false).order("payment_date", { ascending: false }).order("id").range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }
