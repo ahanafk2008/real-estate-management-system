@@ -1381,3 +1381,88 @@ opened then dismissed with Escape; no confirm ever submitted).
 - `npx tsc --noEmit` clean; `eslint` on touched files clean (1 pre-existing
   `profile` unused-var warning on the list page); `git diff --check` clean.
 
+## FINAL RELEASE-GATE (2026-09-28, commit 6e58161) — CLOSED
+
+Tool: `tests/mobile-payments-audit/final-gate-verify.mjs` (headed Chromium,
+`isMobile` + `hasTouch`, Pixel 8 UA, real touch via CDP
+`Input.dispatchTouchEvent` touchStart/Move/End; tap via `touchscreen.tap`
+with click fallback). Results: `tests/mobile-payments-audit/final-gate-results.json`.
+READ-ONLY: dialogs opened then dismissed with Escape; no confirm submitted.
+
+### Gate viewports
+- Deep touch (full open → 11-gesture swipe cycle → close → reopen ×2 cycles
+  for Cancel, Bounce, AND Receipt): 320×568, 390×844, 568×320.
+- Geometry + reachability sweep: 360×640, 375×667, 412×915, 844×390,
+  360×720, 393×852, 430×932, 640×360.
+- Result: 0 problems on all 11/11 gate viewports.
+
+### Detail actions (all five: Generate Receipt / Edit / Bounce cheque / Refund / Cancel payment)
+- 320×568: wraps to 3 rows, all in-view-H, none covered
+  (Receipt 16–148, Bounce 16–136, Cancel 16–140). `elementFromPoint` hit-test
+  clean on every control. `scrollX` 0, `docOverflow` 0.
+- 390×844: 2 rows (Bounce 217–337, Cancel 96–220), all in-view, none covered.
+- 568×320: single row fits (Cancel 425–549 inside 568).
+- Extra 8 viewports: 0 offscreen, 0 site-overflow.
+- Before fix: 549px document (+229 @320), Bounce/Refund/Cancel off-canvas,
+  Cancel tap 8s timeout. After: overflow 0, Cancel tap OK.
+- Headed screenshots (visual authority): `shots/gate-detail-320x568.png`,
+  `shots/gate-detail-390x844.png`, `shots/gate-detail-568x320.png`.
+
+### Dialogs — Cancel / Bounce / Generate Receipt
+- Panels inside viewport horizontally on every deep viewport, both cycles:
+  Cancel 288px @320 (l16–r304), 358px @390 (l16–r374), 536px @568
+  (l16–r552); Bounce identical; Receipt 288px @320 with close-X and all
+  three footer buttons (Cancel / Share PDF / Generate (6)) in-view-H and
+  reachable. Before fix: 517px panels (213px outside @320).
+- Vertical contract: portrait panels fit without page scroll; short
+  landscape 568×320 uses the existing Sheet inner `overflow-y-auto` scroller
+  with reachable footers (no code change — verified, not assumed).
+- Swipe protocol per dialog per cycle: slow-up → medium-up → fast-up →
+  swipe-down → slow/medium/fast-up → 2× to-bottom → 2× back-up
+  (11 gestures; 66 swipes/viewport across 3 dialogs per cycle,
+  132 swipes/viewport across 2 cycles; 396 real touch swipes total).
+  Every swipe: `scrollX` 0, `docOverflow` 0, panel drift 0
+  (rect identical before/after), background `scrollY` unchanged (0),
+  no new console/page errors.
+- Specifically watched (user's original complaint) — none observed on any
+  swipe: UI shifting, visual breakage, dialog repositioning, horizontal
+  movement during vertical swipes, body scrolling behind modal, nested-scroll
+  fighting, scroll chaining, fixed/sticky movement, footer/button movement,
+  focus-induced scroll, overlay detaching, document width change, stuck
+  scroll lock, failed scroll restoration.
+- Close → reopen: Escape closes, `body overflow` restored (never stuck
+  `hidden`), reopen rect identical to first open.
+- Headed dialog screenshots (visual authority):
+  `shots/gate-open-cancel-320x568.png`,
+  `shots/gate-open-receipt-320x568.png`,
+  `shots/gate-open-cancel-568x320.png` (+ bounce/receipt/390 variants).
+
+### Regression surfaces (previously clean — still clean)
+- Payments list, Record Payment picker, wizard (stepper present), Edit
+  Payment, locked edit: 0 overflow, 0 offscreen at 320×568, 390×844,
+  568×320. Pager tap page-2 OK.
+
+### Runtime / network (recorded throughout, including immediately around swipes)
+- 0 JavaScript errors, 0 React/hydration errors, 0 unhandled pageerrors,
+  0 HTTP ≥ 400, 0 failed JS/CSS, 0 failed API/Supabase requests, 0
+  navigation failures across all 11 mobile + 4 desktop gate contexts.
+  Per-gesture error deltas around every one of the 396 swipes: 0.
+
+### Desktop regression
+- 1280×720, 1280×800, 1536×864, 1920×1080: list (table mode), detail,
+  Cancel dialog (centered), wizard, edit — 0 overflow, 0 offscreen.
+  Shots: `shots/gate-desktop-*.png`.
+
+### UUID / pagination
+- `/financial/payments/not-a-uuid`: app 404 page ("This page could not be
+  found … 404"), 0 pageerrors, 0 console errors, no raw PostgREST UUID text.
+- `/financial/payments?page=999`: "183 results · page 4 of 4
+  Previous 1 … 3 4", no error boundary, no PGRST103/HTTP 416, 0 pageerrors.
+
+### Gate decision
+`known defects fixed + real mobile touch/swipe stable + dialogs inside
+viewport + buttons reachable + no horizontal movement + scroll
+lock/restoration works + no runtime/network errors + desktop passes` —
+all true. No production code change was required at the gate; the 6e58161
+remediation stands as the release. Payments is CLOSED.
+

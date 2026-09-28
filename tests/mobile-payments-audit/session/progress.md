@@ -86,5 +86,12 @@
 - [x] F5 fixed (`clampPageToTotal` in list/search + `result.page` pager).
 - [x] F6 left cosmetic per scope.
 - [x] Desktop regression 1280/1536/1920 passed; tsc/eslint/diff-check clean; evidence shots captured (`shots/fixpay-*`).
+- [x] FINAL RELEASE-GATE (2026-09-28, 6e58161): headed CDP real-touch harness
+  `final-gate-verify.mjs` → `final-gate-results.json`; deep 320×568/390×844/
+  568×320 (3 dialogs × 2 cycles × 11 swipes, 396 swipes, scrollX/drift 0,
+  lock/restore OK) + 8-viewport geometry sweep + regression + 4-desktop +
+  UUID-404 + page-999 clamp; 0 problems everywhere, 0 runtime/network
+  errors, tsc + diff-check clean. No prod change at gate.
+- [x] Payments CLOSED (pending commit + push of closeout docs).
 - [ ] Commit + push (pending final review).
 

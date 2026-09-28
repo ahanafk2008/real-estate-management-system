@@ -153,3 +153,27 @@ No application code was modified; no financial mutation was performed.
 - Manual swipe QA gate passed (see REPORT.md fix-pass section for the
   per-viewport touch/scroll record); desktop regression passed; tsc/eslint/
   diff-check clean.
+
+## FINAL RELEASE-GATE (2026-09-28, commit 6e58161) — CLOSED
+- Harness: `final-gate-verify.mjs` (headed, CDP real touch) →
+  `final-gate-results.json`. Deep touch on 320×568, 390×844, 568×320
+  (Cancel/Bounce/Receipt × open → 11 swipes → close → reopen ×2 cycles =
+  132 swipe-records/viewport, 396 total); geometry sweep on 8 more
+  (360×640, 375×667, 412×915, 844×390, 360×720, 393×852, 430×932,
+  640×360). Result: 0 problems on 11/11 viewports.
+- Detail: all 5 actions in-view-H, hit-test uncovered, scrollX 0,
+  docOverflow 0 (@320: 3 wrapped rows, Cancel 16–140; @568: single row,
+  Cancel 425–549). Dialogs: Cancel/Bounce 288px @320 / 358 @390 / 536
+  @568, Receipt 288px @320 with close-X + 3 footers reachable; every
+  swipe scrollX 0, drift 0, bg scrollY 0, 0 new errors; close restores
+  body scroll, reopen identical. None of the user's original complaint
+  symptoms observed on any swipe.
+- Regression (list/record/wizard/edit/locked): 0 problems at all 3 deep
+  viewports. Desktop 1280×720/1280×800/1536×864/1920×1080: 0 problems.
+- UUID `/not-a-uuid` → app 404, 0 pageerrors, no PG leak. `?page=999` →
+  "page 4 of 4", no 416/boundary, 0 pageerrors.
+- Runtime/network: 0 console/page/HTTP≥400 across all gate contexts,
+  including per-swipe deltas. tsc clean, diff-check clean.
+- Visual authority: `shots/gate-detail-*`, `shots/gate-open-cancel-*`,
+  `shots/gate-open-receipt-*`, `shots/gate-desktop-*`.
+- No production change at gate. Payments is CLOSED.
