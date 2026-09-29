@@ -1,0 +1,22 @@
+# Dev Charges audit — progress
+
+- [x] Baseline established (HEAD `434e0bd`, no tracked modifications)
+- [x] Surface discovery (1 route + BMR tab + 3 dialogs, verified from app)
+- [x] Harness built (`lib/measure/probe/sweep-*.mjs`, touch emulation)
+- [x] List sweep 28/28 (`sweep-list-results.json`)
+- [x] Dialog sweep 28/28 (`sweep-dialog-results.json`)
+- [x] Interact sweep 28/28 (`sweep-interact-results.json`)
+- [x] BMR-tab sweep 28/28 (`sweep-bmrtab-results.json`, BMR `34cb76b8-…`)
+- [x] Desktop sweep 4/4 (`sweep-desktop-results.json`)
+- [x] Touch reachability 4/4 required viewports (`touch-verify.json`)
+- [x] Edge probes (page=999999/3/abc, bogus filters, bad UUIDs, search+page)
+- [x] FP-1/FP-2/FP-3 forensic disproofs (`verify-swipe/bmrlink` scripts)
+- [x] DC-01 scope + source-corroboration (read-only)
+- [x] Screenshot visual review (list, dialog, error, desktop, BMR tab)
+- [x] REPORT.md / findings.md / progress.md written
+- [x] DC-01 fix (repository clamp + `result.page` indicator, 2 files)
+- [x] tsc + eslint clean on changed files
+- [x] Focused pagination probes (valid/out-of-range/filtered/`abc`, 4 viewports)
+- [x] Post-fix full re-runs (list/interact/dialog/bmrtab/desktop/touch/swipe)
+- [x] Remediation documented (REPORT §14, findings, progress)
+- [ ] Final Git gate + report to user

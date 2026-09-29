@@ -195,7 +195,7 @@ export default async function DevChargesPage({
       {emptyState ?? (
         <DevChargesTable
           rows={tableRows}
-          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "", paymentStateFilter) }}
+          pagination={{ page: result.page, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "", paymentStateFilter) }}
         />
       )}
     </div>
