@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
-import { matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { clampPageToTotal, matchPattern, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
 
 export type InstallmentRow = Database["public"]["Tables"]["installments"]["Row"];
 
@@ -71,16 +71,33 @@ const SORT_COLUMN_MAP: Record<string, string> = {
 
 export async function listInstallments(options: ListInstallmentsOptions = {}): Promise<PageResult<InstallmentListRow>> {
   const { page, pageSize, sort, sortDir } = normalizePage(options);
-  const { from, to } = pageRange(page, pageSize);
   if (options.bmrIds && options.bmrIds.length === 0) {
     return { rows: [], total: 0, page, pageSize };
   }
   const supabase = await createClient();
-  let query = supabase.from("v_installments_with_payment_state").select("*", { count: "exact" });
-  if (options.status) query = query.eq("status", options.status);
-  if (options.paymentState) query = query.eq("payment_state", options.paymentState);
-  if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
-  if (options.bmrIds) query = query.in("bmr_id", options.bmrIds);
+  // Shared filter chain so the out-of-range pre-count and the final paginated
+  // query always agree on the filtered total (same convention as listPayments
+  // in payment.repository.ts and listLedger in ledger.repository.ts).
+  const buildQuery = (head: boolean) => {
+    let query = supabase.from("v_installments_with_payment_state").select("*", { count: "exact", head });
+    if (options.status) query = query.eq("status", options.status);
+    if (options.paymentState) query = query.eq("payment_state", options.paymentState);
+    if (options.bmrId) query = query.eq("bmr_id", options.bmrId);
+    if (options.bmrIds) query = query.in("bmr_id", options.bmrIds);
+    return query;
+  };
+  // An offset past the row count makes PostgREST reject the Range header with
+  // PGRST103 / HTTP 416 ("Requested range not satisfiable"). Pages beyond the
+  // first therefore resolve the filtered total via a cheap head-only count and
+  // clamp down to the final page. Page 1 keeps its original single-query path.
+  let effectivePage = page;
+  if (page > 1) {
+    const { count: filteredTotal, error: countError } = await buildQuery(true);
+    if (countError) throwOnError(countError);
+    effectivePage = clampPageToTotal(page, filteredTotal ?? 0, pageSize);
+  }
+  const { from, to } = pageRange(effectivePage, pageSize);
+  let query = buildQuery(false);
 
   const sortColumn = sort && SORT_COLUMN_MAP[sort] ? SORT_COLUMN_MAP[sort] : null;
   const dir = sortDir === "desc" ? "desc" : "asc";
@@ -99,7 +116,7 @@ export async function listInstallments(options: ListInstallmentsOptions = {}): P
 
   const { data, count, error } = await query.range(from, to);
   if (error) throwOnError(error);
-  return { rows: data ?? [], total: count ?? 0, page, pageSize };
+  return { rows: data ?? [], total: count ?? 0, page: effectivePage, pageSize };
 }
 
 export async function searchInstallments(

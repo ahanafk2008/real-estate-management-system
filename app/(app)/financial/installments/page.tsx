@@ -261,7 +261,7 @@ export default async function InstallmentsPage({
         <InstallmentsTable
           rows={tableRows}
           pagination={{
-            page: pageNum,
+            page: result.page,
             pageSize: PAGE_SIZE,
             total: result.total,
             basePath: withParams(statusFilter ?? "", paymentStateFilter, sortValue, sortDirValue),
