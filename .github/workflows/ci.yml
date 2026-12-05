@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app-checks:
+    name: Application Checks
+    uses: ./.github/workflows/app-checks.yml
+    secrets: inherit
+
+  db-checks:
+    name: Database Checks
+    uses: ./.github/workflows/db-checks.yml
+    secrets: inherit

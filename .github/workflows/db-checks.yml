@@ -1,0 +1,40 @@
+name: Database Checks
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database-tests:
+    name: Database Test Suites (32 suites)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start Docker
+        run: |
+          sudo systemctl start docker
+          docker version
+
+      - name: Run database test suites
+        working-directory: ./supabase/tests
+        run: |
+          chmod +x run_tests.ps1
+          pwsh -ExecutionPolicy Bypass -File run_tests.ps1
+
+      - name: Upload test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-test-logs
+          path: |
+            supabase/tests/*.log
+          retention-days: 7
