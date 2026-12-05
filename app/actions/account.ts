@@ -1,7 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { getAppOrigin } from "@/lib/server/app-origin";
 import {
   AuthError,
   fail,
@@ -26,19 +26,6 @@ import {
   upsertPendingRecoveryEmail,
 } from "@/lib/server/pending-recovery-email";
 import { buildRecoveryEmailVerificationHtml, sendEmail } from "@/lib/server/email";
-
-/**
- * Absolute origin used in verification emails. Prefers the canonical deployed
- * URL, falls back to the incoming request headers.
- */
-async function getAppOrigin(): Promise<string> {
-  const configured = process.env.NEXT_PUBLIC_APP_URL;
-  if (configured) return configured.replace(/\/+$/, "");
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? "http";
-  return `${proto}://${host}`;
-}
 
 /** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
 const PASSWORD_VERIFY_PATH = "/auth/password-verify";

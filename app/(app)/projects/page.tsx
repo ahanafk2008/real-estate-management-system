@@ -10,6 +10,7 @@ import { ProjectCreateButton, ProjectEditButton } from "@/components/project/pro
 import { ProjectRemoveButton } from "@/components/lifecycle/remove-button";
 import { buttonVariants } from "@/components/ui/button-styles";
 import { capabilitiesFor } from "@/lib/permissions";
+import { cn } from "@/utils/format";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,14 @@ export default async function ProjectsPage() {
               <Card key={p.id}>
                 <CardHeader
                   title={p.name}
-                  description={p.location ?? undefined}
+                  // Mobile D3: the shared CardHeader description slot has no
+                  // wrapping of its own, so an unbroken location token forced
+                  // the card's min-w-0 container 432px wide at 320px. The
+                  // break-words span keeps the fix inside Projects-owned
+                  // markup — the shared Card primitive is untouched.
+                  description={
+                    p.location ? <span className="break-words">{p.location}</span> : undefined
+                  }
                   actions={<StatusPill status={p.status} />}
                 />
                 <div className="grid grid-cols-2 gap-3 px-4 py-3 text-sm sm:grid-cols-4">
@@ -75,11 +83,20 @@ export default async function ProjectsPage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-edge px-4 py-2.5">
-                  <Link href={`/projects/${p.id}`} className={buttonVariants("secondary", "sm")}>
+                  {/* Mobile D4: the Meridian 44px bar below sm; sm:min-h-0
+                      restores the exact desktop 32px density (persistent card
+                      representation, same reset as the New Customer CTA). */}
+                  <Link
+                    href={`/projects/${p.id}`}
+                    className={cn(buttonVariants("secondary", "sm"), "min-h-11 sm:min-h-0")}
+                  >
                     Open
                   </Link>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/properties?status=AVAILABLE`} className={buttonVariants("ghost", "sm")}>
+                    <Link
+                      href={`/properties?status=AVAILABLE`}
+                      className={cn(buttonVariants("ghost", "sm"), "min-h-11 sm:min-h-0")}
+                    >
                       View plots
                     </Link>
                     <ProjectEditButton project={p} />

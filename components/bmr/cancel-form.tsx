@@ -16,7 +16,7 @@ export function CancelBmrForm({
   paid,
 }: {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   payable: number;
   paid: number;
 }) {

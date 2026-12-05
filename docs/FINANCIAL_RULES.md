@@ -36,20 +36,26 @@ state is stored "free-form".
 
 ## 1. Creating a BMR
 
-The **BMR number is an auto-generated serial integer** (REQ 4 final). The system
+The **BMR number is an auto-generated serial text identifier** (REQ 4, implemented as text for legacy format preservation). The system
 supplies the next number from a dedicated sequence (`bmr_number_seq`, starts at
-100); the admin never types a serial number. The number is unique, unbounded
+100) cast to text: `nextval('bmr_number_seq')::text`; the admin never types a serial number for new BMRs. The number is unique per owner, unbounded
 (continues `1001, 1002, …` with no structural change), and never reused.
 
 ```
-FUNCTION create_bmr(customer_id, project_id, installment_amount, actor)
+FUNCTION create_bmr(customer_id, project_id, installment_amount, actor, bmr_number text DEFAULT NULL)
    -- inside ONE transaction
    1. IF customer is a new person: INSERT customers first (same tx).
-   2. bmr_number = nextval('bmr_number_seq')   -- atomic, concurrency-safe
+   2. IF bmr_number IS NULL:
+         bmr_number = nextval('bmr_number_seq')::text  -- atomic, concurrency-safe
+         bmr_number_key = upper(regexp_replace(bmr_number, '\s+', '', 'g'))
+      ELSE:
+         bmr_number = btrim(bmr_number)  -- preserve exact legacy format
+         bmr_number_key = upper(regexp_replace(bmr_number, '\s+', '', 'g'))
+         CHECK bmr_number_key unique per owner
    3. INSERT INTO bmr_accounts
         (bmr_number, project_id, customer_id, installment_count=50,
-         installment_amount, status='ACTIVE')
-        VALUES (bmr_number, :project_id, :customer_id, 50, :installment_amount, 'ACTIVE');
+         installment_amount, status='ACTIVE', owner_id)
+        VALUES (bmr_number, :project_id, :customer_id, 50, :installment_amount, 'ACTIVE', :actor);
    4. INSERT INTO ownership_history
         (bmr_id, owner_customer_id, valid_from, valid_to, reason)
         VALUES (new_bmr_id, :customer_id, now(), NULL, 'initial');
@@ -59,11 +65,12 @@ COMMIT (all-or-nothing)
 
 Points:
 
-- `bmr_number` is unique business identity; the PK is the internal UUID (REQ 4).
+- `bmr_number` is unique business identity per owner; the PK is the internal UUID (REQ 4).
 - **Generation is concurrency-safe**: `nextval` is atomic and the `UNIQUE` index
-  on `bmr_number` is the backstop — two concurrent creations can never receive
+  on `(owner_id, bmr_number_key)` is the backstop — two concurrent creations can never receive
   the same number. The sequence has no `MAXVALUE`, so numbering continues
   `1001, 1002, …` without structural change.
+- **Legacy format preservation:** The `bmr_number` column stores the exact printed value (Bengali/Western digits, slashes, leading zeros, internal spaces). The `bmr_number_key` computed column normalizes for uniqueness and sorting: `upper(regexp_replace(btrim(bmr_number), '\s+', '', 'g'))`.
 - **Numbers are never reused.** A cancelled BMR keeps its number; a rolled-back
   creation consumes a number (leaving a harmless gap). Gaps are acceptable — the
   confirmed rule is a *serial*, not "fill the lowest unused hole". Contiguity is
@@ -71,7 +78,8 @@ Points:
 - **Data import:** when migrating existing BMRs (e.g. the current ~1000 range),
   import the original numbers as-is and seed the sequence with
   `setval('bmr_number_seq', max(imported bmr_number))` so new BMRs continue after
-  the imported range. Imported numbers must already be unique.
+  the imported range. Imported numbers must already be unique per owner.
+- **Sorting:** Use numeric collation on `bmr_number_key` (or `bmr_number` with `localeCompare(..., { numeric: true })` in TypeScript) for correct ordering (e.g., "100" < "101" < "1001").
 - The **initial owner** is recorded in history (`valid_to = NULL`), so every
   BMR has a full ownership chain from day one.
 - A BMR belongs to one project (REQ 7); a purchase in another project gets a

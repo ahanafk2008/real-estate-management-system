@@ -13,6 +13,8 @@ import { formatDate } from "@/utils/format";
 import { Icon } from "@/components/layout/icons";
 import type { PaymentStatus } from "@/lib/supabase/types";
 import { derivePaymentState } from "@/lib/payments/payment-state";
+import { getMessages } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +27,7 @@ export default async function PaymentsPage({
 }) {
   const { profile } = await requireStaff();
   const { q, status, page } = await searchParams;
+  const { messages: m } = await getMessages();
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: PaymentStatus | undefined =
     status === "ACTIVE" || status === "CANCELLED" || status === "BOUNCED" ? status : undefined;
@@ -46,31 +49,31 @@ export default async function PaymentsPage({
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Payments"
-        subtitle={`${result.total} payment${result.total === 1 ? "" : "s"}`}
+        title={m.shell.titles.payments}
+        subtitle={result.total === 1 ? fmt(m.payments.countSubtitle, { count: result.total, plural: "" }) : fmt(m.payments.countSubtitle, { count: result.total, plural: "s" })}
         actions={
           // Batch 4W: recording a payment is a class-A normal operation —
           // STAFF and ADMIN both reach it (the service and the RPC gate it).
           <Link href="/financial/payments/new">
-            <Button size="sm">Record Payment</Button>
+            <Button size="sm">{m.shell.recordPayment}</Button>
           </Link>
         }
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar defaultValue={q} placeholder="Search receipt, cheque or reference…" hiddenFields={{ status: statusFilter }} />
+        <SearchBar defaultValue={q} placeholder={m.payments.searchPlaceholder} hiddenFields={{ status: statusFilter }} />
         <div className="flex gap-1 rounded-md border border-edge p-0.5">
           {[
-            { label: "All", value: "" },
-            { label: "Active", value: "ACTIVE" },
-            { label: "Cancelled", value: "CANCELLED" },
-            { label: "Bounced", value: "BOUNCED" },
+            { label: m.payments.filters.all, value: "" },
+            { label: m.payments.filters.active, value: "ACTIVE" },
+            { label: m.payments.filters.cancelled, value: "CANCELLED" },
+            { label: m.payments.filters.bounced, value: "BOUNCED" },
           ].map((f) => (
             <Link
               key={f.value}
               href={`/financial/payments?q=${encodeURIComponent(q ?? "")}&status=${f.value}`}
               className={
-                "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
+                "inline-flex min-h-11 min-w-11 items-center justify-center rounded px-3 py-1 text-xs font-medium filter-chip sm:min-h-7 sm:min-w-0 sm:justify-start " +
                 ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
               }
             >
@@ -82,20 +85,20 @@ export default async function PaymentsPage({
 
       <div className="overflow-hidden rounded-lg border border-edge bg-surface">
         {result.rows.length === 0 ? (
-          <EmptyState title="No payments found" />
+          <EmptyState title={m.payments.empty} />
         ) : (
           <>
             <div className="hidden overflow-x-auto lg:block">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Receipt</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-md:hidden">BMR</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Customer</th>
-                  <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted">Amount</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Method</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">Date</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Status</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">{m.payments.columns.receipt}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-md:hidden">{m.payments.columns.bmr}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">{m.payments.columns.customer}</th>
+                  <th className="px-3 py-2 text-right text-xs font-medium uppercase tracking-wide text-muted">{m.payments.columns.amount}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">{m.payments.columns.method}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">{m.payments.columns.date}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">{m.payments.columns.status}</th>
                   <th className="px-3 py-2" />
                 </tr>
               </thead>
@@ -127,12 +130,12 @@ export default async function PaymentsPage({
                         ) : null}
                       </td>
                       <td className="px-3 py-2.5 max-lg:hidden">
-                        <MethodTag method={p.method} />
+                        <MethodTag method={p.method} label={m.method[p.method]} />
                       </td>
                       <td className="px-3 py-2.5 text-muted max-sm:hidden">{formatDate(p.payment_date)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <StatusPill status={p.status} />
+                          <StatusPill status={p.status} label={m.status[p.status]} />
                           {/* Derived state (never changes payments.status): an ACTIVE
                               payment whose BMR is no longer ACTIVE is valid but locked —
                               the DB rejects every mutation on a COMPLETED/CANCELLED BMR
@@ -141,7 +144,7 @@ export default async function PaymentsPage({
                           {p.status === "ACTIVE" && ledger && ledger.bmr_status !== "ACTIVE" ? (
                             <StatusPill
                               status="FINALIZED"
-                              label="Finalized"
+                              label={m.payments.finalized}
                               tone="neutral"
                               withDot={false}
                               title={derivePaymentState(p.status, ledger.bmr_status).reason}
@@ -151,7 +154,7 @@ export default async function PaymentsPage({
                       </td>
                       <td className="px-3 py-2.5 text-right">
                         <Link href={`/financial/payments/${p.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                          Open
+                          {m.common.open}
                         </Link>
                       </td>
                     </tr>
@@ -170,7 +173,7 @@ export default async function PaymentsPage({
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
                     <Link
                       href={`/financial/payments/${p.id}`}
-                      className="min-w-0 break-words font-medium leading-snug text-foreground hover:underline"
+                      className="inline-flex min-h-[44px] min-w-0 items-center break-words font-medium leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {p.receipt_number ?? "—"}
                     </Link>
@@ -191,7 +194,10 @@ export default async function PaymentsPage({
                     <div className="min-w-0">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMR</dt>
                       <dd className="mt-0.5 break-words text-[12.5px] text-muted">
-                        <Link href={`/bmrs/${p.bmr_id}`} className="text-foreground hover:underline">
+                        <Link
+                          href={`/bmrs/${p.bmr_id}`}
+                          className="inline-flex min-h-[44px] min-w-0 max-w-full items-center break-words text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
                           BMR {ledger?.bmr_number ?? "—"}
                         </Link>
                       </dd>
@@ -225,7 +231,7 @@ export default async function PaymentsPage({
                   <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
                     <Link
                       href={`/financial/payments/${p.id}`}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                     >
                       Open
                       <Icon name="arrow" className="h-3.5 w-3.5" />

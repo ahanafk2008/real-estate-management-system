@@ -77,7 +77,7 @@ export async function searchRefunds(query: string, options: ListRefundsOptions =
     const { data: bmrs, error: bmrError } = await supabase
       .from("bmr_accounts")
       .select("id")
-      .eq("bmr_number", Number(trimmed));
+      .eq("bmr_number", trimmed);
     if (bmrError) throwOnError(bmrError);
     for (const b of bmrs ?? []) bmrIds.add(b.id);
     if (bmrIds.size > 0) {

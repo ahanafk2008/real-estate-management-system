@@ -58,7 +58,7 @@ declare
   v_open_booking int; v_ledger numeric; v_ledger_remaining numeric;
   v_status public.bmr_status;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select total_paid into v_paid_before from public.v_bmr_ledger where bmr_id = v_bmr;
   v_remaining := public.settlement_remaining(v_bmr);
   v_pay := public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: full');
@@ -87,7 +87,7 @@ declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_bmr uuid; v_blocked boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   begin
     perform public.early_settlement(v_bmr, 100, current_date, 'CASH', v_admin, 'settlement-test: again');
     v_blocked := false;
@@ -105,7 +105,7 @@ declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_bmr uuid; v_blocked boolean := false; v_status text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 101;
+  select id into v_bmr from bmr_accounts where bmr_number = '101';
   begin
     perform public.early_settlement(v_bmr, 0, current_date, 'CASH', v_admin, 'settlement-test: zero');
     v_blocked := false;
@@ -124,7 +124,7 @@ declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_bmr uuid; v_remaining numeric; v_blocked1 boolean := false; v_blocked2 boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 101;
+  select id into v_bmr from bmr_accounts where bmr_number = '101';
   v_remaining := public.settlement_remaining(v_bmr);
   begin
     perform public.early_settlement(v_bmr, v_remaining - 100, current_date, 'CASH', v_admin, 'settlement-test: short');
@@ -175,7 +175,7 @@ declare
   v_bmr uuid; v_remaining numeric;
   v_blocked1 boolean := false; v_blocked2 boolean := false; v_blocked3 boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 101;
+  select id into v_bmr from bmr_accounts where bmr_number = '101';
   v_remaining := public.settlement_remaining(v_bmr);
   perform set_config('request.jwt.claim.sub', v_staff::text, true);
   begin
@@ -211,7 +211,7 @@ declare
   v_bmr uuid; v_remaining numeric; v_pay uuid;
   v_ledger numeric; v_charges numeric; v_alloc_total numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 101;
+  select id into v_bmr from bmr_accounts where bmr_number = '101';
   v_remaining := public.settlement_remaining(v_bmr);
   v_pay := public.early_settlement(v_bmr, v_remaining, current_date, 'CASH', v_admin, 'settlement-test: ledger');
   select total_paid into v_ledger from public.v_bmr_ledger where bmr_id = v_bmr;

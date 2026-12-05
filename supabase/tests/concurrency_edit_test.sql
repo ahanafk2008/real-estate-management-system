@@ -24,31 +24,31 @@ SELECT set_config('request.jwt.claim.role', 'authenticated', false);
 SELECT public.edit_payment(
   (SELECT p.id FROM public.payments p
     JOIN public.bmr_accounts b ON b.id = p.bmr_id
-   WHERE b.bmr_number = 100 AND p.notes = 'fake cheque'),
+   WHERE b.bmr_number = '100' AND p.notes = 'fake cheque'),
   5600.00, CURRENT_DATE, 'CASH',
   jsonb_build_array(
     jsonb_build_object('type', 'INSTALLMENT', 'target_id',
       (SELECT i.id FROM public.installments i
         JOIN public.bmr_accounts b ON b.id = i.bmr_id
-       WHERE b.bmr_number = 100 AND i.installment_no = 6),
+       WHERE b.bmr_number = '100' AND i.installment_no = 6),
       'amount', 2800.00, 'bmr_property_id', NULL),
     jsonb_build_object('type', 'INSTALLMENT', 'target_id',
       (SELECT i.id FROM public.installments i
         JOIN public.bmr_accounts b ON b.id = i.bmr_id
-       WHERE b.bmr_number = 100 AND i.installment_no = 7),
+       WHERE b.bmr_number = '100' AND i.installment_no = 7),
       'amount', 2800.00, 'bmr_property_id', NULL)
   ),
   '00000000-0000-0000-0000-000000000001'
 );
 \else
 SELECT public.record_payment(
-  (SELECT id FROM public.bmr_accounts WHERE bmr_number = 100),
+  (SELECT id FROM public.bmr_accounts WHERE bmr_number = '100'),
   2800.00, CURRENT_DATE, 'CASH',
   jsonb_build_array(
     jsonb_build_object('type', 'INSTALLMENT', 'target_id',
       (SELECT i.id FROM public.installments i
         JOIN public.bmr_accounts b ON b.id = i.bmr_id
-       WHERE b.bmr_number = 100 AND i.installment_no = 6),
+       WHERE b.bmr_number = '100' AND i.installment_no = 6),
       'amount', 2800.00, 'bmr_property_id', NULL)
   ),
   '00000000-0000-0000-0000-000000000001',

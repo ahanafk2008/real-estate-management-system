@@ -146,6 +146,13 @@ body {
   line-height: 1.5;
 }
 
+/* বাংলা mode: prefer the vendored Bengali face so Bengali glyphs render
+   correctly offline. Latin text and Western digits still resolve through the
+   same fallback chain, so numbers keep the existing look. */
+[lang="bn"] body {
+  font-family: var(--font-bengali), var(--font-ibm-plex-sans), Arial, Helvetica, sans-serif;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--accent-foreground);

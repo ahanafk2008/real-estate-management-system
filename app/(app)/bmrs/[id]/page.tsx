@@ -16,6 +16,7 @@ import {
   registrationChargeOutstanding,
   registrationChargeTypeLabel,
 } from "@/lib/registrations/display";
+import { hasPendingSchedule, PENDING_SCHEDULE_LABEL } from "@/lib/bmr/schedule";
 import type { RegistrationChargeTableRowData } from "@/components/registration/registration-charges-table";
 import { listRefunds, getBmrRefundSummary } from "@/lib/repositories/refund.repository";
 import { getOwnershipHistory } from "@/lib/repositories/ownership.repository";
@@ -230,6 +231,7 @@ export default async function BmrDetailPage({
                 propertyMap={propertyMap}
                 bmrId={id}
                 bmrStatus={bmr.status}
+                ledger={ledger}
                 canOperate={caps.normalOperations}
               />
             ) : null}
@@ -303,8 +305,15 @@ export default async function BmrDetailPage({
       </div>
 
       <p className="font-mono text-[10.5px] text-subtle">
-        BMR created {formatDate(bmr.generated_at)} · {bmr.installment_count} installments of{" "}
-        <span className="text-muted">৳{bmr.installment_amount.toLocaleString("en-IN")}</span>
+        BMR created {formatDate(bmr.generated_at)} ·{" "}
+        {hasPendingSchedule(bmr) ? (
+          <span className="text-gold">{PENDING_SCHEDULE_LABEL}</span>
+        ) : (
+          <>
+            {bmr.installment_count} installments of{" "}
+            <span className="text-muted">৳{bmr.installment_amount!.toLocaleString("en-IN")}</span>
+          </>
+        )}
       </p>
     </div>
   );
@@ -315,7 +324,7 @@ function BmrSelector({
   items,
 }: {
   currentId: string;
-  items: { id: string; bmr_number: number; status: string; customer_name: string | null }[];
+  items: { id: string; bmr_number: string | null; status: string; customer_name: string | null }[];
 }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">

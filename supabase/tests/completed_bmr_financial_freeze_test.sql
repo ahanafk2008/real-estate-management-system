@@ -367,7 +367,7 @@ do $$
 declare
   v_bmr100 uuid; v_blocked boolean := false; v_err text;
 begin
-  select id into v_bmr100 from bmr_accounts where bmr_number = 100;
+  select id into v_bmr100 from bmr_accounts where bmr_number = '100';
   begin
     -- Pass valid current figures for BMR 100 (function rejects both NULLs and
     -- no-op corrections; these match the seeded state so the correction path
@@ -396,7 +396,7 @@ declare
   v_led_before numeric; v_led_after_refund numeric; v_led_after_cancel numeric;
   v_r_status text; v_rl_status text; v_alloc_status text; v_i30_paid numeric; v_pay_st text;
 begin
-  select id into v_bmr101 from bmr_accounts where bmr_number = 101;
+  select id into v_bmr101 from bmr_accounts where bmr_number = '101';
   select remaining into v_led_before from public.v_bmr_ledger where bmr_id = v_bmr101;
   -- settle seeded BMR 101 (was ACTIVE after seed + other tests may have changed it,
   -- but the only safe state for settlement is ACTIVE; skip if not).

@@ -69,7 +69,7 @@ export function HeroFigure({
       <p
         className={cn(
           "font-serif font-normal leading-none tracking-[-0.01em] text-foreground",
-          "text-[40px] sm:text-[52px]"
+          "text-[32px] min-[360px]:text-[40px] sm:text-[52px]"
         )}
       >
         {value}

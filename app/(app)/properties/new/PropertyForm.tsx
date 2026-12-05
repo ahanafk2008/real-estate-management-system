@@ -343,8 +343,8 @@ export default function PropertyForm({ projects }: { projects: ProjectRow[] }) {
         <Field label="Size unit" hint="e.g. katha, decimal">
           <Input name="sizeUnit" maxLength={50} />
         </Field>
-        <Field label="Price *" hint="Base price for this plot">
-          <Input name="price" type="number" min="0" step="0.01" required />
+        <Field label="Price" hint="Leave blank if the price is not stated">
+          <Input name="price" type="number" min="0" step="0.01" />
         </Field>
         <Field label="Notes" className="sm:col-span-2">
           <Textarea name="notes" maxLength={1000} />
@@ -352,10 +352,10 @@ export default function PropertyForm({ projects }: { projects: ProjectRow[] }) {
       </div>
       <ActionError error={errorMessage} />
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="secondary" onClick={() => router.back()}>
+        <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => router.back()}>
           Cancel
         </Button>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" className="min-h-11 sm:min-h-0" disabled={pending}>
           {pending ? "Saving…" : "Create Property"}
         </Button>
       </div>

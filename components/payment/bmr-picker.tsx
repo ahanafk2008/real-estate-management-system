@@ -9,14 +9,14 @@ import { StatusPill } from "@/components/ui/status-pill";
 
 type PickerRow = {
   bmr_id: string;
-  bmr_number: number;
+  bmr_number: string | null;
   remaining: number;
   customer_name: string | null;
   project_name: string | null;
   bmr_status: string;
 };
 
-export function BmrPicker({ initialBmrNumber }: { initialBmrNumber?: number }) {
+export function BmrPicker({ initialBmrNumber }: { initialBmrNumber?: string }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<PickerRow[]>([]);

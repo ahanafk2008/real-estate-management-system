@@ -35,7 +35,7 @@ cp .env.example .env.local   # then fill in Supabase values when available
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open http://localhost:3001 in your browser.
 
 ## Scripts
 

@@ -32,8 +32,14 @@ export default async function ProjectDetailPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        title={project.name}
-        subtitle={project.location ?? undefined}
+        // Mobile D3: an 80-char unbroken token in the name overflowed 1339px
+        // through the header (the shared h1 carries no wrapping of its own).
+        // The span keeps the fix in Projects-owned markup — the customer
+        // detail page uses the same pattern for the same reason.
+        title={<span className="break-words">{project.name}</span>}
+        subtitle={
+          project.location ? <span className="break-words">{project.location}</span> : undefined
+        }
         backHref="/projects"
         actions={
           <div className="flex items-center gap-2">
@@ -53,13 +59,21 @@ export default async function ProjectDetailPage({
             actions={<ProjectEditButton project={project} />}
           />
           <dl className="divide-y divide-edge">
+            {/* Mobile D3: value cells carry min-w-0 + break-words so long
+                names/locations wrap inside the flex row instead of forcing it
+                past the viewport (customer detail dl pattern). The Status cell
+                renders a fixed pill and is intentionally unchanged. */}
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">{labelOrName("Name")}</dt>
-              <dd className="text-right font-medium text-foreground">{project.name}</dd>
+              <dd className="min-w-0 break-words text-right font-medium text-foreground">
+                {project.name}
+              </dd>
             </div>
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">Location</dt>
-              <dd className="text-right font-medium text-foreground">{project.location ?? "—"}</dd>
+              <dd className="min-w-0 break-words text-right font-medium text-foreground">
+                {project.location ?? "—"}
+              </dd>
             </div>
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">Status</dt>
@@ -69,7 +83,9 @@ export default async function ProjectDetailPage({
             </div>
             <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <dt className="text-muted">Created</dt>
-              <dd className="text-right font-medium text-foreground">{formatDate(project.created_at)}</dd>
+              <dd className="min-w-0 break-words text-right font-medium text-foreground">
+                {formatDate(project.created_at)}
+              </dd>
             </div>
           </dl>
         </Card>

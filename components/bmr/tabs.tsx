@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { BmrRow, BmrPropertyRow } from "@/lib/repositories/bmr.repository";
+import { hasPendingSchedule, PENDING_SCHEDULE_LABEL } from "@/lib/bmr/schedule";
 import type { DevChargeRow } from "@/lib/repositories/devCharge.repository";
 import type { RegistrationChargeRow } from "@/lib/repositories/registrationCharge.repository";
 import {
@@ -113,9 +114,11 @@ export function OverviewTab({
               </Link>
             ) : "—" },
             { label: "Opened", value: formatDate(bmr.generated_at) },
-            { label: "Installment plan", value: (
+            { label: "Installment plan", value: hasPendingSchedule(bmr) ? (
+              <span className="text-[12.5px] text-gold">{PENDING_SCHEDULE_LABEL}</span>
+            ) : (
               <span className="font-mono text-[12.5px]">
-                {bmr.installment_count} × <Amount value={bmr.installment_amount} />
+                {bmr.installment_count} × <Amount value={bmr.installment_amount ?? 0} />
               </span>
             ) },
             { label: "Refunded", value: <Amount value={refundSummary?.refunded_amount ?? 0} tone="muted" /> },
@@ -194,8 +197,13 @@ export function OverviewTab({
                           Plot {property?.plot_number ?? "—"}
                         </Link>
                         <p className="mt-0.5 font-mono text-[11px] text-subtle">
-                          Booking money <Amount value={l.booking_money_amount} tone="muted" /> · received{" "}
-                          <Amount value={l.booking_money_received} tone="positive" />
+                          Booking money{" "}
+                          {l.booking_money_amount === null ? (
+                            <span className="text-subtle">not allocated</span>
+                          ) : (
+                            <Amount value={l.booking_money_amount} tone="muted" />
+                          )}{" "}
+                          · received <Amount value={l.booking_money_received} tone="positive" />
                         </p>
                       </div>
                       <StatusPill status={l.status} />
@@ -233,12 +241,14 @@ export function PropertiesTab({
   propertyMap,
   bmrId,
   bmrStatus,
+  ledger,
   canOperate,
 }: {
   links: BmrPropertyRow[];
   propertyMap: Map<string, PropertyRow>;
   bmrId: string;
   bmrStatus: BmrRow["status"];
+  ledger: LedgerRow;
   /** Class A: linking a plot is a normal company operation. */
   canOperate: boolean;
 }) {
@@ -255,6 +265,17 @@ export function PropertiesTab({
         <EmptyState title="No plots linked to this BMR" />
       ) : (
         <div className="overflow-x-auto">
+          {ledger.booking_money_model === "ACCOUNT" ? (
+            <p className="border-b border-edge-soft px-4 py-2.5 text-[12.5px] text-muted sm:px-5">
+              Account booking money{" "}
+              <Amount value={ledger.booking_money_account_amount ?? 0} tone="muted" /> · allocated{" "}
+              <Amount value={ledger.booking_money_allocated} /> · unallocated{" "}
+              <Amount
+                value={ledger.booking_money_unallocated}
+                tone={ledger.booking_money_unallocated > 0 ? "brick" : "positive"}
+              />
+            </p>
+          ) : null}
           <table className="w-full">
             <thead>
               <tr className="border-b border-edge-soft">
@@ -277,9 +298,21 @@ export function PropertiesTab({
                       </Link>
                     </Td>
                     <Td className="font-mono text-[12.5px] text-muted">{formatDate(l.booking_date)}</Td>
-                    <Td align="right"><Amount value={l.booking_money_amount} tone="muted" /></Td>
+                    <Td align="right">
+                      {l.booking_money_amount === null ? (
+                        <span className="font-mono text-[12.9px] text-subtle">Not allocated</span>
+                      ) : (
+                        <Amount value={l.booking_money_amount} tone="muted" />
+                      )}
+                    </Td>
                     <Td align="right"><Amount value={l.booking_money_received} tone="positive" /></Td>
-                    <Td align="right"><Amount value={l.booking_money_amount - l.booking_money_received} /></Td>
+                    <Td align="right">
+                      {l.booking_money_amount === null ? (
+                        <span className="font-mono text-[12.9px] text-subtle">—</span>
+                      ) : (
+                        <Amount value={l.booking_money_amount - l.booking_money_received} />
+                      )}
+                    </Td>
                     <Td><StatusPill status={l.status} /></Td>
                   </Tr>
                 );
@@ -322,7 +355,9 @@ export function FinancialTab({
     },
     {
       label: "Installments payable",
-      meta: `${bmr.installment_count} installments × ${bmr.installment_amount}`,
+      meta: hasPendingSchedule(bmr)
+        ? PENDING_SCHEDULE_LABEL
+        : `${bmr.installment_count} installments × ${bmr.installment_amount}`,
       amount: <Amount value={ledger.installments_payable} />,
       tone: "muted",
     },

@@ -26,7 +26,7 @@ export default async function LinkPlotPage({ params }: { params: Promise<{ id: s
       <div className="rounded-lg border border-edge bg-surface p-5">
         <LinkPlotForm
           bmrId={bmr.id}
-          bmrNumber={ledger.bmr_number}
+          bmrNumber={ledger.bmr_number ?? "—"}
           properties={properties}
         />
       </div>

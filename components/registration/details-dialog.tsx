@@ -14,7 +14,7 @@ export interface RegistrationChargeDialogTarget {
   id: string;
   chargeTypeLabel: string;
   description: string | null;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
 }
 
 const PAYMENT_STATE_PILL: Record<

@@ -43,7 +43,7 @@ declare
   v_bmr uuid; v_i5 uuid; v_i6 uuid; v_pay uuid;
   v_amount numeric; v_method text; v_alloc int; v_i5_paid numeric; v_i6_paid numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i5 from installments where bmr_id = v_bmr and installment_no = 5;
   select id into v_i6 from installments where bmr_id = v_bmr and installment_no = 6;
   v_pay := public.record_payment(
@@ -74,7 +74,7 @@ declare
   v_bmr uuid; v_i7 uuid; v_pay uuid;
   v_blocked boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i7 from installments where bmr_id = v_bmr and installment_no = 7;
   v_pay := public.record_payment(
     v_bmr, 2800.00, current_date, 'CASH',
@@ -108,7 +108,7 @@ declare
   v_bmr uuid; v_i8 uuid; v_pay uuid;
   v_method text; v_notes text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i8 from installments where bmr_id = v_bmr and installment_no = 8;
   v_pay := public.record_payment(
     v_bmr, 2800.00, current_date, 'CASH',
@@ -135,7 +135,7 @@ declare
   v_bmr uuid; v_i9 uuid; v_i10 uuid; v_i11 uuid; v_pay uuid;
   v_amount numeric; v_alloc int; v_i9_paid numeric; v_i10_paid numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i9 from installments where bmr_id = v_bmr and installment_no = 9;
   select id into v_i10 from installments where bmr_id = v_bmr and installment_no = 10;
   select id into v_i11 from installments where bmr_id = v_bmr and installment_no = 11;
@@ -168,7 +168,7 @@ declare
   v_bmr uuid; v_i12 uuid; v_i13 uuid; v_pay uuid;
   v_amount numeric; v_alloc int; v_i12_paid numeric; v_i13_paid numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i12 from installments where bmr_id = v_bmr and installment_no = 12;
   select id into v_i13 from installments where bmr_id = v_bmr and installment_no = 13;
   v_pay := public.record_payment(
@@ -205,7 +205,7 @@ declare
   v_blocked boolean := false;
   v_amount numeric; v_paid numeric; v_paid22 numeric; v_alloc int; v_alloc2 int;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i14 from installments where bmr_id = v_bmr and installment_no = 14;
   select id into v_i22 from installments where bmr_id = v_bmr and installment_no = 22;
   v_pay := public.record_payment(
@@ -251,8 +251,8 @@ declare
   v_bmr100 uuid; v_bmr101 uuid; v_i15 uuid; v_i_other uuid; v_pay uuid;
   v_blocked boolean := false;
 begin
-  select id into v_bmr100 from bmr_accounts where bmr_number = 100;
-  select id into v_bmr101 from bmr_accounts where bmr_number = 101;
+  select id into v_bmr100 from bmr_accounts where bmr_number = '100';
+  select id into v_bmr101 from bmr_accounts where bmr_number = '101';
   select id into v_i15 from installments where bmr_id = v_bmr100 and installment_no = 15;
   select id into v_i_other from installments where bmr_id = v_bmr101 and installment_no = 1;
   v_pay := public.record_payment(
@@ -280,7 +280,7 @@ declare
   v_bmr uuid; v_i16 uuid; v_pay uuid; v_alloc uuid; v_refund uuid;
   v_blocked boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i16 from installments where bmr_id = v_bmr and installment_no = 16;
   v_pay := public.record_payment(
     v_bmr, 2800.00, current_date, 'CASH',
@@ -311,7 +311,7 @@ declare
   v_bmr uuid; v_i17 uuid; v_i18 uuid; v_pay uuid;
   v_old_amt numeric; v_old_receipt text; v_new_amt numeric; v_audits int;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i17 from installments where bmr_id = v_bmr and installment_no = 17;
   select id into v_i18 from installments where bmr_id = v_bmr and installment_no = 18;
   v_pay := public.record_payment(
@@ -346,7 +346,7 @@ declare
   v_bmr uuid; v_i19 uuid; v_i20 uuid; v_pay uuid;
   v_ledger_before numeric; v_ledger_after numeric; v_alloc_total numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i19 from installments where bmr_id = v_bmr and installment_no = 19;
   select id into v_i20 from installments where bmr_id = v_bmr and installment_no = 20;
   v_pay := public.record_payment(
@@ -380,7 +380,7 @@ declare
   v_amount numeric; v_paid numeric;
   v_blocked boolean := false;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   select id into v_i21 from installments where bmr_id = v_bmr and installment_no = 21;
   v_pay := public.record_payment(
     v_bmr, 2800.00, current_date, 'CASH',

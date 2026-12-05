@@ -111,8 +111,8 @@ function RowLink({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-foreground">{title}</span>
-        {description ? <span className="mt-0.5 block text-xs text-muted">{description}</span> : null}
+        <span className="block font-medium break-words text-foreground">{title}</span>
+        {description ? <span className="mt-0.5 block text-xs break-words text-muted">{description}</span> : null}
       </span>
       <Icon name="arrow" className="h-3.5 w-3.5 shrink-0 text-subtle transition-colors group-hover:text-foreground" />
     </Link>
@@ -141,8 +141,8 @@ function RowInfo({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-foreground">{title}</span>
-        {description ? <span className="mt-0.5 block text-xs text-muted">{description}</span> : null}
+        <span className="block font-medium break-words text-foreground">{title}</span>
+        {description ? <span className="mt-0.5 block break-words text-xs text-muted">{description}</span> : null}
       </span>
       {comingSoon ? <StatusPill label="Coming soon" tone="neutral" /> : null}
     </div>
@@ -174,8 +174,8 @@ function RowAction({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-foreground">{title}</span>
-        {description ? <span className="mt-0.5 block text-xs text-muted">{description}</span> : null}
+        <span className="block font-medium break-words text-foreground">{title}</span>
+        {description ? <span className="mt-0.5 block break-words text-xs text-muted">{description}</span> : null}
       </span>
       <a href={href} className={buttonVariants("primary", "sm")}>
         {actionLabel}

@@ -11,6 +11,8 @@ import { formatDate } from "@/utils/format";
 import { CustomerRemoveButton } from "@/components/lifecycle/remove-button";
 import { capabilitiesFor } from "@/lib/permissions";
 import { Icon } from "@/components/layout/icons";
+import { getMessages } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,7 @@ export default async function CustomersPage({
   const { profile } = await requireStaff();
   const caps = capabilitiesFor(profile.role);
   const { q, page } = await searchParams;
+  const { messages: m } = await getMessages();
   const pageNum = Math.max(1, Number(page) || 1);
 
   const opts = { page: pageNum, pageSize: PAGE_SIZE };
@@ -42,34 +45,34 @@ export default async function CustomersPage({
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Customers"
-        subtitle={`${result.total} customer${result.total === 1 ? "" : "s"}`}
+        title={m.customers.title}
+        subtitle={result.total === 1 ? fmt(m.customers.countSubtitle, { count: result.total, plural: "" }) : fmt(m.customers.countSubtitle, { count: result.total, plural: "s" })}
         actions={
           caps.normalOperations ? (
             <Link href="/customers/new">
-              <Button size="sm">New Customer</Button>
+              <Button size="sm" className="min-h-11 sm:min-h-0">{m.customers.newCustomer}</Button>
             </Link>
           ) : null
         }
       />
 
-      <SearchBar defaultValue={q} placeholder="Search name, phone or NID…" />
+      <SearchBar defaultValue={q} placeholder={m.customers.searchPlaceholder} />
 
       <div className="overflow-hidden rounded-lg border border-edge bg-surface">
         {result.rows.length === 0 ? (
-          <EmptyState title="No customers found" />
+          <EmptyState title={m.customers.empty} />
         ) : (
           <>
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-edge bg-surface-muted">
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">Name</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Phone</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">NID</th>
-                  <th className="px-3 py-2 text-center text-xs font-medium uppercase tracking-wide text-muted">BMRs</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">Status</th>
-                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">Created</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted">{m.customers.columns.name}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">{m.customers.columns.phone}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">{m.customers.columns.nid}</th>
+                  <th className="px-3 py-2 text-center text-xs font-medium uppercase tracking-wide text-muted">{m.customers.columns.bmrs}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-sm:hidden">{m.customers.columns.status}</th>
+                  <th className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted max-lg:hidden">{m.customers.columns.created}</th>
                   <th className="px-3 py-2" />
                 </tr>
               </thead>
@@ -86,16 +89,16 @@ export default async function CustomersPage({
                     <td className="px-3 py-2.5 text-muted max-lg:hidden">{c.nid ?? "—"}</td>
                     <td className="px-3 py-2.5 text-center text-foreground">
                       {bmrCounts.get(c.id) ?? 0}
-                      <span className="text-xs text-subtle"> ({activeCounts.get(c.id) ?? 0} active)</span>
+                      <span className="text-xs text-subtle"> {fmt(m.customers.activeCount, { count: activeCounts.get(c.id) ?? 0, active: m.common.active })}</span>
                     </td>
                     <td className="px-3 py-2.5 max-sm:hidden">
-                      <StatusPill status={c.status} />
+                      <StatusPill status={c.status} label={m.status[c.status]} />
                     </td>
                     <td className="px-3 py-2.5 text-muted max-lg:hidden">{formatDate(c.created_at)}</td>
                     <td className="px-3 py-2.5 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <Link href={`/customers/${c.id}`} className="text-xs font-medium text-muted hover:text-foreground">
-                          Open
+                          {m.common.open}
                         </Link>
                         {caps.destructiveOperations && !c.deleted_at && c.status === "ACTIVE" ? (
                           <CustomerRemoveButton customerId={c.id} name={c.full_name} />
@@ -113,39 +116,39 @@ export default async function CustomersPage({
                   <div className="flex items-start justify-between gap-3">
                     <Link
                       href={`/customers/${c.id}`}
-                      className="min-w-0 break-words font-medium leading-snug text-foreground hover:underline"
+                      className="inline-flex min-h-[44px] min-w-0 items-center wrap-anywhere font-medium leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {c.full_name}
                     </Link>
-                    <StatusPill status={c.status} className="mt-px shrink-0" />
+                    <StatusPill status={c.status} label={m.status[c.status]} className="mt-px shrink-0" />
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Phone</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.customers.columns.phone}</dt>
                       <dd className="mt-0.5 break-words text-[12.5px] text-muted">{c.phone}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">NID</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.customers.columns.nid}</dt>
                       <dd className="mt-0.5 break-words text-[12.5px] text-muted">{c.nid ?? "—"}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMRs</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.customers.columns.bmrs}</dt>
                       <dd className="mt-0.5 text-[12.5px] text-foreground">
                         {bmrCounts.get(c.id) ?? 0}
-                        <span className="text-subtle"> ({activeCounts.get(c.id) ?? 0} active)</span>
+                        <span className="text-subtle"> {fmt(m.customers.activeCount, { count: activeCounts.get(c.id) ?? 0, active: m.common.active })}</span>
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Created</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.customers.columns.created}</dt>
                       <dd className="mt-0.5 text-[12.5px] text-muted">{formatDate(c.created_at)}</dd>
                     </div>
                   </dl>
                   <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
                     <Link
                       href={`/customers/${c.id}`}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                     >
-                      Open
+                      {m.common.open}
                       <Icon name="arrow" className="h-3.5 w-3.5" />
                     </Link>
                     {caps.destructiveOperations && !c.deleted_at && c.status === "ACTIVE" ? (

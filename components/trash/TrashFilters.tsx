@@ -392,9 +392,21 @@ export function TrashFilters({ q, type }: { q?: string; type?: string }) {
           className="mt-1 w-full min-w-[180px]"
         />
       </div>
-      <Button type="submit" size="sm">Apply</Button>
+      {/* Trash-owned filter controls. Both cleared the Meridian mobile touch
+          bar (live probe pre-fix: Apply 64x32, Clear filters 64x16) so they
+          carry min-h-11 below sm; `sm:min-h-0` restores the exact previous
+          desktop geometry (32px Apply, inline 16px Clear link). The shared
+          primitives (Button/Input/SearchBar) are deliberately untouched — the
+          sibling Activity / Audit Logs / Settlements suites measure them for
+          containment only. */}
+      <Button type="submit" size="sm" className="min-h-11 sm:min-h-0">
+        Apply
+      </Button>
       {filtered ? (
-        <Link href="/trash" className="text-xs font-medium text-muted hover:text-foreground">
+        <Link
+          href="/trash"
+          className="inline-flex min-h-11 items-center text-xs font-medium text-muted hover:text-foreground sm:min-h-0"
+        >
           Clear filters
         </Link>
       ) : null}

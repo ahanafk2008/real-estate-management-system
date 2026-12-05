@@ -17,8 +17,14 @@ export function maskEmail(email: string | null | undefined): string {
 
 const taka = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-export function formatTaka(amount: number | null | undefined): string {
-  if (amount == null || Number.isNaN(amount)) return "৳0";
+/** Shown when a monetary value is genuinely unknown (e.g. a legacy price). */
+export const PRICE_NOT_STATED = "Price not stated";
+
+export function formatTaka(
+  amount: number | null | undefined,
+  placeholder: string = PRICE_NOT_STATED
+): string {
+  if (amount == null || Number.isNaN(amount)) return placeholder;
   return `৳${taka.format(amount)}`;
 }
 

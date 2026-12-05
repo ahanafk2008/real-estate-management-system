@@ -130,7 +130,7 @@ export interface BmrStatusChangedNotificationInput {
   bmrId: string;
   status: "CANCELLED";
   /** Optional context of the just-mutated BMR; omit when unavailable. */
-  bmrNumber?: number | null;
+  bmrNumber?: string | null;
   reason?: string | null;
 }
 

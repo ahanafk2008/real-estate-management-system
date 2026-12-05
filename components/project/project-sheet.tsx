@@ -373,10 +373,18 @@ function ProjectSheet({
       title={project ? "Edit project" : "New project"}
       footer={
         <>
-          <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
+          {/* Mobile D4: the Meridian 44px bar below sm; sm:min-h-0 restores
+              the exact desktop density (customer-edit/property-edit pattern). */}
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={pending}
+            className="min-h-11 sm:min-h-0"
+          >
             Cancel
           </Button>
-          <Button type="submit" form="project-form" disabled={pending}>
+          <Button type="submit" form="project-form" disabled={pending} className="min-h-11 sm:min-h-0">
             {project ? "Save" : "Create"}
           </Button>
         </>
@@ -403,7 +411,8 @@ export function ProjectCreateButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" onClick={() => setOpen(true)}>
+      {/* Mobile D4: 44px bar below sm; sm:min-h-0 keeps desktop 32px density. */}
+      <Button size="sm" onClick={() => setOpen(true)} className="min-h-11 sm:min-h-0">
         New Project
       </Button>
       <ProjectSheet open={open} onClose={() => setOpen(false)} />
@@ -415,7 +424,8 @@ export function ProjectEditButton({ project }: { project: ProjectFormValue }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+      {/* Mobile D4: 44px bar below sm; sm:min-h-0 keeps desktop 32px density. */}
+      <Button size="sm" variant="secondary" onClick={() => setOpen(true)} className="min-h-11 sm:min-h-0">
         Edit
       </Button>
       <ProjectSheet project={project} open={open} onClose={() => setOpen(false)} />

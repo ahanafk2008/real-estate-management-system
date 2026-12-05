@@ -154,7 +154,7 @@ async function loadPayment(
       paymentId: payment.id,
       bmrId: payment.bmr_id,
       receiptNumber: payment.receipt_number ?? "—",
-      bmrNumber: ledger?.bmr_number ?? 0,
+      bmrNumber: ledger?.bmr_number ?? "—",
       customerName: customer?.full_name ?? "—",
       paymentDate: payment.payment_date,
       targets,

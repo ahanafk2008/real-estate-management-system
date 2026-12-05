@@ -67,10 +67,10 @@ export function phoneDigits(value: string): string {
   return digits;
 }
 
-/** Explicit BMR-number form ("BMR 123", "BMR#123", "bmr-0123") -> number. */
-export function explicitBmrNumber(raw: string): number | null {
-  const match = raw.match(/^\s*bmr\s*[-#]?\s*0*(\d+)\s*$/i);
-  return match ? Number(match[1]) : null;
+/** Explicit BMR-number form ("BMR 123", "BMR#0123") -> exact digits (zeros kept). */
+export function explicitBmrNumber(raw: string): string | null {
+  const match = raw.match(/^\s*bmr\s*[-#]?\s*(\d+)\s*$/i);
+  return match ? match[1] : null;
 }
 
 /** Normalize an identifier for separator-insensitive comparison. */

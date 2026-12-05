@@ -68,6 +68,7 @@ export function RecordPaymentSheet({ open, onClose, bmrId, originatingInstallmen
           bmrNumber: initialData.bmrNumber,
           customerName: initialData.customerName,
           projectName: initialData.projectName,
+          scheduleSource: initialData.scheduleSource,
           ledger: initialData.ledger,
           targets: initialData.targets,
         }}

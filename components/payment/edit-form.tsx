@@ -337,7 +337,7 @@ export function EditPaymentForm({
 }: {
   payment: {
     id: string;
-    bmrNumber: number;
+    bmrNumber: string;
     customerName: string;
     projectName: string;
     amount: number;

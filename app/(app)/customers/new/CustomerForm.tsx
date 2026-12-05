@@ -108,10 +108,10 @@ export default function CustomerForm() {
         backHref="/customers"
         actions={
           <>
-            <Button type="button" variant="secondary" onClick={() => router.back()} disabled={pending}>
+            <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => router.back()} disabled={pending}>
               Cancel
             </Button>
-            <Button type="submit" form="customer-create-form" disabled={pending}>
+            <Button type="submit" form="customer-create-form" className="min-h-11 sm:min-h-0" disabled={pending}>
               {pending ? "Saving…" : "Create Customer"}
             </Button>
           </>
@@ -151,7 +151,7 @@ export default function CustomerForm() {
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Phone numbers</p>
                   <p className="mt-0.5 text-[12px] text-muted">Mark one number as the customer&rsquo;s primary contact.</p>
                 </div>
-                <Button type="button" size="sm" variant="secondary" onClick={addRow}>
+                <Button type="button" size="sm" variant="secondary" className="min-h-11 sm:min-h-0" onClick={addRow}>
                   <Icon name="plus" className="h-3.5 w-3.5" />
                   Add phone number
                 </Button>
@@ -172,7 +172,7 @@ export default function CustomerForm() {
                             aria-pressed={row.isPrimary}
                             title={row.isPrimary ? "Primary phone" : "Set as primary"}
                             className={cn(
-                              "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                              "min-h-11 shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-0",
                               row.isPrimary
                                 ? "border-accent/40 bg-accent-wash text-accent"
                                 : "border-edge bg-surface text-muted hover:text-foreground"
@@ -185,7 +185,7 @@ export default function CustomerForm() {
                             onClick={() => removeRow(row.key)}
                             aria-label={`Remove phone ${index + 1}`}
                             title="Remove"
-                            className="shrink-0 rounded p-1.5 text-brick hover:bg-brick/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="min-h-11 min-w-11 shrink-0 rounded p-1.5 text-brick hover:bg-brick/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-0 sm:min-w-0"
                           >
                             <Icon name="trash" className="h-3.5 w-3.5" />
                           </button>
@@ -217,10 +217,10 @@ export default function CustomerForm() {
             Fields marked with <span className="font-medium text-brick">*</span> are required.
           </p>
           <div className="flex gap-2">
-            <Button type="button" variant="secondary" onClick={() => router.back()} disabled={pending}>
+            <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => router.back()} disabled={pending}>
               Cancel
             </Button>
-            <Button type="submit" disabled={pending}>
+            <Button type="submit" className="min-h-11 sm:min-h-0" disabled={pending}>
               {pending ? "Saving…" : "Create Customer"}
             </Button>
           </div>

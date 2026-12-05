@@ -137,7 +137,26 @@ export function BmrFinancialRail({
         )}
         {link ? (
           <p className="border-t border-edge-soft px-4 py-2.5 text-[11.5px] text-muted sm:px-5">
-            Booking money <Money value={link.booking_money_received} className="text-[11.5px]" tone="positive" /> received of <Money value={link.booking_money_amount} className="text-[11.5px]" tone="muted" />.
+            {link.booking_money_amount === null ? (
+              <>
+                Booking money{" "}
+                <Money value={link.booking_money_received} className="text-[11.5px]" tone="positive" />{" "}
+                received of{" "}
+                <Money
+                  value={ledger.booking_money_account_amount ?? 0}
+                  className="text-[11.5px]"
+                  tone="muted"
+                />{" "}
+                account total (this plot is not allocated a separate amount).
+              </>
+            ) : (
+              <>
+                Booking money{" "}
+                <Money value={link.booking_money_received} className="text-[11.5px]" tone="positive" />{" "}
+                received of{" "}
+                <Money value={link.booking_money_amount} className="text-[11.5px]" tone="muted" />.
+              </>
+            )}
           </p>
         ) : null}
       </Card>

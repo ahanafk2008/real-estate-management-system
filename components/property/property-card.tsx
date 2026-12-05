@@ -9,7 +9,8 @@ export interface PropertyCardProps {
   property: PropertyRow;
   projectName?: string;
   ownerLabel?: string;
-  bmrNumber?: number;
+  bmrNumber?: string;
+  pricePlaceholder?: string;
   className?: string;
 }
 
@@ -23,6 +24,7 @@ export function PropertyCard({
   projectName,
   ownerLabel,
   bmrNumber,
+  pricePlaceholder,
   className,
 }: PropertyCardProps) {
   return (
@@ -38,13 +40,13 @@ export function PropertyCard({
         <PropertySketch geometry={property.map_polygon} className="h-[88px] w-full text-accent" />
       </div>
       <div className="flex items-center justify-between gap-2 px-3.5 pt-2.5">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
+        <p className="min-w-0 break-words font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">
           {projectName ?? "—"}
         </p>
         <StatusPill status={property.status} />
       </div>
       <div className="flex items-baseline justify-between gap-2 px-3.5 pt-1">
-        <p className="font-mono text-[12px] text-subtle">{property.plot_number}</p>
+        <p className="min-w-0 break-all font-mono text-[12px] text-subtle">{property.plot_number}</p>
       </div>
       <div className="px-3.5 pt-1.5">
         <h3 className="truncate font-serif text-[18px] leading-tight text-foreground">
@@ -52,17 +54,17 @@ export function PropertyCard({
         </h3>
       </div>
       <div className="mt-2 flex items-end justify-between gap-2 border-t border-edge-soft px-3.5 py-2.5">
-        <div>
+        <div className="min-w-0">
           <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">Size</p>
-          <p className="text-[12.8px] text-foreground">{formatSize(property.size, property.size_unit)}</p>
+          <p className="break-words text-[12.8px] text-foreground">{formatSize(property.size, property.size_unit)}</p>
         </div>
-        <div className="text-right">
+        <div className="shrink-0 text-right">
           <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">Price</p>
-          <Money value={property.price} className="text-[15px] font-medium" />
+          <Money value={property.price} placeholder={pricePlaceholder} className="text-[15px] font-medium" />
         </div>
       </div>
-      <div className="flex items-center justify-between border-t border-edge-soft px-3.5 py-2">
-        <p className="truncate text-[12.5px] text-muted">
+      <div className="flex items-center justify-between gap-2 border-t border-edge-soft px-3.5 py-2">
+        <p className="min-w-0 break-words text-[12.5px] text-muted">
           {ownerLabel ? (
             <>
               Owner: <span className="text-foreground">{ownerLabel}</span>
@@ -72,7 +74,7 @@ export function PropertyCard({
           )}
         </p>
         {bmrNumber != null ? (
-          <span className="font-mono text-[11px] text-muted">BMR {bmrNumber}</span>
+          <span className="shrink-0 font-mono text-[11px] text-muted">BMR {bmrNumber}</span>
         ) : null}
       </div>
     </Link>

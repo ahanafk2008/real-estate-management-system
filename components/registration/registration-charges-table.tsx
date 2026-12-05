@@ -29,7 +29,7 @@ export interface RegistrationChargeTableRowData {
   dueDate: string | null;
   paymentState: "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
   bmrId: string;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
   customerName: string | null;
   createdAt: string;
 }

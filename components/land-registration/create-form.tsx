@@ -332,9 +332,9 @@ export function CreateLandRegistrationForm() {
   const [plotSizeUnit, setPlotSizeUnit] = useState("katha");
   const [notes, setNotes] = useState("");
 
-  const [bmr, setBmr] = useState<{ bmrId: string; bmrNumber: number; remaining: number } | null>(null);
+  const [bmr, setBmr] = useState<{ bmrId: string; bmrNumber: string | null; remaining: number } | null>(null);
   const [bmrQuery, setBmrQuery] = useState("");
-  const [bmrResults, setBmrResults] = useState<{ bmr_id: string; bmr_number: number; remaining: number }[]>([]);
+  const [bmrResults, setBmrResults] = useState<{ bmr_id: string; bmr_number: string | null; remaining: number }[]>([]);
   const [searching, setSearching] = useState(false);
 
   const [plots, setPlots] = useState<BmrPlot[]>([]);
@@ -359,7 +359,7 @@ export function CreateLandRegistrationForm() {
     setSearching(false);
   }
 
-  async function pickBmr(r: { bmr_id: string; bmr_number: number; remaining: number }) {
+  async function pickBmr(r: { bmr_id: string; bmr_number: string | null; remaining: number }) {
     setBmr({ bmrId: r.bmr_id, bmrNumber: r.bmr_number, remaining: r.remaining });
     setBmrResults([]);
     setBmrQuery("");

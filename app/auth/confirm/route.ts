@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getRequestOrigin } from "@/lib/server/app-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -20,11 +21,12 @@ export const dynamic = "force-dynamic";
  * grants nothing.
  */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getRequestOrigin(request);
   const code = searchParams.get("code");
   const verifyError =
-    searchParams.get("error") ??
-    searchParams.get("error_code") ??
+    searchParams.get("error") ||
+    searchParams.get("error_code") ||
     searchParams.get("error_description");
 
   if (!code || verifyError) {
@@ -33,7 +35,11 @@ export async function GET(request: Request) {
 
   // 1. Exchange the PKCE code — Supabase marks the email confirmed here.
   const supabase = await createClient();
-  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  const flowId = searchParams.get("sb_flow_id");
+  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined
+  );
   if (exchangeError) {
     return NextResponse.redirect(new URL("/login?confirm_error=1", origin));
   }

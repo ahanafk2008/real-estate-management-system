@@ -59,7 +59,7 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 px-6 py-10 text-center">
       <p className="text-[13px] font-medium text-foreground">{title}</p>
-      {description ? <p className="max-w-sm text-[12.5px] text-muted">{description}</p> : null}
+      {description ? <p className="max-w-sm w-full break-words text-[12.5px] text-muted">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );

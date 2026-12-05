@@ -1,10 +1,13 @@
+import { cache } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
 import { AuthError, MfaRequiredError, NotActiveError, NotAdminError, NotCompanyMemberError } from "@/lib/server/errors";
 import { getAppOrigin } from "@/lib/server/app-origin";
-import { hasSatisfiedMfa, safeNextPath } from "@/lib/server/mfa";
-import { MFA_RECOVERY_COOKIE_NAME } from "@/lib/server/mfa-grant";
+import { safeAuthNextPath } from "@/lib/server/auth-redirect";
+import { hasSatisfiedMfa } from "@/lib/server/mfa";
+import { MFA_RECOVERY_COOKIE_NAME, revokeAllRecoveryGrants } from "@/lib/server/mfa-grant";
+import { consumeRecoveryGrantAfterVerify } from "@/lib/server/mfa";
 
 export type Profile = Pick<
   Database["public"]["Tables"]["profiles"]["Row"],
@@ -35,9 +38,38 @@ function logProfileQueryError(scope: string, error: { code?: string; message: st
   );
 }
 
-export async function getCurrentProfile(): Promise<StaffSession | null> {
+function isUpstreamAuthUnavailable(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { name?: unknown; status?: unknown; message?: unknown };
+  if (err.name === "AuthRetryableFetchError") return true;
+  if (typeof err.status === "number" && (err.status === 0 || err.status >= 500)) return true;
+  if (typeof err.message === "string") {
+    const lower = err.message.toLowerCase();
+    return (
+      lower.includes("fetch failed") ||
+      lower.includes("econnrefused") ||
+      lower.includes("etimedout") ||
+      lower.includes("timed out") ||
+      lower.includes("network") ||
+      lower.includes("aborted")
+    );
+  }
+  return false;
+}
+
+export const getCurrentProfile = cache(async (): Promise<StaffSession | null> => {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+  if (userError && isUpstreamAuthUnavailable(userError)) {
+    logProfileQueryError("getCurrentProfile:auth", {
+      code: String((userError as { status?: unknown }).status ?? "0"),
+      message: userError.message,
+    });
+    throw new AuthError("Authentication service is temporarily unavailable. Please try again.");
+  }
   if (!user) return null;
 
   const { data: profile, error: profileError } = await supabase
@@ -54,7 +86,7 @@ export async function getCurrentProfile(): Promise<StaffSession | null> {
   }
   if (!profile) return null;
   return { user, profile };
-}
+});
 
 /**
  * Session gate for the MFA flows themselves: the caller IS the second factor
@@ -120,7 +152,11 @@ export async function requireCompanyMember(): Promise<StaffSession> {
 async function assertMfaSatisfied(session: StaffSession): Promise<void> {
   // STAFF enrollment is optional; only enrolled accounts are gated here.
   if (!session.profile.mfa_enrolled_at) return;
-  if (await hasSatisfiedMfa(session.user.id)) return;
+  if (await hasSatisfiedMfa(session.user.id)) {
+    // Consume recovery grant if one was used (single-use enforcement)
+    await consumeRecoveryGrantAfterVerify();
+    return;
+  }
   throw new MfaRequiredError(
     "Enter the verification code from your authenticator app to continue."
   );
@@ -143,7 +179,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw new AuthError(mapAuthMessage(error.message));
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
@@ -232,7 +268,7 @@ export async function signUp(
       emailRedirectTo: `${await getAppOrigin()}/auth/confirm`,
     },
   });
-  if (error) throw new AuthError(describeSignUpError(error.message, !!invitationToken));
+  if (error) throw new AuthError(describeSignUpError(error.message, !!invitationToken, error));
   if (!data.user) throw new AuthError("Account creation failed.");
 
   // The 00026/00075 trigger creates the matching profiles row automatically; if
@@ -252,11 +288,11 @@ export async function signUp(
  * (get_staff_invitation_details) states the exact status — expired, revoked,
  * already used or unknown. No token, hash or database detail is echoed.
  */
-function describeSignUpError(message: string, invited: boolean): string {
+function describeSignUpError(message: string, invited: boolean, error?: unknown): string {
   if (invited && message.toLowerCase().includes("database error saving new user")) {
     return "This invitation could not be applied to your new account. Open your invitation link again to check whether it has expired, been revoked, or already been used.";
   }
-  return mapAuthMessage(message);
+  return mapAuthMessage(message, error);
 }
 
 /**
@@ -301,12 +337,13 @@ export async function signInWithGoogle(nextPath?: string, loginHint?: string): P
     provider: "google",
     options: {
       redirectTo: await buildOAuthCallbackUrl(nextPath),
+      skipBrowserRedirect: true,
       // `prompt=select_account` stops a silent reuse of an unrelated Google
       // session so the recipient can pick the account they were invited with.
       queryParams,
     },
   });
-  if (error) throw new AuthError(mapAuthMessage(error.message));
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
   if (!data?.url) throw new AuthError("Google sign-in could not be started.");
   return data.url;
 }
@@ -326,7 +363,7 @@ export async function signInWithGoogle(nextPath?: string, loginHint?: string): P
  * determine company or role.
  */
 async function buildOAuthCallbackUrl(nextPath?: string): Promise<string> {
-  const next = nextPath ? safeNextPath(nextPath) : "/dashboard";
+  const next = safeAuthNextPath(nextPath ?? "/dashboard");
   return `${await getAppOrigin()}/auth/callback?next=${encodeURIComponent(next)}`;
 }
 
@@ -378,7 +415,7 @@ export async function requestPasswordReset(email: string): Promise<void> {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${await getAppOrigin()}/auth/reset-password`,
   });
-  if (error) throw new AuthError(mapAuthMessage(error.message));
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
 }
 
 /**
@@ -389,33 +426,63 @@ export async function requestPasswordReset(email: string): Promise<void> {
  */
 export async function completePasswordReset(newPassword: string): Promise<void> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const { error } = await supabase.auth.updateUser({ password: newPassword });
-  if (error) throw new AuthError(mapAuthMessage(error.message));
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
+  if (user) {
+    await revokeAllRecoveryGrants(user.id, "password_reset");
+  }
   await supabase.auth.signOut();
 }
 
 export async function signOut(): Promise<void> {
   const supabase = await createClient();
-  await supabase.auth.signOut();
-  // Drop any recovery-grant marker alongside the session (ignored outside
-  // mutable-cookie contexts such as server actions).
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  try {
+    await supabase.auth.signOut();
+  } catch {
+    // Even if the upstream GoTrue logout request fails (network outage / expired
+    // session), always clear local session cookies below so the user is never
+    // trapped in a broken signed-in state.
+  }
+  if (user) {
+    await revokeAllRecoveryGrants(user.id, "explicit_logout");
+  }
+  // Drop any recovery-grant marker and leftover Supabase cookies (ignored
+  // outside mutable-cookie contexts).
   try {
     const { cookies } = await import("next/headers");
-    (await cookies()).set(MFA_RECOVERY_COOKIE_NAME, "", {
+    const cookieStore = await cookies();
+    cookieStore.set(MFA_RECOVERY_COOKIE_NAME, "", {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 0,
     });
+    for (const cookie of cookieStore.getAll()) {
+      if (cookie.name.startsWith("sb-")) {
+        cookieStore.delete(cookie.name);
+      }
+    }
   } catch {
     // Not in a request scope that allows cookie writes; proxy/session cleanup
     // already removed the Supabase cookies, and the grant expires on its own.
   }
 }
 
-function mapAuthMessage(message: string): string {
+function mapAuthMessage(message: string, error?: unknown): string {
+  if (isUpstreamAuthUnavailable(error)) {
+    return "Unable to reach the authentication service. Please check your connection and try again.";
+  }
   const lower = message.toLowerCase();
+  if (lower.includes("fetch failed") || lower.includes("econnrefused") || lower.includes("timed out")) {
+    return "Unable to reach the authentication service. Please check your connection and try again.";
+  }
   if (lower.includes("invalid login credentials")) return "Invalid email or password.";
   if (lower.includes("email not confirmed")) return "Please confirm your email address first.";
   if (lower.includes("user already registered")) return "An account with this email already exists.";

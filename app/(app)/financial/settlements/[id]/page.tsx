@@ -187,7 +187,7 @@ export default async function SettlementDetailPage({
             <GenerateSettlementPdfButton settlementPaymentId={payment.id} />
             <Link
               href={`/bmrs/${ledger.bmr_id}`}
-              className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               View BMR
             </Link>

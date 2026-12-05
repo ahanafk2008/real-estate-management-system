@@ -6,12 +6,15 @@ export function Money({
   suffix,
   currency = true,
   tone = "default",
+  placeholder,
 }: {
   value: number | null | undefined;
   className?: string;
   suffix?: string;
   currency?: boolean;
   tone?: "default" | "muted" | "positive" | "warning" | "danger" | "brick";
+  /** Text for a genuinely unknown amount; defaults to "Price not stated". */
+  placeholder?: string;
 }) {
   const toneCls =
     tone === "muted"
@@ -31,7 +34,7 @@ export function Money({
         className
       )}
     >
-      {currency ? formatTaka(value) : value == null ? "—" : String(value)}
+      {currency ? formatTaka(value, placeholder) : value == null ? "—" : String(value)}
       {suffix ? <span className="ml-0.5 text-subtle">{suffix}</span> : null}
     </span>
   );
@@ -53,7 +56,27 @@ export function FinancialSummary({
 }) {
   if (compact) {
     return (
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="@container">
+        <div className="grid grid-cols-1 gap-3 @sm:grid-cols-3">
+          <KvRow label="Total payable" value={<Money value={payable} />} />
+          <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
+          <KvRow
+            label={remainingLabel}
+            value={
+              <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
+            }
+          />
+        </div>
+      </div>
+    );
+  }
+  return (
+    // Container query, not a viewport breakpoint: the summary only gets three
+    // columns when its own container has room. Inside a narrow desktop column
+    // (settlement detail at lg) the rows stack; previously the label box
+    // collapsed to 0px and the amount painted on top of the label.
+    <div className="@container">
+      <div className="grid grid-cols-1 gap-3 @sm:grid-cols-3">
         <KvRow label="Total payable" value={<Money value={payable} />} />
         <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
         <KvRow
@@ -63,18 +86,6 @@ export function FinancialSummary({
           }
         />
       </div>
-    );
-  }
-  return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <KvRow label="Total payable" value={<Money value={payable} />} />
-      <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
-      <KvRow
-        label={remainingLabel}
-        value={
-          <Money value={remaining} tone={remaining > 0 ? "brick" : "positive"} />
-        }
-      />
     </div>
   );
 }

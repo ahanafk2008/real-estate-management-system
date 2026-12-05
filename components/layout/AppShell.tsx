@@ -8,6 +8,8 @@ import { cn } from "@/utils/format";
 import { Icon } from "./icons";
 import { visibleNavSections, type NavItem } from "./nav";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import { useMessages } from "@/components/i18n/locale-provider";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { NotificationBell } from "@/components/notification/NotificationBell";
 import { Button } from "@/components/ui/button";
 import { GlobalSearch } from "@/components/ui/page-header";
@@ -56,6 +58,7 @@ function NavLink({
   active: string;
   onClick?: () => void;
 }) {
+  const messages = useMessages();
   const isActive = isItemActive(active, item);
   return (
     <Link
@@ -81,7 +84,7 @@ function NavLink({
           isActive ? "text-accent" : "text-muted group-hover:text-foreground"
         )}
       />
-      <span className="truncate">{item.label}</span>
+      <span className="truncate">{messages.nav.items[item.labelKey]}</span>
     </Link>
   );
 }
@@ -95,13 +98,14 @@ function SidebarNav({
   role: Profile["role"];
   onNavigate?: () => void;
 }) {
+  const messages = useMessages();
   const sections = visibleNavSections(role);
   return (
     <nav className="flex-1 overflow-y-auto px-4 pb-3 pt-2">
       {sections.map((section) => (
         <div key={section.id} className="mb-4 last:mb-0">
           <p className="mb-1.5 px-2.5 font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
-            {section.label}
+            {messages.nav.sections[section.labelKey]}
           </p>
           <div className="space-y-0.5">
             {section.items.map((item) => (
@@ -122,6 +126,7 @@ function SidebarNav({
 function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const messages = useMessages();
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: MouseEvent | TouchEvent) => {
@@ -190,7 +195,7 @@ function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => v
               className="block px-3 py-2 text-[13px] text-foreground hover:bg-surface-muted"
               role="menuitem"
             >
-              Account settings
+              {messages.shell.accountSettings}
             </Link>
             <button
               type="button"
@@ -201,7 +206,7 @@ function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => v
               className="block w-full px-3 py-2 text-left text-[13px] text-brick hover:bg-surface-muted"
               role="menuitem"
             >
-              Sign out
+              {messages.shell.signOut}
             </button>
           </div>
       </div>
@@ -209,43 +214,51 @@ function UserMenu({ profile, onSignOut }: { profile: Profile; onSignOut: () => v
   );
 }
 
+// Route chrome is localized: these hold catalog keys into
+// messages.shell.eyebrows / titles / search, resolved in getRouteMeta().
 const ROUTE_TITLES: { test: (p: string) => boolean; eyebrow: string; title: string; search: string }[] = [
-  { test: (p) => p === "/dashboard", eyebrow: "Overview", title: "Dashboard", search: "Search customers, BMRs, plots…" },
-  { test: (p) => p.startsWith("/customers"), eyebrow: "Workspace", title: "Customers", search: "Search customers…" },
-  { test: (p) => /^\/bmrs\/[^/]+/.test(p), eyebrow: "BMR File", title: "BMR Account", search: "Search BMRs…" },
-  { test: (p) => p.startsWith("/bmrs"), eyebrow: "Workspace", title: "BMR Accounts", search: "Search BMRs…" },
-  { test: (p) => /^\/properties\/[^/]+/.test(p), eyebrow: "Inventory", title: "Property", search: "Search properties…" },
-  { test: (p) => p.startsWith("/properties"), eyebrow: "Inventory", title: "Properties", search: "Search properties…" },
-  { test: (p) => /^\/projects\/[^/]+/.test(p), eyebrow: "Portfolio", title: "Project", search: "Search projects…" },
-  { test: (p) => p.startsWith("/projects"), eyebrow: "Portfolio", title: "Projects", search: "Search projects…" },
-  { test: (p) => p === "/financial/payments", eyebrow: "Financial", title: "Payments", search: "Search payments…" },
-  { test: (p) => p.startsWith("/financial/payments"), eyebrow: "Financial", title: "Payments", search: "Search payments…" },
-  { test: (p) => p.startsWith("/financial/installments"), eyebrow: "Financial", title: "Installments", search: "Search installments…" },
-  { test: (p) => p.startsWith("/financial/dev-charges"), eyebrow: "Financial", title: "Development Charges", search: "Search development charges…" },
-  { test: (p) => p.startsWith("/financial/refunds"), eyebrow: "Financial", title: "Refunds", search: "Search refunds…" },
-  { test: (p) => p.startsWith("/financial/registration-charges"), eyebrow: "Financial", title: "Registration Charges", search: "Search registration charges…" },
-  { test: (p) => p.startsWith("/financial/settlements"), eyebrow: "Financial", title: "Settlements", search: "Search settlements…" },
-  { test: (p) => p.startsWith("/ownership"), eyebrow: "Ownership", title: "Ownership & Registration", search: "Search registrations…" },
-  { test: (p) => p.startsWith("/land-registration"), eyebrow: "Registration", title: "Land Registration", search: "Search registrations…" },
-  { test: (p) => p.startsWith("/documents"), eyebrow: "Records", title: "Documents", search: "Search documents…" },
-  { test: (p) => p.startsWith("/audit-logs"), eyebrow: "Records", title: "Audit Logs", search: "Search audit logs…" },
-  { test: (p) => p.startsWith("/trash"), eyebrow: "Records", title: "Trash", search: "Search trash…" },
-  { test: (p) => p.startsWith("/settings"), eyebrow: "System", title: "Settings", search: "Search settings…" },
-  { test: (p) => p.startsWith("/account"), eyebrow: "System", title: "Account", search: "Search account…" },
-  { test: (p) => p === "/search", eyebrow: "Workspace", title: "Search", search: "Search customers, BMRs, plots…" },
+  { test: (p) => p === "/dashboard", eyebrow: "overview", title: "dashboard", search: "global" },
+  { test: (p) => p.startsWith("/customers"), eyebrow: "workspace", title: "customers", search: "customers" },
+  { test: (p) => /^\/bmrs\/[^/]+/.test(p), eyebrow: "bmrFile", title: "bmrAccount", search: "bmrs" },
+  { test: (p) => p.startsWith("/bmrs"), eyebrow: "workspace", title: "bmrs", search: "bmrs" },
+  { test: (p) => /^\/properties\/[^/]+/.test(p), eyebrow: "inventory", title: "property", search: "properties" },
+  { test: (p) => p.startsWith("/properties"), eyebrow: "inventory", title: "properties", search: "properties" },
+  { test: (p) => /^\/projects\/[^/]+/.test(p), eyebrow: "portfolio", title: "project", search: "projects" },
+  { test: (p) => p.startsWith("/projects"), eyebrow: "portfolio", title: "projects", search: "projects" },
+  { test: (p) => p === "/financial/payments", eyebrow: "financial", title: "payments", search: "payments" },
+  { test: (p) => p.startsWith("/financial/payments"), eyebrow: "financial", title: "payments", search: "payments" },
+  { test: (p) => p.startsWith("/financial/installments"), eyebrow: "financial", title: "installments", search: "installments" },
+  { test: (p) => p.startsWith("/financial/dev-charges"), eyebrow: "financial", title: "devCharges", search: "devCharges" },
+  { test: (p) => p.startsWith("/financial/refunds"), eyebrow: "financial", title: "refunds", search: "refunds" },
+  { test: (p) => p.startsWith("/financial/registration-charges"), eyebrow: "financial", title: "registrationCharges", search: "registrationCharges" },
+  { test: (p) => p.startsWith("/financial/settlements"), eyebrow: "financial", title: "settlements", search: "settlements" },
+  { test: (p) => p.startsWith("/ownership"), eyebrow: "ownership", title: "ownershipRegistration", search: "registrations" },
+  { test: (p) => p.startsWith("/land-registration"), eyebrow: "registration", title: "landRegistration", search: "registrations" },
+  { test: (p) => p.startsWith("/documents"), eyebrow: "records", title: "documents", search: "documents" },
+  { test: (p) => p.startsWith("/audit-logs"), eyebrow: "records", title: "auditLogs", search: "auditLogs" },
+  { test: (p) => p.startsWith("/trash"), eyebrow: "records", title: "trash", search: "trash" },
+  { test: (p) => p.startsWith("/settings"), eyebrow: "system", title: "settings", search: "settings" },
+  { test: (p) => p.startsWith("/account"), eyebrow: "system", title: "account", search: "account" },
+  { test: (p) => p === "/search", eyebrow: "workspace", title: "search", search: "global" },
 ];
 
-function getRouteMeta(pathname: string) {
-  return (
-    ROUTE_TITLES.find((r) => r.test(pathname)) ?? {
-      eyebrow: "Meridian",
-      title: "Real Estate OS",
-      search: "Search…",
-    }
-  );
+function getRouteMeta(pathname: string, messages: ReturnType<typeof useMessages>) {
+  const found = ROUTE_TITLES.find((r) => r.test(pathname));
+  return found
+    ? {
+        eyebrow: messages.shell.eyebrows[found.eyebrow],
+        title: messages.shell.titles[found.title],
+        search: messages.shell.search[found.search],
+      }
+    : {
+        eyebrow: messages.shell.eyebrows.meridian,
+        title: messages.shell.titles.realEstateOs,
+        search: messages.shell.search.generic,
+      };
 }
 
 function ContextAction({ pathname }: { pathname: string }) {
+  const messages = useMessages();
   // Batch 4W: these quick actions are class-A normal operations, available to
   // every company member (STAFF and ADMIN alike); destructive actions have no
   // context shortcut here.
@@ -254,7 +267,7 @@ function ContextAction({ pathname }: { pathname: string }) {
       <Link href="/bmrs/new">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
-          New BMR
+          {messages.shell.newBmr}
         </Button>
       </Link>
     );
@@ -264,7 +277,7 @@ function ContextAction({ pathname }: { pathname: string }) {
       <Link href="/properties/new">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
-          New Property
+          {messages.shell.newProperty}
         </Button>
       </Link>
     );
@@ -274,7 +287,7 @@ function ContextAction({ pathname }: { pathname: string }) {
       <Link href="/financial/payments/new">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
-          Record Payment
+          {messages.shell.recordPayment}
         </Button>
       </Link>
     );
@@ -288,7 +301,7 @@ function ContextAction({ pathname }: { pathname: string }) {
       <Link href="/customers/new" className="hidden sm:block">
         <Button variant="primary" size="sm">
           <Icon name="plus" className="h-3.5 w-3.5" />
-          New Customer
+          {messages.shell.newCustomer}
         </Button>
       </Link>
     );
@@ -303,7 +316,8 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
   const restoreSearchFocusRef = useRef(false);
-  const meta = getRouteMeta(pathname);
+  const messages = useMessages();
+  const meta = getRouteMeta(pathname, messages);
   // Reset transient UI state on navigation (e.g. close the mobile drawer).
   const [lastPathname, setLastPathname] = useState(pathname);
   if (lastPathname !== pathname) {
@@ -312,12 +326,19 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
     setMobileSearchOpen(false);
   }
 
+  const signingOutRef = useRef(false);
+
   const handleSignOut = useCallback(async () => {
-    const { signOutAction } = await import("@/app/actions/auth");
-    await signOutAction();
-    router.push("/login");
-    router.refresh();
-  }, [router]);
+    if (signingOutRef.current) return;
+    signingOutRef.current = true;
+    try {
+      const { signOutAction } = await import("@/app/actions/auth");
+      await signOutAction();
+    } finally {
+      // signOutAction performs a server-side redirect("/login").
+      // No client-side navigation needed; the browser will follow the redirect.
+    }
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -431,8 +452,11 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
             </div>
             <SidebarNav pathname={pathname} role={profile.role} onNavigate={() => setDrawerOpen(false)} />
             <div className="shrink-0 border-t border-edge-soft px-4 py-3">
+              <div className="mb-3">
+                <LanguageSwitcher />
+              </div>
               <p className="truncate text-[12.5px] text-muted">
-                Signed in as <span className="text-foreground">{profile.full_name}</span>
+                {messages.shell.signedInAs} <span className="text-foreground">{profile.full_name}</span>
               </p>
               <button
                 type="button"
@@ -440,7 +464,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
                 className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-brick hover:opacity-80"
               >
                 <Icon name="signout" className="h-3.5 w-3.5" />
-                Sign out
+                {messages.shell.signOut}
               </button>
             </div>
         </aside>
@@ -489,6 +513,9 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <div className={cn(mobileSearchOpen && "hidden lg:block")}>
               <ContextAction pathname={pathname} />
+            </div>
+            <div className="hidden sm:block">
+              <LanguageSwitcher compact />
             </div>
             <div className="hidden sm:block">
               <ThemeSwitcher compact />

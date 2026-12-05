@@ -9,14 +9,14 @@ import { StatusPill } from "@/components/ui/status-pill";
 
 type PickerRow = {
   bmr_id: string;
-  bmr_number: number;
+  bmr_number: string | null;
   remaining: number;
   customer_name: string | null;
   project_name: string | null;
   bmr_status: string;
 };
 
-export function SettlementBmrPicker({ initialBmrNumber }: { initialBmrNumber?: number }) {
+export function SettlementBmrPicker({ initialBmrNumber }: { initialBmrNumber?: string }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<PickerRow[]>([]);
@@ -70,7 +70,7 @@ export function SettlementBmrPicker({ initialBmrNumber }: { initialBmrNumber?: n
                 className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm hover:bg-surface-muted"
               >
                 <span className="min-w-0">
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-foreground">BMR {r.bmr_number}</span>
                     <StatusPill status={r.bmr_status} />
                   </span>

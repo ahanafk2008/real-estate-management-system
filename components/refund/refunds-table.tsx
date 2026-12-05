@@ -17,7 +17,7 @@ export interface RefundsTableRowData {
   method: string;
   status: "ACTIVE" | "CANCELLED";
   bmrId: string | null;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
   customerName: string | null;
 }
 

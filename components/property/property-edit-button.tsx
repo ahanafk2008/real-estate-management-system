@@ -14,7 +14,7 @@ export function PropertyEditButton({
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+      <Button size="sm" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => setOpen(true)}>
         Edit
       </Button>
       <PropertyEditSheet

@@ -13,7 +13,7 @@ import type { DevChargeDetails } from "@/lib/devcharges/display";
 export interface DevChargeDialogTarget {
   id: string;
   label: string | null;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
 }
 
 const PAYMENT_STATE_PILL: Record<

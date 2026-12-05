@@ -52,7 +52,7 @@ export async function getPropertiesByIds(ids: string[]): Promise<PropertyRow[]> 
 export interface UpdatePropertyParams {
   size: number | null;
   sizeUnit: string | null;
-  price: number;
+  price: number | null;
   notes: string | null;
 }
 
@@ -61,7 +61,7 @@ export interface CreatePropertyParams {
   plotNumber: string;
   size: number | null;
   sizeUnit: string | null;
-  price: number;
+  price: number | null;
   status: PropertyStatus;
   notes: string | null;
 }
@@ -123,7 +123,7 @@ export async function searchProperties(query: string, options: SearchPropertiesO
     const { data: accounts, error: accountErr } = await supabase
       .from("bmr_accounts")
       .select("id")
-      .eq("bmr_number", Number(digits));
+      .eq("bmr_number", digits);
     if (accountErr) throwOnError(accountErr);
     if (accounts?.length) {
       const { data: propLinks, error: linkErr } = await supabase
@@ -208,7 +208,7 @@ export interface BmrLinkableProperty {
   plot_number: string;
   size: number | null;
   size_unit: string | null;
-  price: number;
+  price: number | null;
   status: PropertyRow["status"];
   project_name: string | null;
   already_linked: boolean;
@@ -280,7 +280,7 @@ export async function searchBmrLinkableProperties(bmrId: string, query: string):
       plot_number: r.plot_number,
       size: r.size,
       size_unit: r.size_unit,
-      price: Number(r.price),
+      price: r.price == null ? null : Number(r.price),
       status: r.status,
       project_name: project?.name ?? null,
       already_linked,

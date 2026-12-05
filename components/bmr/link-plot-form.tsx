@@ -9,6 +9,7 @@ import type { ActionResult } from "@/lib/server/errors";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { useMessages } from "@/components/i18n/locale-provider";
 import { cn, formatTaka } from "@/utils/format";
 
 const OPTION_HEIGHT = 44; // listbox row height
@@ -69,7 +70,7 @@ function CheckIcon(props: React.SVGProps<SVGSVGElement>) {
  * legacy system list) that cannot be styled, so the trigger and its list are
  * drawn with Meridian surfaces instead. UI only: the exact same records — the
  * server-loaded AVAILABLE properties, in the same order, with the same
- * "{plot_number} — ৳{price}" labels and the same empty "Select plot…" default —
+ * "{plot_number} — {price}" labels and the same empty "Select plot…" default —
  * are reported through `onChange`, so the `propertyId` state, the validity
  * check, the confirm-dialog summary and the `bmrLinkPlotAction` payload keep
  * receiving exactly what the native select used to supply. No plot data is
@@ -354,10 +355,11 @@ export function LinkPlotForm({
   properties,
 }: {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   properties: PropertyRow[];
 }) {
   const router = useRouter();
+  const messages = useMessages();
   const [propertyId, setPropertyId] = useState("");
   const [bookingDate, setBookingDate] = useState(new Date().toISOString().slice(0, 10));
   const [bookingMoneyAmount, setBookingMoneyAmount] = useState("");
@@ -372,19 +374,23 @@ export function LinkPlotForm({
 
   /* The exact options the native select rendered: the empty default first,
      then the server-loaded AVAILABLE properties in page order with the same
-     "{plot_number} — ৳{price}" labels. No data is re-filtered or re-fetched. */
+     "{plot_number} — {price}" labels. NULL prices use the shared placeholder
+     instead of being coerced to zero. No data is re-filtered or re-fetched. */
+  const priceNotStated = messages.properties.priceNotStated;
   const plotOptions = useMemo(
     () => [
       { value: "", label: "Select plot…" },
       ...properties.map((p) => ({
         value: p.id,
-        label: `${p.plot_number} — ৳${Number(p.price).toLocaleString("en-IN")}`,
+        label: `${p.plot_number} — ${formatTaka(p.price, priceNotStated)}`,
       })),
     ],
-    [properties]
+    [properties, priceNotStated]
   );
 
-  const totalCost = useMemo(() => (property ? Number(property.price) || 0 : 0), [property]);
+  /* A genuinely unknown price stays unknown in the hint. Coercing it to 0
+     would state a price the record does not contain. */
+  const totalCost = property ? property.price : null;
 
   async function submit() {
     setBusy(true);
@@ -407,7 +413,7 @@ export function LinkPlotForm({
     <div className="space-y-4">
       <Field
         label="Plot *"
-        hint={property ? `Total cost ${formatTaka(totalCost)}` : undefined}
+        hint={property ? `Total cost ${formatTaka(totalCost, priceNotStated)}` : undefined}
         htmlFor={plotSelectId}
       >
         <MeridianSelect

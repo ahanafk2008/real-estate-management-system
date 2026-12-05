@@ -9,6 +9,7 @@ import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository"
 import { listBmrProperties } from "@/lib/repositories/bmr.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getProject } from "@/lib/repositories/project.repository";
+import { buildBookingTargets } from "@/lib/payments/targets";
 import { PageHeader } from "@/components/ui/page-header";
 import { RecordPaymentWizard } from "@/components/payment/record-wizard";
 import { BmrPicker } from "@/components/payment/bmr-picker";
@@ -61,21 +62,7 @@ async function loadBmrData(bmrId: string) {
   const properties = await getPropertiesByIds(links.map((l) => l.property_id));
   const propertyMap = new Map(properties.map((p) => [p.id, p]));
 
-  const targets: Target[] = [];
-  for (const link of links) {
-    const available = link.booking_money_amount - link.booking_money_received;
-    if (available > 0) {
-      targets.push({
-        key: `booking:${link.id}`,
-        type: "BOOKING",
-        targetId: link.id,
-        bmrPropertyId: link.id,
-        label: `Booking money — Plot ${propertyMap.get(link.property_id)?.plot_number ?? "—"}`,
-        available,
-        fixed: false,
-      });
-    }
-  }
+  const targets: Target[] = buildBookingTargets({ bmr, ledger, links, propertyMap });
   for (const i of installments) {
     // Installments can be funded partially (client-confirmed change, migration
     // 00034; apply_allocation_plan caps every allocation at the installment's
@@ -115,6 +102,7 @@ async function loadBmrData(bmrId: string) {
     bmrNumber: bmr.bmr_number,
     customerName: customer?.full_name ?? "—",
     projectName: project?.name ?? "—",
+    scheduleSource: bmr.schedule_source,
     ledger: { payable: ledger.total_payable, paid: ledger.total_paid, remaining: ledger.remaining },
     targets,
   };

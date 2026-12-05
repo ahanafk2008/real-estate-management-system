@@ -1,13 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { completePasswordResetAction } from "@/app/actions/auth";
-import type { ActionResult } from "@/lib/server/errors";
 import PasswordField from "@/components/auth/PasswordField";
-
-const initialState: ActionResult<undefined> | null = null;
 
 interface FieldErrors {
   password?: string;
@@ -15,22 +10,12 @@ interface FieldErrors {
 }
 
 export default function ResetPasswordForm() {
-  const router = useRouter();
-  const [state, formAction, pending] = useActionState(
-    completePasswordResetAction,
-    initialState
-  );
+  const [pending, setPending] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  useEffect(() => {
-    if (state?.ok) {
-      // The server signed out the recovery session; navigating now makes the
-      // login page read the cleared session cookies.
-      router.push("/login?reset=1");
-    }
-  }, [state, router]);
 
   function validate(pw: string, confirmPw: string): FieldErrors {
     const errors: FieldErrors = {};
@@ -43,18 +28,50 @@ export default function ResetPasswordForm() {
     return errors;
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlightRef.current || pending) return;
+
     const errors = validate(password, confirmPassword);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
-      event.preventDefault();
+      return;
+    }
+
+    inFlightRef.current = true;
+    setPending(true);
+    setActionError(null);
+
+    try {
+      const result = await completePasswordResetAction(null, new FormData(event.currentTarget));
+      if (result && !result.ok) {
+        setActionError(result.error.message);
+        inFlightRef.current = false;
+        setPending(false);
+      }
+      // On success, completePasswordResetAction calls redirect("/login?reset=1").
+    } catch (error) {
+      // Next.js redirect() throws a special NEXT_REDIRECT error on the server
+      // which Next's client router handles internally when called via form action,
+      // OR when awaited directly, Next intercepts the redirect response. Only
+      // surface genuine network/unexpected failures.
+      if (
+        error &&
+        typeof error === "object" &&
+        "digest" in error &&
+        typeof (error as { digest?: unknown }).digest === "string" &&
+        ((error as { digest: string }).digest).startsWith("NEXT_REDIRECT")
+      ) {
+        throw error;
+      }
+      setActionError("Unable to reach the server. Please check your connection and try again.");
+      inFlightRef.current = false;
+      setPending(false);
     }
   }
 
-  const errorMessage = state && !state.ok ? state.error.message : null;
-
   return (
-    <form action={formAction} onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <PasswordField
         id="newPassword"
         name="password"
@@ -85,9 +102,9 @@ export default function ResetPasswordForm() {
         hint="Re-enter the same password."
         error={fieldErrors.confirmPassword}
       />
-      {errorMessage ? (
+      {actionError ? (
         <p role="alert" className="text-sm text-danger">
-          {errorMessage}
+          {actionError}
         </p>
       ) : null}
       <button

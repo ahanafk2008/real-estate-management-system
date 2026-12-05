@@ -3,7 +3,34 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getEnv } from "@/lib/server/env";
 import { MFA_RECOVERY_COOKIE_NAME, verifyRecoveryGrantValue } from "@/lib/server/mfa-grant";
+import { createTimeoutFetch } from "@/lib/supabase/timeout-fetch";
 import type { Database } from "@/lib/supabase/types";
+
+const proxyFetch = createTimeoutFetch(8_000);
+
+/**
+ * Canonical application origin for proxy redirects. Redirecting with
+ * `new URL(path, request.url)` trusts the request Host header, which is not a
+ * safe source for an auth redirect. When NEXT_PUBLIC_APP_URL is configured,
+ * every proxy redirect stays on that origin (and therefore on the same cookie
+ * domain). In production app-origin.ts fails closed if it is missing.
+ */
+const CONFIGURED_APP_ORIGIN = (() => {
+  const raw = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (url.username || url.password) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+})();
+
+function appUrl(path: string, request: NextRequest): URL {
+  return new URL(path, CONFIGURED_APP_ORIGIN ?? request.url);
+}
 
 // UX-only routing. Authorization is enforced server-side (lib/server/auth.ts)
 // and in the database (RLS + SECURITY DEFINER functions); the proxy never
@@ -34,9 +61,28 @@ const ADMIN_ONLY_DYNAMIC_PATHS: RegExp[] = [
 const MFA_CHALLENGE_PATH = "/auth/mfa-challenge";
 const MFA_ENROLL_PATH = "/auth/mfa-enroll";
 
+// Route handlers that exchange one-time PKCE codes or bearer tokens must never
+// be intercepted or redirected by proxy session/MFA gates.
+const AUTH_HANDLER_PATHS = new Set([
+  "/auth/callback",
+  "/auth/confirm",
+  "/auth/reset-password",
+  "/auth/password-verify",
+  "/auth/recovery-email-verify",
+]);
+
+function isAuthHandlerRoute(pathname: string): boolean {
+  return AUTH_HANDLER_PATHS.has(pathname);
+}
+
 /**
  * Routes that are reachable without a session at all. Serving them must never
  * depend on a call to Supabase Auth — see the fast path in proxy().
+ *
+ * Auth HANDLERS (/auth/callback, /auth/confirm, …) are handled by the early
+ * isAuthHandlerRoute() return instead: they exchange one-time codes and manage
+ * their own cookies. The MFA pages under /auth/* are NOT public — they need a
+ * session — so they are deliberately absent here.
  */
 function isPublicAuthRoute(pathname: string): boolean {
   return (
@@ -46,9 +92,47 @@ function isPublicAuthRoute(pathname: string): boolean {
     // Batch 4Z Phase 2: the invitation landing page is public — a recipient
     // without an account must be able to view the safe invitation preview and
     // choose an auth method. Only the invitation credential is in the URL.
-    pathname === "/invite" ||
-    pathname.startsWith("/auth/")
+    pathname === "/invite"
   );
+}
+
+/**
+ * Copies any cookies refreshed by getUser()/getAuthenticatorAssuranceLevel()
+ * onto a redirect response. Without this, a proxy redirect (login → dashboard,
+ * MFA gate, role gate, …) silently drops the rotated session cookie and the
+ * next request refreshes it again.
+ */
+function redirectWithSessionCookies(url: URL, response: NextResponse): NextResponse {
+  const redirect = NextResponse.redirect(url);
+  for (const cookie of response.cookies.getAll()) {
+    redirect.cookies.set(cookie);
+  }
+  return redirect;
+}
+
+function isPrefetchRequest(request: NextRequest): boolean {
+  return (
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("purpose") === "prefetch"
+  );
+}
+
+function isUpstreamAuthFailure(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { name?: unknown; status?: unknown; message?: unknown };
+  if (err.name === "AuthRetryableFetchError") return true;
+  if (typeof err.status === "number" && (err.status === 0 || err.status >= 500)) return true;
+  if (typeof err.message === "string") {
+    const lower = err.message.toLowerCase();
+    return (
+      lower.includes("fetch failed") ||
+      lower.includes("econnrefused") ||
+      lower.includes("etimedout") ||
+      lower.includes("timed out") ||
+      lower.includes("aborted")
+    );
+  }
+  return false;
 }
 
 // Supabase session cookies as written by @supabase/ssr: `sb-<ref>-auth-token`,
@@ -131,39 +215,48 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/login";
 
+  // Auth callback/confirm/reset/verify route handlers manage their own PKCE
+  // code exchange and cookies; never intercept or redirect them in proxy.
+  if (isAuthHandlerRoute(pathname)) {
+    return NextResponse.next({ request });
+  }
+
   // ---- Public auth routes: no Supabase client, no session verification ----
-  // /login, /signup, /forgot-password and the /auth/* flows are reachable
-  // without a session, so the only thing a session cookie can change for them
-  // is the "already signed in" UX redirect, which is honoured further down for
+  // /login, /signup, /forgot-password and /invite are reachable without a
+  // session, so the only thing a session cookie can change for them is the
+  // "already signed in" UX redirect, which is honoured further down for
   // requests whose session cookie is still locally valid. Everything else
-  // renders immediately.
-  //
-  // This check MUST run before the Supabase client is created and getUser() is
-  // called (and before getEnv(), which it does not need): on an expired session
-  // cookie getUser() lets @supabase/auth-js refresh the token, and that refresh
-  // retries with exponential backoff (200+400+800+1600+3200+6400+12800ms ≈
-  // 25s) whenever Supabase Auth is unreachable — turning a public page into a
-  // ~25s page. Protected routes are unchanged: they still resolve (and
-  // refresh) the session server-side.
+  // renders immediately. Auth handlers were already returned above; the MFA
+  // pages under /auth/* deliberately fall through to the session gate.
   if (isPublicAuthRoute(pathname) && !hasLocallyValidSessionCookie(request)) {
-    return NextResponse.next({ request: { headers: request.headers } });
+    return NextResponse.next({ request });
+  }
+
+  // Skip proxy auth/profile roundtrips on router prefetches when a locally
+  // valid session cookie is present; page/layout DAL gates still enforce
+  // authoritative auth and role checks server-side.
+  if (isPrefetchRequest(request) && hasLocallyValidSessionCookie(request)) {
+    return NextResponse.next({ request });
   }
 
   const env = getEnv();
 
-  let response = NextResponse.next({ request: { headers: request.headers } });
+  let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
+      global: {
+        fetch: proxyFetch,
+      },
       cookies: {
         getAll() {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = NextResponse.next({ request: { headers: request.headers } });
+          response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         },
       },
@@ -172,20 +265,25 @@ export async function proxy(request: NextRequest) {
 
   const {
     data: { user },
+    error: userError,
   } = await supabase.auth.getUser();
+
+  if (userError && isUpstreamAuthFailure(userError)) {
+    console.error(
+      JSON.stringify({ level: "error", action: "proxy:auth-get-user", message: userError.message })
+    );
+    return new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {
+      status: 503,
+    });
+  }
 
   if (!user) {
     // Safety net: a public auth route reached with a locally-valid cookie whose
     // session turns out to be unusable server-side (e.g. it was revoked between
     // the cookie read and this verification) must still render, not redirect to
     // itself. Anonymous public requests never get here (fast path above).
-    if (isLoginPage) return response;
-    if (pathname.startsWith("/auth/")) return response;
-    if (pathname === "/signup") return response;
-    if (pathname === "/invite") return response; // Batch 4Z Phase 2
-    // Forgot-password entry point is public (it issues no session by itself).
-    if (pathname === "/forgot-password") return response;
-    return NextResponse.redirect(new URL("/login", request.url));
+    if (isPublicAuthRoute(pathname)) return response;
+    return redirectWithSessionCookies(appUrl("/login", request), response);
   }
 
   const { data: profile, error: profileError } = await supabase
@@ -207,10 +305,17 @@ export async function proxy(request: NextRequest) {
 
   if (!profile || !profile.is_active) {
     const reason = profile ? "deactivated" : "no-profile";
-    const redirect = NextResponse.redirect(new URL(`/login?error=${reason}`, request.url));
+    const redirect = NextResponse.redirect(appUrl(`/login?error=${reason}`, request));
+    // Clear the session on both the incoming request and any refreshed
+    // response cookies, so chunked/rotated cookie names cannot survive.
+    const sessionCookieNames = new Set<string>();
     for (const cookie of request.cookies.getAll()) {
-      if (cookie.name.startsWith("sb-")) redirect.cookies.delete(cookie.name);
+      if (cookie.name.startsWith("sb-")) sessionCookieNames.add(cookie.name);
     }
+    for (const cookie of response.cookies.getAll()) {
+      if (cookie.name.startsWith("sb-")) sessionCookieNames.add(cookie.name);
+    }
+    for (const name of sessionCookieNames) redirect.cookies.delete(name);
     return redirect;
   }
 
@@ -220,38 +325,62 @@ export async function proxy(request: NextRequest) {
   //  * MFA-enrolled users must be at assurance level 2 (TOTP verified) or
   //    carry a valid recovery grant before reaching any app route.
   const isAdminWithoutEnrollment = profile.role === "ADMIN" && profile.mfa_enrolled_at === null;
-  const isMfaFlowPath = pathname === MFA_CHALLENGE_PATH || pathname === MFA_ENROLL_PATH;
+  const isMfaEnrolled = profile.mfa_enrolled_at !== null;
 
-  if (!isMfaFlowPath) {
-    const mfaSatisfied =
-      (await supabase.auth.mfa.getAuthenticatorAssuranceLevel()).data?.currentLevel === "aal2" ||
-      (await verifyRecoveryGrantValue(request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value, user.id));
+  // Run both MFA checks in parallel to avoid race condition where session
+  // expires between sequential checks. Cache result per request since this
+  // is called multiple times during middleware execution.
+  let mfaSatisfiedCache: { satisfied: boolean } | null = null;
+  const isMfaSatisfied = async () => {
+    if (mfaSatisfiedCache !== null) return mfaSatisfiedCache.satisfied;
+    const recoveryGrant = request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value;
+    const [assuranceResult, grantResult] = await Promise.all([
+      supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+      verifyRecoveryGrantValue(recoveryGrant, user.id),
+    ]);
+    const aal2 = assuranceResult.data?.currentLevel === "aal2";
+    const grantValid = grantResult.valid;
+    const satisfied = aal2 || grantValid;
 
+    mfaSatisfiedCache = { satisfied };
+    return satisfied;
+  };
+
+  if (isLoginPage || pathname === "/signup") {
     if (isAdminWithoutEnrollment) {
-      return NextResponse.redirect(
-        new URL(`${MFA_ENROLL_PATH}?next=${encodeURIComponent(pathname)}`, request.url)
+      return redirectWithSessionCookies(appUrl(MFA_ENROLL_PATH, request), response);
+    }
+    if (isMfaEnrolled && !(await isMfaSatisfied())) {
+      return redirectWithSessionCookies(appUrl(MFA_CHALLENGE_PATH, request), response);
+    }
+    return redirectWithSessionCookies(appUrl("/dashboard", request), response);
+  }
+
+  const isMfaExemptRoute =
+    pathname === MFA_CHALLENGE_PATH ||
+    pathname === MFA_ENROLL_PATH ||
+    pathname === "/invite" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password";
+
+  if (!isMfaExemptRoute) {
+    const nextTarget = `${pathname}${request.nextUrl.search}`;
+    if (isAdminWithoutEnrollment) {
+      return redirectWithSessionCookies(
+        appUrl(`${MFA_ENROLL_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
+        response
       );
     }
-    if (profile.mfa_enrolled_at !== null && !mfaSatisfied) {
-      return NextResponse.redirect(
-        new URL(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(pathname)}`, request.url)
+    if (isMfaEnrolled && !(await isMfaSatisfied())) {
+      return redirectWithSessionCookies(
+        appUrl(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
+        response
       );
     }
   }
 
-  if (isLoginPage || pathname === "/signup") {
-    if (isAdminWithoutEnrollment) {
-      return NextResponse.redirect(new URL(MFA_ENROLL_PATH, request.url));
-    }
-    if (profile.mfa_enrolled_at !== null) {
-      const mfaSatisfied =
-        (await supabase.auth.mfa.getAuthenticatorAssuranceLevel()).data?.currentLevel === "aal2" ||
-        (await verifyRecoveryGrantValue(request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value, user.id));
-      if (!mfaSatisfied) {
-        return NextResponse.redirect(new URL(MFA_CHALLENGE_PATH, request.url));
-      }
-    }
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+  if (pathname === "/") {
+    return redirectWithSessionCookies(appUrl("/dashboard", request), response);
   }
 
   if (profile.role !== "ADMIN") {
@@ -259,7 +388,7 @@ export async function proxy(request: NextRequest) {
       ADMIN_ONLY_PATHS.some((path) => pathname.startsWith(path)) ||
       ADMIN_ONLY_DYNAMIC_PATHS.some((pattern) => pattern.test(pathname));
     if (isAdminOnly) {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return redirectWithSessionCookies(appUrl("/dashboard", request), response);
     }
   }
 

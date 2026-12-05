@@ -400,7 +400,7 @@ export async function searchPayments(query: string, options: ListPaymentsOptions
   };
 
   if (/^\d+$/.test(trimmed)) {
-    const { data: bmrs, error: bmrError } = await bmrQuery().eq("bmr_number", Number(trimmed));
+    const { data: bmrs, error: bmrError } = await bmrQuery().eq("bmr_number", trimmed);
     if (bmrError) throwOnError(bmrError);
     const bmrIds = bmrs?.map((b) => b.id) ?? [];
     if (bmrIds.length > 0) orParts.push(`bmr_id.in.(${bmrIds.join(",")})`);

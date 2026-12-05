@@ -49,7 +49,7 @@ declare
   v_alloc_status text; v_paid numeric; v_active_sum numeric;
   v_ref_line text; v_charge_status text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'REGISTRATION_FEE', 'reg-refund-test: full refund', 15000.00, null, v_admin);
   v_pay := public.record_payment(
     v_bmr, 15000.00, current_date, 'CASH',
@@ -89,7 +89,7 @@ declare
   v_bmr uuid; v_charge uuid; v_pay1 uuid; v_pay2 uuid; v_alloc1 uuid; v_alloc2 uuid;
   v_paid numeric; v_active_sum numeric; v_active_allocs int;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'STAMP_DUTY', 'reg-refund-test: partial refund', 10000.00, null, v_admin);
   v_pay1 := public.record_payment(
     v_bmr, 6000.00, current_date, 'CASH',
@@ -125,7 +125,7 @@ declare
   v_reg_alloc uuid; v_inst_alloc uuid; v_paid_reg numeric; v_paid_inst numeric;
   v_inst_alloc_status text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'OTHER', 'reg-refund-test: mixed payment', 5000.00, null, v_admin);
   select id, amount - paid_amount into v_i, v_rem
     from installments
@@ -165,7 +165,7 @@ declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_bmr uuid; v_charge uuid; v_pay uuid; v_paid numeric; v_charge_status text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'DOCUMENT_DEED', 'reg-refund-test: cancel payment', 3000.00, null, v_admin);
   v_pay := public.record_payment(
     v_bmr, 3000.00, current_date, 'CASH',
@@ -186,7 +186,7 @@ declare
   v_bmr uuid; v_charge uuid; v_pay uuid; v_alloc uuid; v_refund uuid;
   v_alloc_status text; v_paid numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'VAT_TAX', 'reg-refund-test: cancel refund', 2000.00, null, v_admin);
   v_pay := public.record_payment(
     v_bmr, 2000.00, current_date, 'CASH',
@@ -212,7 +212,7 @@ declare
   v_bmr uuid; v_charge uuid; v_pay uuid;
   v_blocked boolean := false; v_err text;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'MUTATION_NAMJARI', 'reg-refund-test: guard', 1000.00, null, v_admin);
   v_pay := public.record_payment(
     v_bmr, 1000.00, current_date, 'CASH',
@@ -240,7 +240,7 @@ declare
   v_bmr uuid; v_charge uuid; v_pay uuid;
   v_blocked boolean := false; v_err text; v_paid numeric;
 begin
-  select id into v_bmr from bmr_accounts where bmr_number = 100;
+  select id into v_bmr from bmr_accounts where bmr_number = '100';
   v_charge := public.create_registration_charge(v_bmr, 'LOCAL_GOVERNMENT_TAX', 'reg-refund-test: cache verify', 1000.00, null, v_admin);
   v_pay := public.record_payment(
     v_bmr, 1000.00, current_date, 'CASH',

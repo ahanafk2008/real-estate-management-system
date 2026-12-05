@@ -98,7 +98,7 @@ export async function getSettlementCancelAuditForBmr(bmrId: string): Promise<{ i
  */
 export interface ActiveSettlementRow {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerId: string | null;
   settlementPaymentId: string;
 }
@@ -113,7 +113,7 @@ type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
  * quotes and parentheses in the query are matched literally instead of being
  * parsed as logic-tree syntax. `%`/`_` keep their ILIKE wildcard semantics.
  */
-async function filterSettlementsByQuery<T extends { bmrNumber: number; customerId: string | null }>(
+async function filterSettlementsByQuery<T extends { bmrNumber: string; customerId: string | null }>(
   rows: T[],
   query: string | undefined,
   supabase: SupabaseClient
@@ -121,8 +121,7 @@ async function filterSettlementsByQuery<T extends { bmrNumber: number; customerI
   const trimmed = query?.trim() ?? "";
   if (!trimmed) return rows;
   if (/^\d+$/.test(trimmed)) {
-    const number = Number(trimmed);
-    return rows.filter((r) => r.bmrNumber === number);
+    return rows.filter((r) => r.bmrNumber === trimmed);
   }
   const { data: customers, error: customersError } = await supabase
     .from("customers")
@@ -207,7 +206,7 @@ export async function listActiveSettlements(
  */
 export interface CancelledSettlementRow {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerId: string | null;
   settlementPaymentId: string;
   settlementPaymentDate: string;

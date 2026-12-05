@@ -14,6 +14,9 @@ import {
   type InstallmentTableRowData,
 } from "@/components/installment/installments-table";
 
+import { getMessages } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/catalog";
+
 // Extended row type with new view columns (generated types not yet updated).
 // It also narrows the columns the installments table declares NOT NULL — id
 // (primary key), bmr_id, installment_no, amount, status, paid_amount
@@ -24,7 +27,7 @@ import {
 type InstallmentViewRow = InstallmentListRow & {
   outstanding: number;
   payment_priority: number;
-  bmr_number: number | null;
+  bmr_number: string | null;
   customer_id: string | null;
   customer_name: string | null;
   id: string;
@@ -71,6 +74,7 @@ export default async function InstallmentsPage({
 }) {
   await requireStaff();
   const { page, status, paymentState, q, sort, sortDir } = await searchParams;
+  const { messages: m } = await getMessages();
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: InstallmentRow["status"] | undefined =
     status === "ACTIVE" || status === "CANCELLED" ? status : undefined;
@@ -137,9 +141,9 @@ export default async function InstallmentsPage({
     customerName: r.customer_name ?? null,
   }));
 
-  const withParams = (statusValue: string, paymentStateValue?: string, sortValue?: string, sortDirValue?: string) => {
+  const withParams = (statusValue: string, paymentStateValue?: string, sortValue?: string, sortDirValue?: string, keepQuery = true) => {
     const params = new URLSearchParams();
-    if (query) params.set("q", query);
+    if (keepQuery && query) params.set("q", query);
     if (statusValue) params.set("status", statusValue);
     if (paymentStateValue) params.set("paymentState", paymentStateValue);
     if (sortValue) params.set("sort", sortValue);
@@ -153,14 +157,14 @@ export default async function InstallmentsPage({
   const emptyState =
     query && tableRows.length === 0 ? (
       <EmptyState
-        title="No matching installments"
-        description={`No installments found for “${query}”. Try a BMR number or customer name.`}
+        title={m.installments.emptySearch}
+        description={fmt(m.installments.emptySearchHint, { query })}
         action={
           <Link
-            href={withParams(statusFilter ?? "", paymentStateFilter, sortValue, sortDirValue)}
+            href={withParams(statusFilter ?? "", paymentStateFilter, sortValue, sortDirValue, false)}
             className="text-[13px] font-medium text-accent hover:underline"
           >
-            Clear search
+            {m.installments.clearSearch}
           </Link>
         }
       />
@@ -168,15 +172,19 @@ export default async function InstallmentsPage({
       <EmptyState
         title={
           statusFilter
-            ? `No ${statusFilter === "CANCELLED" ? "cancelled" : "active"} installments`
+            ? fmt(m.installments.emptyFiltered, {
+                kind: statusFilter === "CANCELLED" ? m.installments.emptyKind.cancelled : m.installments.emptyKind.active,
+              })
             : paymentStateFilter
-            ? `No ${paymentStateFilter.toLowerCase()} installments`
-            : "No installments"
+            ? fmt(m.installments.emptyFiltered, {
+                kind: paymentStateFilter === "PAID" ? m.installments.emptyKind.paid : m.installments.emptyKind.unpaid,
+              })
+            : m.installments.emptyPlain
         }
         description={
           statusFilter || paymentStateFilter
-            ? "No installments match this filter yet."
-            : "Installments appear here once a BMR is created."
+            ? m.installments.emptyFilteredHint
+            : m.installments.emptyPlainHint
         }
       />
     ) : null;
@@ -184,21 +192,24 @@ export default async function InstallmentsPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Financial"
-        title="Installments"
-        subtitle="Manage scheduled customer installment payments"
+        eyebrow={m.shell.eyebrows.financial}
+        title={m.shell.titles.installments}
+        subtitle={m.installments.subtitle}
       />
 
       {overallTotal > 0 ? (
         <div>
           <div className="grid max-w-xl grid-cols-3 gap-2">
-            <SummaryCard label="Total" value={overallTotal} />
-            <SummaryCard label="Active" value={activeCount} tone="accent" />
-            <SummaryCard label="Cancelled" value={cancelledCount} />
+            <SummaryCard label={m.installments.summary.total} value={overallTotal} />
+            <SummaryCard label={m.installments.summary.active} value={activeCount} tone="accent" />
+            <SummaryCard label={m.installments.summary.cancelled} value={cancelledCount} />
           </div>
           {query || statusFilter || paymentStateFilter ? (
             <p className="mt-1.5 text-[11px] text-subtle">
-              Counts reflect the current search{statusFilter ? " and status filter" : ""}{paymentStateFilter ? " and payment-state filter" : ""}.
+              {fmt(m.installments.countsNote, {
+                status: statusFilter ? m.installments.countsNoteStatus : "",
+                payment: paymentStateFilter ? m.installments.countsNotePayment : "",
+              })}
             </p>
           ) : null}
         </div>
@@ -207,7 +218,7 @@ export default async function InstallmentsPage({
       <FilterBar className="justify-between gap-x-4 gap-y-2">
         <SearchBar
           defaultValue={query}
-          placeholder="Search BMR number or customer…"
+          placeholder={m.installments.searchPlaceholder}
           hiddenFields={{
             status: statusFilter,
             paymentState: statusFilter === "CANCELLED" ? undefined : paymentStateFilter,
@@ -216,16 +227,16 @@ export default async function InstallmentsPage({
         <div className="flex flex-wrap gap-2">
           <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
             {[
-              { label: "All", value: "" },
-              { label: "Active", value: "ACTIVE" },
-              { label: "Cancelled", value: "CANCELLED" },
+              { label: m.installments.filters.all, value: "" },
+              { label: m.installments.filters.active, value: "ACTIVE" },
+              { label: m.installments.filters.cancelled, value: "CANCELLED" },
             ].map((f) => (
               <Link
                 key={f.value}
                 href={withParams(f.value, paymentStateFilter, sortValue, sortDirValue)}
                 aria-current={(statusFilter ?? "") === f.value ? "true" : undefined}
                 className={
-                  "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
+                  "inline-flex min-h-11 min-w-11 items-center justify-center rounded px-3 py-1 text-xs font-medium filter-chip sm:min-h-7 sm:min-w-0 sm:justify-start " +
                   ((statusFilter ?? "") === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
                 }
               >
@@ -236,16 +247,16 @@ export default async function InstallmentsPage({
           {statusFilter !== "CANCELLED" && (
             <div className="flex gap-1 rounded-[7px] border border-edge p-0.5">
               {[
-                { label: "All", value: "" },
-                { label: "Paid", value: "PAID" },
-                { label: "Unpaid", value: "UNPAID" },
+                { label: m.installments.filters.all, value: "" },
+                { label: m.installments.filters.paid, value: "PAID" },
+                { label: m.installments.filters.unpaid, value: "UNPAID" },
               ].map((f) => (
                 <Link
                   key={f.value}
                   href={withParams(statusFilter ?? "", f.value, sortValue, sortDirValue)}
                   aria-current={paymentStateFilter === f.value ? "true" : undefined}
                   className={
-                    "inline-flex min-h-7 items-center rounded px-3 py-1 text-xs font-medium filter-chip " +
+                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded px-3 py-1 text-xs font-medium filter-chip sm:min-h-7 sm:min-w-0 sm:justify-start " +
                     (paymentStateFilter === f.value ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-muted hover:text-foreground")
                   }
                 >

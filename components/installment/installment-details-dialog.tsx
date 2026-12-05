@@ -16,7 +16,7 @@ import type { InstallmentDetails } from "@/lib/installments/display";
 export interface InstallmentDialogTarget {
   id: string;
   installmentNo: number;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
 }
 
 const PAYMENT_STATE_PILL: Record<
@@ -33,6 +33,25 @@ function SummaryStat({ label, children }: { label: string; children: React.React
     <div className="min-w-0">
       <p className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">{label}</p>
       <p className="mt-1 text-[15px] font-semibold">{children}</p>
+    </div>
+  );
+}
+
+/* Free-text context row. Mirrors the shared KvRow visuals exactly, except the
+   value cell may shrink and wrap: KvRow's shrink-0 value cell sizes to the
+   longest unbroken token, so an 80-character customer/project token painted
+   past the dialog panel (live 320px probe: 49px overlap, clipped by the
+   panel). Only the free-text Customer/Project slots use this; system-
+   formatted rows (BMR, Position, dates) keep KvRow byte-identically. */
+function ContextRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-edge-soft py-2.5 last:border-b-0">
+      <div className="min-w-0">
+        <p className="font-mono text-[10.5px] uppercase tracking-[1.3px] text-subtle">
+          {label}
+        </p>
+      </div>
+      <div className="min-w-0 flex-1 break-words text-right text-[14px] font-medium">{children}</div>
     </div>
   );
 }
@@ -164,30 +183,24 @@ export function InstallmentDetailsDialog({
                     )
                   }
                 />
-                <KvRow
-                  label="Customer"
-                  value={
-                    details.customerId ? (
-                      <Link href={`/customers/${details.customerId}`} className="text-accent hover:underline">
-                        {details.customerName ?? "—"}
-                      </Link>
-                    ) : (
-                      (details.customerName ?? "—")
-                    )
-                  }
-                />
-                <KvRow
-                  label="Project"
-                  value={
-                    details.projectId ? (
-                      <Link href={`/projects/${details.projectId}`} className="text-accent hover:underline">
-                        {details.projectName ?? "—"}
-                      </Link>
-                    ) : (
-                      (details.projectName ?? "—")
-                    )
-                  }
-                />
+                <ContextRow label="Customer">
+                  {details.customerId ? (
+                    <Link href={`/customers/${details.customerId}`} className="text-accent hover:underline">
+                      {details.customerName ?? "—"}
+                    </Link>
+                  ) : (
+                    (details.customerName ?? "—")
+                  )}
+                </ContextRow>
+                <ContextRow label="Project">
+                  {details.projectId ? (
+                    <Link href={`/projects/${details.projectId}`} className="text-accent hover:underline">
+                      {details.projectName ?? "—"}
+                    </Link>
+                  ) : (
+                    (details.projectName ?? "—")
+                  )}
+                </ContextRow>
                 <KvRow
                   label="Position"
                   value={
@@ -248,7 +261,7 @@ export function InstallmentDetailsDialog({
                 <Button
                   size="sm"
                   variant="primary"
-                  className="w-full gap-1.5"
+                  className="min-h-11 w-full gap-1.5 sm:min-h-0"
                   onClick={handleRecordPayment}
                 >
                   <Icon name="plus" className="h-3.5 w-3.5" />

@@ -172,7 +172,7 @@ async function TrashList({ q, type, page }: { q: string; type: string; page: num
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
               <div className="min-w-0">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Deleted at</dt>
-                <dd className="mt-0.5 text-[12.5px] text-muted">{formatDateTime(r.deleted_at)}</dd>
+                <dd className="mt-0.5 break-words text-[12.5px] text-muted">{formatDateTime(r.deleted_at)}</dd>
               </div>
               <div className="min-w-0">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Deleted by</dt>
@@ -182,7 +182,7 @@ async function TrashList({ q, type, page }: { q: string; type: string; page: num
               </div>
               <div className="min-w-0">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Purges after</dt>
-                <dd className="mt-0.5 text-[12.5px] text-muted">{formatDateTime(r.purge_after)}</dd>
+                <dd className="mt-0.5 break-words text-[12.5px] text-muted">{formatDateTime(r.purge_after)}</dd>
               </div>
             </dl>
             <div className="mt-3 flex items-center justify-end border-t border-edge-soft pt-2.5">

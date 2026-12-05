@@ -123,7 +123,7 @@ export default async function CustomerDetailPage({
               title={`BMR accounts (${bmrResult.rows.length})`}
               actions={
                 caps.normalOperations ? (
-                  <Link href={`/bmrs/new?customer=${customer.id}`} className="text-sm font-medium text-foreground underline-offset-2 hover:underline">
+                  <Link href={`/bmrs/new?customer=${customer.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline-offset-2 hover:underline sm:min-h-0">
                     New BMR
                   </Link>
                 ) : null
@@ -189,7 +189,7 @@ export default async function CustomerDetailPage({
                     <div className="flex items-center gap-2">
                       <a
                         href={`/api/documents/download?type=customer&id=${d.id}`}
-                        className="text-xs font-medium text-muted hover:text-foreground"
+                        className="inline-flex min-h-11 items-center text-xs font-medium text-muted hover:text-foreground sm:min-h-0"
                       >
                         Download
                       </a>

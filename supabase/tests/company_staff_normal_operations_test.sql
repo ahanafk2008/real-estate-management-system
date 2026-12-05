@@ -137,15 +137,16 @@ end $$;
 -- (Nadia), a second company (Company B) with its own STAFF and ADMIN, and a
 -- company-less user (fresh signup after two companies exist -> fail-closed).
 --
--- Order/method mirror production: a signup NEVER lands in a company by itself
--- (00073; the pre-4X 00070 section 8 auto-attach to the sole active
--- organization is retired). Nadia therefore signs up company-less and the
--- operator — the trusted-infrastructure channel that also provisions Company
--- B's members below — makes her the second member of the deployment company.
--- That is the ONLY way to join an EXISTING company today: the invite/join
--- product surface does not exist yet (Batch 4X, documented in
--- tests/batch4x/REPORT.md), so self-service membership is limited to creating
--- a brand-new company via public.bootstrap_company().
+-- Order/method mirror production as of 00075: a public signup auto-provisions
+-- a BRAND-NEW personal workspace and makes the signup its ADMIN (Section 5
+-- Case B; 00073's company-less STAFF signup is superseded). Nadia therefore
+-- starts as ADMIN of her own empty workspace, and the operator — the
+-- trusted-infrastructure channel that also provisions Company B's members
+-- below — moves her into the deployment company as STAFF. That is the ONLY
+-- way to join an EXISTING company today: the invite/join product surface does
+-- not exist yet (Batch 4X, documented in tests/batch4x/REPORT.md), so
+-- self-service membership is limited to creating a brand-new company via
+-- public.bootstrap_company().
 -- ---------------------------------------------------------------------------
 insert into auth.users
   (instance_id, id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, aud, role, created_at, updated_at,
@@ -156,10 +157,12 @@ values
    '', '', '', '', '', '', '')
 on conflict (id) do nothing;
 
--- Nadia's signup left her company-less (00073). The operator attaches her to
--- the deployment company — the only path into an EXISTING company today.
+-- Nadia's signup made her ADMIN of her own auto-provisioned workspace (00075
+-- Case B). The operator moves her into the deployment company as STAFF — the
+-- only path into an EXISTING company today.
 update public.profiles
-   set company_id = (select company_id from public.profiles where id = '00000000-0000-0000-0000-000000000001')
+   set company_id = (select company_id from public.profiles where id = '00000000-0000-0000-0000-000000000001'),
+       role = 'STAFF'
  where id = '55555555-5555-5555-5555-555555555501';
 
 insert into public.organizations (name) values ('Staff Ops Company B');
@@ -178,6 +181,14 @@ values
    '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Companyless STAFF"}'::jsonb, 'authenticated', 'authenticated', now(), now(),
    '', '', '', '', '', '', '')
 on conflict (id) do nothing;
+
+-- The fresh-signup fixture must exercise the fail-closed company-less state.
+-- 00075 Case B auto-provisions a personal workspace for every public signup,
+-- so the operator detaches this account from it before the scenario runs. (The
+-- empty workspace row is harmless: no business data is created in it.)
+update public.profiles
+   set company_id = null, role = 'STAFF'
+ where id = '55555555-5555-5555-5555-555555555504';
 
 -- Company membership/role changes are the operator/service-role path (00069:
 -- only trusted infrastructure or an ADMIN may change them).
@@ -849,7 +860,7 @@ begin
 end $$;
 
 -- ===========================================================================
--- Scenario F — a company-less (fresh signup) actor stays fail-closed.
+-- Scenario F — a company-less (detached) actor stays fail-closed.
 -- ===========================================================================
 create or replace function public.sno_scenario_companyless() returns void
 language plpgsql as $$
@@ -857,7 +868,7 @@ declare
   v_company uuid; v_msg text; v_data int;
 begin
   select company_id into v_company from public.profiles where id = auth.uid();
-  perform public.t_assert(70, 'signup after >1 company exists stays company-less (no automatic guess)',
+  perform public.t_assert(70, 'detached account stays company-less (no automatic membership guess)',
     (v_company is null), format('company=%s', v_company));
 
   v_data := public.sno_count('select count(*) from public.customers')
@@ -1052,9 +1063,9 @@ end $$;
 do $$
 declare v_status public.bmr_status; v_cnt int;
 begin
-  select status into v_status from public.bmr_accounts where bmr_number = 100;
+  select status into v_status from public.bmr_accounts where bmr_number = '100';
   select count(*) into v_cnt from public.installments
-   where bmr_id = (select id from public.bmr_accounts where bmr_number = 100);
+   where bmr_id = (select id from public.bmr_accounts where bmr_number = '100');
   perform public.t_assert(84, 'seeded BMR 100 survived every STAFF destructive attempt (ACTIVE, 50 installments)',
     (v_status = 'ACTIVE' and v_cnt = 50), format('status=%s installments=%s', v_status, v_cnt));
 end $$;

@@ -40,8 +40,8 @@ export async function create(input: CreatePropertyInput): Promise<string> {
   if (size !== null && (Number.isNaN(size) || size < 0)) {
     throw new Error("Size must be a non-negative number.");
   }
-  const price = Number(input.price);
-  if (Number.isNaN(price) || price < 0) {
+  const price = input.price.trim() === "" ? null : Number(input.price);
+  if (price !== null && (Number.isNaN(price) || price < 0)) {
     throw new Error("Price must be a non-negative amount.");
   }
 
@@ -88,8 +88,8 @@ export async function update(input: UpdatePropertyInput): Promise<void> {
   if (size !== null && (Number.isNaN(size) || size < 0)) {
     throw new Error("Size must be a non-negative number.");
   }
-  const price = Number(input.price);
-  if (Number.isNaN(price) || price < 0) {
+  const price = input.price.trim() === "" ? null : Number(input.price);
+  if (price !== null && (Number.isNaN(price) || price < 0)) {
     throw new Error("Price must be a non-negative amount.");
   }
 

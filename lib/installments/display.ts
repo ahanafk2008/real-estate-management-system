@@ -50,8 +50,8 @@ export interface InstallmentDetails {
   createdAt: string;
   bmr: {
     id: string;
-    bmrNumber: number;
-    installmentCount: number;
+    bmrNumber: string;
+    installmentCount: number | null;
     generatedAt: string;
   } | null;
   customerId: string | null;

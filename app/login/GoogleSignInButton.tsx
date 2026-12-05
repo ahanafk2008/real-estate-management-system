@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signInWithGoogleAction } from "@/app/actions/auth";
 
 export default function GoogleSignInButton({
@@ -16,18 +16,41 @@ export default function GoogleSignInButton({
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
+
+  // If the browser restores this page from bfcache (e.g. user clicked Back
+  // after starting Google OAuth), clear the "Redirecting…" pending state.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        inFlightRef.current = false;
+        setPending(false);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   async function onClick() {
+    if (inFlightRef.current || pending) return;
+    inFlightRef.current = true;
     setPending(true);
     setError(null);
-    const result = await signInWithGoogleAction(
-      inviteToken ? `/invite?token=${encodeURIComponent(inviteToken)}` : undefined
-    );
-    if (result.ok) {
-      window.location.href = result.data.url;
-      return;
+
+    try {
+      const result = await signInWithGoogleAction(
+        inviteToken ? `/invite?token=${encodeURIComponent(inviteToken)}` : undefined
+      );
+      if (result.ok && result.data?.url) {
+        window.location.assign(result.data.url);
+        return;
+      }
+      setError(result.ok ? "Google sign-in could not be started." : result.error.message);
+    } catch {
+      setError("Unable to reach the server. Please check your connection and try again.");
     }
-    setError(result.error.message);
+
+    inFlightRef.current = false;
     setPending(false);
   }
 

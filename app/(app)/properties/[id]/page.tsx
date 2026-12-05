@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/server/auth";
 import { capabilitiesFor } from "@/lib/permissions";
+import { getMessages } from "@/lib/i18n/server";
 import { getProperty } from "@/lib/repositories/property.repository";
 import { listBmrPropertiesByProperties, getBmrsByIds } from "@/lib/repositories/bmr.repository";
 import { getProject } from "@/lib/repositories/project.repository";
@@ -28,6 +29,7 @@ export default async function PropertyDetailPage({
 }) {
   const session = await requireStaff();
   const caps = capabilitiesFor(session.profile.role);
+  const { messages: m } = await getMessages();
   const { id } = await params;
   const property = await getProperty(id);
   if (!property) notFound();
@@ -51,9 +53,11 @@ export default async function PropertyDetailPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow={project?.name ?? "Inventory"}
-        title={`Plot ${property.plot_number}`}
-        subtitle={`${project?.name ?? "—"} · ${property.size != null ? `${property.size}${property.size_unit ? ` ${property.size_unit}` : ""}` : "—"}`}
+        eyebrow={<span className="break-words">{project?.name ?? "Inventory"}</span>}
+        title={<span className="break-all">Plot {property.plot_number}</span>}
+        subtitle={
+          <span className="break-words">{`${project?.name ?? "—"} · ${property.size != null ? `${property.size}${property.size_unit ? ` ${property.size_unit}` : ""}` : "—"}`}</span>
+        }
         backHref="/properties"
         actions={<GeneratePropertyPdfButton propertyId={property.id} />}
       />
@@ -93,7 +97,7 @@ export default async function PropertyDetailPage({
                     : "—"
                 }
               />
-              <KV label="Price" value={<Money value={property.price} className="text-[14px] font-medium" />} />
+              <KV label="Price" value={<Money value={property.price} placeholder={m.properties.priceNotStated} className="text-[14px] font-medium" />} />
               <KV label="Status" value={<StatusPill status={property.status} />} />
               <KV label="Notes" value={property.notes ?? "—"} />
             </dl>
@@ -122,14 +126,31 @@ export default async function PropertyDetailPage({
                   >
                     BMR {bmrMap.get(current.bmr_id)?.bmr_number ?? "—"}
                   </Link>
-                  <p className="mt-0.5 text-[12.5px] text-muted">
+                  <p className="mt-0.5 break-words text-[12.5px] text-muted">
                     {customerMap.get(bmrMap.get(current.bmr_id)?.customer_id ?? "")?.full_name ?? "—"}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle">Booking money</p>
                   <p className="mt-0.5">
-                    <Money value={current.booking_money_amount} className="text-[14px] font-medium" />{" "}
+                    {current.booking_money_amount === null ? (
+                      <span className="text-[12.5px] text-subtle">
+                        Not allocated to this plot
+                        {bmrMap.get(current.bmr_id)?.booking_money_amount != null ? (
+                          <>
+                            {" "}
+                            · account{" "}
+                            <Money
+                              value={bmrMap.get(current.bmr_id)?.booking_money_amount ?? 0}
+                              className="text-[12.5px]"
+                              tone="muted"
+                            />
+                          </>
+                        ) : null}
+                      </span>
+                    ) : (
+                      <Money value={current.booking_money_amount} className="text-[14px] font-medium" />
+                    )}{" "}
                     <span className="text-[12px] text-muted">
                       (received <Money value={current.booking_money_received} />)
                     </span>
@@ -156,16 +177,20 @@ export default async function PropertyDetailPage({
                   const bmr = bmrMap.get(l.bmr_id);
                   return (
                     <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
-                      <div>
+                      <div className="min-w-0">
                         <Link href={`/bmrs/${l.bmr_id}`} className="font-serif text-[15px] text-foreground hover:underline">
                           BMR {bmr?.bmr_number ?? "—"}
                         </Link>
-                        <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                        <p className="mt-0.5 break-words font-mono text-[11px] text-subtle">
                           Booked {formatDate(l.booking_date)} · {customerMap.get(bmr?.customer_id ?? "")?.full_name ?? "—"}
                         </p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Money value={l.booking_money_amount} className="text-[12.9px] font-medium" />
+                        {l.booking_money_amount === null ? (
+                          <span className="font-mono text-[12px] text-subtle">Not allocated</span>
+                        ) : (
+                          <Money value={l.booking_money_amount} className="text-[12.9px] font-medium" />
+                        )}
                         <StatusPill status={l.status} />
                       </div>
                     </li>
@@ -190,7 +215,7 @@ function KV({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-3 px-4 py-2.5 text-[13px] sm:px-5">
       <dt className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">{label}</dt>
-      <dd className="text-right text-foreground">{value}</dd>
+      <dd className="min-w-0 break-words text-right text-foreground">{value}</dd>
     </div>
   );
 }

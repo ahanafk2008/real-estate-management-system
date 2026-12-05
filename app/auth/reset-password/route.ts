@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getRequestOrigin } from "@/lib/server/app-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -18,21 +19,29 @@ export const dynamic = "force-dynamic";
  * secrets and grants nothing.
  */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getRequestOrigin(request);
   const code = searchParams.get("code");
-  if (!code) {
+  const verifyError =
+    searchParams.get("error") ||
+    searchParams.get("error_code") ||
+    searchParams.get("error_description");
+  if (!code || verifyError) {
     return NextResponse.redirect(new URL("/login?reset_error=1", origin));
   }
 
   // 1. Exchange the PKCE code for a recovery-authenticated session.
   const supabase = await createClient();
-  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  const flowId = searchParams.get("sb_flow_id");
+  const { data: exchangeData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined
+  );
   if (exchangeError) {
     return NextResponse.redirect(new URL("/login?reset_error=1", origin));
   }
 
-  const { data: userData } = await supabase.auth.getUser();
-  const user = userData.user;
+  const user = exchangeData.user;
   if (!user) {
     return NextResponse.redirect(new URL("/login?reset_error=1", origin));
   }

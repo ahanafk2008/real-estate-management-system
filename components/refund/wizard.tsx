@@ -351,7 +351,7 @@ export type RefundPaymentData = {
   paymentId: string;
   bmrId: string;
   receiptNumber: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerName: string;
   paymentDate: string;
   targets: RefundAllocationTarget[];

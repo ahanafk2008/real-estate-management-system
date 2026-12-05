@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { BmrStatus, Database } from "@/lib/supabase/types";
 import { clampPageToTotal, normalizePage, pageRange, throwOnError, type PageOptions, type PageResult } from "./common";
+import { cache } from "react";
 
 export type LedgerRow = Database["public"]["Views"]["v_bmr_ledger"]["Row"];
 
@@ -8,22 +9,34 @@ export interface ListLedgerOptions extends PageOptions {
   projectId?: string;
   bmrStatus?: BmrStatus;
   customerId?: string;
-  bmrNumber?: number;
+  bmrNumber?: string;
 }
 
-export async function getLedger(bmrId: string): Promise<LedgerRow | null> {
+// Request-scoped caching for ledger data to eliminate duplicate queries
+// within a single request (dashboard + BMR detail pages).
+const getLedgerCached = cache(async (bmrId: string): Promise<LedgerRow | null> => {
   const supabase = await createClient();
   const { data, error } = await supabase.from("v_bmr_ledger").select("*").eq("bmr_id", bmrId).maybeSingle();
   if (error) throwOnError(error);
   return data;
-}
+});
 
-export async function getLedgersByIds(bmrIds: string[]): Promise<LedgerRow[]> {
+const getLedgersByIdsCached = cache(async (bmrIds: string[]): Promise<LedgerRow[]> => {
   if (bmrIds.length === 0) return [];
   const supabase = await createClient();
   const { data, error } = await supabase.from("v_bmr_ledger").select("*").in("bmr_id", bmrIds);
   if (error) throwOnError(error);
   return data ?? [];
+});
+
+export async function getLedger(bmrId: string): Promise<LedgerRow | null> {
+  return getLedgerCached(bmrId);
+}
+
+export async function getLedgersByIds(bmrIds: string[]): Promise<LedgerRow[]> {
+  // Sort ids to ensure consistent cache keys regardless of input order
+  const sortedIds = [...bmrIds].sort();
+  return getLedgersByIdsCached(sortedIds);
 }
 
 export async function listLedger(options: ListLedgerOptions = {}): Promise<PageResult<LedgerRow>> {
@@ -69,7 +82,7 @@ export async function searchLedger(query: string, options: ListLedgerOptions = {
   if (/^\d+$/.test(trimmedQuery)) {
     const buildNumberQuery = (head: boolean) => {
       let builder = supabase.from("v_bmr_ledger").select("*", { count: "exact", head });
-      builder = builder.eq("bmr_number", Number(trimmedQuery));
+      builder = builder.eq("bmr_number", trimmedQuery);
       if (options.projectId) builder = builder.eq("project_id", options.projectId);
       if (options.bmrStatus) builder = builder.eq("bmr_status", options.bmrStatus);
       return builder;

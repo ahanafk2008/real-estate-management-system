@@ -47,9 +47,9 @@ on conflict (id) do nothing;
 do $$
 declare
   v_last bigint; v_called boolean;
-  v_next int;
-  v_project_a uuid; v_customer_a uuid; v_bmr_a uuid; v_a_num int;
-  v_project_b uuid; v_customer_b uuid; v_bmr_b uuid; v_b_num int;
+  v_next bigint;
+  v_project_a uuid; v_customer_a uuid; v_bmr_a uuid; v_a_num bigint;
+  v_project_b uuid; v_customer_b uuid; v_bmr_b uuid; v_b_num bigint;
   v_coexist int;
 begin
   -- Capture the sequence state; the assertions below are relative to it.
@@ -69,7 +69,7 @@ begin
   insert into public.projects (id, name, status, owner_id) values (v_project_a, 'A-Project', 'ACTIVE', auth.uid());
   insert into public.customers (id, full_name, phone, status, owner_id) values (v_customer_a, 'A-Cust', '017', 'ACTIVE', auth.uid());
   v_bmr_a := public.create_bmr(v_customer_a, v_project_a, 1000, auth.uid());
-  select bmr_number into v_a_num from public.bmr_accounts where id = v_bmr_a;
+  select bmr_number::bigint into v_a_num from public.bmr_accounts where id = v_bmr_a;
   if v_a_num <> v_next then
     raise exception 'expected User A first BMR number to be % (next value of the global sequence), got %', v_next, v_a_num;
   end if;
@@ -84,7 +84,7 @@ begin
   insert into public.projects (id, name, status, owner_id) values (v_project_b, 'B-Project', 'ACTIVE', auth.uid());
   insert into public.customers (id, full_name, phone, status, owner_id) values (v_customer_b, 'B-Cust', '017', 'ACTIVE', auth.uid());
   v_bmr_b := public.create_bmr(v_customer_b, v_project_b, 1000, auth.uid());
-  select bmr_number into v_b_num from public.bmr_accounts where id = v_bmr_b;
+  select bmr_number::bigint into v_b_num from public.bmr_accounts where id = v_bmr_b;
   if v_b_num <> v_next + 1 then
     raise exception 'expected User B first BMR number to be % (sequence continues), got %', v_next + 1, v_b_num;
   end if;
@@ -97,7 +97,7 @@ begin
   -- ----------------------------------------------------------------------
   insert into public.bmr_accounts (bmr_number, project_id, customer_id, installment_count, installment_amount, status, owner_id)
   values (v_a_num, v_project_b, v_customer_b, 50, 1000, 'ACTIVE', '22222222-2222-2222-2222-222222222222');
-  select count(*) into v_coexist from public.bmr_accounts where bmr_number = v_a_num;
+  select count(*) into v_coexist from public.bmr_accounts where bmr_number = v_a_num::text;
   if v_coexist <> 2 then
     raise exception 'expected BMR number % to coexist for two owners under the per-user model (found % rows)', v_a_num, v_coexist;
   end if;

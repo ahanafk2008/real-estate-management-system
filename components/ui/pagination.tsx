@@ -36,7 +36,7 @@ export function Pagination({
       <p className="text-xs text-muted">
         {total} result{total === 1 ? "" : "s"} · page {page} of {pages}
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {page > 1 ? (
           <Link
             href={href(page - 1)}

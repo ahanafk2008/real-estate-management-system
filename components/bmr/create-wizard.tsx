@@ -238,6 +238,7 @@ export function CreateBmrWizard({
   const [customer, setCustomer] = useState<{ id: string; full_name: string } | null>(initialCustomer ?? null);
   const [projectId, setProjectId] = useState("");
   const [installmentAmount, setInstallmentAmount] = useState("");
+  const [bmrNumber, setBmrNumber] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -267,6 +268,7 @@ export function CreateBmrWizard({
       customerId: customer!.id,
       projectId,
       installmentAmount: String(amount),
+      bmrNumber,
     });
     if (!result.ok) {
       setBusy(false);
@@ -335,6 +337,9 @@ export function CreateBmrWizard({
             <Field label="Installment amount (৳) *">
               <Input type="number" min="0.01" step="0.01" value={installmentAmount} onChange={(e) => setInstallmentAmount(e.target.value)} placeholder="0.00" />
             </Field>
+            <Field label="BMR number" hint="Optional — leave blank to allocate the next number">
+              <Input value={bmrNumber} onChange={(e) => setBmrNumber(e.target.value)} maxLength={50} placeholder="e.g. 315/1908" />
+            </Field>
           </div>
         ) : null}
 
@@ -351,6 +356,10 @@ export function CreateBmrWizard({
             <div className="px-4 py-2.5 text-sm">
               <span className="text-muted">Installment amount </span>
               <span className="font-semibold tabular-nums text-foreground">{formatTaka(amount)}</span>
+            </div>
+            <div className="border-t border-edge px-4 py-2.5 text-sm">
+              <span className="text-muted">BMR number </span>
+              <span className="font-mono font-semibold text-foreground">{bmrNumber.trim() || "Auto"}</span>
             </div>
           </div>
         ) : null}

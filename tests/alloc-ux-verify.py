@@ -24,7 +24,10 @@ try:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 except Exception:
     sys.stdout = open(os.devnull, "w", encoding="utf-8")
-_log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "alloc-ux-result.txt")
+_log_path = os.environ.get(
+    "ALLOC_UX_LOG",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "alloc-ux-result.txt"),
+)
 _log_file = open(_log_path, "w", encoding="utf-8")
 
 
@@ -47,10 +50,14 @@ sys.excepthook = _excepthook
 
 
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-APP_URL = "http://localhost:3000"
-CDP_PORT = 9229
+APP_URL = os.environ.get("APP_URL", "http://localhost:3000").rstrip("/")
+APP_EMAIL = os.environ.get("APP_EMAIL", "admin@rems-dev.test")
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "password123")
+CDP_PORT = int(os.environ.get("CDP_PORT", "9229"))
 USER_DATA_DIR = os.path.join(os.environ.get("TEMP", "/tmp"), "rems-alloc-ux-verify")
-SHOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alloc-ux-shots")
+SHOT_DIR = os.environ.get(
+    "SHOT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "alloc-ux-shots")
+)
 os.makedirs(SHOT_DIR, exist_ok=True)
 
 results = []
@@ -141,10 +148,10 @@ try:
             Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(el, v);
             el.dispatchEvent(new Event("input", { bubbles: true }));
         };
-        setV("#email", "admin@rems-dev.test");
-        setV("#password", "password123");
+        setV("#email", %s);
+        setV("#password", %s);
         document.querySelector("form").requestSubmit();
-    ''')
+    ''' % (json.dumps(APP_EMAIL), json.dumps(APP_PASSWORD)))
     wait_for("!window.location.pathname.startsWith('/login')")
     time.sleep(0.8)
     out("Logged in")
@@ -177,20 +184,46 @@ try:
         sys.exit(0)
     bmr_url = APP_URL + "/financial/payments/new?bmr=" + chosen
 
-    # ---- Case 5: fully paid BMR (#153) must reject a new payment ----
-    cdp_send("Page.navigate", {"url": APP_URL + "/financial/payments/new?bmr=" + ids[0]})
-    wait_for("document.readyState === 'complete'")
-    time.sleep(1.2)
-    js('''
-        (() => {
-            const el = document.querySelector('input[type="number"]');
-            Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(el, "1000");
-            el.dispatchEvent(new Event("input", { bubbles: true }));
-        })()
-    ''')
-    time.sleep(0.5)
-    tcase5 = body_text().lower()
-    blocked = ("no outstanding balance" in tcase5) and ("a payment cannot be recorded" in tcase5)
+    # ---- Case 5: a BMR with nothing allocatable must reject a new payment ----
+    # The candidate list can put a BMR with a positive balance first, so scan
+    # the visible BMRs for a blocked one (LEGACY_PENDING or genuinely settled).
+    blocked_id = None
+    blocked_kind = None
+    for bid in ids:
+        cdp_send("Page.navigate", {"url": APP_URL + "/financial/payments/new?bmr=" + bid})
+        wait_for("document.readyState === 'complete'")
+        time.sleep(0.9)
+        js('''
+            (() => {
+                const el = document.querySelector('input[type="number"]');
+                if (!el) return false;
+                Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(el, "1000");
+                el.dispatchEvent(new Event("input", { bubbles: true }));
+                return true;
+            })()
+        ''')
+        time.sleep(0.4)
+        lower5 = body_text().lower()
+        if "historical schedule is still pending" in lower5:
+            blocked_id, blocked_kind = bid, "legacy"
+            break
+        if "no outstanding balance" in lower5 and "a payment cannot be recorded" in lower5:
+            blocked_id, blocked_kind = bid, "fully-paid"
+            break
+
+    if blocked_kind == "legacy":
+        lower5 = body_text().lower()
+        blocked = (
+            "cannot be allocated" in lower5
+            and "no outstanding balance" not in lower5
+            and "no unpaid obligations" not in lower5
+        )
+        record("Case5 legacy-pending BMR: schedule-pending block shown", blocked, blocked_id)
+    elif blocked_kind == "fully-paid":
+        record("Case5 fully-paid BMR: 'no outstanding balance' validation shown", True, blocked_id)
+    else:
+        record("Case5 blocked BMR found", False, "none of %s" % ids)
+
     cont_disabled = js('''
         (() => {
             const b = Array.from(document.querySelectorAll("button"))
@@ -198,8 +231,7 @@ try:
             return b ? b.disabled : null;
         })()
     ''').get("result", {}).get("value")
-    record("Case5 fully-paid BMR: 'no outstanding balance' validation shown", blocked)
-    record("Case5 fully-paid BMR: Continue disabled (wizard cannot proceed)", cont_disabled is True,
+    record("Case5 blocked BMR: Continue disabled (wizard cannot proceed)", cont_disabled is True,
            "Continue disabled: %s" % cont_disabled)
 
 

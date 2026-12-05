@@ -19,7 +19,7 @@ import { getInstallmentsByIds } from "@/lib/repositories/installment.repository"
 export interface EnrichedAuditLog {
   bmr?: {
     id: string;
-    bmrNumber: number;
+    bmrNumber: string;
     customerName: string | null;
     projectName: string | null;
   };
@@ -54,7 +54,7 @@ export interface EnrichedAuditLog {
     id: string;
     label: string | null;
     amountDue: number;
-    bmrNumber: number | null;
+    bmrNumber: string | null;
   };
   installment?: {
     id: string;
@@ -62,7 +62,7 @@ export interface EnrichedAuditLog {
     amount: number;
     paidAmount: number;
     status: string;
-    bmrNumber: number | null;
+    bmrNumber: string | null;
   };
   ownershipTransfer?: {
     fromCustomerName: string | null;

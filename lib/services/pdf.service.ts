@@ -17,6 +17,7 @@ import { getBmrRefundSummary, listRefunds, getRefund, listRefundAllocations } fr
 import { getSettlementAuditForPayment, getSettlementCancelAuditForBmr } from "@/lib/repositories/settlement.repository";
 import { getProfilesByIds } from "@/lib/repositories/profile.repository";
 import { formatDate, formatDateTime, formatFileSize, titleCase } from "@/utils/format";
+import { hasPendingSchedule } from "@/lib/bmr/schedule";
 import { PdfBuilder } from "./pdf/generator";
 import { BMR_PDF_SECTIONS, PROPERTY_PDF_SECTIONS, PAYMENT_RECEIPT_PDF_SECTIONS, SETTLEMENT_PDF_SECTIONS, REFUND_RECEIPT_PDF_SECTIONS, type BmrPdfSection, type PropertyPdfSection, type PaymentReceiptPdfSection, type SettlementPdfSection, type RefundReceiptPdfSection, type PdfResult } from "./pdf/sections";
 
@@ -91,7 +92,12 @@ export async function generateBmrPdf(bmrId: string, sections: BmrPdfSection[]): 
       ["BMR date", formatDate(bmr.generated_at)],
       ["Project", project?.name ?? "-"],
       ["Project location", project?.location ?? "-"],
-      ["Installment plan", `${bmr.installment_count} x ${money(bmr.installment_amount)}`],
+      [
+        "Installment plan",
+        hasPendingSchedule(bmr)
+          ? "Schedule pending"
+          : `${bmr.installment_count} x ${money(bmr.installment_amount)}`,
+      ],
       ...(bmr.cancelled_at
         ? ([["Cancelled on", `${formatDate(bmr.cancelled_at)}`]] as Array<[string, string]>)
         : []),

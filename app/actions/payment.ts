@@ -21,6 +21,7 @@ import { getInstallmentSchedule } from "@/lib/repositories/installment.repositor
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
 import { listBmrProperties } from "@/lib/repositories/bmr.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
+import { buildBookingTargets } from "@/lib/payments/targets";
 import type { Target } from "@/app/(app)/financial/payments/types";
 
 export async function paymentRecordAction(
@@ -91,9 +92,10 @@ export async function paymentBounceAction(
 
 export interface RecordPaymentInitialData {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerName: string;
   projectName: string;
+  scheduleSource: string;
   ledger: { payable: number; paid: number; remaining: number };
   targets: Target[];
 }
@@ -120,21 +122,7 @@ export async function getRecordPaymentInitialData(
     const properties = await getPropertiesByIds(links.map((l) => l.property_id));
     const propertyMap = new Map(properties.map((p) => [p.id, p]));
 
-    const targets: Target[] = [];
-    for (const link of links) {
-      const available = link.booking_money_amount - link.booking_money_received;
-      if (available > 0) {
-        targets.push({
-          key: `booking:${link.id}`,
-          type: "BOOKING",
-          targetId: link.id,
-          bmrPropertyId: link.id,
-          label: `Booking money — Plot ${propertyMap.get(link.property_id)?.plot_number ?? "—"}`,
-          available,
-          fixed: false,
-        });
-      }
-    }
+    const targets: Target[] = buildBookingTargets({ bmr, ledger, links, propertyMap });
     for (const i of installments) {
       const available = i.amount - i.paid_amount;
       if (i.status === "ACTIVE" && available > 0) {
@@ -169,6 +157,7 @@ export async function getRecordPaymentInitialData(
       bmrNumber: bmr.bmr_number,
       customerName: customer?.full_name ?? "—",
       projectName: project?.name ?? "—",
+      scheduleSource: bmr.schedule_source,
       ledger: { payable: ledger.total_payable, paid: ledger.total_paid, remaining: ledger.remaining },
       targets,
     });

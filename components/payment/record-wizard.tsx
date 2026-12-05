@@ -12,6 +12,7 @@ import { Stepper } from "@/components/ui/stepper";
 import { Button } from "@/components/ui/button";
 import { Field, Input, ActionError } from "@/components/ui/input";
 import { FinancialSummary } from "@/components/ui/money";
+import { useMessages } from "@/components/i18n/locale-provider";
 import { cn, formatTaka } from "@/utils/format";
 
 const METHODS: { value: PaymentMethod; label: string }[] = [
@@ -358,9 +359,10 @@ function parseAmount(text: string): number | null {
 
 export type RecordPaymentInitial = {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerName: string;
   projectName: string;
+  scheduleSource: string;
   ledger: { payable: number; paid: number; remaining: number };
   targets: Target[];
 };
@@ -373,6 +375,7 @@ export function RecordPaymentWizard({
   originatingInstallmentId?: string;
 }) {
   const router = useRouter();
+  const messages = useMessages();
   const [step, setStep] = useState(0);
   const [amount, setAmount] = useState("");
   /* D-5: whether the admin has edited the amount at all. A pristine empty
@@ -480,7 +483,11 @@ export function RecordPaymentWizard({
   // letting the admin walk into an unallocatable payment.
   const totalAllocatable = round2(initial.targets.reduce((s, t) => s + t.available, 0));
   const amountExceedsBalance = paymentAmount > totalAllocatable + 0.005;
-  const hasNoOutstandingBalance = initial.targets.length === 0;
+  /* A LEGACY_PENDING BMR has no allocatable targets because its historical
+     schedule has not been reconstructed yet — not because its balance is
+     zero. Only a generated schedule with no remaining targets is fully paid. */
+  const isLegacyPending = initial.scheduleSource === "LEGACY_PENDING";
+  const hasNoOutstandingBalance = initial.targets.length === 0 && !isLegacyPending;
 
   function toggleTarget(key: string, available: number) {
     setSelection((sel) => {
@@ -632,13 +639,19 @@ export function RecordPaymentWizard({
           BMR <span className="font-semibold text-foreground">{initial.bmrNumber}</span> ·{" "}
           {initial.customerName} · {initial.projectName}
         </p>
-        <FinancialSummary
-          payable={initial.ledger.payable}
-          paid={initial.ledger.paid}
-          remaining={initial.ledger.remaining}
-          remainingLabel="Total Outstanding Balance"
-          compact
-        />
+        {isLegacyPending ? (
+          <p className="mt-3 rounded-md border border-edge bg-surface-muted px-4 py-3 text-sm text-muted">
+            {messages.payments.legacyPendingSummary}
+          </p>
+        ) : (
+          <FinancialSummary
+            payable={initial.ledger.payable}
+            paid={initial.ledger.paid}
+            remaining={initial.ledger.remaining}
+            remainingLabel="Total Outstanding Balance"
+            compact
+          />
+        )}
       </div>
 
       <Stepper steps={steps} current={step} onStepClick={setStep} isStepClickable={(i) => i <= step} />
@@ -697,9 +710,11 @@ export function RecordPaymentWizard({
             </Field>
             {amountIsValid && amountExceedsBalance ? (
               <div className="rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger sm:col-span-2">
-                {hasNoOutstandingBalance
-                  ? "This BMR has no outstanding balance. A payment cannot be recorded because there are no unpaid obligations."
-                  : `Payment exceeds the outstanding balance of ${formatTaka(totalAllocatable)}. A payment cannot be recorded for more than the BMR's unpaid obligations.`}
+                {isLegacyPending
+                  ? messages.payments.legacyPendingBlock
+                  : hasNoOutstandingBalance
+                    ? "This BMR has no outstanding balance. A payment cannot be recorded because there are no unpaid obligations."
+                    : `Payment exceeds the outstanding balance of ${formatTaka(totalAllocatable)}. A payment cannot be recorded for more than the BMR's unpaid obligations.`}
               </div>
             ) : null}
           </div>
@@ -848,8 +863,13 @@ export function RecordPaymentWizard({
                     />
                     <div className="min-h-0 min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                        <p className="whitespace-nowrap text-sm font-medium text-foreground">{t.label}</p>
-                        <p className="whitespace-nowrap text-xs text-muted">Available {formatTaka(t.available)}</p>
+                        {/* whitespace-nowrap clipped long target labels inside
+                            the overflow-hidden list (LI self-overflow 512px at
+                            320px with an 80-char token while document overflow
+                            stayed 0). min-w-0 + break-words lets the label wrap
+                            and the Available figure flow to the next line. */}
+                        <p className="min-w-0 break-words text-sm font-medium text-foreground">{t.label}</p>
+                        <p className="shrink-0 whitespace-nowrap text-xs text-muted">Available {formatTaka(t.available)}</p>
                         {isOriginatingInstallment && (
                           <span className="whitespace-nowrap text-[10px] font-medium px-1.5 py-0.5 rounded bg-accent-wash text-accent-strong">
                             Originating installment
@@ -889,7 +909,9 @@ export function RecordPaymentWizard({
               })}
               {initial.targets.length === 0 ? (
                 <li className="px-3 py-4 text-sm text-muted list-none">
-                  Nothing left to allocate — this BMR has no unpaid obligations.
+                  {isLegacyPending
+                    ? messages.payments.legacyPendingEmpty
+                    : "Nothing left to allocate — this BMR has no unpaid obligations."}
                 </li>
               ) : null}
             </ul>
@@ -910,9 +932,13 @@ export function RecordPaymentWizard({
               </div>
               <ul className="divide-y divide-edge">
                 {selectedTargets.map((t) => (
-                  <li key={t.key} className="flex items-center justify-between px-4 py-2 text-sm">
-                    <span className="text-foreground">{t.label}</span>
-                    <span className="font-medium tabular-nums text-foreground">{formatTaka(parseAmount(selection[t.key] ?? "") ?? 0)}</span>
+                  <li key={t.key} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
+                    {/* min-w-0 + break-words keeps a long target label inside
+                        the review card (80-char token pushed the document to
+                        455px at 320px); the amount keeps shrink-0 so Money
+                        never wraps or clips. */}
+                    <span className="min-w-0 break-words text-foreground">{t.label}</span>
+                    <span className="shrink-0 font-medium tabular-nums text-foreground">{formatTaka(parseAmount(selection[t.key] ?? "") ?? 0)}</span>
                   </li>
                 ))}
               </ul>
@@ -921,7 +947,7 @@ export function RecordPaymentWizard({
                 <span className="tabular-nums text-foreground">{formatTaka(allocatedPaymentAmount)}</span>
               </div>
             </div>
-            {notes ? <p className="text-sm text-muted">Notes: {notes}</p> : null}
+            {notes ? <p className="break-words text-sm text-muted">Notes: {notes}</p> : null}
           </div>
         ) : null}
       </div>

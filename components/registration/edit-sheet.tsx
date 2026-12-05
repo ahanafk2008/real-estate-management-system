@@ -361,7 +361,7 @@ export interface RegistrationChargeEditTarget {
   amount: number;
   paidAmount: number;
   dueDate: string | null;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
 }
 
 export function RegistrationChargeEditSheet({

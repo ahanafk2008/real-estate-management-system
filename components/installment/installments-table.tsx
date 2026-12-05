@@ -6,6 +6,8 @@ import { Money } from "@/components/ui/money";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/ui/pagination";
 import { InstallmentDetailsDialog } from "@/components/installment/installment-details-dialog";
+import { useMessages } from "@/components/i18n/locale-provider";
+import { fmt } from "@/lib/i18n/catalog";
 import { cn } from "@/utils/format";
 import { Icon } from "@/components/layout/icons";
 
@@ -18,26 +20,48 @@ export interface InstallmentTableRowData {
   outstanding: number;
   paymentState: "CANCELLED" | "PAID" | "UNPAID";
   bmrId: string;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
   customerName: string | null;
 }
 
-function PaymentStatusPill({ state }: { state: InstallmentTableRowData["paymentState"] }) {
-  if (state === "CANCELLED") return <StatusPill status="CANCELLED" />;
-  if (state === "PAID") return <StatusPill status="PAID" />;
-  return <StatusPill status="UNPAID" />;
+function PaymentStatusPill({ state, label }: { state: InstallmentTableRowData["paymentState"]; label?: string }) {
+  if (state === "CANCELLED") return <StatusPill status="CANCELLED" label={label} />;
+  if (state === "PAID") return <StatusPill status="PAID" label={label} />;
+  return <StatusPill status="UNPAID" label={label} />;
 }
 
-const SORTABLE_COLUMNS: Array<{ key: string; label: string; align?: "left" | "right" }> = [
-  { key: "installment_no", label: "No." },
-  { key: "bmr_number", label: "BMR" },
-  { key: "customer_name", label: "Customer" },
-  { key: "amount", label: "Amount", align: "right" },
-  { key: "paid_amount", label: "Paid", align: "right" },
-  { key: "outstanding", label: "Outstanding", align: "right" },
-  { key: "status", label: "Status" },
-  { key: "payment_state", label: "Payment state" },
-];
+// Column keys are stable sort identifiers; labels resolve from the locale
+// catalog at render time (never translated identifiers themselves).
+const SORTABLE_COLUMN_KEYS = [
+  { key: "installment_no", align: undefined },
+  { key: "bmr_number", align: undefined },
+  { key: "customer_name", align: undefined },
+  { key: "amount", align: "right" as const },
+  { key: "paid_amount", align: "right" as const },
+  { key: "outstanding", align: "right" as const },
+  { key: "status", align: undefined },
+  { key: "payment_state", align: undefined },
+] as const;
+
+function sortableColumnLabel(
+  key: string,
+  columns: {
+    no: string; bmr: string; customer: string; amount: string; paid: string;
+    outstanding: string; status: string; paymentState: string;
+  }
+): string {
+  switch (key) {
+    case "installment_no": return columns.no;
+    case "bmr_number": return columns.bmr;
+    case "customer_name": return columns.customer;
+    case "amount": return columns.amount;
+    case "paid_amount": return columns.paid;
+    case "outstanding": return columns.outstanding;
+    case "status": return columns.status;
+    case "payment_state": return columns.paymentState;
+    default: return key;
+  }
+}
 
 function SortableHeader({
   sortKey,
@@ -103,6 +127,8 @@ export function InstallmentsTable({
   basePath: string;
 }) {
   const [selected, setSelected] = useState<InstallmentTableRowData | null>(null);
+  const messages = useMessages();
+  const im = messages.installments;
 
   return (
     <>
@@ -115,11 +141,11 @@ export function InstallmentsTable({
           <table className="w-full text-sm min-w-[1050px]">
             <thead>
               <tr className="border-b border-edge bg-surface-muted">
-                {SORTABLE_COLUMNS.map((col) => (
+                {SORTABLE_COLUMN_KEYS.map((col) => (
                   <SortableHeader
                     key={col.key}
                     sortKey={col.key}
-                    label={col.label}
+                    label={sortableColumnLabel(col.key, im.columns)}
                     currentSort={sort}
                     currentDir={sortDir}
                     basePath={basePath}
@@ -143,7 +169,7 @@ export function InstallmentsTable({
                       <button
                         type="button"
                         onClick={() => setSelected(r)}
-                        aria-label={`View details for installment #${r.installmentNo}${r.bmrNumber != null ? `, BMR ${r.bmrNumber}` : ""}`}
+                        aria-label={fmt(im.installmentNo, { n: r.installmentNo })}
                         className={cn(
                           "-my-2.5 rounded-sm py-2.5 text-left font-mono text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                           cancelled ? "text-muted" : "text-foreground"
@@ -177,10 +203,10 @@ export function InstallmentsTable({
                       />
                     </td>
                     <td className="px-5 py-2.5 min-w-[100px]">
-                      <StatusPill status={r.status} withDot={false} className="text-[10px] px-2 py-0.5" />
+                      <StatusPill status={r.status} label={messages.status[r.status]} withDot={false} className="text-[10px] px-2 py-0.5" />
                     </td>
                     <td className="px-5 py-2.5 min-w-[140px]">
-                      <PaymentStatusPill state={r.paymentState} />
+                      <PaymentStatusPill state={r.paymentState} label={messages.status[r.paymentState]} />
                     </td>
                   </tr>
                 );
@@ -201,48 +227,48 @@ export function InstallmentsTable({
                   <button
                     type="button"
                     onClick={() => setSelected(r)}
-                    aria-label={`View details for installment #${r.installmentNo}${r.bmrNumber != null ? `, BMR ${r.bmrNumber}` : ""}`}
+                    aria-label={fmt(im.installmentNo, { n: r.installmentNo })}
                     className={cn(
-                      "shrink-0 rounded-sm text-left font-mono text-[13px] font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "inline-flex min-h-[44px] min-w-11 shrink-0 items-center rounded-sm text-left font-mono text-[13px] font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       cancelled ? "text-muted" : "text-foreground"
                     )}
                   >
                     #{r.installmentNo}
                   </button>
                   <span className="mt-px flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-                    <StatusPill status={r.status} withDot={false} className="text-[10px] px-2 py-0.5" />
-                    <PaymentStatusPill state={r.paymentState} />
+                    <StatusPill status={r.status} label={messages.status[r.status]} withDot={false} className="text-[10px] px-2 py-0.5" />
+                    <PaymentStatusPill state={r.paymentState} label={messages.status[r.paymentState]} />
                   </span>
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
                   <div className="min-w-0">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">BMR</dt>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{im.columns.bmr}</dt>
                     <dd className="mt-0.5 break-words text-[12.5px] text-muted">
-                      <Link href={`/bmrs/${r.bmrId}`} className="text-foreground hover:underline">
+                      <Link href={`/bmrs/${r.bmrId}`} className="inline-flex min-h-[44px] items-center text-foreground hover:underline">
                         BMR {r.bmrNumber ?? "—"}
                       </Link>
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Customer</dt>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{im.columns.customer}</dt>
                     <dd className={cn("mt-0.5 break-words text-[12.5px]", cancelled ? "text-muted" : "text-foreground")}>
                       {r.customerName ?? "—"}
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Amount</dt>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{im.columns.amount}</dt>
                     <dd className="mt-0.5 text-[12.5px]">
                       <Money value={r.amount} tone={cancelled ? "muted" : "default"} className={cancelled ? undefined : "font-medium"} />
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Paid</dt>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{im.columns.paid}</dt>
                     <dd className="mt-0.5 text-[12.5px]">
                       <Money value={r.paidAmount} tone={cancelled ? "muted" : r.paidAmount > 0 ? "positive" : "muted"} />
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Outstanding</dt>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{im.columns.outstanding}</dt>
                     <dd className="mt-0.5 text-[12.5px]">
                       <Money value={r.outstanding} tone={cancelled ? "muted" : r.outstanding > 0 ? "brick" : "positive"} />
                     </dd>
@@ -252,7 +278,7 @@ export function InstallmentsTable({
                   <button
                     type="button"
                     onClick={() => setSelected(r)}
-                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                   >
                     Details
                     <Icon name="arrow" className="h-3.5 w-3.5" />

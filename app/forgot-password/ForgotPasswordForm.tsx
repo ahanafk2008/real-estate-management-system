@@ -1,18 +1,39 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRef, useState } from "react";
 import { requestPasswordResetAction } from "@/app/actions/auth";
-import type { ActionResult } from "@/lib/server/errors";
-
-const initialState: ActionResult<undefined> | null = null;
 
 export default function ForgotPasswordForm() {
-  const [state, formAction, pending] = useActionState(
-    requestPasswordResetAction,
-    initialState
-  );
+  const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
 
-  if (state?.ok) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlightRef.current || pending) return;
+    inFlightRef.current = true;
+    setPending(true);
+    setErrorMessage(null);
+
+    const formData = new FormData(event.currentTarget);
+    try {
+      const result = await requestPasswordResetAction(null, formData);
+      if (!result.ok) {
+        setErrorMessage(result.error.message);
+        inFlightRef.current = false;
+        setPending(false);
+        return;
+      }
+      setSent(true);
+    } catch {
+      setErrorMessage("Unable to reach the server. Please check your connection and try again.");
+    }
+    inFlightRef.current = false;
+    setPending(false);
+  }
+
+  if (sent) {
     // Generic, no-enumeration confirmation: identical whether or not the
     // address belongs to an account.
     return (
@@ -34,10 +55,8 @@ export default function ForgotPasswordForm() {
     );
   }
 
-  const errorMessage = state && !state.ok ? state.error.message : null;
-
   return (
-    <form action={formAction} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1">
         <label htmlFor="email" className="block text-sm font-medium text-muted">
           Email

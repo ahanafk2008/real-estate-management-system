@@ -286,7 +286,7 @@ declare
   v_remaining numeric;
   v_blocked boolean := false;
 begin
-  select id into v_bmr from public.bmr_accounts where bmr_number = 101;
+  select id into v_bmr from public.bmr_accounts where bmr_number = '101';
   select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
   begin
     insert into public.land_registrations
@@ -310,7 +310,7 @@ declare
   v_remaining numeric;
   v_blocked boolean := false;
 begin
-  select id into v_bmr from public.bmr_accounts where bmr_number = 100;
+  select id into v_bmr from public.bmr_accounts where bmr_number = '100';
   select remaining into v_remaining from public.v_bmr_ledger where bmr_id = v_bmr;
   begin
     insert into public.land_registrations
@@ -433,7 +433,7 @@ begin
   select bp.id into v_foreign_bp
     from public.bmr_properties bp
     join public.bmr_accounts b on b.id = bp.bmr_id
-   where b.bmr_number = 100
+   where b.bmr_number = '100'
    limit 1;
   begin
     perform public.create_land_registration(
@@ -471,7 +471,7 @@ begin
   select bp.id into v_foreign_bp
     from public.bmr_properties bp
     join public.bmr_accounts b on b.id = bp.bmr_id
-   where b.bmr_number = 101
+   where b.bmr_number = '101'
    limit 1;
   begin
     insert into public.land_registration_plots

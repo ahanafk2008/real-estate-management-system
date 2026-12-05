@@ -1,4 +1,5 @@
 import { cn } from "@/utils/format";
+import { fmt } from "@/lib/i18n/catalog";
 
 export interface DistributionItem {
   label: string;
@@ -9,10 +10,16 @@ export interface DistributionItem {
 export function DistributionStrip({
   items,
   total,
+  heading = "Inventory composition",
+  totalLabel,
   className,
 }: {
   items: DistributionItem[];
   total: number;
+  /** Localized strip heading. */
+  heading?: string;
+  /** Localized "{count} plots total" template. */
+  totalLabel?: string;
   className?: string;
 }) {
   const safeTotal = total > 0 ? total : 1;
@@ -30,10 +37,10 @@ export function DistributionStrip({
     >
       <div className="flex items-baseline justify-between gap-2">
         <p className="font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
-          Inventory composition
+          {heading}
         </p>
         <p className="font-mono text-[10.5px] text-subtle">
-          {total} plots total
+          {fmt(totalLabel ?? "{count} plots total", { count: total })}
         </p>
       </div>
       <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-surface-muted">

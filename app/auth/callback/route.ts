@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { safeNextPath } from "@/lib/server/mfa";
+import { getRequestOrigin } from "@/lib/server/app-origin";
+import { safeAuthNextPath } from "@/lib/server/auth-redirect";
+import { MFA_RECOVERY_COOKIE_NAME, verifyRecoveryGrantValue } from "@/lib/server/mfa-grant";
 
 export const dynamic = "force-dynamic";
 
@@ -43,20 +46,76 @@ export const dynamic = "force-dynamic";
  *      role) would break the invariant this route exists to preserve.
  */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getRequestOrigin(request);
   const code = searchParams.get("code");
-  const next = safeNextPath(searchParams.get("next") ?? "/dashboard");
+  // GoTrue/Google can report a failure with error, error_code and/or
+  // error_description. Treat any non-empty value as a failure; never echo the
+  // provider's description back to the browser.
+  const oauthError =
+    searchParams.get("error") ||
+    searchParams.get("error_code") ||
+    searchParams.get("error_description");
+  // Strict post-auth destination allowlist. This rejects auth-flow targets
+  // such as /auth/callback or /login (which would otherwise loop) and keeps
+  // only real app sections plus the exact invitation shape.
+  const next = safeAuthNextPath(searchParams.get("next") ?? "/dashboard");
+
+  if (oauthError) {
+    const codeParam = oauthError === "access_denied" ? "oauth_cancelled" : "oauth";
+    return NextResponse.redirect(new URL(`/login?error=${codeParam}`, origin));
+  }
 
   if (!code) {
     return NextResponse.redirect(new URL("/login?error=oauth", origin));
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  // Newer GoTrue versions can stamp a flow id on the callback so a stale PKCE
+  // verifier from another tab cannot be used by mistake. Pass it through when
+  // present; older servers simply omit it.
+  const flowId = searchParams.get("sb_flow_id");
+  const { data: exchangeData, error } = await supabase.auth.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined
+  );
   if (error) {
-    return NextResponse.redirect(
-      new URL(`/login?error=${encodeURIComponent(error.message)}`, origin),
+    console.error(
+      JSON.stringify({ level: "error", action: "auth:oauth-callback-exchange", message: error.message })
     );
+    const isUpstream =
+      error.name === "AuthRetryableFetchError" ||
+      (typeof error.status === "number" && (error.status === 0 || error.status >= 500));
+    return NextResponse.redirect(
+      new URL(`/login?error=${isUpstream ? "server-error" : "oauth"}`, origin),
+    );
+  }
+
+  // exchangeCodeForSession already returns the authenticated user. Calling
+  // getUser() here would add a second /user round trip to every OAuth login.
+  const user = exchangeData.user;
+
+  if (!user) {
+    return NextResponse.redirect(new URL("/login?error=oauth", origin));
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role, is_active, mfa_enrolled_at")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error(
+      JSON.stringify({ level: "error", action: "auth:oauth-callback-profile", code: profileError.code, message: profileError.message })
+    );
+    return NextResponse.redirect(new URL("/login?error=server-error", origin));
+  }
+
+  if (!profile || !profile.is_active) {
+    await supabase.auth.signOut();
+    const reason = profile ? "deactivated" : "no-profile";
+    return NextResponse.redirect(new URL(`/login?error=${reason}`, origin));
   }
 
   // Batch 4Z Phase 2: an OAuth sign-in reached through an invitation link
@@ -71,21 +130,10 @@ export async function GET(request: Request) {
   // `?token=<64>` anywhere in a path, which would let a crafted
   // `/invite?token=<64>&role=ADMIN` (or any unrelated path carrying a token)
   // survive verbatim into this app's own `?error=` URL.
+  let destination = next;
   const invitationToken = parseInvitationTokenFromNextPath(next);
   const invitePath = invitationToken ? `/invite?token=${invitationToken}` : null;
   if (invitationToken && invitePath) {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      // No session: the visitor opened the link without completing sign-in.
-      // Hand the link back to the invitation page UNTOUCHED — the credential
-      // stays unconsumed for its intended recipient, and "no authenticated
-      // session" is never reported as an invitation failure.
-      return NextResponse.redirect(new URL(invitePath, origin));
-    }
-
     try {
       const { error: acceptError } = await supabase.rpc("accept_staff_invitation", {
         p_token: invitationToken,
@@ -95,24 +143,45 @@ export async function GET(request: Request) {
           // The invitation was consumed provisioning THIS account (the trigger's
           // Case A, which grants the membership in the same transaction). The
           // refusal is therefore "already applied", not a failure: enter the app.
-          return NextResponse.redirect(new URL("/dashboard", origin));
+          destination = "/dashboard";
+        } else {
+          return NextResponse.redirect(
+            new URL(
+              `${invitePath}&error=${encodeURIComponent(
+                describeInvitationFailure(acceptError.message)
+              )}`,
+              origin,
+            ),
+          );
         }
-        return NextResponse.redirect(
-          new URL(
-            `${invitePath}&error=${encodeURIComponent(
-              describeInvitationFailure(acceptError.message)
-            )}`,
-            origin,
-          ),
-        );
+      } else {
+        destination = "/dashboard";
       }
     } catch {
       return NextResponse.redirect(new URL(`${invitePath}&error=server`, origin));
     }
-    return NextResponse.redirect(new URL("/dashboard", origin));
   }
 
-  return NextResponse.redirect(new URL(next, origin));
+  // Route directly to MFA enrollment/challenge when required so the browser
+  // doesn't take an extra redirect hop through /dashboard -> proxy.ts.
+  if (profile.role === "ADMIN" && profile.mfa_enrolled_at === null) {
+    return NextResponse.redirect(
+      new URL(`/auth/mfa-enroll?next=${encodeURIComponent(destination)}`, origin)
+    );
+  }
+  if (profile.mfa_enrolled_at !== null) {
+    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
+    const mfaSatisfied =
+      assurance?.currentLevel === "aal2" || (await verifyRecoveryGrantValue(grant, user.id));
+    if (!mfaSatisfied) {
+      return NextResponse.redirect(
+        new URL(`/auth/mfa-challenge?next=${encodeURIComponent(destination)}`, origin)
+      );
+    }
+  }
+
+  return NextResponse.redirect(new URL(destination, origin));
 }
 
 /**

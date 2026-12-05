@@ -23,7 +23,7 @@ export function PropertyEditSheet({
     plot_number: string;
     size: number | null;
     size_unit: string | null;
-    price: number;
+    price: number | null;
     notes: string | null;
   };
   plotNumber: string;
@@ -50,10 +50,10 @@ export function PropertyEditSheet({
       title="Edit Property"
       footer={
         <>
-          <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
+          <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={onClose} disabled={pending}>
             Cancel
           </Button>
-          <Button type="submit" form="property-edit-form" disabled={pending}>
+          <Button type="submit" form="property-edit-form" className="min-h-11 sm:min-h-0" disabled={pending}>
             {pending ? "Saving…" : "Save"}
           </Button>
         </>
@@ -73,8 +73,8 @@ export function PropertyEditSheet({
           <Field label="Size unit">
             <Input name="sizeUnit" maxLength={50} defaultValue={property.size_unit ?? ""} />
           </Field>
-          <Field label="Price (৳)">
-            <Input name="price" type="number" min="0" step="any" defaultValue={property.price} />
+          <Field label="Price (৳)" hint="Leave blank if the price is not stated">
+            <Input name="price" type="number" min="0" step="any" defaultValue={property.price ?? ""} />
           </Field>
         </div>
         <Field label="Notes">

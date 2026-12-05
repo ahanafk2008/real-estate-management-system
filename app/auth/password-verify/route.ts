@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getRequestOrigin } from "@/lib/server/app-origin";
 import { mapError } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { claimPendingPasswordChange, deletePendingPasswordChange, type ClaimOutcome } from "@/lib/server/pending-password";
+import { revokeAllRecoveryGrants } from "@/lib/server/mfa-grant";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +35,8 @@ function redirectTo(origin: string, status: VerifyStatus): NextResponse {
 export async function GET(request: Request) {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getRequestOrigin(request);
 
   const code = searchParams.get("code");
   const pt = searchParams.get("pt");
@@ -42,11 +45,14 @@ export async function GET(request: Request) {
   // 1. Validate the verification result cryptographically and establish the
   //    authenticated context (fresh recovery-authenticated session).
   const supabase = await createClient();
-  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  const flowId = searchParams.get("sb_flow_id");
+  const { data: exchangeData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined
+  );
   if (exchangeError) return redirectTo(origin, "invalid");
 
-  const { data: userData } = await supabase.auth.getUser();
-  const user = userData.user;
+  const user = exchangeData.user;
   if (!user) return redirectTo(origin, "invalid");
 
   // Re-check the staff profile gate that proxy.ts applies everywhere else —
@@ -108,6 +114,9 @@ export async function GET(request: Request) {
 
   // 4. Purge every trace of the pending payload immediately.
   await deletePendingPasswordChange(user.id);
+
+  // 5. Revoke all recovery grants (password change is a security event)
+  await revokeAllRecoveryGrants(user.id, "password_change_email_link");
 
   logger.info("password-changed-via-email-link", { requestId, actorId: user.id });
   return redirectTo(origin, "ok");

@@ -16,7 +16,7 @@ SELECT set_config('request.jwt.claim.role', 'authenticated', false);
 
 \if :client_id = 0
 SELECT public.early_settlement(
-  (SELECT id FROM public.bmr_accounts WHERE bmr_number = 101),
+  (SELECT id FROM public.bmr_accounts WHERE bmr_number = '101'),
   (SELECT
      (SELECT coalesce(sum(bp.booking_money_amount - bp.booking_money_received), 0)
         FROM public.bmr_properties bp
@@ -26,14 +26,14 @@ SELECT public.early_settlement(
          WHERE i.bmr_id = b.id AND i.status = 'ACTIVE' AND i.paid_amount = 0)
      + (SELECT coalesce(sum(d.amount_due - d.paid_amount), 0) FROM public.development_charges d
          WHERE d.bmr_id = b.id AND d.status = 'ACTIVE' AND d.paid_amount < d.amount_due)
-     FROM public.bmr_accounts b WHERE b.bmr_number = 101),
+     FROM public.bmr_accounts b WHERE b.bmr_number = '101'),
   CURRENT_DATE, 'CASH',
   '00000000-0000-0000-0000-000000000001',
   p_notes => 'settlement concurrency test'
 );
 \else
 SELECT public.early_settlement(
-  (SELECT id FROM public.bmr_accounts WHERE bmr_number = 101),
+  (SELECT id FROM public.bmr_accounts WHERE bmr_number = '101'),
   (SELECT
      (SELECT coalesce(sum(bp.booking_money_amount - bp.booking_money_received), 0)
         FROM public.bmr_properties bp
@@ -43,7 +43,7 @@ SELECT public.early_settlement(
          WHERE i.bmr_id = b.id AND i.status = 'ACTIVE' AND i.paid_amount = 0)
      + (SELECT coalesce(sum(d.amount_due - d.paid_amount), 0) FROM public.development_charges d
          WHERE d.bmr_id = b.id AND d.status = 'ACTIVE' AND d.paid_amount < d.amount_due)
-     FROM public.bmr_accounts b WHERE b.bmr_number = 101),
+     FROM public.bmr_accounts b WHERE b.bmr_number = '101'),
   CURRENT_DATE, 'CASH',
   '00000000-0000-0000-0000-000000000001',
   p_notes => 'settlement concurrency test'

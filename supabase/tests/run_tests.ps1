@@ -444,7 +444,7 @@ if ("$cnrNo" -eq '') {
   Write-Host "BMR cancellation concurrency fixture number: $cnrNo"
   Write-Host '== Running BMR cancellation concurrency test (2 sessions cancelling the same BMR) =='
   docker exec $container pgbench -n -c 2 -j 2 -t 1 -D bmr_no=$cnrNo -f /tmp/concurrency_bmr_cancel_test.sql -U postgres postgres
-  $cstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'CANCEL' and entity_type = 'bmr_accounts' and entity_id = (select id from bmr_accounts where bmr_number = $cnrNo); select status from bmr_accounts where bmr_number = $cnrNo;"
+  $cstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from audit_logs where action = 'CANCEL' and entity_type = 'bmr_accounts' and entity_id = (select id from bmr_accounts where bmr_number = '$cnrNo'); select status from bmr_accounts where bmr_number = '$cnrNo';"
   $crows = @($cstate | Where-Object { $_ -ne '' })
   if ($crows.Count -ge 2) {
     Write-Host "Cancel audits for BMR ${cnrNo}: $($crows[0]) ; BMR status: $($crows[1])"
@@ -462,7 +462,7 @@ if ("$cnrNo" -eq '') {
 
 Write-Host '== Running settlement concurrency test (2 sessions settling the same BMR) =='
 docker exec $container pgbench -n -c 2 -j 2 -t 1 -f /tmp/concurrency_settlement_test.sql -U postgres postgres
-$sstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from payments where notes = 'settlement concurrency test'; select p.status from properties p join bmr_properties bp on bp.property_id = p.id join bmr_accounts b on b.id = bp.bmr_id where b.bmr_number = 101;"
+$sstate = docker exec $container psql -tA -U postgres -d postgres -c "select count(*) from payments where notes = 'settlement concurrency test'; select p.status from properties p join bmr_properties bp on bp.property_id = p.id join bmr_accounts b on b.id = bp.bmr_id where b.bmr_number = '101';"
 $srows = @($sstate | Where-Object { $_ -ne '' })
 if ($srows.Count -ge 2) {
   Write-Host "Settlement payments: $($srows[0]) ; plot status: $($srows[1])"

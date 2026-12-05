@@ -313,7 +313,7 @@ export function CustomerRemoveButton({ customerId, name }: { customerId: string;
       icon={<Trash weight="regular" className="h-[18px] w-[18px] text-brick" />}
       ariaLabel="Remove customer"
       buttonVariant="icon"
-      buttonClassName="hover:bg-transparent hover:text-brick border-none p-1.5"
+      buttonClassName="hover:bg-transparent hover:text-brick border-none p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0"
       title="Remove this customer?"
       body="The customer will be removed from active lists and marked as removed. All historical records (BMRs, payments, documents, ownership history) will remain intact and can be restored within 90 days if needed."
     />
@@ -326,6 +326,10 @@ export function ProjectRemoveButton({ projectId, name }: { projectId: string; na
       entityType="projects"
       entityId={projectId}
       name={name}
+      // Mobile D4: the Meridian 44px bar below sm; sm:min-h-0 restores the
+      // exact desktop 32px density (PropertyRemoveButton pattern). The shared
+      // RemoveButton primitive itself is untouched.
+      buttonClassName="min-h-11 sm:min-h-0"
       title="Remove this project?"
       body="The project will be removed from active project selection and marked as removed. All properties, BMRs, payments, and historical data will remain intact and can be restored within 90 days if needed."
     />
@@ -337,6 +341,7 @@ export function PropertyRemoveButton({ propertyId }: { propertyId: string }) {
     <RemoveButton
       entityType="properties"
       entityId={propertyId}
+      buttonClassName="min-h-11 sm:min-h-0"
       title="Remove this property?"
       body="Only available properties with no BMR history can be removed. The property will be removed from active lists and marked as removed. All historical data will remain intact and can be restored within 90 days if needed."
     />

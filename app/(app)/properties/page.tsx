@@ -14,16 +14,18 @@ import { PropertyCard } from "@/components/property/property-card";
 import { Button } from "@/components/ui/button";
 import { capabilitiesFor } from "@/lib/permissions";
 import type { PropertyStatus } from "@/lib/supabase/types";
+import { getMessages } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/catalog";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
 
-const STATUS_FILTERS: { label: string; value: "" | PropertyStatus }[] = [
-  { label: "All", value: "" },
-  { label: "Available", value: "AVAILABLE" },
-  { label: "Booked", value: "BOOKED" },
-  { label: "Sold", value: "SOLD" },
+const STATUS_FILTERS: { labelKey: "all" | "available" | "booked" | "sold"; value: "" | PropertyStatus }[] = [
+  { labelKey: "all", value: "" },
+  { labelKey: "available", value: "AVAILABLE" },
+  { labelKey: "booked", value: "BOOKED" },
+  { labelKey: "sold", value: "SOLD" },
 ];
 
 type ViewMode = "grid" | "list";
@@ -40,6 +42,7 @@ export default async function PropertiesPage({
   const { profile } = await requireStaff();
   const caps = capabilitiesFor(profile.role);
   const { q, status, page, view } = await searchParams;
+  const { messages: m } = await getMessages();
   const pageNum = Math.max(1, Number(page) || 1);
   const statusFilter: PropertyStatus | undefined =
     status === "AVAILABLE" || status === "BOOKED" || status === "SOLD" ? status : undefined;
@@ -79,13 +82,13 @@ export default async function PropertiesPage({
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Inventory"
-        title="Properties"
-        subtitle={`${result.total} plots across all projects`}
+        eyebrow={m.shell.eyebrows.inventory}
+        title={m.properties.title}
+        subtitle={fmt(m.properties.countSubtitle, { count: result.total })}
         actions={
           caps.normalOperations ? (
             <Link href="/properties/new">
-              <Button size="sm">New Property</Button>
+              <Button size="sm" className="min-h-11 sm:min-h-0">{m.shell.newProperty}</Button>
             </Link>
           ) : null
         }
@@ -95,7 +98,7 @@ export default async function PropertiesPage({
         <div className="flex flex-wrap items-center gap-2">
           <SearchBar
             defaultValue={q}
-            placeholder="Search plot, BMR or owner…"
+            placeholder={m.properties.searchPlaceholder}
             hiddenFields={{ status: statusFilter, view: viewMode }}
           />
           <div className="flex flex-wrap items-center gap-1.5">
@@ -117,7 +120,7 @@ export default async function PropertiesPage({
                       : "border-edge text-muted hover:border-edge-strong hover:text-foreground")
                   }
                 >
-                  {f.label}
+                  {m.properties.filters[f.labelKey]}
                 </Link>
               );
             })}
@@ -144,7 +147,7 @@ export default async function PropertiesPage({
                 }
               >
                 <Icon name={v === "grid" ? "grid2" : "list"} className="h-3.5 w-3.5" />
-                {v === "grid" ? "Grid" : "List"}
+                {v === "grid" ? m.properties.view.grid : m.properties.view.list}
               </Link>
             );
           })}
@@ -152,7 +155,7 @@ export default async function PropertiesPage({
       </div>
 
       {result.rows.length === 0 ? (
-        <EmptyState title="No properties found" description="Try clearing filters or search." />
+        <EmptyState title={m.properties.empty} description={m.properties.emptyHint} />
       ) : viewMode === "grid" ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-[18px]">
           {result.rows.map((p) => {
@@ -166,6 +169,7 @@ export default async function PropertiesPage({
                 projectName={projectMap.get(p.project_id)?.name}
                 ownerLabel={customer?.full_name}
                 bmrNumber={bmr?.bmr_number}
+                pricePlaceholder={m.properties.priceNotStated}
               />
             );
           })}
@@ -176,12 +180,12 @@ export default async function PropertiesPage({
             <table className="w-full">
               <thead>
                 <tr className="border-b border-edge-soft">
-                  <th className="px-4 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">Plot</th>
-                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Project</th>
-                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Owner / BMR</th>
-                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Size</th>
-                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Price</th>
-                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Status</th>
+                  <th className="px-4 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">{m.properties.columns.plot}</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.properties.columns.project}</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.properties.columns.ownerBmr}</th>
+                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.properties.columns.size}</th>
+                  <th className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.properties.columns.price}</th>
+                  <th className="px-3 py-2.5 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.properties.columns.status}</th>
                 </tr>
               </thead>
               <tbody>
@@ -226,10 +230,10 @@ export default async function PropertiesPage({
                         {p.size != null ? `${p.size}${p.size_unit ? ` ${p.size_unit}` : ""}` : "—"}
                       </td>
                       <td align="right" className="px-3 py-2.5">
-                        <Money value={p.price} className="text-[12.9px] font-medium" />
+                        <Money value={p.price} placeholder={m.properties.priceNotStated} className="text-[12.9px] font-medium" />
                       </td>
                       <td className="px-3 py-2.5">
-                        <StatusPill status={p.status} />
+                        <StatusPill status={p.status} label={m.status[p.status]} />
                       </td>
                     </tr>
                   );
@@ -248,22 +252,22 @@ export default async function PropertiesPage({
                   <div className="flex items-start justify-between gap-3">
                     <Link
                       href={`/properties/${p.id}`}
-                      className="min-w-0 font-mono text-[13px] font-medium leading-snug text-foreground hover:underline"
+                      className="inline-flex min-h-[44px] min-w-0 flex-1 items-center break-all font-mono text-[13px] font-medium leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {p.plot_number}
                     </Link>
-                    <StatusPill status={p.status} className="mt-px shrink-0" />
+                    <StatusPill status={p.status} label={m.status[p.status]} className="mt-px shrink-0" />
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4">
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Project</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.properties.columns.project}</dt>
                       <dd className="mt-0.5 break-words text-[12.5px] text-muted">
                         {projectMap.get(p.project_id)?.name ?? "—"}
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Owner / BMR</dt>
-                      <dd className="mt-0.5 text-[12.5px] text-muted">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.properties.columns.ownerBmr}</dt>
+                      <dd className="mt-0.5 break-words text-[12.5px] text-muted">
                         {customer ? (
                           <span className="block break-words text-foreground">{customer.full_name}</span>
                         ) : (
@@ -280,24 +284,24 @@ export default async function PropertiesPage({
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Size</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.properties.columns.size}</dt>
                       <dd className="mt-0.5 font-mono text-[12.5px] text-muted">
                         {p.size != null ? `${p.size}${p.size_unit ? ` ${p.size_unit}` : ""}` : "—"}
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Price</dt>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.properties.columns.price}</dt>
                       <dd className="mt-0.5 text-[12.5px] font-medium text-foreground">
-                        <Money value={p.price} />
+                        <Money value={p.price} placeholder={m.properties.priceNotStated} />
                       </dd>
                     </div>
                   </dl>
                   <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
                     <Link
                       href={`/properties/${p.id}`}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                     >
-                      Open
+                      {m.common.open}
                       <Icon name="arrow" className="h-3.5 w-3.5" />
                     </Link>
                   </div>

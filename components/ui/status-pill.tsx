@@ -127,16 +127,21 @@ export function StatusPill({
 
 export function MethodTag({
   method,
+  label,
   className,
 }: {
   method: string;
+  /** Localized display label; defaults to Title-Cased method. */
+  label?: string;
   className?: string;
 }) {
-  const formatted = method
-    .toLowerCase()
-    .split("_")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
+  const formatted =
+    label ??
+    method
+      .toLowerCase()
+      .split("_")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
   return (
     <span
       className={cn(

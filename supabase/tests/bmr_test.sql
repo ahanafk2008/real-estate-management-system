@@ -41,14 +41,14 @@ declare
   v_admin uuid := '00000000-0000-0000-0000-000000000001';
   v_cust uuid := '00000000-0000-0000-0000-000000000200';
   v_proj uuid := '00000000-0000-0000-0000-000000000100';
-  v_bmr uuid; v_status text; v_number int; v_max_before int;
+  v_bmr uuid; v_status text; v_number bigint; v_max_before bigint;
   v_inst int; v_inst_amt numeric; v_inst_min int; v_inst_max int;
   v_owners int; v_owner uuid; v_valid_to timestamp; v_audits int;
   v_link uuid; v_prop_status text; v_bp_status text;
 begin
-  select max(bmr_number) into v_max_before from bmr_accounts;
+  select max(bmr_number::bigint) into v_max_before from bmr_accounts;
   v_bmr := public.create_bmr(v_cust, v_proj, 2800.00, v_admin);
-  select status, bmr_number into v_status, v_number from bmr_accounts where id = v_bmr;
+  select status, bmr_number::bigint into v_status, v_number from bmr_accounts where id = v_bmr;
   select count(*), min(amount), min(installment_no), max(installment_no)
     into v_inst, v_inst_amt, v_inst_min, v_inst_max from installments where bmr_id = v_bmr;
   select count(*) into v_owners from ownership_history where bmr_id = v_bmr;
@@ -80,12 +80,12 @@ declare
   v_c1 uuid := '00000000-0000-0000-0000-000000000200';
   v_c2 uuid := '00000000-0000-0000-0000-000000000201';
   v_proj uuid := '00000000-0000-0000-0000-000000000100';
-  v_b1 uuid; v_b2 uuid; v_n1 int; v_n2 int;
+  v_b1 uuid; v_b2 uuid; v_n1 bigint; v_n2 bigint;
 begin
   v_b1 := public.create_bmr(v_c1, v_proj, 2800.00, v_admin);
   v_b2 := public.create_bmr(v_c2, v_proj, 2800.00, v_admin);
-  select bmr_number into v_n1 from bmr_accounts where id = v_b1;
-  select bmr_number into v_n2 from bmr_accounts where id = v_b2;
+  select bmr_number::bigint into v_n1 from bmr_accounts where id = v_b1;
+  select bmr_number::bigint into v_n2 from bmr_accounts where id = v_b2;
   perform t_assert(2, 'BMR numbers generated from the database sequence',
     (v_n2 = v_n1 + 1), format('n1=%s n2=%s', v_n1, v_n2));
 end $$;

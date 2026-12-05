@@ -44,7 +44,7 @@ export async function listBmrPropertiesByProperties(propertyIds: string[]): Prom
 
 export interface BmrSelectorItem {
   id: string;
-  bmr_number: number;
+  bmr_number: string;
   status: BmrRow["status"];
   customer_name: string | null;
 }
@@ -91,6 +91,7 @@ export interface CreateBmrParams {
   customerId: string;
   projectId: string;
   installmentAmount: number;
+  bmrNumber: string | null;
   actorId: string;
 }
 
@@ -101,6 +102,7 @@ export async function createBmr(params: CreateBmrParams): Promise<string> {
     p_project_id: params.projectId,
     p_installment_amount: params.installmentAmount,
     p_actor_id: params.actorId,
+    p_bmr_number: params.bmrNumber,
   });
   if (error) throwOnError(error);
   return data as string;
@@ -110,7 +112,7 @@ export interface LinkPlotParams {
   bmrId: string;
   propertyId: string;
   bookingDate: string;
-  bookingMoneyAmount: number;
+  bookingMoneyAmount: number | null;
   actorId: string;
 }
 

@@ -356,7 +356,7 @@ export function SettlementForm({
 }: {
   initial: {
     bmrId: string;
-    bmrNumber: number;
+    bmrNumber: string;
     customerName: string;
     projectName: string;
     remaining: number;

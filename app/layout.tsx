@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
 import { Libre_Caslon_Text, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { InlineScript } from "@/components/theme/inline-script";
 import { themeInitScript } from "@/utils/theme";
+import { LocaleProvider } from "@/components/i18n/locale-provider";
+import { getMessages } from "@/lib/i18n/server";
 import "./globals.css";
+
+// Bengali-capable face for বাংলা mode, vendored (OFL) so builds stay offline.
+// Latin text keeps the existing look; this family is only preferred under
+// [lang="bn"] (see globals.css).
+const notoSansBengali = localFont({
+  src: "./fonts/NotoSansBengali-Variable.ttf",
+  variable: "--font-bengali",
+  weight: "100 900",
+  display: "swap",
+});
 
 const libreCaslon = Libre_Caslon_Text({
   variable: "--font-libre-caslon",
@@ -35,18 +48,21 @@ export const metadata: Metadata = {
   description: "Internal management system for a small real-estate company in Bangladesh.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { locale, messages } = await getMessages();
   return (
     <html
-      lang="en"
-      className={`${libreCaslon.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      lang={locale}
+      className={`${libreCaslon.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${notoSansBengali.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <InlineScript html={themeInitScript()} />
       </head>
       <body className="min-h-full bg-background text-foreground">
-        <ThemeProvider>{children}</ThemeProvider>
+        <LocaleProvider locale={locale} messages={messages}>
+          <ThemeProvider>{children}</ThemeProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

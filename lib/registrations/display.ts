@@ -100,7 +100,7 @@ export interface RegistrationChargeDetails {
   updatedAt: string;
   bmr: {
     id: string;
-    bmrNumber: number;
+    bmrNumber: string;
   } | null;
   customerId: string | null;
   customerName: string | null;

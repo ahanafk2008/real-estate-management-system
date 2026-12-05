@@ -3,6 +3,7 @@ import { StatusPill } from "@/components/ui/status-pill";
 import { cn } from "@/utils/format";
 import { formatDate } from "@/utils/format";
 import type { BmrRow } from "@/lib/repositories/bmr.repository";
+import { hasPendingSchedule, PENDING_SCHEDULE_LABEL } from "@/lib/bmr/schedule";
 import type { LedgerRow } from "@/lib/repositories/ledger.repository";
 import type { ProjectRow } from "@/lib/repositories/project.repository";
 
@@ -61,7 +62,11 @@ export function BmrHeader({
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
                 <span>Opened {formatDate(bmr.generated_at)}</span>
                 <span aria-hidden>·</span>
-                <span>{bmr.installment_count} installments</span>
+                <span>
+                  {hasPendingSchedule(bmr)
+                    ? PENDING_SCHEDULE_LABEL
+                    : `${bmr.installment_count} installments`}
+                </span>
                 {bmrPropertyCount > 0 ? (
                   <>
                     <span aria-hidden>·</span>

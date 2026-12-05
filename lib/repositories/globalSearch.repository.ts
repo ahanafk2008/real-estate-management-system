@@ -49,10 +49,10 @@ function quotedOrPattern(query: string): string {
 }
 
 /** Explicit BMR-number intent ("bmr 100"/"bmr#100") or a bare numeric query. */
-function numericBmrQuery(query: NormalizedQuery): number | null {
+function numericBmrQuery(query: NormalizedQuery): string | null {
   const explicit = explicitBmrNumber(query.trimmed);
   if (explicit != null) return explicit;
-  return /^\d+$/.test(query.trimmed) ? Number(query.trimmed) : null;
+  return /^\d+$/.test(query.trimmed) ? query.trimmed : null;
 }
 
 /** Letter-bearing tokens usable as text prefilter patterns (bounded to two). */
@@ -383,12 +383,12 @@ async function bmrIdsByNumberOrCustomer(
 /** BMR number + customer name for arbitrary bmr_ids (batched, bounded). */
 async function bmrIdentityFor(
   bmrIds: string[]
-): Promise<Map<string, { bmr_number: number; customer_name: string | null }>> {
+): Promise<Map<string, { bmr_number: string | null; customer_name: string | null }>> {
   if (bmrIds.length === 0) return new Map();
   const ledgers = await getLedgersByIds(bmrIds);
   const customers = await getCustomersByIds([...new Set(ledgers.map((l) => l.customer_id))]);
   const customerName = new Map(customers.map((c) => [c.id, c.full_name]));
-  const identity = new Map<string, { bmr_number: number; customer_name: string | null }>();
+  const identity = new Map<string, { bmr_number: string | null; customer_name: string | null }>();
   for (const l of ledgers) {
     identity.set(l.bmr_id, {
       bmr_number: l.bmr_number,

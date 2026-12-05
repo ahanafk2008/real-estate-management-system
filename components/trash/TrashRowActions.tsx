@@ -195,15 +195,19 @@ export function TrashRowActions({
 
   return (
     <>
-      {/* Desktop inline actions */}
+      {/* Inline action cluster. It is the visible action surface both in the
+          ≥lg desktop table row AND in the mobile card between sm and lg (the
+          kebab below is `sm:hidden`), so it clears the Meridian 44px bar up to
+          lg and keeps the existing 32px desktop density at lg+ (live probe:
+          1280 table row 73px high with h-8 actions — parity preserved). */}
       <div className="hidden items-center gap-1 sm:flex">
-        <Button size="sm" variant="ghost" onClick={() => setDetailsOpen(true)}>
+        <Button size="sm" variant="ghost" className="min-h-11 lg:min-h-0" onClick={() => setDetailsOpen(true)}>
           View details
         </Button>
-        <Button size="sm" variant="secondary" onClick={() => setRestoreOpen(true)}>
+        <Button size="sm" variant="secondary" className="min-h-11 lg:min-h-0" onClick={() => setRestoreOpen(true)}>
           Restore
         </Button>
-        <Button size="sm" variant="danger" onClick={() => setPurgeOpen(true)}>
+        <Button size="sm" variant="danger" className="min-h-11 lg:min-h-0" onClick={() => setPurgeOpen(true)}>
           Permanently delete
         </Button>
       </div>
@@ -293,36 +297,41 @@ export function TrashRowActions({
         onClose={() => setDetailsOpen(false)}
         title="Deleted record"
         footer={
-          <Button size="sm" variant="secondary" onClick={() => setDetailsOpen(false)}>
+          <Button size="sm" variant="secondary" className="min-h-11 sm:min-h-0" onClick={() => setDetailsOpen(false)}>
             Close
           </Button>
         }
         maxWidth="max-w-2xl"
       >
+        {/* Every value slot is a flex child, so it needs BOTH `min-w-0` (a
+            flex item's automatic minimum size is its min-content width — the
+            whole 80-char token — which overflowed the panel by 348-494px in
+            the live probe) and a break opportunity (`break-words`; `break-all`
+            on the identifier/UUID slots). */}
         <dl className="space-y-2 text-sm">
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Entity type</dt>
-            <dd>{label}</dd>
+            <dt className="shrink-0 text-muted">Entity type</dt>
+            <dd className="min-w-0 break-words">{label}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Record</dt>
-            <dd className="font-medium text-foreground break-all">{identifier}</dd>
+            <dt className="shrink-0 text-muted">Record</dt>
+            <dd className="min-w-0 font-medium text-foreground break-all">{identifier}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Entity ID</dt>
-            <dd className="font-mono text-xs text-foreground break-all">{record.entity_id}</dd>
+            <dt className="shrink-0 text-muted">Entity ID</dt>
+            <dd className="min-w-0 font-mono text-xs text-foreground break-all">{record.entity_id}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Deleted at</dt>
-            <dd>{formatDateTime(record.deleted_at)}</dd>
+            <dt className="shrink-0 text-muted">Deleted at</dt>
+            <dd className="min-w-0 break-words">{formatDateTime(record.deleted_at)}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Deleted by</dt>
-            <dd>{actorName}</dd>
+            <dt className="shrink-0 text-muted">Deleted by</dt>
+            <dd className="min-w-0 break-words">{actorName}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="text-muted">Purges after</dt>
-            <dd>{formatDateTime(record.purge_after)}</dd>
+            <dt className="shrink-0 text-muted">Purges after</dt>
+            <dd className="min-w-0 break-words">{formatDateTime(record.purge_after)}</dd>
           </div>
         </dl>
 
@@ -334,8 +343,8 @@ export function TrashRowActions({
             {isObject(record.restore_payload) ? (
               Object.entries(record.restore_payload as PayloadObject).map(([key, val]) => (
                 <div key={key} className="flex items-start justify-between gap-3">
-                  <dt className="text-muted">{titleCase(key)}</dt>
-                  <dd className="font-mono text-xs text-foreground break-words text-right">
+                  <dt className="shrink-0 text-muted">{titleCase(key)}</dt>
+                  <dd className="min-w-0 font-mono text-xs text-foreground break-words text-right">
                     {formatPayloadValue(key, val)}
                   </dd>
                 </div>

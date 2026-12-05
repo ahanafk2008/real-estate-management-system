@@ -5,6 +5,8 @@ import { fail, mapError, ok, type ActionResult, ValidationError } from "@/lib/se
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { requireString } from "@/lib/server/validation";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { checkRateLimit, getClientIdentifier, AUTH_RATE_LIMITS, createRateLimitHeaders } from "@/lib/server/rate-limit";
 
 export async function signInAction(
   _prevState: unknown,
@@ -12,6 +14,16 @@ export async function signInAction(
 ): Promise<ActionResult<{ role: string; mfa: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Rate limiting
+  const headersList = await headers();
+  const clientIp = getClientIdentifier({ headers: { get: (name: string) => headersList.get(name) } } as Request);
+  const rateLimit = await checkRateLimit(clientIp, AUTH_RATE_LIMITS.signIn);
+  if (!rateLimit.allowed) {
+    logger.warn("sign-in rate limited", { ip: clientIp });
+    return fail(new ValidationError(`Too many sign-in attempts. Please try again in ${rateLimit.retryAfter} seconds.`));
+  }
+
   try {
     const email = requireString(formData.get("email"), "Email", 320).toLowerCase();
     const password = requireString(formData.get("password"), "Password", 256);
@@ -31,6 +43,16 @@ export async function signUpAction(
 ): Promise<ActionResult<{ ready: boolean; email: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Rate limiting
+  const headersList = await headers();
+  const clientIp = getClientIdentifier({ headers: { get: (name: string) => headersList.get(name) } } as Request);
+  const rateLimit = await checkRateLimit(clientIp, AUTH_RATE_LIMITS.signUp);
+  if (!rateLimit.allowed) {
+    logger.warn("sign-up rate limited", { ip: clientIp });
+    return fail(new ValidationError(`Too many sign-up attempts. Please try again in ${rateLimit.retryAfter} seconds.`));
+  }
+
   try {
     const email = requireString(formData.get("email"), "Email", 320).toLowerCase();
     const password = requireString(formData.get("password"), "Password", 256);
@@ -75,6 +97,16 @@ export async function requestPasswordResetAction(
 ): Promise<ActionResult<undefined>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Rate limiting
+  const headersList = await headers();
+  const clientIp = getClientIdentifier({ headers: { get: (name: string) => headersList.get(name) } } as Request);
+  const rateLimit = await checkRateLimit(clientIp, AUTH_RATE_LIMITS.passwordReset);
+  if (!rateLimit.allowed) {
+    logger.warn("password-reset rate limited", { ip: clientIp });
+    return fail(new ValidationError(`Too many password reset requests. Please try again in ${rateLimit.retryAfter} seconds.`));
+  }
+
   try {
     const email = requireString(formData.get("email"), "Email", 320).toLowerCase();
     await requestPasswordReset(email);
@@ -157,4 +189,9 @@ export async function signOutAction(): Promise<void> {
   } catch (error) {
     logger.error("sign-out", mapError(error));
   }
+  // Navigate from the server action itself. Returning normally would let the
+  // action's automatic revalidation re-render the current protected page with
+  // the session already cleared, surfacing "You must be signed in." before the
+  // browser reaches /login.
+  redirect("/login");
 }

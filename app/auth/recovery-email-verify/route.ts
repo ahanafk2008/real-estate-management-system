@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getRequestOrigin } from "@/lib/server/app-origin";
 import { mapError } from "@/lib/server/errors";
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { createServiceClient } from "@/lib/supabase/service";
@@ -45,7 +46,8 @@ function redirectTo(origin: string, status: VerifyStatus): NextResponse {
 export async function GET(request: Request) {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getRequestOrigin(request);
 
   const pt = searchParams.get("pt");
   if (!pt) return redirectTo(origin, "invalid");

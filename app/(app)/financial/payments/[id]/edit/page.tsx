@@ -10,6 +10,7 @@ import { getInstallmentSchedule } from "@/lib/repositories/installment.repositor
 import { listDevelopmentCharges } from "@/lib/repositories/devCharge.repository";
 import { getPropertiesByIds } from "@/lib/repositories/property.repository";
 import { getSettlementAuditForPayment } from "@/lib/repositories/settlement.repository";
+import { buildBookingTargets } from "@/lib/payments/targets";
 import { PageHeader } from "@/components/ui/page-header";
 import { EditPaymentForm } from "@/components/payment/edit-form";
 import { titleCase } from "@/utils/format";
@@ -89,21 +90,14 @@ export default async function EditPaymentPage({ params }: { params: Promise<{ id
   }
 
   const targets: Target[] = [];
-  for (const link of links) {
-    const nowAvailable = link.booking_money_amount - link.booking_money_received;
-    const available = nowAvailable + currentAllocated("BOOKING", link.id);
-    if (available > 0) {
-      targets.push({
-        key: `booking:${link.id}`,
-        type: "BOOKING",
-        targetId: link.id,
-        bmrPropertyId: link.id,
-        label: `Booking money — Plot ${propertyMap.get(link.property_id)?.plot_number ?? "—"}`,
-        available,
-        fixed: false,
-      });
-    }
+  const currentByLink = new Map<string, number>();
+  for (const a of allocations) {
+    if (a.status !== "ACTIVE" || a.allocation_type !== "BOOKING" || !a.bmr_property_id) continue;
+    currentByLink.set(a.bmr_property_id, (currentByLink.get(a.bmr_property_id) ?? 0) + a.amount);
   }
+  targets.push(
+    ...buildBookingTargets({ bmr, ledger, links, propertyMap, currentByLink })
+  );
   for (const i of installments) {
     const nowAvailable = i.status === "ACTIVE" ? i.amount - i.paid_amount : 0;
     const available = nowAvailable + currentAllocated("INSTALLMENT", i.id);
@@ -156,7 +150,7 @@ export default async function EditPaymentPage({ params }: { params: Promise<{ id
         <EditPaymentForm
           payment={{
             id: payment.id,
-            bmrNumber: ledger.bmr_number,
+            bmrNumber: ledger.bmr_number ?? "—",
             customerName: customer?.full_name ?? "—",
             projectName: project?.name ?? "—",
             amount: payment.amount,

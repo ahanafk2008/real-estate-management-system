@@ -1,77 +1,72 @@
 import type { UserRole } from "@/lib/supabase/types";
+import type { Messages } from "@/lib/i18n/catalog";
+
+// Section/item labels are catalog keys, resolved through the locale context in
+// AppShell. Identifiers (hrefs, icon names) are never localized.
+export type NavLabelKey = keyof Messages["nav"]["items"];
+export type NavSectionKey = keyof Messages["nav"]["sections"];
 
 export interface NavItem {
-  label: string;
+  labelKey: NavLabelKey;
   href: string;
   icon: string;
   adminOnly?: boolean;
-  children?: { label: string; href: string }[];
+  children?: { labelKey: NavLabelKey; href: string }[];
 }
 
 export type NavSectionId = "workspace" | "financial" | "ownership" | "records" | "system";
 
 export interface NavSection {
   id: NavSectionId;
-  label: string;
+  labelKey: NavSectionKey;
   items: NavItem[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard", icon: "grid" },
-  { label: "Customers", href: "/customers", icon: "users" },
-  { label: "BMR Accounts", href: "/bmrs", icon: "account" },
-  { label: "Properties", href: "/properties", icon: "map" },
-  { label: "Projects", href: "/projects", icon: "building" },
+  { labelKey: "dashboard", href: "/dashboard", icon: "grid" },
+  { labelKey: "customers", href: "/customers", icon: "users" },
+  { labelKey: "bmrs", href: "/bmrs", icon: "account" },
+  { labelKey: "properties", href: "/properties", icon: "map" },
+  { labelKey: "projects", href: "/projects", icon: "building" },
   {
-    label: "Payments",
+    labelKey: "payments",
     href: "/financial/payments",
     icon: "money",
   },
-  { label: "Installments", href: "/financial/installments", icon: "installments" },
-  { label: "Development Charges", href: "/financial/dev-charges", icon: "charges" },
-  { label: "Registration Charges", href: "/financial/registration-charges", icon: "charges" },
-  { label: "Refunds", href: "/financial/refunds", icon: "refund" },
-  { label: "Settlements", href: "/financial/settlements", icon: "settlement" },
-  { label: "Land Registration", href: "/land-registration", icon: "land" },
-  { label: "Documents", href: "/documents", icon: "doc" },
-  { label: "Activity", href: "/activity", icon: "bell", adminOnly: true },
-  { label: "Audit Logs", href: "/audit-logs", icon: "clock", adminOnly: true },
-  { label: "Trash", href: "/trash", icon: "trash", adminOnly: true },
-  { label: "Settings", href: "/settings", icon: "settings" },
+  { labelKey: "installments", href: "/financial/installments", icon: "installments" },
+  { labelKey: "devCharges", href: "/financial/dev-charges", icon: "charges" },
+  { labelKey: "registrationCharges", href: "/financial/registration-charges", icon: "charges" },
+  { labelKey: "refunds", href: "/financial/refunds", icon: "refund" },
+  { labelKey: "settlements", href: "/financial/settlements", icon: "settlement" },
+  { labelKey: "landRegistration", href: "/land-registration", icon: "land" },
+  { labelKey: "documents", href: "/documents", icon: "doc" },
+  { labelKey: "activity", href: "/activity", icon: "bell", adminOnly: true },
+  { labelKey: "auditLogs", href: "/audit-logs", icon: "clock", adminOnly: true },
+  { labelKey: "trash", href: "/trash", icon: "trash", adminOnly: true },
+  { labelKey: "settings", href: "/settings", icon: "settings" },
 ];
 
+const SECTION_HREFS: Record<NavSectionId, string[]> = {
+  workspace: ["/dashboard", "/customers", "/bmrs", "/properties", "/projects"],
+  financial: [
+    "/financial/payments",
+    "/financial/installments",
+    "/financial/dev-charges",
+    "/financial/registration-charges",
+    "/financial/refunds",
+    "/financial/settlements",
+  ],
+  ownership: ["/land-registration"],
+  records: ["/documents", "/activity", "/audit-logs", "/trash"],
+  system: ["/settings"],
+};
+
 const SECTIONS: NavSection[] = [
-  {
-    id: "workspace",
-    label: "Workspace",
-    items: NAV_ITEMS.filter((i) =>
-      ["Dashboard", "Customers", "BMR Accounts", "Properties", "Projects"].includes(i.label)
-    ),
-  },
-  {
-    id: "financial",
-    label: "Financial",
-    items: NAV_ITEMS.filter((i) =>
-      ["Payments", "Installments", "Development Charges", "Registration Charges", "Refunds", "Settlements"].includes(i.label)
-    ),
-  },
-  {
-    id: "ownership",
-    label: "Ownership & Registration",
-    items: NAV_ITEMS.filter((i) => ["Land Registration"].includes(i.label)),
-  },
-  {
-    id: "records",
-    label: "Records",
-    items: NAV_ITEMS.filter((i) =>
-      ["Documents", "Activity", "Audit Logs", "Trash"].includes(i.label)
-    ),
-  },
-  {
-    id: "system",
-    label: "System",
-    items: NAV_ITEMS.filter((i) => i.label === "Settings"),
-  },
+  { id: "workspace", labelKey: "workspace", items: NAV_ITEMS.filter((i) => SECTION_HREFS.workspace.includes(i.href)) },
+  { id: "financial", labelKey: "financial", items: NAV_ITEMS.filter((i) => SECTION_HREFS.financial.includes(i.href)) },
+  { id: "ownership", labelKey: "ownership", items: NAV_ITEMS.filter((i) => SECTION_HREFS.ownership.includes(i.href)) },
+  { id: "records", labelKey: "records", items: NAV_ITEMS.filter((i) => SECTION_HREFS.records.includes(i.href)) },
+  { id: "system", labelKey: "system", items: NAV_ITEMS.filter((i) => SECTION_HREFS.system.includes(i.href)) },
 ];
 
 export const NAV_SECTIONS: NavSection[] = SECTIONS;

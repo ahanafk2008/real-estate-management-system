@@ -190,7 +190,7 @@ $$;
 
 create or replace function public.co_bmr_100_id() returns uuid
 language sql stable security definer set search_path = public as $$
-  select id from public.bmr_accounts where bmr_number = 100
+  select id from public.bmr_accounts where bmr_number = '100'
 $$;
 
 create or replace function public.co_staff_customer_id() returns uuid
@@ -514,7 +514,7 @@ begin
   --     so a whole-table count would be measuring Company B's own data).
   perform public.t_assert(22, 'Company B STAFF sees ZERO Company A rows',
     (public.co_count('select count(*) from public.customers where full_name like ''%fake%''') = 0)
-    and (public.co_count('select count(*) from public.bmr_accounts where bmr_number in (100, 101)') = 0)
+    and (public.co_count('select count(*) from public.bmr_accounts where bmr_number in (''100'', ''101'')') = 0)
     and (public.co_count(format('select count(*) from public.bmr_accounts where id = %L', public.co_bmr_100_id())) = 0)
     and (public.co_count(format('select count(*) from public.installments where bmr_id = %L', public.co_bmr_100_id())) = 0)
     and (public.co_count(format('select count(*) from public.payments where bmr_id = %L', public.co_bmr_100_id())) = 0)
@@ -522,7 +522,7 @@ begin
     and (public.co_count('select count(*) from public.land_registrations') = 0),
     format('seed_customers=%s seed_bmrs=%s seed_props=%s',
       public.co_count('select count(*) from public.customers where full_name like ''%fake%'''),
-      public.co_count('select count(*) from public.bmr_accounts where bmr_number in (100, 101)'),
+      public.co_count('select count(*) from public.bmr_accounts where bmr_number in (''100'', ''101'')'),
       public.co_count('select count(*) from public.properties')));
 
   -- 23. STAFF sees only its own organization, and the row it just created was
@@ -790,7 +790,7 @@ begin
 
   -- 45. Financial invariants unchanged: the seed's 50-installment schedule.
   select count(*) into v_n from public.installments i join public.bmr_accounts b on b.id = i.bmr_id
-   where b.bmr_number = 100;
+   where b.bmr_number = '100';
   perform public.t_assert(45, 'financial invariant: BMR 100 still has its 50-installment schedule', (v_n = 50),
     format('installments=%s', v_n));
 

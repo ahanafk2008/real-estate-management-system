@@ -43,10 +43,10 @@ type LedgerRow = Database["public"]["Views"]["v_bmr_ledger"]["Row"];
 // Projected row shapes returned by the project-select queries below — the
 // typed Supabase client returns exactly the requested columns.
 type CustomerRef = { id: string; full_name: string; phone: string | null };
-type BmrRef = { id: string; bmr_number: number; customer_id: string };
+type BmrRef = { id: string; bmr_number: string; customer_id: string };
 type PaymentRef = { id: string; receipt_number: string | null };
 type ProjectRef = { id: string; name: string };
-type PropertyRef = { id: string; plot_number: string; size: number | null; price: number };
+type PropertyRef = { id: string; plot_number: string; size: number | null; price: number | null };
 type BmrLinkRef = { id: string; bmr_id: string; property_id: string };
 
 /** Rows fetched per page; keeps requests well under any PostgREST row cap. */

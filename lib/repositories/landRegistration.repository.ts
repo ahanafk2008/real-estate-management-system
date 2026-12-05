@@ -151,7 +151,7 @@ export async function searchLandRegistrations(
     const { data, error } = await supabase
       .from("bmr_accounts")
       .select("id")
-      .eq("bmr_number", Number(trimmed));
+      .eq("bmr_number", trimmed);
     if (error) throwOnError(error);
     for (const b of data ?? []) bmrIds.add(b.id);
   }

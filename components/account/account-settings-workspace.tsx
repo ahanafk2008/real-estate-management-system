@@ -853,7 +853,9 @@ function AccountSection({
         </div>
         {editing ? (
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-            <Button type="button" variant="secondary" size="sm" onClick={cancelEdit} disabled={pending}>
+            {/* Settings-owned touch targets: 44px on phones (live probe 53x32),
+                desktop h-8 restored from sm up. Shared Button untouched. */}
+            <Button type="button" variant="secondary" size="sm" onClick={cancelEdit} disabled={pending} className="min-h-11 sm:min-h-0">
               Cancel
             </Button>
             <Button
@@ -863,12 +865,13 @@ function AccountSection({
               onClick={handleSave}
               disabled={pending}
               aria-busy={pending}
+              className="min-h-11 sm:min-h-0"
             >
               {pending ? "Saving…" : "Save changes"}
             </Button>
           </div>
         ) : (
-          <Button type="button" variant="secondary" size="sm" onClick={openEdit}>
+          <Button type="button" variant="secondary" size="sm" onClick={openEdit} className="min-h-11 sm:min-h-0">
             Edit
           </Button>
         )}
@@ -879,10 +882,13 @@ function AccountSection({
           {initials(displayName)}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-base font-semibold text-foreground">
+          {/* break-words contains synthetic 80-char unbroken tokens (live probe
+              pushed doc overflow to 473px); truncate is kept for real names and
+              only yields to wrapping when there is no break opportunity. */}
+          <p className="truncate break-words text-base font-semibold text-foreground">
             {displayName}
           </p>
-          <p className="text-sm text-muted">{user.email ?? "\u2014"}</p>
+          <p className="break-words text-sm text-muted">{user.email ?? "\u2014"}</p>
           <span className="mt-1 inline-flex items-center rounded-md border border-edge-strong bg-surface-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted">
             {roleLabel(profile.role)}
           </span>
@@ -1035,11 +1041,13 @@ function AccountDetails({
 
 function AccountDetailRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-t border-edge py-2.5 first:border-t-0 first:pt-0 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:border-t-0 sm:py-2.5">
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+    <div className="flex min-w-0 items-baseline justify-between gap-3 border-t border-edge py-2.5 first:border-t-0 first:pt-0 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:border-t-0 sm:py-2.5">
+      <dt className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted">
         {label}
       </dt>
-      <dd className="text-sm text-foreground">{value}</dd>
+      {/* min-w-0 + break-words: long emails / UUID account ids wrap instead of
+          forcing the flex row wider than a 320px viewport. */}
+      <dd className="min-w-0 break-words text-right text-sm text-foreground sm:text-left">{value}</dd>
     </div>
   );
 }

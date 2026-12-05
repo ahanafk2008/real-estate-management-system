@@ -20,7 +20,7 @@ type SettlementFilter = "active" | "cancelled";
 
 interface ActiveSettlementRow {
   bmrId: string;
-  bmrNumber: number;
+  bmrNumber: string;
   customerId: string | null;
   settlementPaymentId: string;
   ledger: {
@@ -231,7 +231,7 @@ export default async function SettlementsPage({
                     <div className="flex items-start justify-between gap-3">
                       <Link
                         href={`/bmrs/${r.bmrId}`}
-                        className="min-w-0 break-words font-semibold leading-snug text-foreground hover:underline"
+                        className="inline-flex min-h-[44px] min-w-0 items-center break-words font-semibold leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         BMR {r.bmrNumber}
                       </Link>
@@ -260,7 +260,7 @@ export default async function SettlementsPage({
                       <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
                         <Link
                           href={`/financial/settlements/${r.settlementPaymentId}`}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                         >
                           Details
                         </Link>
@@ -274,7 +274,7 @@ export default async function SettlementsPage({
                       <div className="flex items-start justify-between gap-3">
                         <Link
                           href={`/bmrs/${r.bmrId}`}
-                          className="min-w-0 break-words font-semibold leading-snug text-foreground hover:underline"
+                          className="inline-flex min-h-[44px] min-w-0 items-center break-words font-semibold leading-snug text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           BMR {r.bmrNumber}
                         </Link>
@@ -302,7 +302,7 @@ export default async function SettlementsPage({
                       <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge-soft pt-2.5">
                         <Link
                           href={`/financial/settlements/${r.settlementPaymentId}`}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium leading-none text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent btn-transition"
                         >
                           Details
                         </Link>

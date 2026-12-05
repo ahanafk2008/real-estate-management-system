@@ -4,6 +4,7 @@ import { fail, mapError, ok, ValidationError, type ActionResult } from "@/lib/se
 import { createLogger, newRequestId } from "@/lib/server/logger";
 import { requireStaffForMfaFlow } from "@/lib/server/auth";
 import { requireString } from "@/lib/server/validation";
+import { headers } from "next/headers";
 import {
   beginTotpEnrollment,
   completeTotpEnrollment,
@@ -15,6 +16,7 @@ import {
   type RecoveryCodeSet,
   type TotpEnrollment,
 } from "@/lib/server/mfa";
+import { checkRateLimit, getClientIdentifier, AUTH_RATE_LIMITS } from "@/lib/server/rate-limit";
 
 /*
  * MFA server actions.
@@ -88,6 +90,16 @@ export async function verifyTotpChallengeAction(
 ): Promise<ActionResult<{ next: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Rate limiting
+  const headersList = await headers();
+  const clientIp = getClientIdentifier({ headers: { get: (name: string) => headersList.get(name) } } as Request);
+  const rateLimit = await checkRateLimit(clientIp, AUTH_RATE_LIMITS.mfaChallenge);
+  if (!rateLimit.allowed) {
+    logger.warn("mfa-challenge-totp rate limited", { ip: clientIp });
+    return fail(new ValidationError(`Too many MFA attempts. Please try again in ${rateLimit.retryAfter} seconds.`));
+  }
+
   try {
     const session = await requireStaffForMfaFlow();
     const factorId = readFactorId(formData);
@@ -108,6 +120,16 @@ export async function verifyRecoveryCodeAction(
 ): Promise<ActionResult<{ next: string }>> {
   const requestId = newRequestId();
   const logger = createLogger(requestId);
+
+  // Rate limiting
+  const headersList = await headers();
+  const clientIp = getClientIdentifier({ headers: { get: (name: string) => headersList.get(name) } } as Request);
+  const rateLimit = await checkRateLimit(clientIp, AUTH_RATE_LIMITS.recoveryCode);
+  if (!rateLimit.allowed) {
+    logger.warn("mfa-challenge-recovery rate limited", { ip: clientIp });
+    return fail(new ValidationError(`Too many recovery code attempts. Please try again in ${rateLimit.retryAfter} seconds.`));
+  }
+
   try {
     const session = await requireStaffForMfaFlow();
     const code = readRecoveryCode(formData);

@@ -22,7 +22,7 @@ export async function searchLedgerAction(
   ActionResult<
     {
       bmr_id: string;
-      bmr_number: number;
+      bmr_number: string | null;
       remaining: number;
       customer_name: string | null;
       project_name: string | null;
@@ -90,7 +90,7 @@ export async function searchPaymentsAction(
       receipt_number: string | null;
       bmr_id: string;
       amount: number;
-      bmr_number?: number;
+      bmr_number?: string | null;
       customer_name?: string | null;
     }[]
   >
@@ -229,11 +229,15 @@ export async function resolveGlobalSearch(query: string): Promise<ActionResult<G
   }
 }
 
-/** "bmr 100" / "BMR#100" / "bmr100" → explicit intent; bare "100" → bare number. */
-function parseBmrNumberQuery(q: string): number | null {
+/**
+ * "bmr 100" / "BMR#100" / "bmr100" → explicit intent; bare "100" → bare number.
+ * BMR numbers are exact text identifiers now, so leading zeros are preserved
+ * (never coerced through Number).
+ */
+function parseBmrNumberQuery(q: string): string | null {
   const explicit = q.match(/^bmr\s*#?\s*(\d+)$/i);
-  if (explicit) return Number(explicit[1]);
-  if (/^\d+$/.test(q)) return Number(q);
+  if (explicit) return explicit[1];
+  if (/^\d+$/.test(q)) return q;
   return null;
 }
 

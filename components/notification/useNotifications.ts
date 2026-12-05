@@ -110,7 +110,7 @@ export function useNotifications(userId: string): UseNotificationsResult {
             .eq("recipient_id", userId)
             .is("read_at", null)
             .then(({ count }) => {
-              if (count != null) setUnreadCount(count);
+              if (!cancelled && count != null) setUnreadCount(count);
             });
         }
       )

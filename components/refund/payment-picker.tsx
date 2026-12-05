@@ -11,7 +11,7 @@ type Result = {
   receipt_number: string | null;
   bmr_id: string;
   amount: number;
-  bmr_number?: number;
+  bmr_number?: string | null;
   customer_name?: string | null;
 };
 

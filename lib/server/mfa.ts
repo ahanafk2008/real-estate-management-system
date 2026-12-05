@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
@@ -11,6 +12,8 @@ import {
   RECOVERY_GRANT_MAX_AGE_SECONDS,
   createRecoveryGrantValue,
   verifyRecoveryGrantValue,
+  consumeRecoveryGrant,
+  revokeAllRecoveryGrants,
 } from "@/lib/server/mfa-grant";
 import {
   notifyMfaDisabled,
@@ -97,13 +100,15 @@ export async function getTotpState(): Promise<{
  * session as assurance level 2 (TOTP verified) or the request carries a valid
  * recovery-grant cookie (recovery-code sign-in).
  */
-export async function hasSatisfiedMfa(userId: string): Promise<boolean> {
+export const hasSatisfiedMfa = cache(async (userId: string): Promise<boolean> => {
   const supabase = await createClient();
   const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (assurance?.currentLevel === "aal2") return true;
+
   const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
-  return verifyRecoveryGrantValue(grant, userId);
-}
+  const result = await verifyRecoveryGrantValue(grant, userId);
+  return result.valid;
+});
 
 /**
  * Begin TOTP enrollment. Requires a password-authenticated session (aal1).
@@ -173,6 +178,7 @@ export async function completeTotpEnrollment(factorId: string, code: string): Pr
 
   // Defence in depth: a stolen older session cannot survive MFA enablement.
   await supabase.auth.signOut({ scope: "others" });
+  await revokeAllRecoveryGrants(user.id, "mfa_enrolled");
 
   await writeAudit({
     actorId: user.id,
@@ -191,6 +197,7 @@ export async function completeTotpEnrollment(factorId: string, code: string): Pr
 /**
  * Verify a TOTP code during a sign-in challenge (session already exists at
  * aal1 from the password step). GoTrue persists the upgraded aal2 session.
+ * After successful TOTP verification, consume any recovery grant (single-use).
  */
 export async function verifyTotpChallenge(factorId: string, code: string): Promise<void> {
   const supabase = await createClient();
@@ -200,6 +207,9 @@ export async function verifyTotpChallenge(factorId: string, code: string): Promi
   if (!user) throw new AuthError("You must be signed in.");
 
   await verifyFreshTotp(supabase, factorId, code);
+
+  // Consume recovery grant after successful TOTP verification (single-use enforcement)
+  await consumeRecoveryGrantAfterVerify();
 
   await writeAudit({
     actorId: user.id,
@@ -279,6 +289,7 @@ export async function regenerateRecoveryCodes(factorId: string, code: string): P
   await verifyFreshTotp(supabase, factorId, code);
 
   const recoveryCodes = await issueRecoveryCodes(user.id);
+  await revokeAllRecoveryGrants(user.id, "recovery_codes_regenerated");
   await writeAudit({
     actorId: user.id,
     action: "MFA_RECOVERY_CODES_REGENERATED",
@@ -323,6 +334,7 @@ export async function disableMfa(factorId: string, code: string): Promise<void> 
   if (deleteError) throw new UnknownError(deleteError.message);
 
   await clearRecoveryGrantCookie();
+  await revokeAllRecoveryGrants(user.id, "mfa_disabled");
   await supabase.auth.signOut({ scope: "others" });
 
   await writeAudit({
@@ -438,6 +450,31 @@ async function clearRecoveryGrantCookie(): Promise<void> {
     path: "/",
     maxAge: 0,
   });
+}
+
+/** Consume the recovery grant after successful verification (single-use enforcement). */
+export async function consumeRecoveryGrantAfterVerify(): Promise<void> {
+  const cookieStore = await cookies();
+  const grantCookie = cookieStore.get(MFA_RECOVERY_COOKIE_NAME)?.value;
+  if (!grantCookie) return;
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return;
+
+  // Parse grant ID from cookie
+  const parts = grantCookie.split(".");
+  if (parts.length !== 6) return;
+  const grantId = parts[3];
+
+  // Atomically consume the grant (gets verified session_id internally)
+  const consumed = await consumeRecoveryGrant(grantId, user.id);
+  if (consumed) {
+    // Clear the cookie since grant is now consumed
+    await clearRecoveryGrantCookie();
+  }
 }
 
 

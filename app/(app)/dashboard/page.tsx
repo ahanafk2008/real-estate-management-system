@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/server/auth";
 import { listCustomers } from "@/lib/repositories/customer.repository";
-import { listLedger } from "@/lib/repositories/ledger.repository";
+import { listLedger, getLedgersByIds } from "@/lib/repositories/ledger.repository";
 import { listProperties } from "@/lib/repositories/property.repository";
 import { listPayments } from "@/lib/repositories/payment.repository";
 import { listAuditLogs } from "@/lib/repositories/audit.repository";
@@ -18,21 +18,29 @@ import { DistributionStrip } from "@/components/dashboard/distribution-strip";
 import { LedgerTape } from "@/components/dashboard/ledger-tape";
 import { formatDate, formatDateTime, titleCase } from "@/utils/format";
 import { Tr, Td } from "@/components/ui/table";
+import { getMessages } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/catalog";
 
 export const dynamic = "force-dynamic";
 
-const PAGE = 200;
+const PAGE = 50;
 const ATTENTION_LIMIT = 6;
 const RECENT_LIMIT = 8;
 
-function periodLabel(): string {
+function periodLabel(locale: string): string {
   const d = new Date();
-  return d.toLocaleString("en-US", { month: "long", year: "numeric" });
+  // Western digits for operational dates in every locale (bn-u-nu-latn keeps
+  // Bengali month names but renders the year with 0-9 digits).
+  return d.toLocaleString(locale === "bn" ? "bn-u-nu-latn" : "en-US", {
+    month: "long",
+    year: "numeric",
+  });
 }
 
 export default async function DashboardPage() {
   const { profile } = await requireStaff();
   const isAdmin = profile.role === "ADMIN";
+  const { locale, messages: m } = await getMessages();
 
   // Batch 4Z Phase 2: the handle_new_user() trigger (migration 00075)
   // atomically provisions a company + ADMIN at signup, so a company-less
@@ -44,8 +52,8 @@ export default async function DashboardPage() {
       <div className="mx-auto w-full max-w-xl">
         <EmptyState
           variant="drawing-board"
-          title="No company associated"
-          description="Your account is not attached to a company. If you were invited, please use the invitation link you received. Otherwise, contact your administrator."
+          title={m.dashboard.noCompany.title}
+          description={m.dashboard.noCompany.description}
         />
       </div>
     );
@@ -89,16 +97,15 @@ export default async function DashboardPage() {
   const [customers] = await Promise.all([getCustomersByIds(customerIds)]);
   const customerMap = new Map(customers.map((c) => [c.id, c]));
 
-  const { getLedger } = await import("@/lib/repositories/ledger.repository");
   const paymentBmrIds = Array.from(
     new Set([
       ...paymentsResult.rows.map((p) => p.bmr_id),
       ...bouncedResult.rows.map((p) => p.bmr_id),
     ])
   );
-  const ledgers = await Promise.all(paymentBmrIds.map((id) => getLedger(id)));
-  const bmrLedgerById = new Map<string, NonNullable<Awaited<ReturnType<typeof getLedger>>>>();
-  for (const l of ledgers) {
+  const allLedgers = await getLedgersByIds(paymentBmrIds);
+  const bmrLedgerById = new Map<string, typeof allLedgers[0]>();
+  for (const l of allLedgers) {
     if (l) bmrLedgerById.set(l.bmr_id!, l);
   }
 
@@ -119,39 +126,43 @@ export default async function DashboardPage() {
 
   // Bounced payments, with the BMR's customer name.
   const bouncedBmrIds = Array.from(new Set(bouncedResult.rows.map((p) => p.bmr_id)));
-  const bouncedLedgers = (
-    await Promise.all(bouncedBmrIds.map((id) => getLedger(id)))
-  ).filter(Boolean) as NonNullable<Awaited<ReturnType<typeof getLedger>>>[];
+  const bouncedLedgers = (await getLedgersByIds(bouncedBmrIds)).filter(Boolean);
   const customerByBmr = new Map(
     bouncedLedgers.map((l) => [l.bmr_id!, customerMap.get(l.customer_id!)?.full_name ?? "—"])
   );
 
-  const recentBmrs = [...ledgerRows].sort((a, b) => (b.bmr_number ?? 0) - (a.bmr_number ?? 0)).slice(0, RECENT_LIMIT);
+  // BMR numbers are exact text identifiers (leading zeros are meaningful), so
+  // order them with numeric collation instead of subtraction.
+  const recentBmrs = [...ledgerRows]
+    .sort((a, b) =>
+      (b.bmr_number ?? "").localeCompare(a.bmr_number ?? "", undefined, { numeric: true })
+    )
+    .slice(0, RECENT_LIMIT);
 
   const totalPlots = propAvail.total + propBooked.total + propSold.total;
 
   return (
     <div className="space-y-6">
       {/* Page heading (single h1 for the document outline) */}
-      <PageHeader title="Dashboard" />
+      <PageHeader title={m.dashboard.title} />
 
       {/* Hero */}
       <HeroPanel>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0 flex-1">
             <p className="font-mono text-[10px] uppercase tracking-[1.3px] text-subtle">
-              Portfolio Pulse — {periodLabel()}
+              {m.dashboard.portfolioPulse} — {periodLabel(locale)}
             </p>
             <HeroFigure
-              value={<Money value={totalReceived} currency={false} className="text-[40px] sm:text-[52px]" />}
-              caption="Total collections recorded across active and historical BMR accounts in this workspace."
+              value={<Money value={totalReceived} currency={false} className="text-[32px] min-[360px]:text-[40px] sm:text-[52px]" />}
+              caption={m.dashboard.heroCaption}
             />
           </div>
           <div className="lg:max-w-[400px] lg:flex-1">
             <HeroCounters>
-              <HeroCounter label="Customers" value={customerResult.total} />
-              <HeroCounter label="Active BMRs" value={bmrResult.total} />
-              <HeroCounter label="Properties" value={totalPlots} className="col-span-2 min-[420px]:col-span-1" />
+              <HeroCounter label={m.dashboard.counters.customers} value={customerResult.total} />
+              <HeroCounter label={m.dashboard.counters.activeBmrs} value={bmrResult.total} />
+              <HeroCounter label={m.dashboard.counters.properties} value={totalPlots} className="col-span-2 min-[420px]:col-span-1" />
             </HeroCounters>
           </div>
         </div>
@@ -161,10 +172,12 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <DistributionStrip
+            heading={m.dashboard.distribution.compositionTitle}
+            totalLabel={m.dashboard.distribution.plotsTotal}
             items={[
-              { label: "Available", value: propAvail.total, tone: "available" },
-              { label: "Booked", value: propBooked.total, tone: "booked" },
-              { label: "Sold", value: propSold.total, tone: "sold" },
+              { label: m.dashboard.distribution.available, value: propAvail.total, tone: "available" },
+              { label: m.dashboard.distribution.booked, value: propBooked.total, tone: "booked" },
+              { label: m.dashboard.distribution.sold, value: propSold.total, tone: "sold" },
             ]}
             total={totalPlots}
           />
@@ -172,10 +185,10 @@ export default async function DashboardPage() {
         <div className="lg:col-span-3">
           <LedgerTape
             items={[
-              { label: "Outstanding", value: outstanding, tone: outstanding > 0 ? "brick" : "default" },
-              { label: "Booking money paid", value: bookingPaid, tone: "positive" },
-              { label: "Installments paid", value: installmentsPaid, tone: "positive" },
-              { label: "Dev charges payable", value: devPayable - devPaid, tone: "default" },
+              { label: m.dashboard.ledgerTape.outstanding, value: outstanding, tone: outstanding > 0 ? "brick" : "default" },
+              { label: m.dashboard.ledgerTape.bookingMoneyPaid, value: bookingPaid, tone: "positive" },
+              { label: m.dashboard.ledgerTape.installmentsPaid, value: installmentsPaid, tone: "positive" },
+              { label: m.dashboard.ledgerTape.devChargesPayable, value: devPayable - devPaid, tone: "default" },
             ]}
           />
         </div>
@@ -186,19 +199,19 @@ export default async function DashboardPage() {
         {/* Requires Attention */}
         <Card>
           <CardHeader
-            eyebrow="Operational"
-            title="Requires Attention"
-            description="Active BMR accounts with outstanding balance"
+            eyebrow={m.dashboard.attention.eyebrow}
+            title={m.dashboard.attention.title}
+            description={m.dashboard.attention.description}
             actions={
-              <Link href="/bmrs?status=ACTIVE" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
-                All BMRs
+              <Link href="/bmrs?status=ACTIVE" className="inline-flex min-h-11 items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground sm:min-h-0">
+                {m.dashboard.attention.allBmrs}
               </Link>
             }
           />
           {attentionRows.length === 0 && bouncedResult.rows.length === 0 ? (
             <EmptyState
-              title="Nothing requires your attention"
-              description="All active BMR accounts are fully paid."
+              title={m.dashboard.attention.emptyTitle}
+              description={m.dashboard.attention.emptyDescription}
             />
           ) : (
             <ul className="divide-y divide-edge-soft">
@@ -210,7 +223,7 @@ export default async function DashboardPage() {
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/bmrs/${r.bmr_id}`}
-                        className="-my-1.5 block py-1.5 font-serif text-[15.5px] text-foreground hover:underline"
+                        className="-my-1.5 block min-h-11 break-words py-1.5 font-serif text-[15.5px] text-foreground hover:underline sm:min-h-0"
                       >
                         {customer?.full_name ?? "—"}
                       </Link>
@@ -218,10 +231,10 @@ export default async function DashboardPage() {
                         BMR {r.bmr_number} · {customer?.phone ?? "—"}
                       </p>
                     </div>
-                    <div className="w-[88px] shrink-0 text-right sm:w-auto">
+                    <div className="min-w-[88px] shrink-0 text-right sm:w-auto">
                       <Money value={r.remaining} tone="brick" className="text-[14px] font-medium" />
                       <p className="mt-0.5 font-mono text-[10.5px] text-subtle">
-                        Outstanding
+                        {m.dashboard.attention.outstanding}
                       </p>
                     </div>
                   </li>
@@ -233,18 +246,18 @@ export default async function DashboardPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/financial/payments/${p.id}`}
-                      className="-my-1.5 block py-1.5 font-serif text-[15.5px] text-foreground hover:underline"
+                      className="-my-1.5 block min-h-11 break-words py-1.5 font-serif text-[15.5px] text-foreground hover:underline sm:min-h-0"
                     >
-                      Bounced payment
+                      {m.dashboard.attention.bouncedPayment}
                     </Link>
                     <p className="mt-0.5 truncate text-[12.5px] text-muted">
-                      {customerByBmr.get(p.bmr_id) ?? "—"} · {titleCase(p.method)} · {formatDate(p.payment_date)}
+                      {customerByBmr.get(p.bmr_id) ?? "—"} · {m.method[p.method] ?? titleCase(p.method)} · {formatDate(p.payment_date)}
                     </p>
                   </div>
-                  <div className="w-[88px] shrink-0 text-right sm:w-auto">
+                  <div className="min-w-[88px] shrink-0 text-right sm:w-auto">
                     <Money value={p.amount} tone="brick" className="text-[14px] font-medium" />
-                    <p className="mt-0.5 truncate font-mono text-[10.5px] text-subtle">
-                      {p.bounce_reason ?? "Bounced"}
+                      <p className="ml-auto mt-0.5 w-[88px] truncate font-mono text-[10.5px] text-subtle">
+                      {p.bounce_reason ?? m.dashboard.attention.bounced}
                     </p>
                   </div>
                 </li>
@@ -257,16 +270,16 @@ export default async function DashboardPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader
-              eyebrow="Ledger"
-              title="Recent Payments"
+              eyebrow={m.dashboard.recentPayments.eyebrow}
+              title={m.dashboard.recentPayments.title}
               actions={
-                <Link href="/financial/payments" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
-                  All payments
+                <Link href="/financial/payments" className="inline-flex min-h-11 items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground sm:min-h-0">
+                  {m.dashboard.recentPayments.allPayments}
                 </Link>
               }
             />
             {paymentsResult.rows.length === 0 ? (
-              <EmptyState title="No payments yet" />
+              <EmptyState title={m.dashboard.recentPayments.empty} />
             ) : (
               <>
                 {/* Mobile: stacked payment cards */}
@@ -281,11 +294,11 @@ export default async function DashboardPage() {
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                               <Link
                                 href={`/bmrs/${p.bmr_id}`}
-                                className="inline-flex shrink-0 items-center -my-1 py-1 font-mono text-[12.5px] text-foreground hover:underline"
+                                className="inline-flex min-h-11 shrink-0 items-center -my-1 py-1 font-mono text-[12.5px] text-foreground hover:underline sm:min-h-0"
                               >
                                 BMR {l?.bmr_number ?? "—"}
                               </Link>
-                              <MethodTag method={p.method} />
+                              <MethodTag method={p.method} label={m.method[p.method]} />
                             </div>
                             <p className="mt-1 truncate text-[13px] text-foreground">
                               {customer?.full_name ?? "—"}
@@ -307,11 +320,11 @@ export default async function DashboardPage() {
                   <table className="w-full">
                   <thead>
                     <tr className="border-b border-edge-soft">
-                      <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">BMR</th>
-                      <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Customer</th>
-                      <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Method</th>
-                      <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Amount</th>
-                      <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">Date</th>
+                      <th className="px-4 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle sm:px-5">{m.dashboard.recentPayments.columns.bmr}</th>
+                      <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.dashboard.recentPayments.columns.customer}</th>
+                      <th className="px-3 py-2 text-left font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.dashboard.recentPayments.columns.method}</th>
+                      <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.dashboard.recentPayments.columns.amount}</th>
+                      <th className="px-3 py-2 text-right font-mono text-[10.5px] font-medium uppercase tracking-[0.6px] text-subtle">{m.dashboard.recentPayments.columns.date}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -329,7 +342,7 @@ export default async function DashboardPage() {
                             <span className="line-clamp-1">{customer?.full_name ?? "—"}</span>
                           </Td>
                           <Td>
-                            <MethodTag method={p.method} />
+                            <MethodTag method={p.method} label={m.method[p.method]} />
                           </Td>
                           <Td align="right">
                             <Money value={p.amount} className="text-[12.9px] font-medium" />
@@ -349,23 +362,23 @@ export default async function DashboardPage() {
 
           <Card>
             <CardHeader
-              eyebrow="Workspace"
-              title="Recent BMR Accounts"
+              eyebrow={m.dashboard.recentBmrs.eyebrow}
+              title={m.dashboard.recentBmrs.title}
               actions={
-                <Link href="/bmrs" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
-                  All BMRs
+                <Link href="/bmrs" className="inline-flex min-h-11 items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground sm:min-h-0">
+                  {m.dashboard.recentBmrs.allBmrs}
                 </Link>
               }
             />
             {recentBmrs.length === 0 ? (
-              <EmptyState title="No BMR accounts yet" />
+              <EmptyState title={m.dashboard.recentBmrs.empty} />
             ) : (
               <ul className="divide-y divide-edge-soft">
                 {recentBmrs.map((r) => {
                   const customer = customerMap.get(r.customer_id!);
                   return (
                     <li key={r.bmr_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:flex-nowrap sm:px-5">
-                      <Link href={`/bmrs/${r.bmr_id}`} className="flex min-w-0 flex-1 items-baseline gap-2 -my-2 py-2">
+                      <Link href={`/bmrs/${r.bmr_id}`} className="flex min-h-11 min-w-0 flex-1 items-baseline gap-2 -my-2 py-2 sm:min-h-0">
                         <span className="shrink-0 font-mono text-[12.5px] text-foreground hover:underline">
                           BMR {r.bmr_number}
                         </span>
@@ -375,14 +388,14 @@ export default async function DashboardPage() {
                       </Link>
                       <div className="hidden shrink-0 text-right sm:block">
                         <Money value={r.remaining} className="text-[12.9px] font-medium" />
-                        <p className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">Balance</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">{m.dashboard.recentBmrs.balance}</p>
                       </div>
-                      <StatusPill status={r.bmr_status ?? "ACTIVE"} className="shrink-0" />
+                      <StatusPill status={r.bmr_status ?? "ACTIVE"} label={m.status[r.bmr_status ?? ""]} className="shrink-0" />
                       {/* Mobile: balance on its own row so name/status/amount never collide */}
                       <div className="w-full text-right sm:hidden">
                         <Money value={r.remaining} className="text-[12.9px] font-medium" />
                         <span className="ml-1.5 font-mono text-[10px] uppercase tracking-[0.6px] text-subtle">
-                          Balance
+                          {m.dashboard.recentBmrs.balance}
                         </span>
                       </div>
                     </li>
@@ -398,11 +411,11 @@ export default async function DashboardPage() {
       {isAdmin && auditResult && auditResult.rows.length > 0 ? (
         <Card>
           <CardHeader
-            eyebrow="Audit"
-            title="Recent Activity"
+            eyebrow={m.dashboard.audit.eyebrow}
+            title={m.dashboard.audit.title}
             actions={
-              <Link href="/audit-logs" className="inline-flex items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground">
-                All activity
+              <Link href="/audit-logs" className="inline-flex min-h-11 items-center px-1 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground sm:min-h-0">
+                {m.dashboard.audit.allActivity}
               </Link>
             }
           />
@@ -421,12 +434,12 @@ export default async function DashboardPage() {
                     </p>
                     {/* Mobile: actor + timestamp on their own wrapping row */}
                     <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 sm:hidden">
-                      <p className="text-[12.5px] text-foreground">{actor?.full_name ?? "System"}</p>
+                      <p className="text-[12.5px] text-foreground">{actor?.full_name ?? m.dashboard.audit.system}</p>
                       <p className="font-mono text-[10.5px] text-subtle">{formatDateTime(a.created_at)}</p>
                     </div>
                   </div>
                   <div className="hidden shrink-0 text-right sm:block">
-                    <p className="text-[12.5px] text-foreground">{actor?.full_name ?? "System"}</p>
+                    <p className="text-[12.5px] text-foreground">{actor?.full_name ?? m.dashboard.audit.system}</p>
                     <p className="font-mono text-[10.5px] text-subtle">{formatDateTime(a.created_at)}</p>
                   </div>
                 </li>

@@ -107,7 +107,7 @@ begin
 
   begin
     perform public.record_payment(
-      (select id from public.bmr_accounts where bmr_number = 100),
+      (select id from public.bmr_accounts where bmr_number = '100'),
       2800.00, current_date, 'CASH',
       jsonb_build_array(),
       '00000000-0000-0000-0000-000000000001');
@@ -140,7 +140,7 @@ begin
 
   begin
     perform public.record_payment(
-      (select id from public.bmr_accounts where bmr_number = 100),
+      (select id from public.bmr_accounts where bmr_number = '100'),
       2800.00, current_date, 'CASH',
       jsonb_build_array(),
       '11111111-1111-1111-1111-111111111111');
@@ -288,7 +288,7 @@ begin
     perform public.t_assert(5, 'admin can write directly', false, sqlerrm);
   end;
 
-  select id into v_bmr from public.bmr_accounts where bmr_number = 100;
+  select id into v_bmr from public.bmr_accounts where bmr_number = '100';
   select id into v_i25 from public.installments where bmr_id = v_bmr and installment_no = 25;
   begin
     v_pay2 := public.record_payment(

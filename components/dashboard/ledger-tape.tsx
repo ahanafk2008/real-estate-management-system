@@ -17,7 +17,7 @@ export function LedgerTape({
   return (
     <div
       className={cn(
-        "grid w-full grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-edge-soft bg-edge-soft sm:flex sm:snap-x sm:snap-mandatory sm:overflow-x-auto",
+        "grid w-full grid-cols-1 gap-px overflow-hidden rounded-[10px] border border-edge-soft bg-edge-soft min-[375px]:grid-cols-2 sm:flex sm:snap-x sm:snap-mandatory sm:overflow-x-auto",
         className
       )}
     >

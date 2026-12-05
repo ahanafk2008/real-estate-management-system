@@ -93,47 +93,56 @@ export type Database = {
       }
       bmr_accounts: {
         Row: {
-          bmr_number: number
+          bmr_number: string
+          bmr_number_key: string | null
+          booking_money_amount: number | null
           cancelled_at: string | null
           cancelled_by: string | null
           created_at: string
           customer_id: string
           generated_at: string
           id: string
-          installment_amount: number
-          installment_count: number
+          installment_amount: number | null
+          installment_count: number | null
           owner_id: string
           project_id: string
+          schedule_source: string
           status: Database["public"]["Enums"]["bmr_status"]
           updated_at: string
         }
         Insert: {
-          bmr_number?: number
+          bmr_number?: string
+          bmr_number_key?: never
+          booking_money_amount?: number | null
           cancelled_at?: string | null
           cancelled_by?: string | null
           created_at?: string
           customer_id: string
           generated_at?: string
           id?: string
-          installment_amount: number
-          installment_count?: number
+          installment_amount?: number | null
+          installment_count?: number | null
           owner_id?: string
           project_id: string
+          schedule_source?: string
           status?: Database["public"]["Enums"]["bmr_status"]
           updated_at?: string
         }
         Update: {
-          bmr_number?: number
+          bmr_number?: string
+          bmr_number_key?: never
+          booking_money_amount?: number | null
           cancelled_at?: string | null
           cancelled_by?: string | null
           created_at?: string
           customer_id?: string
           generated_at?: string
           id?: string
-          installment_amount?: number
-          installment_count?: number
+          installment_amount?: number | null
+          installment_count?: number | null
           owner_id?: string
           project_id?: string
+          schedule_source?: string
           status?: Database["public"]["Enums"]["bmr_status"]
           updated_at?: string
         }
@@ -262,7 +271,7 @@ export type Database = {
         Row: {
           bmr_id: string
           booking_date: string
-          booking_money_amount: number
+          booking_money_amount: number | null
           booking_money_received: number
           created_at: string
           id: string
@@ -274,7 +283,7 @@ export type Database = {
         Insert: {
           bmr_id: string
           booking_date: string
-          booking_money_amount: number
+          booking_money_amount: number | null
           booking_money_received?: number
           created_at?: string
           id?: string
@@ -286,7 +295,7 @@ export type Database = {
         Update: {
           bmr_id?: string
           booking_date?: string
-          booking_money_amount?: number
+          booking_money_amount?: number | null
           booking_money_received?: number
           created_at?: string
           id?: string
@@ -1473,7 +1482,7 @@ export type Database = {
           notes: string | null
           owner_id: string
           plot_number: string
-          price: number
+          price: number | null
           project_id: string
           size: number | null
           size_unit: string | null
@@ -1491,7 +1500,7 @@ export type Database = {
           notes?: string | null
           owner_id?: string
           plot_number: string
-          price?: number
+          price?: number | null
           project_id: string
           size?: number | null
           size_unit?: string | null
@@ -1509,7 +1518,7 @@ export type Database = {
           notes?: string | null
           owner_id?: string
           plot_number?: string
-          price?: number
+          price?: number | null
           project_id?: string
           size?: number | null
           size_unit?: string | null
@@ -1570,6 +1579,72 @@ export type Database = {
           token_hash?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      mfa_recovery_grants: {
+        Row: {
+          consumed_at: string | null
+          created_at: string
+          expires_at: string
+          grant_id_hash: string
+          id: string
+          revoked_at: string | null
+          revoked_reason: string | null
+          session_id: string
+          user_id: string
+        }
+        Insert: {
+          consumed_at?: string | null
+          created_at?: string
+          expires_at: string
+          grant_id_hash: string
+          id?: string
+          revoked_at?: string | null
+          revoked_reason?: string | null
+          session_id: string
+          user_id: string
+        }
+        Update: {
+          consumed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          grant_id_hash?: string
+          id?: string
+          revoked_at?: string | null
+          revoked_reason?: string | null
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      rate_limit_counters: {
+        Row: {
+          count: number
+          created_at: string
+          id: string
+          key: string
+          updated_at: string
+          window_seconds: number
+          window_start: string
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          id?: string
+          key: string
+          updated_at?: string
+          window_seconds: number
+          window_start: string
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          id?: string
+          key?: string
+          updated_at?: string
+          window_seconds?: number
+          window_start?: string
         }
         Relationships: []
       }
@@ -1837,30 +1912,39 @@ export type Database = {
       v_bmr_ledger: {
         Row: {
           bmr_id: string
-          bmr_number: number
+          bmr_number: string | null
           bmr_status: Database["public"]["Enums"]["bmr_status"]
+          booking_money_account_amount: number | null
+          booking_money_allocated: number
+          booking_money_model: string
           booking_money_paid: number
           booking_money_payable: number
+          booking_money_unallocated: number
           customer_id: string
           dev_charges_paid: number
           dev_charges_payable: number
-          installment_amount: number
-          installment_count: number
+          installment_amount: number | null
+          installment_count: number | null
           installments_paid: number
           installments_payable: number
           project_id: string
           reg_charges_paid: number
           reg_charges_payable: number
           remaining: number
+          schedule_source: string | null
           total_paid: number
           total_payable: number
         }
         Insert: {
           bmr_id?: string | null
-          bmr_number?: number | null
+          bmr_number?: string | null
           bmr_status?: Database["public"]["Enums"]["bmr_status"] | null
+          booking_money_account_amount?: never
+          booking_money_allocated?: never
+          booking_money_model?: never
           booking_money_paid?: never
           booking_money_payable?: never
+          booking_money_unallocated?: never
           customer_id?: string | null
           dev_charges_paid?: never
           dev_charges_payable?: never
@@ -1872,15 +1956,20 @@ export type Database = {
           reg_charges_paid?: never
           reg_charges_payable?: never
           remaining?: never
+          schedule_source?: string | null
           total_paid?: never
           total_payable?: never
         }
         Update: {
           bmr_id?: string | null
-          bmr_number?: number | null
+          bmr_number?: string | null
           bmr_status?: Database["public"]["Enums"]["bmr_status"] | null
+          booking_money_account_amount?: never
+          booking_money_allocated?: never
+          booking_money_model?: never
           booking_money_paid?: never
           booking_money_payable?: never
+          booking_money_unallocated?: never
           customer_id?: string | null
           dev_charges_paid?: never
           dev_charges_payable?: never
@@ -1892,6 +1981,7 @@ export type Database = {
           reg_charges_paid?: never
           reg_charges_payable?: never
           remaining?: never
+          schedule_source?: string | null
           total_paid?: never
           total_payable?: never
         }
@@ -1941,7 +2031,7 @@ export type Database = {
         Row: {
           amount_due: number | null
           bmr_id: string | null
-          bmr_number: number | null
+          bmr_number: string | null
           bmr_property_id: string | null
           created_at: string | null
           customer_id: string | null
@@ -1989,7 +2079,7 @@ export type Database = {
         Row: {
           amount: number | null
           bmr_id: string | null
-          bmr_number: number | null
+          bmr_number: string | null
           created_at: string | null
           customer_id: string | null
           customer_name: string | null
@@ -2115,6 +2205,7 @@ export type Database = {
       create_bmr: {
         Args: {
           p_actor_id: string
+          p_bmr_number?: string | null
           p_customer_id: string
           p_installment_amount: number
           p_project_id: string
@@ -2240,13 +2331,37 @@ export type Database = {
           p_actor_id: string
           p_bmr_id: string
           p_booking_date: string
-          p_booking_money_amount: number
+          p_booking_money_amount: number | null
           p_property_id: string
         }
         Returns: string
       }
       mfa_regenerate_recovery_codes: {
         Args: { p_code_hashes: string[]; p_user_id: string }
+        Returns: number
+      }
+      hash_grant_id: {
+        Args: { p_grant_id: string }
+        Returns: string
+      }
+      claim_mfa_recovery_grant: {
+        Args: { p_grant_id_hash: string; p_session_id: string; p_user_id: string }
+        Returns: Json
+      }
+      revoke_mfa_recovery_grants: {
+        Args: { p_reason: string; p_user_id: string }
+        Returns: number
+      }
+      cleanup_expired_mfa_recovery_grants: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      check_rate_limit: {
+        Args: { p_key: string; p_max_requests: number; p_window_seconds: number }
+        Returns: Json
+      }
+      cleanup_expired_rate_limit_counters: {
+        Args: Record<PropertyKey, never>
         Returns: number
       }
       owns_bmr: { Args: { p_bmr_id: string }; Returns: boolean }

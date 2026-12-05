@@ -1,4 +1,4 @@
-import { requireAdmin, requireCompanyMember } from "@/lib/server/auth";
+import { requireCompanyMember } from "@/lib/server/auth";
 import {
   attachLandRegistrationDocument,
   createLandRegistration,
@@ -15,7 +15,7 @@ import {
   requireString,
   requireUuid,
 } from "@/lib/server/validation";
-import { NotFoundError, ValidationError } from "@/lib/server/errors";
+import { NotAdminError, NotFoundError, ValidationError } from "@/lib/server/errors";
 
 export interface CreateLandRegistrationPlotInput {
   bmrPropertyId: string;
@@ -117,17 +117,27 @@ export interface AttachLandRegistrationDocumentInput {
 }
 
 /**
- * Class B: land-registration DOCUMENT writes stay ADMIN-only (document INSERT
- * policies are `is_company_admin()`; migration 00070 header §2). Only the
- * registration record itself is a normal operation.
+ * Part 2.8: land-registration deed writes follow the approved policy.
+ * STAFF may perform only the first attachment (document_storage_key IS
+ * NULL); STAFF must not replace, detach or remove an existing deed.
+ * ADMIN may attach or replace an authorized deed, subject to existing
+ * company and parent authorization. The company boundary stays with RLS
+ * (getLandRegistration is RLS-scoped); this function only adds the role
+ * gate. Legal-fact, owner, audit and delete protections are untouched.
  */
 export async function attachDocument(input: AttachLandRegistrationDocumentInput): Promise<void> {
-  await requireAdmin();
+  const session = await requireCompanyMember();
   const registrationId = requireUuid(input.registrationId, "Registration id");
   const existing = await getLandRegistration(registrationId);
   if (!existing) throw new NotFoundError("Land registration not found.");
   if (!input.storageKey || !input.fileName || !input.mimeType) {
     throw new Error("Document metadata is required.");
+  }
+  // STAFF first-attach only: any deed-field change on an already-attached
+  // row stays ADMIN-only (the 00080 database guard enforces the same rule
+  // for direct authenticated updates).
+  if (session.profile.role !== "ADMIN" && existing.document_storage_key !== null) {
+    throw new NotAdminError("Deed document changes other than the first attach (NULL -> attached) are reserved for ADMIN.");
   }
 
   const params: AttachDocumentParams = {

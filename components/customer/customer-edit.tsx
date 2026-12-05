@@ -97,10 +97,10 @@ export function CustomerEditSheet({
       maxWidth="max-w-2xl"
       footer={
         <>
-          <Button type="button" variant="secondary" onClick={onClose} disabled={pending}>
+          <Button type="button" variant="secondary" className="min-h-11 sm:min-h-0" onClick={onClose} disabled={pending}>
             Cancel
           </Button>
-          <Button type="submit" form="customer-edit-form" disabled={pending}>
+          <Button type="submit" form="customer-edit-form" className="min-h-11 sm:min-h-0" disabled={pending}>
             {pending ? "Saving…" : "Save"}
           </Button>
         </>
@@ -139,7 +139,7 @@ export function CustomerEditSheet({
         <div className="rounded-[10px] border border-edge-soft bg-surface-muted px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle">Phone numbers</p>
-            <Button type="button" size="sm" variant="secondary" onClick={addRow}>
+            <Button type="button" size="sm" variant="secondary" className="min-h-11 sm:min-h-0" onClick={addRow}>
               Add phone
             </Button>
           </div>
@@ -151,7 +151,7 @@ export function CustomerEditSheet({
                   onClick={() => makePrimary(row.key)}
                   title={row.isPrimary ? "Primary phone" : "Set as primary"}
                   className={cn(
-                    "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                    "min-h-11 shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium sm:min-h-0",
                     row.isPrimary
                       ? "border-accent/40 bg-accent-wash text-accent"
                       : "border-edge bg-surface text-muted hover:text-foreground"
@@ -169,7 +169,7 @@ export function CustomerEditSheet({
                   type="button"
                   onClick={() => removeRow(row.key)}
                   aria-label="Remove phone"
-                  className="shrink-0 rounded px-2 py-1 text-[12px] font-medium text-brick hover:bg-brick/10"
+                  className="min-h-11 shrink-0 rounded px-2 py-1 text-[12px] font-medium text-brick hover:bg-brick/10 sm:min-h-0"
                 >
                   Remove
                 </button>

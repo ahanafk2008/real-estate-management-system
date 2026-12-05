@@ -16,7 +16,7 @@ SELECT set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001
 SELECT set_config('request.jwt.claim.role', 'authenticated', false);
 
 SELECT public.record_payment(
-  (SELECT id FROM public.bmr_accounts WHERE bmr_number = 100),
+  (SELECT id FROM public.bmr_accounts WHERE bmr_number = '100'),
   2800.00, CURRENT_DATE, 'CASH',
   jsonb_build_array(
     jsonb_build_object(
@@ -24,7 +24,7 @@ SELECT public.record_payment(
       'target_id',
         (SELECT i.id FROM public.installments i
           JOIN public.bmr_accounts b ON b.id = i.bmr_id
-         WHERE b.bmr_number = 100 AND i.installment_no = 5),
+         WHERE b.bmr_number = '100' AND i.installment_no = 5),
       'amount', 2800.00,
       'bmr_property_id', NULL
     )

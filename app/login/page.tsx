@@ -29,8 +29,10 @@ export default async function LoginPage({
         ? "This account has no staff profile."
         : error === "server-error"
           ? "Something went wrong on our side. Please try again."
-          : error
-            ? "We couldn't complete Google sign-in. Please try again."
+          : error === "oauth_cancelled"
+            ? "Google sign-in was cancelled."
+            : error
+              ? "We couldn't complete Google sign-in. Please try again."
             : reset_error
               ? "Your password reset link is invalid or has expired. Please request a new one."
               : confirm_error

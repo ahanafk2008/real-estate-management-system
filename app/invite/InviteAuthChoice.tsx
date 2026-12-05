@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { acceptInvitationAction } from "@/app/actions/company";
 import { ActionError } from "@/components/ui/input";
@@ -30,30 +30,43 @@ export default function InviteAuthChoice({
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [googlePending, setGooglePending] = useState(false);
+  const googleInFlightRef = useRef(false);
   // The invited address, if the recipient types it. It is used ONLY as a
   // Google `login_hint` so the account chooser pre-selects it — never as an
   // authorization input (the invitation row decides company and role).
   const [email, setEmail] = useState("");
 
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        googleInFlightRef.current = false;
+        setGooglePending(false);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   function accept() {
+    if (pending) return;
     setError(null);
     startTransition(async () => {
-      const result = await acceptInvitationAction(token);
-      if (!result.ok) {
-        setError(result.error.message);
-        return;
+      try {
+        const result = await acceptInvitationAction(token);
+        if (!result.ok) {
+          setError(result.error.message);
+          return;
+        }
+        router.replace("/dashboard");
+      } catch {
+        setError("Unable to reach the server. Please try again.");
       }
-      // Membership is provisioned; a full refresh re-renders every server
-      // component (nav, pages) with the new company context. The destination is
-      // the dashboard, NOT this invitation URL: re-entering /invite after a
-      // successful acceptance would render the now-consumed invitation
-      // ("already used") instead of the workspace the recipient just joined.
-      router.push("/dashboard");
-      router.refresh();
     });
   }
 
   async function startGoogle() {
+    if (googleInFlightRef.current || googlePending) return;
+    googleInFlightRef.current = true;
     setError(null);
     setGooglePending(true);
     try {
@@ -61,12 +74,14 @@ export default function InviteAuthChoice({
       const result = await signInWithGoogleAction(nextPath, email.trim() || undefined);
       if (!result.ok) {
         setError(result.error.message);
+        googleInFlightRef.current = false;
         setGooglePending(false);
         return;
       }
-      window.location.href = result.data.url;
+      window.location.assign(result.data.url);
     } catch {
       setError("We couldn't start Google sign-in. Please try again.");
+      googleInFlightRef.current = false;
       setGooglePending(false);
     }
   }

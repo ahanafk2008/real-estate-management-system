@@ -56,7 +56,7 @@ export async function searchRegistrationCharges(
 
   let bmrIds: string[];
   if (/^\d+$/.test(trimmed)) {
-    const { data, error } = await supabase.from("bmr_accounts").select("id").eq("bmr_number", Number(trimmed));
+    const { data, error } = await supabase.from("bmr_accounts").select("id").eq("bmr_number", trimmed);
     if (error) throwOnError(error);
     bmrIds = data?.map((r) => r.id) ?? [];
     if (bmrIds.length === 0) return { rows: [], total: 0, page, pageSize };

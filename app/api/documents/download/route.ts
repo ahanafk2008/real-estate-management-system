@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/server/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getBmrDocument, getCustomerDocument } from "@/lib/repositories/document.repository";
+import { getBmr } from "@/lib/repositories/bmr.repository";
+import { getCustomer } from "@/lib/repositories/customer.repository";
 
 export const runtime = "nodejs";
 
@@ -29,6 +31,35 @@ export async function GET(request: Request) {
   // stored key actually starts with the caller's user id before issuing a
   // signed URL, so a future storage-key format change cannot leak files.
   if (!doc.storage_key.startsWith(`${profile.id}/`)) {
+    return NextResponse.json({ error: "Document not found" }, { status: 404 });
+  }
+
+  // Part 2.7 Stage 3: after authorized metadata, fetch the parent through
+  // the authenticated/RLS-scoped repository. A missing, out-of-scope,
+  // soft-deleted customer or cancelled BMR yields a non-enumerating 404 and
+  // no signed URL is issued. COMPLETED BMRs stay eligible. This does NOT
+  // claim to block direct PostgREST SELECT access — SELECT-policy lifecycle
+  // restrictions are a separate decision. 60s lifetime, MFA/auth, document
+  // soft-delete and uploader-prefix behavior are unchanged.
+  try {
+    if (kind === "customer") {
+      if (!("customer_id" in doc)) {
+        return NextResponse.json({ error: "Document not found" }, { status: 404 });
+      }
+      const parent = await getCustomer(doc.customer_id);
+      if (!parent || parent.deleted_at !== null) {
+        return NextResponse.json({ error: "Document not found" }, { status: 404 });
+      }
+    } else {
+      if (!("bmr_id" in doc)) {
+        return NextResponse.json({ error: "Document not found" }, { status: 404 });
+      }
+      const parent = await getBmr(doc.bmr_id);
+      if (!parent || parent.status === "CANCELLED") {
+        return NextResponse.json({ error: "Document not found" }, { status: 404 });
+      }
+    }
+  } catch {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
 

@@ -21,6 +21,8 @@ export interface CreateBmrInput {
   customerId: string;
   projectId: string;
   installmentAmount: string;
+  /** Printed BMR number from a legacy document; blank = allocate next. */
+  bmrNumber?: string;
 }
 
 export async function create(input: CreateBmrInput): Promise<string> {
@@ -29,11 +31,16 @@ export async function create(input: CreateBmrInput): Promise<string> {
   const customerId = requireUuid(input.customerId, "Customer id");
   const projectId = requireUuid(input.projectId, "Project id");
   const installmentAmount = requireAmount(input.installmentAmount, "Installment amount");
+  const bmrNumber =
+    typeof input.bmrNumber === "string" && input.bmrNumber.trim() !== ""
+      ? requireString(input.bmrNumber, "BMR number", 50)
+      : null;
 
   const params: CreateBmrParams = {
     customerId,
     projectId,
     installmentAmount: Number(installmentAmount),
+    bmrNumber,
     actorId: session.user.id,
   };
   return createBmr(params);

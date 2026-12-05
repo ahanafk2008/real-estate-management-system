@@ -167,8 +167,12 @@ export default async function PaymentDetailPage({
           <dl className="divide-y divide-edge">
             {details.map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-                <dt className="text-muted">{label}</dt>
-                <dd className="text-right font-medium text-foreground">{value}</dd>
+                <dt className="shrink-0 text-muted">{label}</dt>
+                {/* min-w-0 lets the value shrink below its max-content width so
+                    long receipt / customer / reference / notes values wrap
+                    instead of pushing the document into horizontal scroll;
+                    break-words handles the 80-char unbroken-token probe. */}
+                <dd className="min-w-0 break-words text-right font-medium text-foreground">{value}</dd>
               </div>
             ))}
           </dl>

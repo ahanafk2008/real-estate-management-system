@@ -1,13 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signUpAction } from "@/app/actions/auth";
-import type { ActionResult } from "@/lib/server/errors";
 import PasswordField from "@/components/auth/PasswordField";
-
-const initialState: ActionResult<{ ready: boolean; email: string }> | null = null;
 
 interface FieldErrors {
   password?: string;
@@ -27,17 +23,13 @@ interface SignupFormProps {
 
 export default function SignupForm({ invited, invitationToken }: SignupFormProps) {
   const router = useRouter();
-  const [state, formAction, pending] = useActionState(signUpAction, initialState);
+  const [pending, setPending] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [confirmedEmail, setConfirmedEmail] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  useEffect(() => {
-    if (state?.ok && state.data.ready) {
-      router.push("/dashboard");
-      router.refresh();
-    }
-  }, [state, router]);
 
   function validate(pw: string, confirmPw: string): FieldErrors {
     const errors: FieldErrors = {};
@@ -50,22 +42,47 @@ export default function SignupForm({ invited, invitationToken }: SignupFormProps
     return errors;
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlightRef.current || pending) return;
+
     const errors = validate(password, confirmPassword);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
-      // Block submission; the inline errors below the fields explain why.
-      event.preventDefault();
+      return;
+    }
+
+    inFlightRef.current = true;
+    setPending(true);
+    setActionError(null);
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const result = await signUpAction(null, formData);
+      if (!result.ok) {
+        setActionError(result.error.message);
+        inFlightRef.current = false;
+        setPending(false);
+        return;
+      }
+      if (result.data.ready) {
+        router.replace("/dashboard");
+        return;
+      }
+      setConfirmedEmail(result.data.email);
+      inFlightRef.current = false;
+      setPending(false);
+    } catch {
+      setActionError("Unable to reach the server. Please check your connection and try again.");
+      inFlightRef.current = false;
+      setPending(false);
     }
   }
-
-  const errorMessage = state && !state.ok ? state.error.message : null;
-  const needsConfirmation = !!state?.ok && !state.data.ready;
 
   // Clear "Check your email" state: the account exists but is NOT confirmed
   // and cannot sign in until the emailed link is opened. No session was
   // created and the form is replaced so nothing looks auto-logged-in.
-  if (needsConfirmation) {
+  if (confirmedEmail) {
     return (
       <div className="w-full space-y-4">
         <div className="rounded-md border border-edge bg-surface p-4 space-y-2">
@@ -74,7 +91,7 @@ export default function SignupForm({ invited, invitationToken }: SignupFormProps
           </p>
           <p className="text-sm text-muted">
             We sent a confirmation link to{" "}
-            <span className="font-medium text-foreground">{state.data.email}</span>. Open it to
+            <span className="font-medium text-foreground">{confirmedEmail}</span>. Open it to
             activate your account.
           </p>
           <p className="text-xs text-muted">
@@ -93,7 +110,7 @@ export default function SignupForm({ invited, invitationToken }: SignupFormProps
   }
 
   return (
-    <form action={formAction} onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       {invited && invitationToken ? (
         <input type="hidden" name="invite" value={invitationToken} />
       ) : null}
@@ -154,9 +171,9 @@ export default function SignupForm({ invited, invitationToken }: SignupFormProps
         hint="Re-enter the same password."
         error={fieldErrors.confirmPassword}
       />
-      {errorMessage ? (
+      {actionError ? (
         <p role="alert" className="text-sm text-danger">
-          {errorMessage}
+          {actionError}
         </p>
       ) : null}
       <button

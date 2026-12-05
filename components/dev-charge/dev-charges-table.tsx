@@ -18,7 +18,7 @@ export interface DevChargeTableRowData {
   outstanding: number;
   paymentState: "CANCELLED" | "PAID" | "PARTIALLY_PAID" | "UNPAID";
   bmrId: string;
-  bmrNumber: number | null;
+  bmrNumber: string | null;
   customerName: string | null;
   createdAt: string;
 }

@@ -19,6 +19,6 @@ SELECT set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001
 SELECT set_config('request.jwt.claim.role', 'authenticated', false);
 
 SELECT public.cancel_bmr(
-  (SELECT id FROM public.bmr_accounts WHERE bmr_number = :bmr_no),
+  (SELECT id FROM public.bmr_accounts WHERE bmr_number = cast(:bmr_no as text)),
   'concurrent cancel test',
   '00000000-0000-0000-0000-000000000001');

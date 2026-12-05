@@ -21,7 +21,7 @@ export default async function CancelBmrPage({ params }: { params: Promise<{ id: 
       <div className="rounded-lg border border-edge bg-surface p-5">
         <CancelBmrForm
           bmrId={bmr.id}
-          bmrNumber={ledger.bmr_number}
+          bmrNumber={ledger.bmr_number ?? "—"}
           payable={ledger.total_payable}
           paid={ledger.total_paid}
         />

@@ -36,7 +36,7 @@ export interface RefundDetails {
     paymentDate: string;
     status: PaymentStatus;
   } | null;
-  bmr: { id: string; bmrNumber: number } | null;
+  bmr: { id: string; bmrNumber: string } | null;
   customerId: string | null;
   customerName: string | null;
   allocations: RefundAllocationLine[];

@@ -1,20 +1,26 @@
 import "server-only";
 
+import { createServiceClient } from "@/lib/supabase/service";
+import { createClient } from "@/lib/supabase/server";
+
 /**
- * App-level MFA recovery grant cookie.
+ * App-level MFA recovery grant cookie + server-side tracking.
  *
  * GoTrue can only mint an `aal2` JWT through its own TOTP verify endpoint.
  * Recovery codes are an APPLICATION feature (hashed one-time secrets in
  * public.mfa_recovery_codes), so after a recovery code is consumed the app
  * needs its own way to record "this session proved possession of a recovery
- * factor". That record is this short-lived, signed, httpOnly cookie.
+ * factor". That record is this short-lived, signed, httpOnly cookie + a
+ * server-side tracking row for single-use enforcement.
  *
  * Security properties:
- *   - Value = `v1.<userId>.<expiresAtMs>.<HMAC-SHA256>`; the HMAC key is
- *     derived server-side from SUPABASE_SERVICE_ROLE_KEY (never shipped to
- *     the browser, never logged).
+ *   - Cookie value = `v1.<userId>.<expiresAtMs>.<grantId>[.<sessionId>].<HMAC-SHA256>`
+ *     The HMAC key is derived server-side from SUPABASE_SERVICE_ROLE_KEY
+ *     (never shipped to the browser, never logged).
  *   - Cookie is httpOnly + SameSite=Lax (+ Secure in production), so client
  *     JavaScript can neither read nor forge it.
+ *   - Server-side tracking table (mfa_recovery_grants) enforces single-use
+ *     consumption, session binding, and revocation.
  *   - Bound to the user id, expiry enforced on every verification, signature
  *     compared byte-wise (constant time).
  *
@@ -22,11 +28,11 @@ import "server-only";
  * and only Web Crypto APIs (available in every server runtime).
  */
 
-/** Cookie name for the recovery-grant marker. */
-export const MFA_RECOVERY_COOKIE_NAME = "rems_mfa_recovery";
+const MFA_RECOVERY_COOKIE_NAME = "rems_mfa_recovery";
 
-/** How long a recovery-code sign-in stays valid before a TOTP code is required again. */
-export const RECOVERY_GRANT_MAX_AGE_SECONDS = 60 * 60 * 12;
+/** How long a recovery-code sign-in stays valid before a TOTP code is required again.
+ *  Reduced from 12 hours to 60 minutes for tighter replay window. */
+export const RECOVERY_GRANT_MAX_AGE_SECONDS = 60 * 60; // 60 minutes
 
 const GRANT_VERSION = "v1";
 
@@ -55,46 +61,146 @@ function fromHex(value: string): Uint8Array | null {
   return bytes;
 }
 
-/** Build the signed cookie value, or null when the service role key is absent. */
+/** Hash a grant ID for database storage (SHA-256 hex). */
+async function hashGrantId(grantId: string): Promise<string> {
+  const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(grantId));
+  return toHex(hashBuffer);
+}
+
+/** Get the actual Supabase session_id (UUID) from verified JWT claims. */
+async function getVerifiedSessionId(): Promise<string | null> {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getClaims();
+    if (error || !data?.claims?.session_id) return null;
+    return data.claims.session_id;
+  } catch {
+    return null;
+  }
+}
+
+/** Build the signed cookie value and persist server-side tracking row. */
 export async function createRecoveryGrantValue(userId: string): Promise<string | null> {
   const key = await getGrantKey();
   if (!key) return null;
+
+  // Get the actual session_id from verified JWT claims (not the access token)
+  const sessionId = await getVerifiedSessionId();
+  if (!sessionId) return null;
+
   const expiresAt = Date.now() + RECOVERY_GRANT_MAX_AGE_SECONDS * 1000;
-  const payload = `${GRANT_VERSION}.${userId}.${expiresAt}`;
+  const grantId = crypto.randomUUID();
+  const payload = `${GRANT_VERSION}.${userId}.${expiresAt}.${grantId}.${sessionId}`;
   const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
-  return `${payload}.${toHex(signature)}`;
+  const cookieValue = `${payload}.${toHex(signature)}`;
+
+  // Persist server-side tracking row for single-use enforcement
+  try {
+    const grantIdHash = await hashGrantId(grantId);
+    const service = createServiceClient();
+    await service.rpc("revoke_mfa_recovery_grants", { p_user_id: userId, p_reason: "new_grant_issued" });
+    await service.from("mfa_recovery_grants").insert({
+      user_id: userId,
+      grant_id_hash: grantIdHash,
+      session_id: sessionId,
+      expires_at: new Date(expiresAt).toISOString(),
+    });
+  } catch {
+    // If persistence fails, don't issue the grant (fail closed)
+    return null;
+  }
+
+  return cookieValue;
 }
 
-/** Constant-time verification of a recovery-grant cookie value for `userId`. */
+/** Constant-time verification of a recovery-grant cookie value for `userId`.
+ *  Returns { valid: boolean, sessionBound: boolean, grantId?: string } where
+ *  sessionBound indicates the grant was issued for a specific session.
+ *  Does NOT consume the grant; use consumeRecoveryGrant() after successful verification. */
 export async function verifyRecoveryGrantValue(
   value: string | undefined | null,
   userId: string
-): Promise<boolean> {
-  if (!value) return false;
+): Promise<{ valid: boolean; sessionBound: boolean; grantId?: string }> {
+  if (!value) return { valid: false, sessionBound: false };
   const key = await getGrantKey();
-  if (!key) return false;
+  if (!key) return { valid: false, sessionBound: false };
 
   const parts = value.split(".");
-  if (parts.length !== 4) return false;
-  const [version, grantUserId, expiresAtRaw, signature] = parts;
-  if (version !== GRANT_VERSION || grantUserId !== userId) return false;
+  // v1.userId.expiresAt.grantId.sessionId.signature (sessionId is the verified Supabase session_id UUID)
+  if (parts.length !== 6) return { valid: false, sessionBound: false };
+  const [version, grantUserId, expiresAtRaw, grantId, sessionId, signature] = parts;
+
+  if (version !== GRANT_VERSION || grantUserId !== userId) return { valid: false, sessionBound: false };
 
   const expiresAt = Number(expiresAtRaw);
-  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false;
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return { valid: false, sessionBound: false };
+
+  // Verify session binding: get current verified session_id and compare
+  const currentSessionId = await getVerifiedSessionId();
+  if (currentSessionId && sessionId !== currentSessionId) {
+    return { valid: false, sessionBound: true };
+  }
 
   const expected = await crypto.subtle.sign(
     "HMAC",
     key,
-    new TextEncoder().encode(`${version}.${grantUserId}.${expiresAtRaw}`)
+    new TextEncoder().encode(`${version}.${grantUserId}.${expiresAtRaw}.${grantId}.${sessionId}`)
   );
   const provided = fromHex(signature);
-  if (!provided) return false;
+  if (!provided) return { valid: false, sessionBound: false };
   const expectedBytes = new Uint8Array(expected);
-  if (provided.length !== expectedBytes.length) return false;
+  if (provided.length !== expectedBytes.length) return { valid: false, sessionBound: false };
 
   let diff = 0;
   for (let i = 0; i < expectedBytes.length; i++) {
     diff |= provided[i] ^ expectedBytes[i];
   }
-  return diff === 0;
+  return { valid: diff === 0, sessionBound: true, grantId };
 }
+
+/** Atomically consume (invalidate) a recovery grant by grant ID.
+ *  Returns true if the grant was successfully consumed, false if not found/already used/expired/revoked. */
+export async function consumeRecoveryGrant(grantId: string, userId: string): Promise<boolean> {
+  const sessionId = await getVerifiedSessionId();
+  if (!sessionId) return false;
+
+  try {
+    const grantIdHash = await hashGrantId(grantId);
+    const service = createServiceClient();
+    const { data, error } = await service.rpc("claim_mfa_recovery_grant", {
+      p_user_id: userId,
+      p_grant_id_hash: grantIdHash,
+      p_session_id: sessionId,
+    });
+    if (error) return false;
+    return !!data;
+  } catch {
+    return false;
+  }
+}
+
+/** Clear the recovery grant cookie (used on sign-out, MFA disable, etc.). */
+export async function clearRecoveryGrantCookie(): Promise<void> {
+  const { cookies } = await import("next/headers");
+  const cookieStore = await cookies();
+  cookieStore.set(MFA_RECOVERY_COOKIE_NAME, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 0,
+    path: "/",
+  });
+}
+
+/** Revoke all active recovery grants for a user (security event: password change, MFA re-enroll, explicit logout). */
+export async function revokeAllRecoveryGrants(userId: string, reason: string): Promise<void> {
+  try {
+    const service = createServiceClient();
+    await service.rpc("revoke_mfa_recovery_grants", { p_user_id: userId, p_reason: reason });
+  } catch {
+    // Log but don't throw; revocation is best-effort defense in depth
+    console.error(JSON.stringify({ level: "error", action: "revoke_recovery_grants_failed", userId, reason }));
+  }
+}
+
+export { MFA_RECOVERY_COOKIE_NAME };
