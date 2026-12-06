@@ -89,6 +89,13 @@ export function getClientIdentifier(request: Request): string {
     return "dev:localhost";
   }
 
+  // Vercel sets x-vercel-forwarded-for with the client IP as the first entry.
+  // This header is added by Vercel's edge network and cannot be influenced by the client.
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    return vercelForwarded.split(",")[0].trim();
+  }
+
   // In production or when trusted proxies are configured, validate the proxy chain
   // The immediate peer IP is not directly available in Next.js Request headers,
   // so we must rely on the proxy headers being set by a trusted proxy.

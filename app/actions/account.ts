@@ -292,11 +292,16 @@ export async function requestRecoveryEmailAction(
     // Send the verification email via SMTP (Mailpit in local dev).
     const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), pending.token);
     const html = buildRecoveryEmailVerificationHtml(verifyUrl);
-    await sendEmail({
+    const emailResult = await sendEmail({
       to: recoveryEmail,
       subject: "Verify your recovery email",
       html,
     });
+
+    if (!emailResult.sent) {
+      logger.warn("recovery-email-disabled", { actorId: session.user.id, reason: emailResult.reason });
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     logger.info("recovery-email-requested", { actorId: session.user.id });
     return ok({ sentToEmail: recoveryEmail });
@@ -347,11 +352,16 @@ export async function resendRecoveryEmailAction(): Promise<ActionResult<undefine
 
     const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), rotated.token);
     const html = buildRecoveryEmailVerificationHtml(verifyUrl);
-    await sendEmail({
+    const emailResult = await sendEmail({
       to: pendingEmail,
       subject: "Verify your recovery email",
       html,
     });
+
+    if (!emailResult.sent) {
+      logger.warn("recovery-email-disabled", { actorId: session.user.id, reason: emailResult.reason });
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     logger.info("recovery-email-verification-resent", { actorId: session.user.id });
     return ok(undefined);

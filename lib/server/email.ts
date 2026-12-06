@@ -41,7 +41,19 @@ export interface SendEmailOptions {
   text?: string;
 }
 
-export async function sendEmail(options: SendEmailOptions): Promise<void> {
+export interface SendEmailResult {
+  sent: boolean;
+  reason?: string;
+}
+
+const EMAIL_ENABLED = process.env.EMAIL_ENABLED === "true";
+
+export async function sendEmail(options: SendEmailOptions): Promise<SendEmailResult> {
+  if (!EMAIL_ENABLED) {
+    console.log("[EMAIL DISABLED] Would send email");
+    return { sent: false, reason: "EMAIL_DISABLED" };
+  }
+
   const { from } = getSmtpConfig();
   const transporter = getTransporter();
 
@@ -52,6 +64,8 @@ export async function sendEmail(options: SendEmailOptions): Promise<void> {
     html: options.html,
     text: options.text ?? options.html.replace(/<[^>]*>/g, ""),
   });
+
+  return { sent: true };
 }
 
 export function buildRecoveryEmailVerificationHtml(verifyUrl: string): string {
