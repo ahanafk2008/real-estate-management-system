@@ -1,6 +1,6 @@
 import "server-only";
 
-import nodemailer from "nodemailer";
+import nodemailer, { Transporter } from "nodemailer";
 
 function getSmtpConfig() {
   const host = process.env.SMTP_HOST ?? "localhost";
@@ -12,9 +12,9 @@ function getSmtpConfig() {
   return { host, port, user, pass, from };
 }
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 
-function getTransporter(): nodemailer.Transporter {
+function getTransporter(): Transporter {
   if (transporter) return transporter;
 
   const { host, port, user, pass } = getSmtpConfig();
