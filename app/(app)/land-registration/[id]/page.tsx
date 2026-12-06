@@ -16,6 +16,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Icon } from "@/components/layout/icons";
 import { formatDate, formatDateTime, formatFileSize, titleCase } from "@/utils/format";
+import { AttachDeedButton } from "@/components/land-registration/attach-deed";
 
 export const dynamic = "force-dynamic";
 
@@ -77,15 +78,18 @@ export default async function LandRegistrationDetailPage({ params }: { params: P
         title={registration.deed_number}
         subtitle={`Registered ${formatDate(registration.registration_date)}`}
         actions={
-          registration.document_storage_key ? (
-            <Link
-              href={downloadHref}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium text-foreground hover:bg-surface-muted"
-            >
-              <Icon name="doc" className="h-3.5 w-3.5" />
-              View deed
-            </Link>
-          ) : null
+          <>
+            {registration.document_storage_key ? (
+              <Link
+                href={downloadHref}
+                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-edge bg-surface px-3.5 text-[12.8px] font-medium text-foreground hover:bg-surface-muted"
+              >
+                <Icon name="doc" className="h-3.5 w-3.5" />
+                View deed
+              </Link>
+            ) : null}
+            <AttachDeedButton registrationId={registration.id} hasDocument={!!registration.document_storage_key} />
+          </>
         }
       />
 
