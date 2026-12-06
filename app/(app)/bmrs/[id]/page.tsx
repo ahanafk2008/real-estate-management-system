@@ -26,9 +26,9 @@ import { getRecordActivity } from "@/lib/repositories/activity.repository";
 import { shapeActivity } from "@/lib/activity-loader";
 import { ActivityTimeline } from "@/components/activity/activity-timeline";
 import { listLandRegistrationsByBmr } from "@/lib/repositories/landRegistration.repository";
-import { Tabs } from "@/components/ui/page-header";
 import { Icon } from "@/components/layout/icons";
 import { BmrHeader } from "@/components/bmr/bmr-header";
+import { BmrSectionNav } from "@/components/bmr/section-nav";
 import { BmrFinancialRail } from "@/components/bmr/bmr-rail";
 import { BmrActions } from "@/components/bmr/actions";
 import { GenerateBmrPdfButton } from "@/components/pdf/generate-pdf-button";
@@ -209,7 +209,7 @@ export default async function BmrDetailPage({
         <BmrSelector currentId={bmr.id} items={selectorBmrs} />
       ) : null}
 
-      <Tabs tabs={tabs} active={tabKey} scrollFade />
+      <BmrSectionNav tabs={tabs} active={tabKey} />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-4">
