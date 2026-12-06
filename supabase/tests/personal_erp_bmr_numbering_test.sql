@@ -97,7 +97,7 @@ begin
   -- ----------------------------------------------------------------------
   insert into public.bmr_accounts (bmr_number, project_id, customer_id, installment_count, installment_amount, status, owner_id)
   values (v_a_num, v_project_b, v_customer_b, 50, 1000, 'ACTIVE', '22222222-2222-2222-2222-222222222222');
-  select count(*) into v_coexist from public.bmr_accounts where bmr_number = v_a_num::text;
+  select count(*) into v_coexist from public.bmr_accounts where bmr_number = v_a_num;
   if v_coexist <> 2 then
     raise exception 'expected BMR number % to coexist for two owners under the per-user model (found % rows)', v_a_num, v_coexist;
   end if;
