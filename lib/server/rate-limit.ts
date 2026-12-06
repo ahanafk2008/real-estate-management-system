@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isIP } from "node:net";
 import { createServiceClient } from "@/lib/supabase/service";
 
 /**
@@ -60,17 +61,10 @@ function ipInCidr(ip: string, cidr: string): boolean {
   return (ipNum & mask) === (rangeNum & mask);
 }
 
-/** Validate IPv4 address format. */
-function isValidIpv4(ip: string): boolean {
-  const parts = ip.split(".");
-  if (parts.length !== 4) return false;
-  for (const part of parts) {
-    const num = parseInt(part, 10);
-    if (isNaN(num) || num < 0 || num > 255) return false;
-    // Reject leading zeros (e.g., "01.2.3.4")
-    if (part.length > 1 && part[0] === "0") return false;
-  }
-  return true;
+/** Validate IP address format (IPv4 or IPv6). */
+function isValidIp(ip: string): boolean {
+  // isIP returns 4 for IPv4, 6 for IPv6, 0 for invalid
+  return isIP(ip) !== 0;
 }
 
 /**
@@ -107,7 +101,7 @@ export function getClientIdentifier(request: Request): string {
   const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
   if (vercelForwarded) {
     const ip = vercelForwarded.split(",")[0].trim();
-    if (isValidIpv4(ip)) {
+    if (isValidIp(ip)) {
       return ip;
     }
   }
