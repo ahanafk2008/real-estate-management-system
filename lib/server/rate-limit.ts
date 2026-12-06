@@ -101,7 +101,11 @@ export function getClientIdentifier(request: Request): string {
   const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
   if (vercelForwarded) {
     const ip = vercelForwarded.split(",")[0].trim();
+<<<<<<< HEAD
     if (isValidIp(ip)) {
+=======
+    if (isValidIpv4(ip)) {
+>>>>>>> a80f5e2 (fix: Add email-disabled guards to recovery flow and validate Vercel client IP)
       return ip;
     }
   }
