@@ -1,7 +1,8 @@
 import { cache } from "react";
-import type { User } from "@supabase/supabase-js";
+import type { User, Session, AuthError as SupabaseAuthError } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
+import type { PostgrestError } from "@supabase/supabase-js";
 import { AuthError, MfaRequiredError, NotActiveError, NotAdminError, NotCompanyMemberError } from "@/lib/server/errors";
 import { getAppOrigin } from "@/lib/server/app-origin";
 import { safeAuthNextPath } from "@/lib/server/auth-redirect";
@@ -178,14 +179,53 @@ export interface SignInResult {
 export async function signIn(email: string, password: string): Promise<SignInResult> {
   const supabase = await createClient();
 
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw new AuthError(mapAuthMessage(error.message, error));
+  // Wrap signInWithPassword in a hard timeout.
+  const signInPromise = supabase.auth.signInWithPassword({ email, password });
+  let signInTimeoutId: ReturnType<typeof setTimeout>;
+  const signInTimeoutPromise = new Promise<never>((_, reject) => {
+    signInTimeoutId = setTimeout(() => reject(new Error("signInWithPassword timeout")), 15_000);
+  });
+  type SignInResponse = { data: { user: User | null; session: Session | null }; error: SupabaseAuthError | null };
+  let signInData: SignInResponse | null = null;
+  try {
+    signInData = await Promise.race([signInPromise, signInTimeoutPromise]);
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", action: "signIn:signInWithPassword-timeout", message: String(err) }));
+    throw new AuthError("Sign-in timed out. Please try again.");
+  } finally {
+    clearTimeout(signInTimeoutId!);
+  }
 
-  const { data: profile, error: profileError } = await supabase
+  const { data, error } = signInData!;
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
+  if (!data.user) {
+    await supabase.auth.signOut();
+    throw new AuthError("Sign-in failed: no user returned.");
+  }
+
+  // Wrap profile query in a hard timeout.
+  const profilePromise = supabase
     .from("profiles")
     .select(PROFILE_COLUMNS)
     .eq("id", data.user.id)
     .maybeSingle();
+  let profileTimeoutId: ReturnType<typeof setTimeout>;
+  const profileTimeoutPromise = new Promise<never>((_, reject) => {
+    profileTimeoutId = setTimeout(() => reject(new Error("profile query timeout")), 10_000);
+  });
+  type ProfileResponse = { data: Profile | null; error: PostgrestError | null };
+  let profileData: ProfileResponse | null = null;
+  try {
+    profileData = await Promise.race([profilePromise, profileTimeoutPromise]);
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", action: "signIn:profile-query-timeout", message: String(err) }));
+    await supabase.auth.signOut();
+    throw new AuthError("Sign-in failed due to a temporary server error. Please try again.");
+  } finally {
+    clearTimeout(profileTimeoutId!);
+  }
+
+  const { data: profile, error: profileError } = profileData!;
   if (profileError) {
     // Same rule: a schema/database problem must not surface as "no staff
     // profile". Drop the half-established session and fail the sign-in.

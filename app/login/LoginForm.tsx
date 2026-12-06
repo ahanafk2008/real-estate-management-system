@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useActionState, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { signInAction } from "@/app/actions/auth";
 
@@ -31,6 +31,11 @@ function getServerSnapshot(): string | null {
   return null;
 }
 
+interface ActionState {
+  error: string | null;
+  data?: { role: string; mfa: string };
+}
+
 export default function LoginForm({
   initialError,
   inviteToken,
@@ -45,42 +50,49 @@ export default function LoginForm({
   inviteToken?: string | null;
 }) {
   const router = useRouter();
-  const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const inFlightRef = useRef(false);
   const linkError = useSyncExternalStore(subscribeToHash, readConfirmationLinkError, getServerSnapshot);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (inFlightRef.current || pending) return;
+  async function handleSubmit(
+    prevState: ActionState,
+    formData: FormData
+  ): Promise<ActionState> {
+    if (inFlightRef.current) return prevState;
     inFlightRef.current = true;
-    setPending(true);
+    setIsSubmitting(true);
     setActionError(null);
 
-    const formData = new FormData(event.currentTarget);
-
     try {
-      const result = await signInAction(null, formData);
+      const result = await signInAction(prevState, formData);
+
       if (!result.ok) {
-        setActionError(result.error.message);
         inFlightRef.current = false;
-        setPending(false);
-        return;
+        setIsSubmitting(false);
+        const errorMessage = result.error?.message ?? "Sign-in failed";
+        setActionError(errorMessage);
+        return { error: errorMessage };
       }
+
+      const { role, mfa } = result.data!;
 
       // MFA-aware routing: enrolled users must finish the TOTP challenge;
       // ADMIN accounts without enrollment are sent to the enrollment flow.
-      let destination =
-        result.data.mfa === "challenge"
-          ? "/auth/mfa-challenge"
-          : result.data.mfa === "enroll"
-            ? "/auth/mfa-enroll"
-            : "/dashboard";
+      let destination: string;
+      if (mfa === "challenge") {
+        destination = "/auth/mfa-challenge";
+      } else if (mfa === "enroll") {
+        destination = "/auth/mfa-enroll";
+      } else {
+        destination = "/dashboard";
+      }
+
       if (inviteToken && destination !== "/dashboard") {
         destination = `${destination}?next=${encodeURIComponent(`/invite?token=${inviteToken}`)}`;
       }
 
-      if (result.data.mfa === "ok" && inviteToken) {
+      if (mfa === "ok" && inviteToken) {
         const { acceptInvitationAction } = await import("@/app/actions/company");
         const acceptResult = await acceptInvitationAction(inviteToken);
         destination = acceptResult.ok
@@ -88,23 +100,28 @@ export default function LoginForm({
           : `/invite?token=${encodeURIComponent(inviteToken)}&accept=blocked`;
       }
 
-      router.replace(destination);
-      // The route may have been prefetched while signed out (often as a
-      // redirect to /login). Refresh after replacing so server components read
-      // the session cookie that the sign-in action just wrote instead of
-      // replaying a cached signed-out tree.
-      router.refresh();
-    } catch {
-      setActionError("Unable to reach the server. Please check your connection and try again.");
       inFlightRef.current = false;
-      setPending(false);
+      setIsSubmitting(false);
+      router.replace(destination);
+      router.refresh();
+
+      // Return success state (navigation will happen, but this satisfies the type)
+      return { error: null, data: { role, mfa } };
+    } catch {
+      inFlightRef.current = false;
+      setIsSubmitting(false);
+      const errorMessage = "Unable to reach the server. Please check your connection and try again.";
+      setActionError(errorMessage);
+      return { error: errorMessage };
     }
   }
 
-  const errorMessage = actionError ?? initialError ?? linkError;
+  const [formState, formAction] = useActionState(handleSubmit, { error: null });
+
+  const errorMessage = formState.error ?? actionError ?? initialError ?? linkError;
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4">
+    <form action={formAction} className="w-full max-w-sm space-y-4">
       <div className="space-y-1">
         <label htmlFor="email" className="block text-sm font-medium text-muted">
           Email
@@ -146,10 +163,10 @@ export default function LoginForm({
       ) : null}
       <button
         type="submit"
-        disabled={pending}
+        disabled={isSubmitting}
         className="w-full rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
-        {pending ? "Signing in…" : "Sign in"}
+        {isSubmitting ? "Signing in…" : "Sign in"}
       </button>
     </form>
   );
