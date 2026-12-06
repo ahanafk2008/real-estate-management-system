@@ -1,0 +1,16 @@
+
+### A1 initial goto /properties: total=4 errors=0 hydration=0
+
+### A2 search fill + Enter q=DEMO-112: total=4 errors=0 hydration=0
+
+### A3 goto /properties + Available chip: total=5 errors=0 hydration=0
+
+### A4 List/Grid toggle: total=2 errors=0 hydration=0
+
+### B1 goto detail unlinked: total=4 errors=0 hydration=0
+
+### B2 Back link to /properties: total=1 errors=0 hydration=0
+
+### B3 goto detail unlinked again: total=4 errors=0 hydration=0
+
+### C1 goto /properties/new: total=4 errors=0 hydration=0

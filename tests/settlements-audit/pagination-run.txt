@@ -1,0 +1,33 @@
+(plain) -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=1 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=2 -> 200 | sub="16 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=999999 -> 200 | sub="16 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=0 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=-1 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=abc -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?page=1.9 -> 200 | sub="16 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?page= -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=cancelled -> 200 | sub="5 cancelled settlements" | rows=5/5 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=cancelled&page=2 -> 200 | sub="5 cancelled settlements" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=cancelled&page=999999 -> 200 | sub="5 cancelled settlements" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=cancelled&page=abc -> 200 | sub="5 cancelled settlements" | rows=5/5 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=bogus -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=ACTIVE -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=307 -> 200 | sub="1 active settlement · completed BMRs" | rows=1/1 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=307&page=999999 -> 200 | sub="1 active settlement · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=zzz-no-match -> 200 | sub="0 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=zzz-no-match&page=999999 -> 200 | sub="0 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?status=cancelled&q=zzz-no-match -> 200 | sub="0 cancelled settlements" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=%25 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=%2C -> 200 | sub="0 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=%22 -> 200 | sub="0 active settlements · completed BMRs" | rows=0/0 | pager=null | empty=null | err=false | console=0 | bad=0
+?q=%28 -> 200 | sub="1 active settlement · completed BMRs" | rows=1/1 | pager=null | empty=null | err=false | console=0 | bad=0
+?unexpected=1&foo=bar -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?q= -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+?status= -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | err=false | console=0 | bad=0
+DETAIL abc -> 200 | h1=null | err=false | bad=
+DETAIL not-a-uuid -> 200 | h1=null | err=false | bad=
+DETAIL 00000000-0000-0000-0000-000000000000 -> 200 | h1="404" | err=false | bad=
+DETAIL 123e4567-e89b-12d3-a456-426614174000 -> 200 | h1="404" | err=false | bad=
+DETAIL %20 -> 200 | h1=null | err=false | bad=
+DETAIL 1 -> 200 | h1=null | err=false | bad=

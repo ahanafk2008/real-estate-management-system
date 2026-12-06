@@ -1,0 +1,302 @@
+[
+ {
+  "viewport": "320x568",
+  "errors": [],
+  "controls": [
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Find",
+    "type": "submit",
+    "name": null
+   },
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": "date",
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": "Settlement method",
+    "text": "Cash",
+    "type": "button",
+    "name": null
+   },
+   {
+    "tag": "textarea",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Review settlement",
+    "type": "button",
+    "name": null
+   }
+  ],
+  "dropdown": {
+   "present": true,
+   "rect": {
+    "top": 310,
+    "bottom": 408,
+    "left": 37,
+    "right": 283
+   },
+   "inViewport": true,
+   "options": [
+    "Cash",
+    "Bank"
+   ],
+   "scrollable": false,
+   "docOverflow": 0
+  },
+  "dropdownClosedByEscape": true,
+  "scrollBeforeDialog": 448,
+  "dialog": {
+   "open": true,
+   "lock": "hidden",
+   "panel": {
+    "top": 0,
+    "bottom": 568,
+    "h": 568
+   },
+   "scrollY": 448,
+   "bodyScrollable": false,
+   "buttons": [
+    "Cancel",
+    "Confirm settlement"
+   ],
+   "confirmDisabled": false,
+   "docOverflow": 0
+  },
+  "afterEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 448
+  },
+  "reopened": true,
+  "afterSecondEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 448
+  }
+ },
+ {
+  "viewport": "375x667",
+  "errors": [],
+  "controls": [
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Find",
+    "type": "submit",
+    "name": null
+   },
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": "date",
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": "Settlement method",
+    "text": "Cash",
+    "type": "button",
+    "name": null
+   },
+   {
+    "tag": "textarea",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Review settlement",
+    "type": "button",
+    "name": null
+   }
+  ],
+  "dropdown": {
+   "present": true,
+   "rect": {
+    "top": 359,
+    "bottom": 457,
+    "left": 37,
+    "right": 338
+   },
+   "inViewport": true,
+   "options": [
+    "Cash",
+    "Bank"
+   ],
+   "scrollable": false,
+   "docOverflow": 0
+  },
+  "dropdownClosedByEscape": true,
+  "scrollBeforeDialog": 363,
+  "dialog": {
+   "open": true,
+   "lock": "hidden",
+   "panel": {
+    "top": 0,
+    "bottom": 667,
+    "h": 667
+   },
+   "scrollY": 363,
+   "bodyScrollable": false,
+   "buttons": [
+    "Cancel",
+    "Confirm settlement"
+   ],
+   "confirmDisabled": false,
+   "docOverflow": 0
+  },
+  "afterEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 363
+  },
+  "reopened": true,
+  "afterSecondEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 363
+  }
+ },
+ {
+  "viewport": "414x896",
+  "errors": [],
+  "controls": [
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Find",
+    "type": "submit",
+    "name": null
+   },
+   {
+    "tag": "input",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": "date",
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": "Settlement method",
+    "text": "Cash",
+    "type": "button",
+    "name": null
+   },
+   {
+    "tag": "textarea",
+    "role": null,
+    "label": null,
+    "text": "",
+    "type": null,
+    "name": null
+   },
+   {
+    "tag": "button",
+    "role": null,
+    "label": null,
+    "text": "Review settlement",
+    "type": "button",
+    "name": null
+   }
+  ],
+  "dropdown": {
+   "present": true,
+   "rect": {
+    "top": 722,
+    "bottom": 820,
+    "left": 37,
+    "right": 377
+   },
+   "inViewport": true,
+   "options": [
+    "Cash",
+    "Bank"
+   ],
+   "scrollable": false,
+   "docOverflow": 0
+  },
+  "dropdownClosedByEscape": true,
+  "scrollBeforeDialog": 24,
+  "dialog": {
+   "open": true,
+   "lock": "hidden",
+   "panel": {
+    "top": 0,
+    "bottom": 896,
+    "h": 896
+   },
+   "scrollY": 24,
+   "bodyScrollable": false,
+   "buttons": [
+    "Cancel",
+    "Confirm settlement"
+   ],
+   "confirmDisabled": false,
+   "docOverflow": 0
+  },
+  "afterEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 24
+  },
+  "reopened": true,
+  "afterSecondEscape": {
+   "overlay": false,
+   "lock": "",
+   "scrollY": 24
+  }
+ }
+]

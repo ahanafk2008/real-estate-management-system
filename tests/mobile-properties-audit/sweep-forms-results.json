@@ -1,0 +1,10871 @@
+{
+ "stage": "forms",
+ "base": {
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 283,
+       "b": 347,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 283,
+       "b": 502,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 283,
+       "b": 576,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 283,
+       "b": 672,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 283,
+       "b": 815,
+       "w": 246,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 283,
+       "b": 273,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 283,
+       "b": 428,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 83,
+       "t": 837,
+       "r": 152,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 160,
+       "t": 837,
+       "r": 283,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 568,
+      "h": 568,
+      "w": 320,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 568,
+      "h": 568,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 320,
+     "h": 568,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-320x568.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 283,
+       "b": 535,
+       "w": 246,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 282,
+        "b": 320,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 282,
+        "b": 760,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 230,
+       "t": 12,
+       "r": 266,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 272,
+       "t": 12,
+       "r": 308,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 283,
+       "b": 267,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 283,
+       "b": 422,
+       "w": 246,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 320,
+    "vh": 568
+   },
+   "projectDdShot": "form-dd-project-320x568.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 232,
+       "r": 283,
+       "b": 374,
+       "w": 246,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 237,
+        "r": 282,
+        "b": 281,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 325,
+        "r": 282,
+        "b": 369,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 230,
+       "t": 12,
+       "r": 266,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 272,
+       "t": 12,
+       "r": 308,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 283,
+       "b": 267,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 283,
+       "b": 422,
+       "w": 246,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 320,
+    "vh": 568
+   },
+   "statusDdShot": "form-dd-status-320x568.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "320x640": {
+   "viewport": "320x640",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 283,
+       "b": 347,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 283,
+       "b": 502,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 283,
+       "b": 576,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 283,
+       "b": 672,
+       "w": 246,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 283,
+       "b": 815,
+       "w": 246,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 283,
+       "b": 273,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 283,
+       "b": 428,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 83,
+       "t": 837,
+       "r": 152,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 160,
+       "t": 837,
+       "r": 283,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 640,
+      "h": 640,
+      "w": 320,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 640,
+      "h": 640,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 320,
+     "h": 640,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-320x640.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 283,
+       "b": 535,
+       "w": 246,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 282,
+        "b": 320,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 282,
+        "b": 760,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 230,
+       "t": 12,
+       "r": 266,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 272,
+       "t": 12,
+       "r": 308,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 283,
+       "b": 267,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 283,
+       "b": 422,
+       "w": 246,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 320,
+    "vh": 640
+   },
+   "projectDdShot": "form-dd-project-320x640.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 283,
+       "b": 568,
+       "w": 246,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 282,
+        "b": 475,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 282,
+        "b": 563,
+        "w": 244,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 230,
+       "t": 12,
+       "r": 266,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 272,
+       "t": 12,
+       "r": 308,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 283,
+       "b": 267,
+       "w": 246,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 283,
+       "b": 422,
+       "w": 246,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 320,
+    "vh": 640
+   },
+   "statusDdShot": "form-dd-status-320x640.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 323,
+       "b": 347,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 323,
+       "b": 502,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 323,
+       "b": 576,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 323,
+       "b": 672,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 323,
+       "b": 815,
+       "w": 286,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 323,
+       "b": 273,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 323,
+       "b": 428,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 123,
+       "t": 837,
+       "r": 192,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 200,
+       "t": 837,
+       "r": 323,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 640,
+      "h": 640,
+      "w": 360,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 640,
+      "h": 640,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 640,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-360x640.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 323,
+       "b": 535,
+       "w": 286,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 322,
+        "b": 320,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 322,
+        "b": 760,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 640
+   },
+   "projectDdShot": "form-dd-project-360x640.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 323,
+       "b": 568,
+       "w": 286,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 322,
+        "b": 475,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 322,
+        "b": 563,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 640
+   },
+   "statusDdShot": "form-dd-status-360x640.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "360x720": {
+   "viewport": "360x720",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 323,
+       "b": 347,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 323,
+       "b": 502,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 323,
+       "b": 576,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 323,
+       "b": 672,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 323,
+       "b": 815,
+       "w": 286,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 323,
+       "b": 273,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 323,
+       "b": 428,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 123,
+       "t": 837,
+       "r": 192,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 200,
+       "t": 837,
+       "r": 323,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 720,
+      "h": 720,
+      "w": 360,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 720,
+      "h": 720,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 720,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-360x720.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 323,
+       "b": 535,
+       "w": 286,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 322,
+        "b": 320,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 322,
+        "b": 760,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 720
+   },
+   "projectDdShot": "form-dd-project-360x720.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 323,
+       "b": 568,
+       "w": 286,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 322,
+        "b": 475,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 322,
+        "b": 563,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 720
+   },
+   "statusDdShot": "form-dd-status-360x720.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "360x780": {
+   "viewport": "360x780",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 323,
+       "b": 347,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 323,
+       "b": 502,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 323,
+       "b": 576,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 323,
+       "b": 672,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 323,
+       "b": 815,
+       "w": 286,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 323,
+       "b": 273,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 323,
+       "b": 428,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 123,
+       "t": 837,
+       "r": 192,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 200,
+       "t": 837,
+       "r": 323,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 780,
+      "h": 780,
+      "w": 360,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 780,
+      "h": 780,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 780,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-360x780.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 323,
+       "b": 535,
+       "w": 286,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 322,
+        "b": 320,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 322,
+        "b": 760,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 780
+   },
+   "projectDdShot": "form-dd-project-360x780.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 323,
+       "b": 568,
+       "w": 286,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 322,
+        "b": 475,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 322,
+        "b": 563,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 780
+   },
+   "statusDdShot": "form-dd-status-360x780.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "360x800": {
+   "viewport": "360x800",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 323,
+       "b": 347,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 323,
+       "b": 502,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 323,
+       "b": 576,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 323,
+       "b": 672,
+       "w": 286,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 323,
+       "b": 815,
+       "w": 286,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 323,
+       "b": 273,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 323,
+       "b": 428,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 123,
+       "t": 837,
+       "r": 192,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 200,
+       "t": 837,
+       "r": 323,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 800,
+      "h": 800,
+      "w": 360,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 800,
+      "h": 800,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 800,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-360x800.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 323,
+       "b": 535,
+       "w": 286,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 322,
+        "b": 320,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 322,
+        "b": 760,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 800
+   },
+   "projectDdShot": "form-dd-project-360x800.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 323,
+       "b": 568,
+       "w": 286,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 322,
+        "b": 475,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 322,
+        "b": 563,
+        "w": 284,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 270,
+       "t": 12,
+       "r": 306,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 312,
+       "t": 12,
+       "r": 348,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 323,
+       "b": 267,
+       "w": 286,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 323,
+       "b": 422,
+       "w": 286,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 360,
+    "vh": 800
+   },
+   "statusDdShot": "form-dd-status-360x800.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "375x667": {
+   "viewport": "375x667",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 338,
+       "b": 347,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 338,
+       "b": 502,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 338,
+       "b": 576,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 338,
+       "b": 672,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 338,
+       "b": 815,
+       "w": 301,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 338,
+       "b": 273,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 338,
+       "b": 428,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 138,
+       "t": 837,
+       "r": 207,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 215,
+       "t": 837,
+       "r": 338,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 667,
+      "h": 667,
+      "w": 375,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 667,
+      "h": 667,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 375,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 375,
+     "h": 667,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-375x667.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 338,
+       "b": 535,
+       "w": 301,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 337,
+        "b": 320,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 337,
+        "b": 760,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 285,
+       "t": 12,
+       "r": 321,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 327,
+       "t": 12,
+       "r": 363,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 338,
+       "b": 267,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 338,
+       "b": 422,
+       "w": 301,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 375,
+    "vh": 667
+   },
+   "projectDdShot": "form-dd-project-375x667.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 338,
+       "b": 568,
+       "w": 301,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 337,
+        "b": 475,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 337,
+        "b": 563,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 285,
+       "t": 12,
+       "r": 321,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 327,
+       "t": 12,
+       "r": 363,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 338,
+       "b": 267,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 338,
+       "b": 422,
+       "w": 301,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 375,
+    "vh": 667
+   },
+   "statusDdShot": "form-dd-status-375x667.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 338,
+       "b": 347,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 338,
+       "b": 502,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 338,
+       "b": 576,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 338,
+       "b": 672,
+       "w": 301,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 338,
+       "b": 815,
+       "w": 301,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 338,
+       "b": 273,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 338,
+       "b": 428,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 138,
+       "t": 837,
+       "r": 207,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 215,
+       "t": 837,
+       "r": 338,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 812,
+      "h": 812,
+      "w": 375,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 812,
+      "h": 812,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 375,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 375,
+     "h": 812,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-375x812.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 338,
+       "b": 535,
+       "w": 301,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 337,
+        "b": 320,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 337,
+        "b": 760,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 285,
+       "t": 12,
+       "r": 321,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 327,
+       "t": 12,
+       "r": 363,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 338,
+       "b": 267,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 338,
+       "b": 422,
+       "w": 301,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 375,
+    "vh": 812
+   },
+   "projectDdShot": "form-dd-project-375x812.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 338,
+       "b": 568,
+       "w": 301,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 337,
+        "b": 475,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 337,
+        "b": 563,
+        "w": 299,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 285,
+       "t": 12,
+       "r": 321,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 327,
+       "t": 12,
+       "r": 363,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 338,
+       "b": 267,
+       "w": 301,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 338,
+       "b": 422,
+       "w": 301,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 375,
+    "vh": 812
+   },
+   "statusDdShot": "form-dd-status-375x812.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 353,
+       "b": 347,
+       "w": 316,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 353,
+       "b": 502,
+       "w": 316,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 353,
+       "b": 576,
+       "w": 316,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 353,
+       "b": 672,
+       "w": 316,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 353,
+       "b": 815,
+       "w": 316,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 353,
+       "b": 273,
+       "w": 316,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 353,
+       "b": 428,
+       "w": 316,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 153,
+       "t": 837,
+       "r": 222,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 230,
+       "t": 837,
+       "r": 353,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 844,
+      "h": 844,
+      "w": 390,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 844,
+      "h": 844,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 390,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 390,
+     "h": 844,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-390x844.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 99,
+       "r": 353,
+       "b": 363,
+       "w": 316,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 104,
+        "r": 352,
+        "b": 148,
+        "w": 314,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 544,
+        "r": 352,
+        "b": 588,
+        "w": 314,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 300,
+       "t": 12,
+       "r": 336,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 342,
+       "t": 12,
+       "r": 378,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 51,
+       "r": 353,
+       "b": 95,
+       "w": 316,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 206,
+       "r": 353,
+       "b": 250,
+       "w": 316,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 390,
+    "vh": 844
+   },
+   "projectDdShot": "form-dd-project-390x844.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 254,
+       "r": 353,
+       "b": 396,
+       "w": 316,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 259,
+        "r": 352,
+        "b": 303,
+        "w": 314,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 347,
+        "r": 352,
+        "b": 391,
+        "w": 314,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 300,
+       "t": 12,
+       "r": 336,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 342,
+       "t": 12,
+       "r": 378,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 51,
+       "r": 353,
+       "b": 95,
+       "w": 316,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 206,
+       "r": 353,
+       "b": 250,
+       "w": 316,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 390,
+    "vh": 844
+   },
+   "statusDdShot": "form-dd-status-390x844.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "393x852": {
+   "viewport": "393x852",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 356,
+       "b": 347,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 356,
+       "b": 502,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 356,
+       "b": 576,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 356,
+       "b": 672,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 356,
+       "b": 815,
+       "w": 319,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 356,
+       "b": 273,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 356,
+       "b": 428,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 156,
+       "t": 837,
+       "r": 225,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 233,
+       "t": 837,
+       "r": 356,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 852,
+      "h": 852,
+      "w": 393,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 852,
+      "h": 852,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 393,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 393,
+     "h": 852,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-393x852.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 107,
+       "r": 356,
+       "b": 371,
+       "w": 319,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 112,
+        "r": 355,
+        "b": 156,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 552,
+        "r": 355,
+        "b": 596,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 303,
+       "t": 12,
+       "r": 339,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 345,
+       "t": 12,
+       "r": 381,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 59,
+       "r": 356,
+       "b": 103,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 214,
+       "r": 356,
+       "b": 258,
+       "w": 319,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 393,
+    "vh": 852
+   },
+   "projectDdShot": "form-dd-project-393x852.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 262,
+       "r": 356,
+       "b": 404,
+       "w": 319,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 267,
+        "r": 355,
+        "b": 311,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 355,
+        "r": 355,
+        "b": 399,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 303,
+       "t": 12,
+       "r": 339,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 345,
+       "t": 12,
+       "r": 381,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 59,
+       "r": 356,
+       "b": 103,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 214,
+       "r": 356,
+       "b": 258,
+       "w": 319,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 393,
+    "vh": 852
+   },
+   "statusDdShot": "form-dd-status-393x852.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "393x873": {
+   "viewport": "393x873",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 356,
+       "b": 347,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 356,
+       "b": 502,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 356,
+       "b": 576,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 356,
+       "b": 672,
+       "w": 319,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 356,
+       "b": 815,
+       "w": 319,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 356,
+       "b": 273,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 356,
+       "b": 428,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 156,
+       "t": 837,
+       "r": 225,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 233,
+       "t": 837,
+       "r": 356,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 873,
+      "h": 873,
+      "w": 393,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 873,
+      "h": 873,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 393,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 393,
+     "h": 873,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-393x873.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 128,
+       "r": 356,
+       "b": 392,
+       "w": 319,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 133,
+        "r": 355,
+        "b": 177,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 573,
+        "r": 355,
+        "b": 617,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 303,
+       "t": 12,
+       "r": 339,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 345,
+       "t": 12,
+       "r": 381,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 80,
+       "r": 356,
+       "b": 124,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 235,
+       "r": 356,
+       "b": 279,
+       "w": 319,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 393,
+    "vh": 873
+   },
+   "projectDdShot": "form-dd-project-393x873.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 283,
+       "r": 356,
+       "b": 425,
+       "w": 319,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 288,
+        "r": 355,
+        "b": 332,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 376,
+        "r": 355,
+        "b": 420,
+        "w": 317,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 303,
+       "t": 12,
+       "r": 339,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 345,
+       "t": 12,
+       "r": 381,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 80,
+       "r": 356,
+       "b": 124,
+       "w": 319,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 235,
+       "r": 356,
+       "b": 279,
+       "w": 319,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 393,
+    "vh": 873
+   },
+   "statusDdShot": "form-dd-status-393x873.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "400x800": {
+   "viewport": "400x800",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 363,
+       "b": 347,
+       "w": 326,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 363,
+       "b": 502,
+       "w": 326,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 363,
+       "b": 576,
+       "w": 326,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 363,
+       "b": 672,
+       "w": 326,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 363,
+       "b": 815,
+       "w": 326,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 363,
+       "b": 273,
+       "w": 326,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 363,
+       "b": 428,
+       "w": 326,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 163,
+       "t": 837,
+       "r": 232,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 240,
+       "t": 837,
+       "r": 363,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 800,
+      "h": 800,
+      "w": 400,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 800,
+      "h": 800,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 400,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 400,
+     "h": 800,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-400x800.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 271,
+       "r": 363,
+       "b": 535,
+       "w": 326,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 276,
+        "r": 362,
+        "b": 320,
+        "w": 324,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 716,
+        "r": 362,
+        "b": 760,
+        "w": 324,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 310,
+       "t": 12,
+       "r": 346,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 352,
+       "t": 12,
+       "r": 388,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 363,
+       "b": 267,
+       "w": 326,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 363,
+       "b": 422,
+       "w": 326,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 400,
+    "vh": 800
+   },
+   "projectDdShot": "form-dd-project-400x800.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 426,
+       "r": 363,
+       "b": 568,
+       "w": 326,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 431,
+        "r": 362,
+        "b": 475,
+        "w": 324,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 519,
+        "r": 362,
+        "b": 563,
+        "w": 324,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 310,
+       "t": 12,
+       "r": 346,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 352,
+       "t": 12,
+       "r": 388,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 363,
+       "b": 267,
+       "w": 326,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 363,
+       "b": 422,
+       "w": 326,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 400,
+    "vh": 800
+   },
+   "statusDdShot": "form-dd-status-400x800.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "412x869": {
+   "viewport": "412x869",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 375,
+       "b": 347,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 375,
+       "b": 502,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 375,
+       "b": 576,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 375,
+       "b": 672,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 375,
+       "b": 815,
+       "w": 338,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 375,
+       "b": 273,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 375,
+       "b": 428,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 175,
+       "t": 837,
+       "r": 244,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 252,
+       "t": 837,
+       "r": 375,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 869,
+      "h": 869,
+      "w": 412,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 869,
+      "h": 869,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 412,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 412,
+     "h": 869,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-412x869.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 124,
+       "r": 375,
+       "b": 388,
+       "w": 338,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 129,
+        "r": 374,
+        "b": 173,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 569,
+        "r": 374,
+        "b": 613,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 322,
+       "t": 12,
+       "r": 358,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 364,
+       "t": 12,
+       "r": 400,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 76,
+       "r": 375,
+       "b": 120,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 231,
+       "r": 375,
+       "b": 275,
+       "w": 338,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 412,
+    "vh": 869
+   },
+   "projectDdShot": "form-dd-project-412x869.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 279,
+       "r": 375,
+       "b": 421,
+       "w": 338,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 284,
+        "r": 374,
+        "b": 328,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 372,
+        "r": 374,
+        "b": 416,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 322,
+       "t": 12,
+       "r": 358,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 364,
+       "t": 12,
+       "r": 400,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 76,
+       "r": 375,
+       "b": 120,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 231,
+       "r": 375,
+       "b": 275,
+       "w": 338,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 412,
+    "vh": 869
+   },
+   "statusDdShot": "form-dd-status-412x869.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 375,
+       "b": 347,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 375,
+       "b": 502,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 375,
+       "b": 576,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 375,
+       "b": 672,
+       "w": 338,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 375,
+       "b": 815,
+       "w": 338,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 375,
+       "b": 273,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 375,
+       "b": 428,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 175,
+       "t": 837,
+       "r": 244,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 252,
+       "t": 837,
+       "r": 375,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 915,
+      "h": 915,
+      "w": 412,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 915,
+      "h": 915,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 412,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 412,
+     "h": 915,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-412x915.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 170,
+       "r": 375,
+       "b": 434,
+       "w": 338,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 175,
+        "r": 374,
+        "b": 219,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 615,
+        "r": 374,
+        "b": 659,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 322,
+       "t": 12,
+       "r": 358,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 364,
+       "t": 12,
+       "r": 400,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 122,
+       "r": 375,
+       "b": 166,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 277,
+       "r": 375,
+       "b": 321,
+       "w": 338,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 412,
+    "vh": 915
+   },
+   "projectDdShot": "form-dd-project-412x915.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 325,
+       "r": 375,
+       "b": 467,
+       "w": 338,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 330,
+        "r": 374,
+        "b": 374,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 418,
+        "r": 374,
+        "b": 462,
+        "w": 336,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 322,
+       "t": 12,
+       "r": 358,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 364,
+       "t": 12,
+       "r": 400,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 122,
+       "r": 375,
+       "b": 166,
+       "w": 338,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 277,
+       "r": 375,
+       "b": 321,
+       "w": 338,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 412,
+    "vh": 915
+   },
+   "statusDdShot": "form-dd-status-412x915.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "414x896": {
+   "viewport": "414x896",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 377,
+       "b": 347,
+       "w": 340,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 377,
+       "b": 502,
+       "w": 340,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 377,
+       "b": 576,
+       "w": 340,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 377,
+       "b": 672,
+       "w": 340,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 377,
+       "b": 815,
+       "w": 340,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 377,
+       "b": 273,
+       "w": 340,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 377,
+       "b": 428,
+       "w": 340,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 177,
+       "t": 837,
+       "r": 246,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 254,
+       "t": 837,
+       "r": 377,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 896,
+      "h": 896,
+      "w": 414,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 896,
+      "h": 896,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 414,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 414,
+     "h": 896,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-414x896.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 151,
+       "r": 377,
+       "b": 415,
+       "w": 340,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 156,
+        "r": 376,
+        "b": 200,
+        "w": 338,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 596,
+        "r": 376,
+        "b": 640,
+        "w": 338,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 324,
+       "t": 12,
+       "r": 360,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 366,
+       "t": 12,
+       "r": 402,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 103,
+       "r": 377,
+       "b": 147,
+       "w": 340,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 258,
+       "r": 377,
+       "b": 302,
+       "w": 340,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 414,
+    "vh": 896
+   },
+   "projectDdShot": "form-dd-project-414x896.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 306,
+       "r": 377,
+       "b": 448,
+       "w": 340,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 311,
+        "r": 376,
+        "b": 355,
+        "w": 338,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 399,
+        "r": 376,
+        "b": 443,
+        "w": 338,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 324,
+       "t": 12,
+       "r": 360,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 366,
+       "t": 12,
+       "r": 402,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 103,
+       "r": 377,
+       "b": 147,
+       "w": 340,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 258,
+       "r": 377,
+       "b": 302,
+       "w": 340,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 414,
+    "vh": 896
+   },
+   "statusDdShot": "form-dd-status-414x896.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "428x926": {
+   "viewport": "428x926",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 391,
+       "b": 347,
+       "w": 354,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 391,
+       "b": 502,
+       "w": 354,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 391,
+       "b": 576,
+       "w": 354,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 391,
+       "b": 672,
+       "w": 354,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 391,
+       "b": 815,
+       "w": 354,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 391,
+       "b": 273,
+       "w": 354,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 391,
+       "b": 428,
+       "w": 354,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 191,
+       "t": 837,
+       "r": 260,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 268,
+       "t": 837,
+       "r": 391,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 926,
+      "h": 926,
+      "w": 428,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 926,
+      "h": 926,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 428,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 428,
+     "h": 926,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-428x926.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 181,
+       "r": 391,
+       "b": 445,
+       "w": 354,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 186,
+        "r": 390,
+        "b": 230,
+        "w": 352,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 626,
+        "r": 390,
+        "b": 670,
+        "w": 352,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 338,
+       "t": 12,
+       "r": 374,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 380,
+       "t": 12,
+       "r": 416,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 133,
+       "r": 391,
+       "b": 177,
+       "w": 354,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 288,
+       "r": 391,
+       "b": 332,
+       "w": 354,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 428,
+    "vh": 926
+   },
+   "projectDdShot": "form-dd-project-428x926.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 336,
+       "r": 391,
+       "b": 478,
+       "w": 354,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 341,
+        "r": 390,
+        "b": 385,
+        "w": 352,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 429,
+        "r": 390,
+        "b": 473,
+        "w": 352,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 338,
+       "t": 12,
+       "r": 374,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 380,
+       "t": 12,
+       "r": 416,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 133,
+       "r": 391,
+       "b": 177,
+       "w": 354,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 288,
+       "r": 391,
+       "b": 332,
+       "w": 354,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 428,
+    "vh": 926
+   },
+   "statusDdShot": "form-dd-status-428x926.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 393,
+       "b": 347,
+       "w": 356,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 393,
+       "b": 502,
+       "w": 356,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 393,
+       "b": 576,
+       "w": 356,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 393,
+       "b": 672,
+       "w": 356,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 393,
+       "b": 815,
+       "w": 356,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 393,
+       "b": 273,
+       "w": 356,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 393,
+       "b": 428,
+       "w": 356,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 193,
+       "t": 837,
+       "r": 262,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 270,
+       "t": 837,
+       "r": 393,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 932,
+      "h": 932,
+      "w": 430,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 932,
+      "h": 932,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 430,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 430,
+     "h": 932,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-430x932.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 187,
+       "r": 393,
+       "b": 451,
+       "w": 356,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 192,
+        "r": 392,
+        "b": 236,
+        "w": 354,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 632,
+        "r": 392,
+        "b": 676,
+        "w": 354,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 340,
+       "t": 12,
+       "r": 376,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 382,
+       "t": 12,
+       "r": 418,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 139,
+       "r": 393,
+       "b": 183,
+       "w": 356,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 294,
+       "r": 393,
+       "b": 338,
+       "w": 356,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 430,
+    "vh": 932
+   },
+   "projectDdShot": "form-dd-project-430x932.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 342,
+       "r": 393,
+       "b": 484,
+       "w": 356,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 347,
+        "r": 392,
+        "b": 391,
+        "w": 354,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 435,
+        "r": 392,
+        "b": 479,
+        "w": 354,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 340,
+       "t": 12,
+       "r": 376,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 382,
+       "t": 12,
+       "r": 418,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 139,
+       "r": 393,
+       "b": 183,
+       "w": 356,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 294,
+       "r": 393,
+       "b": 338,
+       "w": 356,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 430,
+    "vh": 932
+   },
+   "statusDdShot": "form-dd-status-430x932.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "480x854": {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 443,
+       "b": 347,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 443,
+       "b": 502,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 443,
+       "b": 576,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 443,
+       "b": 672,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 443,
+       "b": 815,
+       "w": 406,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 443,
+       "b": 273,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 443,
+       "b": 428,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 243,
+       "t": 837,
+       "r": 312,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 320,
+       "t": 837,
+       "r": 443,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 854,
+      "h": 854,
+      "w": 480,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 854,
+      "h": 854,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 480,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 480,
+     "h": 854,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-480x854.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 109,
+       "r": 443,
+       "b": 373,
+       "w": 406,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 114,
+        "r": 442,
+        "b": 158,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 554,
+        "r": 442,
+        "b": 598,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 390,
+       "t": 12,
+       "r": 426,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 432,
+       "t": 12,
+       "r": 468,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 61,
+       "r": 443,
+       "b": 105,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 216,
+       "r": 443,
+       "b": 260,
+       "w": 406,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 480,
+    "vh": 854
+   },
+   "projectDdShot": "form-dd-project-480x854.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 264,
+       "r": 443,
+       "b": 406,
+       "w": 406,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 269,
+        "r": 442,
+        "b": 313,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 357,
+        "r": 442,
+        "b": 401,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 390,
+       "t": 12,
+       "r": 426,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 432,
+       "t": 12,
+       "r": 468,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 61,
+       "r": 443,
+       "b": 105,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 216,
+       "r": 443,
+       "b": 260,
+       "w": 406,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 480,
+    "vh": 854
+   },
+   "statusDdShot": "form-dd-status-480x854.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 443,
+       "b": 347,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 443,
+       "b": 502,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 443,
+       "b": 576,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 443,
+       "b": 672,
+       "w": 406,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 443,
+       "b": 815,
+       "w": 406,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 443,
+       "b": 273,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 443,
+       "b": 428,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 243,
+       "t": 837,
+       "r": 312,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 320,
+       "t": 837,
+       "r": 443,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 960,
+      "h": 960,
+      "w": 480,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 960,
+      "h": 960,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 480,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 480,
+     "h": 960,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-480x960.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 215,
+       "r": 443,
+       "b": 479,
+       "w": 406,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 220,
+        "r": 442,
+        "b": 264,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 660,
+        "r": 442,
+        "b": 704,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 390,
+       "t": 12,
+       "r": 426,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 432,
+       "t": 12,
+       "r": 468,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 167,
+       "r": 443,
+       "b": 211,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 322,
+       "r": 443,
+       "b": 366,
+       "w": 406,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 480,
+    "vh": 960
+   },
+   "projectDdShot": "form-dd-project-480x960.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 370,
+       "r": 443,
+       "b": 512,
+       "w": 406,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 375,
+        "r": 442,
+        "b": 419,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 463,
+        "r": 442,
+        "b": 507,
+        "w": 404,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 390,
+       "t": 12,
+       "r": 426,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 432,
+       "t": 12,
+       "r": 468,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 167,
+       "r": 443,
+       "b": 211,
+       "w": 406,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 322,
+       "r": 443,
+       "b": 366,
+       "w": 406,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 480,
+    "vh": 960
+   },
+   "statusDdShot": "form-dd-status-480x960.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "540x960": {
+   "viewport": "540x960",
+   "orientation": "portrait",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 503,
+       "b": 347,
+       "w": 466,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 503,
+       "b": 502,
+       "w": 466,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 503,
+       "b": 576,
+       "w": 466,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 503,
+       "b": 672,
+       "w": 466,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 503,
+       "b": 815,
+       "w": 466,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 503,
+       "b": 273,
+       "w": 466,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 503,
+       "b": 428,
+       "w": 466,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 303,
+       "t": 837,
+       "r": 372,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 380,
+       "t": 837,
+       "r": 503,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 960,
+      "h": 960,
+      "w": 540,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 960,
+      "h": 960,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 540,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 540,
+     "h": 960,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-540x960.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "self"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "self"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 215,
+       "r": 503,
+       "b": 479,
+       "w": 466,
+       "h": 264
+      },
+      "scrollH": 492,
+      "clientH": 262,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 220,
+        "r": 502,
+        "b": 264,
+        "w": 464,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 660,
+        "r": 502,
+        "b": 704,
+        "w": 464,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 450,
+       "t": 12,
+       "r": 486,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 492,
+       "t": 12,
+       "r": 528,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 167,
+       "r": 503,
+       "b": 211,
+       "w": 466,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 322,
+       "r": 503,
+       "b": 366,
+       "w": 466,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 540,
+    "vh": 960
+   },
+   "projectDdShot": "form-dd-project-540x960.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 370,
+       "r": 503,
+       "b": 512,
+       "w": 466,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 375,
+        "r": 502,
+        "b": 419,
+        "w": 464,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 463,
+        "r": 502,
+        "b": 507,
+        "w": 464,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 450,
+       "t": 12,
+       "r": 486,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 492,
+       "t": 12,
+       "r": 528,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 167,
+       "r": 503,
+       "b": 211,
+       "w": 466,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 322,
+       "r": 503,
+       "b": 366,
+       "w": 466,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 540,
+    "vh": 960
+   },
+   "statusDdShot": "form-dd-status-540x960.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 311,
+       "r": 531,
+       "b": 347,
+       "w": 494,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 466,
+       "r": 531,
+       "b": 502,
+       "w": 494,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 37,
+       "t": 540,
+       "r": 531,
+       "b": 576,
+       "w": 494,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 37,
+       "t": 636,
+       "r": 531,
+       "b": 672,
+       "w": 494,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 37,
+       "t": 731,
+       "r": 531,
+       "b": 815,
+       "w": 494,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 37,
+       "t": 229,
+       "r": 531,
+       "b": 273,
+       "w": 494,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 37,
+       "t": 384,
+       "r": 531,
+       "b": 428,
+       "w": 494,
+       "h": 44
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 331,
+       "t": 837,
+       "r": 400,
+       "b": 873,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 408,
+       "t": 837,
+       "r": 531,
+       "b": 873,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 1016
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 320,
+      "h": 320,
+      "w": 568,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 320,
+      "h": 320,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 568,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 568,
+     "h": 320,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-568x320.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 12,
+       "r": 531,
+       "b": 219,
+       "w": 494,
+       "h": 207
+      },
+      "scrollH": 492,
+      "clientH": 205,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 38,
+        "t": 17,
+        "r": 530,
+        "b": 61,
+        "w": 492,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 38,
+        "t": 457,
+        "r": 530,
+        "b": 501,
+        "w": 492,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 478,
+       "t": 12,
+       "r": 514,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 520,
+       "t": 12,
+       "r": 556,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 223,
+       "r": 531,
+       "b": 267,
+       "w": 494,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": 378,
+       "r": 531,
+       "b": 422,
+       "w": 494,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 568,
+    "vh": 320
+   },
+   "projectDdShot": "form-dd-project-568x320.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 37,
+       "t": 12,
+       "r": 531,
+       "b": 134,
+       "w": 494,
+       "h": 122
+      },
+      "scrollH": 140,
+      "clientH": 120,
+      "scrollable": true,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 38,
+        "t": 17,
+        "r": 530,
+        "b": 61,
+        "w": 492,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 38,
+        "t": 105,
+        "r": 530,
+        "b": 149,
+        "w": 492,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 478,
+       "t": 12,
+       "r": 514,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 520,
+       "t": 12,
+       "r": 556,
+       "b": 48,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 37,
+       "t": -17,
+       "r": 531,
+       "b": 27,
+       "w": 494,
+       "h": 44
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 37,
+       "t": 138,
+       "r": 531,
+       "b": 182,
+       "w": 494,
+       "h": 44
+      }
+     }
+    ],
+    "vw": 568,
+    "vh": 320
+   },
+   "statusDdShot": "form-dd-status-568x320.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 45,
+       "t": 319,
+       "r": 312,
+       "b": 355,
+       "w": 267,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 45,
+       "t": 398,
+       "r": 312,
+       "b": 434,
+       "w": 267,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 328,
+       "t": 398,
+       "r": 595,
+       "b": 434,
+       "w": 267,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 45,
+       "t": 494,
+       "r": 312,
+       "b": 530,
+       "w": 267,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 45,
+       "t": 590,
+       "r": 595,
+       "b": 674,
+       "w": 550,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 45,
+       "t": 239,
+       "r": 595,
+       "b": 281,
+       "w": 550,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 328,
+       "t": 319,
+       "r": 595,
+       "b": 361,
+       "w": 267,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 395,
+       "t": 696,
+       "r": 464,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 472,
+       "t": 696,
+       "r": 595,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 875
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 360,
+      "h": 360,
+      "w": 640,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 360,
+      "h": 360,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 640,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 640,
+     "h": 360,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-640x360.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 45,
+       "t": 12,
+       "r": 595,
+       "b": 229,
+       "w": 550,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 46,
+        "t": 17,
+        "r": 594,
+        "b": 61,
+        "w": 548,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 46,
+        "t": 457,
+        "r": 594,
+        "b": 501,
+        "w": 548,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 538,
+       "t": 15,
+       "r": 574,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 580,
+       "t": 15,
+       "r": 616,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 45,
+       "t": 233,
+       "r": 595,
+       "b": 275,
+       "w": 550,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 328,
+       "t": 313,
+       "r": 595,
+       "b": 355,
+       "w": 267,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 640,
+    "vh": 360
+   },
+   "projectDdShot": "form-dd-project-640x360.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 328,
+       "t": 167,
+       "r": 595,
+       "b": 309,
+       "w": 267,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 329,
+        "t": 172,
+        "r": 594,
+        "b": 216,
+        "w": 265,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 329,
+        "t": 260,
+        "r": 594,
+        "b": 304,
+        "w": 265,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 538,
+       "t": 15,
+       "r": 574,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 580,
+       "t": 15,
+       "r": 616,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 45,
+       "t": 233,
+       "r": 595,
+       "b": 275,
+       "w": 550,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 328,
+       "t": 313,
+       "r": 595,
+       "b": 355,
+       "w": 267,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 640,
+    "vh": 360
+   },
+   "statusDdShot": "form-dd-status-640x360.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "667x375": {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 45,
+       "t": 319,
+       "r": 326,
+       "b": 355,
+       "w": 281,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 45,
+       "t": 398,
+       "r": 326,
+       "b": 434,
+       "w": 281,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 342,
+       "t": 398,
+       "r": 622,
+       "b": 434,
+       "w": 281,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 45,
+       "t": 494,
+       "r": 326,
+       "b": 530,
+       "w": 281,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 45,
+       "t": 590,
+       "r": 622,
+       "b": 674,
+       "w": 577,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 45,
+       "t": 239,
+       "r": 622,
+       "b": 281,
+       "w": 577,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 342,
+       "t": 319,
+       "r": 622,
+       "b": 361,
+       "w": 281,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 422,
+       "t": 696,
+       "r": 491,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 499,
+       "t": 696,
+       "r": 622,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 875
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 667,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 667,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 667,
+     "h": 375,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-667x375.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 45,
+       "t": 12,
+       "r": 622,
+       "b": 229,
+       "w": 577,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 46,
+        "t": 17,
+        "r": 621,
+        "b": 61,
+        "w": 575,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 46,
+        "t": 457,
+        "r": 621,
+        "b": 501,
+        "w": 575,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 565,
+       "t": 15,
+       "r": 601,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 607,
+       "t": 15,
+       "r": 643,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 45,
+       "t": 233,
+       "r": 622,
+       "b": 275,
+       "w": 577,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 342,
+       "t": 313,
+       "r": 622,
+       "b": 355,
+       "w": 281,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 667,
+    "vh": 375
+   },
+   "projectDdShot": "form-dd-project-667x375.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 342,
+       "t": 167,
+       "r": 622,
+       "b": 309,
+       "w": 281,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 343,
+        "t": 172,
+        "r": 621,
+        "b": 216,
+        "w": 279,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 343,
+        "t": 260,
+        "r": 621,
+        "b": 304,
+        "w": 279,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 565,
+       "t": 15,
+       "r": 601,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 607,
+       "t": 15,
+       "r": 643,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 45,
+       "t": 233,
+       "r": 622,
+       "b": 275,
+       "w": 577,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 342,
+       "t": 313,
+       "r": 622,
+       "b": 355,
+       "w": 281,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 667,
+    "vh": 375
+   },
+   "statusDdShot": "form-dd-status-667x375.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "812x375": {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 91,
+       "t": 319,
+       "r": 398,
+       "b": 355,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 91,
+       "t": 398,
+       "r": 398,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 414,
+       "t": 398,
+       "r": 721,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 91,
+       "t": 494,
+       "r": 398,
+       "b": 530,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 91,
+       "t": 590,
+       "r": 721,
+       "b": 674,
+       "w": 630,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 91,
+       "t": 239,
+       "r": 721,
+       "b": 281,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 414,
+       "t": 319,
+       "r": 721,
+       "b": 361,
+       "w": 307,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 521,
+       "t": 696,
+       "r": 590,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 598,
+       "t": 696,
+       "r": 721,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 843
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 812,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 812,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 812,
+     "h": 375,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-812x375.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 91,
+       "t": 12,
+       "r": 721,
+       "b": 229,
+       "w": 630,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 92,
+        "t": 17,
+        "r": 720,
+        "b": 61,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 92,
+        "t": 457,
+        "r": 720,
+        "b": 501,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 710,
+       "t": 15,
+       "r": 746,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 752,
+       "t": 15,
+       "r": 788,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 91,
+       "t": 233,
+       "r": 721,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 414,
+       "t": 313,
+       "r": 721,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 812,
+    "vh": 375
+   },
+   "projectDdShot": "form-dd-project-812x375.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 414,
+       "t": 167,
+       "r": 721,
+       "b": 309,
+       "w": 307,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 415,
+        "t": 172,
+        "r": 720,
+        "b": 216,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 415,
+        "t": 260,
+        "r": 720,
+        "b": 304,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 710,
+       "t": 15,
+       "r": 746,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 752,
+       "t": 15,
+       "r": 788,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 91,
+       "t": 233,
+       "r": 721,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 414,
+       "t": 313,
+       "r": 721,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 812,
+    "vh": 375
+   },
+   "statusDdShot": "form-dd-status-812x375.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "844x390": {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 107,
+       "t": 319,
+       "r": 414,
+       "b": 355,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 107,
+       "t": 398,
+       "r": 414,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 430,
+       "t": 398,
+       "r": 737,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 107,
+       "t": 494,
+       "r": 414,
+       "b": 530,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 107,
+       "t": 590,
+       "r": 737,
+       "b": 674,
+       "w": 630,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 107,
+       "t": 239,
+       "r": 737,
+       "b": 281,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 430,
+       "t": 319,
+       "r": 737,
+       "b": 361,
+       "w": 307,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 537,
+       "t": 696,
+       "r": 606,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 614,
+       "t": 696,
+       "r": 737,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 843
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 390,
+      "h": 390,
+      "w": 844,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 390,
+      "h": 390,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 844,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 844,
+     "h": 390,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-844x390.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 107,
+       "t": 12,
+       "r": 737,
+       "b": 229,
+       "w": 630,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 108,
+        "t": 17,
+        "r": 736,
+        "b": 61,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 108,
+        "t": 457,
+        "r": 736,
+        "b": 501,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 742,
+       "t": 15,
+       "r": 778,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 784,
+       "t": 15,
+       "r": 820,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 107,
+       "t": 233,
+       "r": 737,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 430,
+       "t": 313,
+       "r": 737,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 844,
+    "vh": 390
+   },
+   "projectDdShot": "form-dd-project-844x390.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 430,
+       "t": 167,
+       "r": 737,
+       "b": 309,
+       "w": 307,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 431,
+        "t": 172,
+        "r": 736,
+        "b": 216,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 431,
+        "t": 260,
+        "r": 736,
+        "b": 304,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 742,
+       "t": 15,
+       "r": 778,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 784,
+       "t": 15,
+       "r": 820,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 107,
+       "t": 233,
+       "r": 737,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 430,
+       "t": 313,
+       "r": 737,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 844,
+    "vh": 390
+   },
+   "statusDdShot": "form-dd-status-844x390.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "852x393": {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 111,
+       "t": 319,
+       "r": 418,
+       "b": 355,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 111,
+       "t": 398,
+       "r": 418,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 434,
+       "t": 398,
+       "r": 741,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 111,
+       "t": 494,
+       "r": 418,
+       "b": 530,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 111,
+       "t": 590,
+       "r": 741,
+       "b": 674,
+       "w": 630,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 111,
+       "t": 239,
+       "r": 741,
+       "b": 281,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 434,
+       "t": 319,
+       "r": 741,
+       "b": 361,
+       "w": 307,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 541,
+       "t": 696,
+       "r": 610,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 618,
+       "t": 696,
+       "r": 741,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 843
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 393,
+      "h": 393,
+      "w": 852,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 393,
+      "h": 393,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 852,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 852,
+     "h": 393,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-852x393.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 111,
+       "t": 12,
+       "r": 741,
+       "b": 229,
+       "w": 630,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 112,
+        "t": 17,
+        "r": 740,
+        "b": 61,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 112,
+        "t": 457,
+        "r": 740,
+        "b": 501,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 750,
+       "t": 15,
+       "r": 786,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 792,
+       "t": 15,
+       "r": 828,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 111,
+       "t": 233,
+       "r": 741,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 434,
+       "t": 313,
+       "r": 741,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 852,
+    "vh": 393
+   },
+   "projectDdShot": "form-dd-project-852x393.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 434,
+       "t": 167,
+       "r": 741,
+       "b": 309,
+       "w": 307,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 435,
+        "t": 172,
+        "r": 740,
+        "b": 216,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 435,
+        "t": 260,
+        "r": 740,
+        "b": 304,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 750,
+       "t": 15,
+       "r": 786,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 792,
+       "t": 15,
+       "r": 828,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 111,
+       "t": 233,
+       "r": 741,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 434,
+       "t": 313,
+       "r": 741,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 852,
+    "vh": 393
+   },
+   "statusDdShot": "form-dd-status-852x393.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "915x412": {
+   "viewport": "915x412",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 143,
+       "t": 319,
+       "r": 450,
+       "b": 355,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 143,
+       "t": 398,
+       "r": 450,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 466,
+       "t": 398,
+       "r": 773,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 143,
+       "t": 494,
+       "r": 450,
+       "b": 530,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 143,
+       "t": 590,
+       "r": 773,
+       "b": 674,
+       "w": 630,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 143,
+       "t": 239,
+       "r": 773,
+       "b": 281,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 466,
+       "t": 319,
+       "r": 773,
+       "b": 361,
+       "w": 307,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 572,
+       "t": 696,
+       "r": 642,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 650,
+       "t": 696,
+       "r": 773,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 843
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 412,
+      "h": 412,
+      "w": 915,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 412,
+      "h": 412,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 915,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 915,
+     "h": 412,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-915x412.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 143,
+       "t": 12,
+       "r": 773,
+       "b": 229,
+       "w": 630,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 144,
+        "t": 17,
+        "r": 772,
+        "b": 61,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 144,
+        "t": 457,
+        "r": 772,
+        "b": 501,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 813,
+       "t": 15,
+       "r": 849,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 855,
+       "t": 15,
+       "r": 891,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 143,
+       "t": 233,
+       "r": 773,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 466,
+       "t": 313,
+       "r": 773,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 915,
+    "vh": 412
+   },
+   "projectDdShot": "form-dd-project-915x412.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 466,
+       "t": 167,
+       "r": 773,
+       "b": 309,
+       "w": 307,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 467,
+        "t": 172,
+        "r": 772,
+        "b": 216,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 467,
+        "t": 260,
+        "r": 772,
+        "b": 304,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 813,
+       "t": 15,
+       "r": 849,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 855,
+       "t": 15,
+       "r": 891,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 143,
+       "t": 233,
+       "r": 773,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 466,
+       "t": 313,
+       "r": 773,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 915,
+    "vh": 412
+   },
+   "statusDdShot": "form-dd-status-915x412.png",
+   "afterCancel": "http://localhost:3000/properties"
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "problems": [],
+   "rendered": true,
+   "facts": {
+    "h1": "New Property",
+    "inputs": [
+     {
+      "name": "plotNumber",
+      "type": "text",
+      "rect": {
+       "l": 151,
+       "t": 319,
+       "r": 458,
+       "b": 355,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "size",
+      "type": "number",
+      "rect": {
+       "l": 151,
+       "t": 398,
+       "r": 458,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "sizeUnit",
+      "type": "text",
+      "rect": {
+       "l": 474,
+       "t": 398,
+       "r": 781,
+       "b": 434,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "price",
+      "type": "number",
+      "rect": {
+       "l": 151,
+       "t": 494,
+       "r": 458,
+       "b": 530,
+       "w": 307,
+       "h": 36
+      }
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "rect": {
+       "l": 151,
+       "t": 590,
+       "r": 781,
+       "b": 674,
+       "w": 630,
+       "h": 84
+      }
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Select a project…",
+      "rect": {
+       "l": 151,
+       "t": 239,
+       "r": 781,
+       "b": 281,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "rect": {
+       "l": 474,
+       "t": 319,
+       "r": 781,
+       "b": 361,
+       "w": 307,
+       "h": 42
+      }
+     },
+     {
+      "text": "Cancel",
+      "rect": {
+       "l": 581,
+       "t": 696,
+       "r": 650,
+       "b": 732,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Create Property",
+      "rect": {
+       "l": 658,
+       "t": 696,
+       "r": 781,
+       "b": 732,
+       "w": 123,
+       "h": 36
+      }
+     }
+    ],
+    "scrollH": 843
+   },
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [],
+    "clippedText": [],
+    "clippedControls": [],
+    "scrolledContainers": [],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 430,
+      "h": 430,
+      "w": 932,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 430,
+      "h": 430,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 932,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "Back",
+      "h": 19,
+      "w": 47
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 932,
+     "h": 430,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "screenshot": "form-new-932x430.png",
+   "typed": {
+    "plot": "MOB-AUDIT-000",
+    "size": "3.5",
+    "price": "450000",
+    "notes": "mobile audit typing check"
+   },
+   "bottomButtons": [
+    {
+     "text": "Select a project…",
+     "hit": "offscreen"
+    },
+    {
+     "text": "AVAILABLE",
+     "hit": "offscreen"
+    },
+    {
+     "text": "Cancel",
+     "hit": "self"
+    },
+    {
+     "text": "Create Property",
+     "hit": "self"
+    }
+   ],
+   "projectDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 151,
+       "t": 12,
+       "r": 781,
+       "b": 229,
+       "w": 630,
+       "h": 217
+      },
+      "scrollH": 492,
+      "clientH": 215,
+      "scrollable": true,
+      "optionCount": 11,
+      "firstOpt": {
+       "text": "DEMO Green Valley Phase 1",
+       "rect": {
+        "l": 152,
+        "t": 17,
+        "r": 780,
+        "b": 61,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "Shapla Residential Park",
+       "rect": {
+        "l": 152,
+        "t": 457,
+        "r": 780,
+        "b": 501,
+        "w": 628,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 830,
+       "t": 15,
+       "r": 866,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 872,
+       "t": 15,
+       "r": 908,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "Select a project…",
+      "expanded": "true",
+      "rect": {
+       "l": 151,
+       "t": 233,
+       "r": 781,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "false",
+      "rect": {
+       "l": 474,
+       "t": 313,
+       "r": 781,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 932,
+    "vh": 430
+   },
+   "projectDdShot": "form-dd-project-932x430.png",
+   "projectSelected": "00000000-0000-4000-8",
+   "statusDd": {
+    "listboxes": [
+     {
+      "rect": {
+       "l": 474,
+       "t": 167,
+       "r": 781,
+       "b": 309,
+       "w": 307,
+       "h": 142
+      },
+      "scrollH": 140,
+      "clientH": 140,
+      "scrollable": false,
+      "optionCount": 3,
+      "firstOpt": {
+       "text": "AVAILABLE",
+       "rect": {
+        "l": 475,
+        "t": 172,
+        "r": 780,
+        "b": 216,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "lastOpt": {
+       "text": "SOLD",
+       "rect": {
+        "l": 475,
+        "t": 260,
+        "r": 780,
+        "b": 304,
+        "w": 305,
+        "h": 44
+       }
+      },
+      "inViewport": true
+     }
+    ],
+    "triggers": [
+     {
+      "text": "78",
+      "expanded": "false",
+      "rect": {
+       "l": 830,
+       "t": 15,
+       "r": 866,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "",
+      "expanded": "false",
+      "rect": {
+       "l": 872,
+       "t": 15,
+       "r": 908,
+       "b": 51,
+       "w": 36,
+       "h": 36
+      }
+     },
+     {
+      "text": "DEMO Green Valley Phase 2",
+      "expanded": "false",
+      "rect": {
+       "l": 151,
+       "t": 233,
+       "r": 781,
+       "b": 275,
+       "w": 630,
+       "h": 42
+      }
+     },
+     {
+      "text": "AVAILABLE",
+      "expanded": "true",
+      "rect": {
+       "l": 474,
+       "t": 313,
+       "r": 781,
+       "b": 355,
+       "w": 307,
+       "h": 42
+      }
+     }
+    ],
+    "vw": 932,
+    "vh": 430
+   },
+   "statusDdShot": "form-dd-status-932x430.png",
+   "afterCancel": "http://localhost:3000/properties"
+  }
+ },
+ "problems": [],
+ "generatedAt": "2026-09-27T19:40:53.489Z"
+}

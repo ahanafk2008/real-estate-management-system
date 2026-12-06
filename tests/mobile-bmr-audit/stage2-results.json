@@ -1,0 +1,2868 @@
+{
+ "stage": 2,
+ "route": "/bmrs",
+ "deep": {
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 320,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 320,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 320,
+      "h": 568,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 247
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 320,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 320,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 320,
+      "h": 568,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 239,
+     "y": 11123,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 320,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 568,
+       "h": 568,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 320,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 320,
+      "h": 568,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 360,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 360,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 360,
+      "h": 640,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 248
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 360,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 360,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 360,
+      "h": 640,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 279,
+     "y": 10786,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 360,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 640,
+       "h": 640,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 360,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 360,
+      "h": 640,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 375,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 375,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 375,
+      "h": 812,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 247
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 375,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 375,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 375,
+      "h": 812,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 294,
+     "y": 10693,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 375,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 812,
+       "h": 812,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 375,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 375,
+      "h": 812,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 390,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 390,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 390,
+      "h": 844,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 247
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 390,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 390,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 390,
+      "h": 844,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 309,
+     "y": 10599,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 390,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 844,
+       "h": 844,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 390,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 390,
+      "h": 844,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 412,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 412,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 412,
+      "h": 915,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 247
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 412,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 412,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 412,
+      "h": 915,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 331,
+     "y": 10431,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 412,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 915,
+       "h": 915,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 412,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 412,
+      "h": 915,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 430,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 430,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 430,
+      "h": 932,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 203
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 430,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 430,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 430,
+      "h": 932,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 349,
+     "y": 10386,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 430,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 932,
+       "h": 932,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 430,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 430,
+      "h": 932,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 480,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 480,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 480,
+      "h": 960,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 203
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 480,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 480,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 480,
+      "h": 960,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 399,
+     "y": 10387,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 480,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 960,
+       "h": 960,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 480,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 480,
+      "h": 960,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 568,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 568,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 568,
+      "h": 320,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 124,
+     "y": 203
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 568,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 568,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 568,
+      "h": 320,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 487,
+     "y": 10386,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 568,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 320,
+       "h": 320,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 61,
+       "h": 61,
+       "w": 568,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 568,
+      "h": 320,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 640,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 640,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 640,
+      "h": 360,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 460,
+     "y": 170
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 640,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 640,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 640,
+      "h": 360,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 551,
+     "y": 8760,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 640,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 360,
+       "h": 360,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 640,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 640,
+      "h": 360,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "searchBox": {
+    "count": 1
+   },
+   "search": {
+    "url": "http://localhost:3000/bmrs?q=Mizanur",
+    "rows": 2,
+    "empty": false,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 932,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 932,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 234",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 932,
+      "h": 430,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "filter": {
+    "chipCount": 1,
+    "chipBox": {
+     "w": 78,
+     "h": 28,
+     "x": 460,
+     "y": 170
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 932,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 932,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 932,
+      "h": 430,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   },
+   "pagination": {
+    "nextCount": 1,
+    "nextBox": {
+     "x": 843,
+     "y": 8067,
+     "w": 48,
+     "h": 26
+    },
+    "url": "http://localhost:3000/bmrs",
+    "rows": 50,
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "DIV",
+       "pos": "fixed",
+       "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 932,
+       "z": "40"
+      },
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+       "top": 0,
+       "bottom": 430,
+       "h": 430,
+       "w": 260,
+       "z": "10"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 67,
+       "h": 67,
+       "w": 932,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "BMR 315",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 314",
+       "h": 19,
+       "w": 59
+      },
+      {
+       "tag": "A",
+       "text": "BMR 313",
+       "h": 19,
+       "w": 59
+      }
+     ],
+     "h1UnderHeader": true,
+     "vv": {
+      "w": 932,
+      "h": 430,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "problems": []
+   }
+  }
+ },
+ "problems": [],
+ "generatedAt": "2026-09-27T07:06:33.242Z"
+}

@@ -1,0 +1,31 @@
+HEAD|bc37badbb2e5f6616edbb87eef527baccec7992c
+MIGRATION_FILE_COUNT|86
+MIGRATION_MAX|00086_import_apply_gate.sql
+--- SCOPED STATUS ---
+ M app/(app)/financial/payments/new/page.tsx
+ M app/actions/payment.ts
+ M components/bmr/link-plot-form.tsx
+ M components/bmr/record-payment-sheet.tsx
+ M components/payment/record-wizard.tsx
+ M tests/alloc-ux-verify.py
+?? lib/i18n/catalog.ts
+?? supabase/migrations/00080_land_registration_deed_authorization_guard.sql
+?? supabase/migrations/00081_document_parent_lifecycle_guard.sql
+?? supabase/migrations/00082_bmr_number_text.sql
+?? supabase/migrations/00083_legacy_schedule_mode.sql
+?? supabase/migrations/00084_properties_price_nullable.sql
+?? supabase/migrations/00085_import_staging.sql
+?? supabase/migrations/00086_import_apply_gate.sql
+?? test-artifacts/import-batch-20261028/
+?? tests/g1-followup-regression.test.mjs
+?? tests/g1-followup-verify.py
+
+--- FOLLOW-UP DIFFSTAT ---
+ app/(app)/financial/payments/new/page.tsx |  1 +
+ app/actions/payment.ts                    |  4 +-
+ components/bmr/link-plot-form.tsx         | 20 +++++---
+ components/bmr/record-payment-sheet.tsx   |  1 +
+ components/payment/record-wizard.tsx      | 64 +++++++++++++++++--------
+ tests/alloc-ux-verify.py                  | 78 ++++++++++++++++++++++---------
+ 6 files changed, 118 insertions(+), 50 deletions(-)
+

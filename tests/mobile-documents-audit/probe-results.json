@@ -1,0 +1,1542 @@
+{
+ "bmrListCount": 200,
+ "bmrListSample": [
+  "/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119",
+  "/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119",
+  "/bmrs/75ce5feb-7d2b-4460-acca-cee25867bed6",
+  "/bmrs/75ce5feb-7d2b-4460-acca-cee25867bed6",
+  "/bmrs/7fe0dfff-4d9a-423b-a768-c9be460041e7",
+  "/bmrs/7fe0dfff-4d9a-423b-a768-c9be460041e7",
+  "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "/bmrs/5a3afdf6-59e2-4dcd-b3a5-7d6bf53fb1ff",
+  "/bmrs/5a3afdf6-59e2-4dcd-b3a5-7d6bf53fb1ff"
+ ],
+ "knownIds": [
+  "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "9f76d277-531c-41b3-8eb8-5fc21c06a8cb",
+  "22d670fd-c308-4f9c-ae6f-f97b0223c6b2",
+  "faee0f62-cb6e-4ca5-a7d6-e587fe225119",
+  "75ce5feb-7d2b-4460-acca-cee25867bed6",
+  "7fe0dfff-4d9a-423b-a768-c9be460041e7",
+  "5a3afdf6-59e2-4dcd-b3a5-7d6bf53fb1ff",
+  "678ea398-0823-4e77-8f0d-377504240998",
+  "5a9df42b-cd2a-4fd0-9755-9aae2d193563",
+  "2f6dd873-2300-456e-a495-4a7b4918cf71",
+  "5c5771b7-903e-4d46-b6a2-06504bfae4b2",
+  "bef203ed-190c-46f3-a98c-752b4498d91f",
+  "d564d3b5-562f-40de-acc3-54324da205ce",
+  "167dc3c0-96eb-4475-92cb-b4c03a38feab",
+  "74419426-0435-4235-9953-c99b435adb26",
+  "1d2e1aba-dfca-465e-b8c5-f610f08644f2",
+  "ef380c51-2e36-42ed-94d7-47a932b56914",
+  "e68849ea-4edc-41b6-8657-3e53da4c2eef",
+  "a840bf3b-ee09-4728-b5f4-19184946b02b",
+  "8e1c3b3e-f51f-4f33-94c6-54e8e6696af6",
+  "18ecfd9e-063c-473a-8544-669e87715a78",
+  "31ca9f91-d838-4aab-8a5c-6337fbc94cc4",
+  "f25f8597-93cb-4b19-8dbb-657984eed702",
+  "b655f0ff-2e32-4827-aae3-db68feacd430",
+  "10c11513-1066-40e6-88a4-0e5c2472c4d7",
+  "32f39862-d2ac-4a9d-b4ae-759d0fd1616e",
+  "74ab6df2-997e-4064-ab37-e8d1df092d0c",
+  "6121d19d-a73a-4b95-8c97-a377f8a3920a",
+  "90535839-e82d-4fec-a99e-a9030b46efc6",
+  "7b4e5c46-87c7-4223-8082-39a294fd00c5",
+  "4a1023a9-b294-42d2-8355-5727c4f4c164",
+  "0f3fce26-c18a-4f51-9001-d4d65309cbcd",
+  "2b52458e-b4ad-4355-bd29-762b937c08d3",
+  "4eaa160b-9721-406b-8970-1e797b22b224",
+  "4379910b-f0a6-4798-a46b-778d2da375a8",
+  "c9c29126-550b-4f1b-8961-1951d68c48ed",
+  "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+  "3f2515f5-0362-4a2a-af9d-539699992df4",
+  "71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+  "813373a7-cada-4bb1-9273-becc9efc1447",
+  "8959ab03-82f5-4bae-ba40-ea4a7386257b",
+  "a2f8b8ba-c56b-41ff-9967-1c0fdd2b84fe",
+  "e91cd3cb-69fe-4d6b-9531-2be1a850114e",
+  "461f8253-6780-483b-8b92-77ebb5f98b72",
+  "cf5de413-dea7-4210-b785-59f3698bd5b3",
+  "279bd461-4c4b-4f7e-a514-e504fde1de0b",
+  "e5100af4-aae5-46fb-9d97-1c910d2c7d24",
+  "f5f5bf3c-d379-44fd-91d7-db916f67f6ca",
+  "7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "aa7a1510-9566-4dcf-ade5-c8b25dd2a801",
+  "29e5aedf-a3df-422c-aeef-49aa60c287b1"
+ ],
+ "docCounts": [
+  {
+   "id": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+   "n": 7,
+   "empty": true,
+   "text": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value"
+  },
+  {
+   "id": "9f76d277-531c-41b3-8eb8-5fc21c06a8cb",
+   "n": 7,
+   "empty": true,
+   "text": "BMR AccountsGenerate PDFRecord PaymentSettlementRefundMoreView propertiesView paymentsLink plotCancel BMR…Active FileBMR · Green Valley ResidencyBMR 240Saiful AlamOpened Sep 10, 2026·50 installmentsAc"
+  }
+ ],
+ "pickWithDocs": {
+  "id": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "n": 7,
+  "empty": true,
+  "text": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value"
+ },
+ "pickEmpty": {
+  "id": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "n": 7,
+  "empty": true,
+  "text": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value"
+ },
+ "staff-w320": {
+  "vw": 320,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 165,
+    "r": 303,
+    "b": 678,
+    "w": 286,
+    "h": 513
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 165,
+     "r": 303,
+     "b": 477,
+     "w": 286,
+     "h": 312
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 477,
+     "r": 303,
+     "b": 678,
+     "w": 286,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 498,
+     "r": 279,
+     "b": 543,
+     "w": 238,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 555,
+     "r": 279,
+     "b": 601,
+     "w": 238,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w360": {
+  "vw": 360,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 343,
+    "b": 559,
+    "w": 326,
+    "h": 425
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 343,
+     "b": 359,
+     "w": 326,
+     "h": 225
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 359,
+     "r": 343,
+     "b": 559,
+     "w": 326,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 380,
+     "r": 319,
+     "b": 425,
+     "w": 278,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 437,
+     "r": 319,
+     "b": 482,
+     "w": 278,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w375": {
+  "vw": 375,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 358,
+    "b": 544,
+    "w": 341,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 358,
+     "b": 344,
+     "w": 341,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 358,
+     "b": 544,
+     "w": 341,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 334,
+     "b": 410,
+     "w": 293,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 334,
+     "b": 467,
+     "w": 293,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w390": {
+  "vw": 390,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 373,
+    "b": 544,
+    "w": 356,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 373,
+     "b": 344,
+     "w": 356,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 373,
+     "b": 544,
+     "w": 356,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 349,
+     "b": 410,
+     "w": 308,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 349,
+     "b": 467,
+     "w": 308,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w393": {
+  "vw": 393,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 376,
+    "b": 544,
+    "w": 359,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 376,
+     "b": 344,
+     "w": 359,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 376,
+     "b": 544,
+     "w": 359,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 352,
+     "b": 410,
+     "w": 311,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 352,
+     "b": 467,
+     "w": 311,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w402": {
+  "vw": 402,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 385,
+    "b": 544,
+    "w": 368,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 385,
+     "b": 344,
+     "w": 368,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 385,
+     "b": 544,
+     "w": 368,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 361,
+     "b": 410,
+     "w": 320,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 361,
+     "b": 467,
+     "w": 320,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w428": {
+  "vw": 428,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 411,
+    "b": 544,
+    "w": 394,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 411,
+     "b": 344,
+     "w": 394,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 411,
+     "b": 544,
+     "w": 394,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 387,
+     "b": 410,
+     "w": 346,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 387,
+     "b": 467,
+     "w": 346,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w430": {
+  "vw": 430,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 413,
+    "b": 544,
+    "w": 396,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 413,
+     "b": 344,
+     "w": 396,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 413,
+     "b": 544,
+     "w": 396,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 389,
+     "b": 410,
+     "w": 348,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 389,
+     "b": 467,
+     "w": 348,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w440": {
+  "vw": 440,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 17,
+    "t": 134,
+    "r": 423,
+    "b": 544,
+    "w": 406,
+    "h": 410
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 423,
+     "b": 344,
+     "w": 406,
+     "h": 210
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 17,
+     "t": 344,
+     "r": 423,
+     "b": 544,
+     "w": 406,
+     "h": 201
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 365,
+     "r": 399,
+     "b": 410,
+     "w": 358,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 41,
+     "t": 422,
+     "r": 399,
+     "b": 467,
+     "w": 358,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w768": {
+  "vw": 768,
+  "vh": 1024,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 25,
+    "t": 144,
+    "r": 743,
+    "b": 401,
+    "w": 718,
+    "h": 257
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 25,
+     "t": 144,
+     "r": 743,
+     "b": 306,
+     "w": 718,
+     "h": 162
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 25,
+     "t": 306,
+     "r": 743,
+     "b": 401,
+     "w": 718,
+     "h": 94
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 53,
+     "t": 331,
+     "r": 266,
+     "b": 377,
+     "w": 213,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 278,
+     "t": 331,
+     "r": 490,
+     "b": 377,
+     "w": 213,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff-w1280": {
+  "vw": 1280,
+  "vh": 800,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+  "docOverflow": 0,
+  "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+  "grid": {
+   "rect": {
+    "l": 287,
+    "t": 152,
+    "r": 1247,
+    "b": 393,
+    "w": 960,
+    "h": 241
+   },
+   "visible": true,
+   "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+  },
+  "cardCount": 7,
+  "cards": [
+   {
+    "rect": {
+     "l": 287,
+     "t": 152,
+     "r": 1085,
+     "b": 393,
+     "w": 798,
+     "h": 241
+    },
+    "visible": true,
+    "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+   },
+   {
+    "rect": {
+     "l": 1085,
+     "t": 152,
+     "r": 1247,
+     "b": 393,
+     "w": 162,
+     "h": 241
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+   },
+   {
+    "rect": {
+     "l": 1114,
+     "t": 176,
+     "r": 1219,
+     "b": 221,
+     "w": 105,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Contract value৳2,31,500"
+   },
+   {
+    "rect": {
+     "l": 1114,
+     "t": 229,
+     "r": 1219,
+     "b": 275,
+     "w": 105,
+     "h": 45
+    },
+    "visible": true,
+    "text": "Paid to date৳2,31,500"
+   }
+  ],
+  "tables": [],
+  "addBtn": null,
+  "downloads": [],
+  "removes": [],
+  "emptyState": true,
+  "offscreen": [
+   {
+    "text": "Documents/bmrs/34cb76b8-a669-4",
+    "rect": {
+     "l": 1260,
+     "t": 583,
+     "r": 1355,
+     "b": 622,
+     "w": 95,
+     "h": 39
+    }
+   },
+   {
+    "text": "Activity/bmrs/34cb76b8-a669-4f",
+    "rect": {
+     "l": 1355,
+     "t": 583,
+     "r": 1426,
+     "b": 622,
+     "w": 71,
+     "h": 39
+    }
+   }
+  ],
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "widest": 0
+ },
+ "admin-dialog320": {
+  "tabFacts": {
+   "vw": 320,
+   "vh": 844,
+   "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+   "docOverflow": 0,
+   "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+   "grid": {
+    "rect": {
+     "l": 17,
+     "t": 165,
+     "r": 303,
+     "b": 678,
+     "w": 286,
+     "h": 513
+    },
+    "visible": true,
+    "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+   },
+   "cardCount": 7,
+   "cards": [
+    {
+     "rect": {
+      "l": 17,
+      "t": 165,
+      "r": 303,
+      "b": 477,
+      "w": 286,
+      "h": 312
+     },
+     "visible": true,
+     "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+    },
+    {
+     "rect": {
+      "l": 17,
+      "t": 477,
+      "r": 303,
+      "b": 678,
+      "w": 286,
+      "h": 201
+     },
+     "visible": true,
+     "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+    },
+    {
+     "rect": {
+      "l": 41,
+      "t": 498,
+      "r": 279,
+      "b": 543,
+      "w": 238,
+      "h": 45
+     },
+     "visible": true,
+     "text": "Contract value৳2,31,500"
+    },
+    {
+     "rect": {
+      "l": 41,
+      "t": 555,
+      "r": 279,
+      "b": 601,
+      "w": 238,
+      "h": 45
+     },
+     "visible": true,
+     "text": "Paid to date৳2,31,500"
+    }
+   ],
+   "tables": [],
+   "addBtn": {
+    "text": "Add document",
+    "rect": {
+     "l": 171,
+     "t": 1044,
+     "r": 287,
+     "b": 1076,
+     "w": 116,
+     "h": 32
+    },
+    "visible": true
+   },
+   "downloads": [],
+   "removes": [],
+   "emptyState": true,
+   "offscreen": [],
+   "innerOverflows": [
+    {
+     "tag": "DIV",
+     "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+     "sw": 59,
+     "cw": 50
+    }
+   ],
+   "widest": 0
+  },
+  "addBtnCount": 1,
+  "addBtnBox": {
+   "w": 116,
+   "h": 32
+  },
+  "add": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": null,
+   "docOverflow": 0
+  },
+  "afterEmptySubmit": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": null,
+   "docOverflow": 0
+  },
+  "triggerCount": 1,
+  "triggerBox": {
+   "w": 254,
+   "h": 44,
+   "l": 33,
+   "r": 287
+  },
+  "listboxOpen": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 398,
+     "r": 287,
+     "b": 716,
+     "w": 254,
+     "h": 318
+    },
+    "inH": true,
+    "inV": true
+   },
+   "docOverflow": 0
+  },
+  "afterSelect": "Booking form",
+  "listboxReopen": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 398,
+     "r": 287,
+     "b": 716,
+     "w": 254,
+     "h": 318
+    },
+    "inH": true,
+    "inV": true
+   },
+   "docOverflow": 0
+  },
+  "listboxClosedByEsc2": true,
+  "dialogStillOpen2": true,
+  "listboxClosedByOutside": true,
+  "dialogStillOpen3": true,
+  "footerCheck": null,
+  "reopened": true,
+  "closedByEsc": false,
+  "closedByOutside": false,
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "admin-dialog390": {
+  "tabFacts": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=documents",
+   "docOverflow": 0,
+   "mainText": "BMR AccountsGenerate PDFMoreView propertiesView paymentsCompleted FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompletedContract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%Jump toBMR 316· ABDULBMR 315· AbdulBMR 314· ShirinBMR 313· MizanurBMR 312· RownakBMR 311· JashimBMR 310· SalmaBMR 309· KamrulBMR 308· KamrulBMR 307· MahmudaBMR 306· BelalBMR 305· TaniaBMR 304· AnisurBMR 303· ShahanaraBMR 302· RafiqulBMR 301· AyeshaBMR 300· MinhajBMR 299· JashimBMR 270· FatemaBMR 253Overview/bmrs/34cb76b8-a669-4f73-b002-288",
+   "grid": {
+    "rect": {
+     "l": 17,
+     "t": 134,
+     "r": 373,
+     "b": 544,
+     "w": 356,
+     "h": 410
+    },
+    "visible": true,
+    "cls": "grid grid-cols-1 gap-0 lg:grid-cols-[1fr_auto]"
+   },
+   "cardCount": 7,
+   "cards": [
+    {
+     "rect": {
+      "l": 17,
+      "t": 134,
+      "r": 373,
+      "b": 344,
+      "w": 356,
+      "h": 210
+     },
+     "visible": true,
+     "text": "Completed FileBMR · DEMO Riverside ExtensionBMR 313Mizanur Rahman MollahOpened Sep 24, 2026·50 installments·1 linked plotCompleted"
+    },
+    {
+     "rect": {
+      "l": 17,
+      "t": 344,
+      "r": 373,
+      "b": 544,
+      "w": 356,
+      "h": 201
+     },
+     "visible": true,
+     "text": "Contract value৳2,31,500Paid to date৳2,31,500Outstanding now৳0Progress100%"
+    },
+    {
+     "rect": {
+      "l": 41,
+      "t": 365,
+      "r": 349,
+      "b": 410,
+      "w": 308,
+      "h": 45
+     },
+     "visible": true,
+     "text": "Contract value৳2,31,500"
+    },
+    {
+     "rect": {
+      "l": 41,
+      "t": 422,
+      "r": 349,
+      "b": 467,
+      "w": 308,
+      "h": 45
+     },
+     "visible": true,
+     "text": "Paid to date৳2,31,500"
+    }
+   ],
+   "tables": [],
+   "addBtn": {
+    "text": "Add document",
+    "rect": {
+     "l": 241,
+     "t": 844,
+     "r": 357,
+     "b": 876,
+     "w": 116,
+     "h": 32
+    },
+    "visible": true
+   },
+   "downloads": [],
+   "removes": [],
+   "emptyState": true,
+   "offscreen": [],
+   "innerOverflows": [
+    {
+     "tag": "DIV",
+     "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+     "sw": 59,
+     "cw": 50
+    }
+   ],
+   "widest": 0
+  },
+  "addBtnCount": 1,
+  "addBtnBox": {
+   "w": 116,
+   "h": 32
+  },
+  "add": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": null,
+   "docOverflow": 0
+  },
+  "afterEmptySubmit": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": null,
+   "docOverflow": 0
+  },
+  "triggerCount": 1,
+  "triggerBox": {
+   "w": 324,
+   "h": 44,
+   "l": 33,
+   "r": 357
+  },
+  "listboxOpen": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 398,
+     "r": 357,
+     "b": 716,
+     "w": 324,
+     "h": 318
+    },
+    "inH": true,
+    "inV": true
+   },
+   "docOverflow": 0
+  },
+  "afterSelect": "Booking form",
+  "listboxReopen": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "fields": [],
+   "fileInput": null,
+   "fileInputInH": false,
+   "footerBtns": [],
+   "bodyScrollable": null,
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 398,
+     "r": 357,
+     "b": 716,
+     "w": 324,
+     "h": 318
+    },
+    "inH": true,
+    "inV": true
+   },
+   "docOverflow": 0
+  },
+  "listboxClosedByEsc2": true,
+  "dialogStillOpen2": true,
+  "listboxClosedByOutside": true,
+  "dialogStillOpen3": true,
+  "footerCheck": null,
+  "reopened": true,
+  "closedByEsc": false,
+  "closedByOutside": false,
+  "consoleErrors": [],
+  "pageErrors": []
+ }
+}

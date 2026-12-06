@@ -1,0 +1,348 @@
+{
+  "runs": [
+    {
+      "mode": "DRY_RUN",
+      "status": "PASSED",
+      "summary": {
+        "hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+        "record_count": 37,
+        "blocking_errors": {}
+      },
+      "started_at": "2026-11-16T08:55:39.346475+00:00",
+      "finished_at": "2026-11-16T08:55:39.346475+00:00"
+    }
+  ],
+  "batch": {
+    "status": "APPROVED",
+    "records": 37,
+    "batch_id": "import-batch-20261028-clarified-eligible-20261116",
+    "approved_at": "2026-11-16T08:55:39.569337+00:00",
+    "approved_by": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+    "approved_payload_hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52"
+  },
+  "project": null,
+  "accounts": [],
+  "held_snapshot": {
+    "bmr_ids": {
+      "101": "ac2c6618-9ae6-4a5b-88af-6e1eae34032e"
+    },
+    "customer_name_ids": {},
+    "target_project_plot_numbers": []
+  },
+  "financial_rows": {
+    "refunds": 33,
+    "payments": 183,
+    "installments": 3610,
+    "refund_allocations": 35,
+    "payment_allocations": 1280,
+    "financial_adjustments": 0
+  },
+  "imported_records": [
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "IMPORT-PROJECT-01",
+      "entity_type": "PROJECT",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P03-BMR105",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P03-BMR105-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P03-BMR105-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P03-BMR105-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P05-BMR107",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P05-BMR107-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P05-BMR107-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P05-BMR107-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P06-BMR111",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P06-BMR111-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P06-BMR111-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P06-BMR111-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P07-BMR113",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P07-BMR113-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P07-BMR113-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P07-BMR113-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P08-BMR114",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P08-BMR114-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P08-BMR114-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P08-BMR114-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P09-BMR115",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P09-BMR115-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P09-BMR115-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P09-BMR115-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P10-BMR126",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P10-BMR126-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P10-BMR126-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P10-BMR126-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P11-BMR127",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P11-BMR127-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P11-BMR127-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P11-BMR127-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P12-BMR147",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P12-BMR147-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P12-BMR147-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": null,
+      "created_entity_id": null
+    },
+    {
+      "error": null,
+      "status": "APPROVED",
+      "import_ref": "PDF-P12-BMR147-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": null,
+      "created_entity_id": null
+    }
+  ],
+  "record_entity_counts": {
+    "BOOKING": 9,
+    "PROJECT": 1,
+    "CUSTOMER": 9,
+    "PROPERTY": 9,
+    "BMR_HEADER": 9
+  },
+  "record_status_counts": {
+    "APPROVED": 37
+  }
+}

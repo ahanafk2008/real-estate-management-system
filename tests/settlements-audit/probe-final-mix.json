@@ -1,0 +1,32 @@
+{
+ "mobile": {
+  "searchVisible": true,
+  "afterSearch": {
+   "url": "http://localhost:3000/financial/settlements?status=active&q=Rezaul",
+   "subtitle": "1 active settlement · completed BMRs",
+   "rows": 1,
+   "cards": 1
+  },
+  "filterVisible": true,
+  "filterOpen": {
+   "present": true,
+   "options": [
+    "Active settlements",
+    "Cancelled settlements"
+   ],
+   "inViewport": true,
+   "rect": {
+    "top": 291,
+    "bottom": 389
+   }
+  },
+  "afterFilter": {
+   "url": "http://localhost:3000/financial/settlements?q=Rezaul&status=cancelled",
+   "subtitle": "0 cancelled settlements",
+   "rows": 0,
+   "cards": 0
+  },
+  "consoleErrors": [],
+  "badResponses": []
+ }
+}

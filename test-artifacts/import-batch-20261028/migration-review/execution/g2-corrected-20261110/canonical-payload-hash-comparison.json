@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-11-11T14:29:07.408720+00:00",
+  "batch_id": "import-batch-20261028",
+  "hash_contract": "SHA-256 over UTF-8 bytes of IMPORT-BATCH-V1|batch_id|jsonb_agg(records)::text",
+  "corrected_expected_hash": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+  "old_staged_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "authoritative_db": {
+    "source": "public.import_batch_payload_hash('import-batch-20261028') on local postgres",
+    "value": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_in_db_hash_txt": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_in_db_preview_json": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_in_db_checks_json": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a"
+  },
+  "independent_python": {
+    "source": "db-canonical-payload.json (exact canonical text exported from import_records)",
+    "value": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_in_db_checks_json": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a"
+  },
+  "offline_candidate": {
+    "source": "g2-canonical-payload.json (corrected offline candidate)",
+    "value": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_in_db_checks_json": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+    "recorded_offline_recomputation": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a"
+  },
+  "canonical_files": {
+    "db_canonical_sha256": "4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63",
+    "offline_candidate_sha256": "4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63",
+    "old_canonical_sha256": "e2cf804b350347a10807e439821d309f6e02f5bd5f01a92c285c76ade7e646a6",
+    "db_canonical_bytes": 369534,
+    "offline_candidate_bytes": 369534,
+    "old_canonical_bytes": 369534,
+    "db_text_equals_offline_text": true,
+    "expected_corrected_canonical_sha256": "4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63",
+    "expected_old_canonical_sha256": "e2cf804b350347a10807e439821d309f6e02f5bd5f01a92c285c76ade7e646a6"
+  },
+  "database_state_at_generation": {
+    "status": "DRAFT",
+    "approved_by": null,
+    "approved_at": null,
+    "approved_payload_hash": null,
+    "import_records": 300
+  },
+  "equalities": {
+    "db_equals_python": true,
+    "db_equals_offline_candidate": true,
+    "db_equals_expected": true,
+    "python_equals_offline_candidate": true,
+    "canonical_files_identical": true,
+    "canonical_file_sha_equals_expected": true,
+    "old_canonical_sha_equals_expected": true,
+    "db_hash_txt_matches_live": true,
+    "db_preview_matches_live": true,
+    "db_checks_matches_live": true,
+    "batch_is_draft": true,
+    "approval_fields_are_null": true,
+    "record_count_is_300": true
+  },
+  "all_checks_pass": true
+}

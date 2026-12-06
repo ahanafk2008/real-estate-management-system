@@ -1,0 +1,6 @@
+S-01 ordinary payment 5b5b9465-c4a8-439d-9ff6-cdf8cfd1e2fb -> status=200 notFoundUi=true h1="404" err=false console=0 bad=0
+S-02 cancelled BMR 230 detail ad73ae24-b6c9-461d-8880-30b2cb576c4f -> 200 h1="Settlement (Cancelled)" markers=["Settlement (Cancelled)","Settlement cancelled — BMR reopened","Cancelled"] err=false console=0
+S-03 /financial/settlements/abc -> status=200 notFoundUi=true h1="404" err=false console=0 bad=0
+S-04 ?page=999999 -> 200 rows=16 shows999999=false err=false bad=[]
+S-04 ok=true
+DONE

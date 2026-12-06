@@ -1,0 +1,781 @@
+
+Running 49 tests using 1 worker
+
+[1/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs
+  1) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-06680-le-320px-cards-plus-dialogs-chromium\error-context.md
+
+
+[2/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs
+  2) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-f809c-le-360px-cards-plus-dialogs-chromium\error-context.md
+
+
+[3/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs
+  3) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-77876-le-375px-cards-plus-dialogs-chromium\error-context.md
+
+
+[4/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs
+  4) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-7b528-le-390px-cards-plus-dialogs-chromium\error-context.md
+
+
+[5/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs
+  5) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-ea3c4-le-393px-cards-plus-dialogs-chromium\error-context.md
+
+
+[6/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs
+  6) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-610fa-le-402px-cards-plus-dialogs-chromium\error-context.md
+
+
+[7/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs
+  7) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-e1e48-le-428px-cards-plus-dialogs-chromium\error-context.md
+
+
+[8/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs
+  8) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-d04ed-le-430px-cards-plus-dialogs-chromium\error-context.md
+
+
+[9/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs
+  9) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-9c604-le-440px-cards-plus-dialogs-chromium\error-context.md
+
+
+[10/49] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard
+  10) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      118 |     await dp.waitForLoadState('domcontentloaded');
+      119 |     await expect(dp.locator('main table').first()).toBeVisible({ timeout: 15000 });
+    > 120 |     expect(await dp.locator('main ul.lg\\:hidden').count()).toBe(1);
+          |                                                             ^
+      121 |     expect(await dp.locator('main ul.lg\\:hidden li').first().isVisible().catch(() => false)).toBe(false);
+      122 |     await d.close();
+      123 |     const p = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:120:61
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-b1b92-op-1280-plus-payments-guard-chromium\error-context.md
+
+
+[11/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 320px — refund cards, hidden table, tap target, data parity, overflow
+  11) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 320px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-372bc-target-data-parity-overflow-chromium\error-context.md
+
+
+[12/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 360px — refund cards, hidden table, tap target, data parity, overflow
+  12) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 360px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-81a89-target-data-parity-overflow-chromium\error-context.md
+
+
+[13/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 375px — refund cards, hidden table, tap target, data parity, overflow
+  13) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 375px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-c471a-target-data-parity-overflow-chromium\error-context.md
+
+
+[14/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 390px — refund cards, hidden table, tap target, data parity, overflow
+  14) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 390px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-73b7e-target-data-parity-overflow-chromium\error-context.md
+
+
+[15/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 393px — refund cards, hidden table, tap target, data parity, overflow
+  15) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 393px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-8425b-target-data-parity-overflow-chromium\error-context.md
+
+
+[16/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 402px — refund cards, hidden table, tap target, data parity, overflow
+  16) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 402px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-5a7b0-target-data-parity-overflow-chromium\error-context.md
+
+
+[17/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 428px — refund cards, hidden table, tap target, data parity, overflow
+  17) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 428px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-54302-target-data-parity-overflow-chromium\error-context.md
+
+
+[18/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 430px — refund cards, hidden table, tap target, data parity, overflow
+  18) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 430px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-1da39-target-data-parity-overflow-chromium\error-context.md
+
+
+[19/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 440px — refund cards, hidden table, tap target, data parity, overflow
+  19) [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 440px — refund cards, hidden table, tap target, data parity, overflow 
+
+    Error: one card per refund record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      154 |       expect(expected, 'record count parsed from the Refunds card header').toBeGreaterThanOrEqual(1);
+      155 |       const cards = page.locator(`${CARD} li:visible`);
+    > 156 |       expect(await cards.count(), 'one card per refund record').toBe(expected);
+          |                                                                 ^
+      157 |       expect(await page.locator('main table:visible').count(), 'desktop refunds table must be hidden').toBe(0);
+      158 |       expect(await docOverflow(page), 'document overflow').toBeLessThanOrEqual(1);
+      159 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:156:65
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-96625-target-data-parity-overflow-chromium\error-context.md
+
+
+[20/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:206:9 › bmr refunds mobile › admin 320px — New Refund dialog contained, wizard form and confirm reachable
+[21/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:206:9 › bmr refunds mobile › admin 390px — New Refund dialog contained, wizard form and confirm reachable
+[22/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:316:7 › bmr refunds mobile › tablet 768 cards + desktop 1280 table, dialog, shared tabs and global refunds intact
+  20) [chromium] › tests\bmr-refunds-mobile.spec.ts:316:7 › bmr refunds mobile › tablet 768 cards + desktop 1280 table, dialog, shared tabs and global refunds intact 
+
+    Error: cards at tablet
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+      323 |       await staffLogin(page);
+      324 |       await gotoTab(page, BMR);
+    > 325 |       expect(await page.locator(`${CARD} li:visible`).count(), 'cards at tablet').toBeGreaterThanOrEqual(1);
+          |                                                                                   ^
+      326 |       expect(await page.locator('main table:visible').count(), 'table hidden at tablet').toBe(0);
+      327 |       expect(await docOverflow(page), 'tablet overflow').toBeLessThanOrEqual(1);
+      328 |       await page.screenshot({ path: path.join(SHOTS, 'refunds-tablet-768.png'), fullPage: true });
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:325:83
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-58a22-s-and-global-refunds-intact-chromium\error-context.md
+
+
+[23/49] [chromium] › tests\bmr-refunds-mobile.spec.ts:365:7 › bmr refunds mobile › negative control 390px — dev charges, registration charges and global refunds cards intact
+  21) [chromium] › tests\bmr-refunds-mobile.spec.ts:365:7 › bmr refunds mobile › negative control 390px — dev charges, registration charges and global refunds cards intact 
+
+    Error: dev charges cards intact
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+      376 |
+      377 |     await gotoTab(page, CONTROL_BMR, 'dev-charges');
+    > 378 |     expect(await page.locator(`${CARD} li:visible`).count(), 'dev charges cards intact').toBeGreaterThanOrEqual(1);
+          |                                                                                          ^
+      379 |     expect(await page.locator('main table:visible').count(), 'dev charges table hidden').toBe(0);
+      380 |     expect(await docOverflow(page), 'dev charges overflow').toBeLessThanOrEqual(1);
+      381 |
+        at E:\real-estate-management-system\tests\bmr-refunds-mobile.spec.ts:378:90
+
+    Error Context: test-results\bmr-refunds-mobile-bmr-ref-596fe-global-refunds-cards-intact-chromium\error-context.md
+
+
+[24/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 320px — cards visible, table hidden, touch targets, overflow, errors
+  22) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 320px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-038b5-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[25/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 360px — cards visible, table hidden, touch targets, overflow, errors
+  23) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 360px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-f7f94-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[26/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 375px — cards visible, table hidden, touch targets, overflow, errors
+  24) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 375px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-1e84a-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[27/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 390px — cards visible, table hidden, touch targets, overflow, errors
+  25) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 390px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-a6918-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[28/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 393px — cards visible, table hidden, touch targets, overflow, errors
+  26) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 393px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-e4e2b-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[29/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 402px — cards visible, table hidden, touch targets, overflow, errors
+  27) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 402px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-df446-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[30/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 428px — cards visible, table hidden, touch targets, overflow, errors
+  28) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 428px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-29e5a-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[31/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 430px — cards visible, table hidden, touch targets, overflow, errors
+  29) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 430px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-5c554-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[32/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 440px — cards visible, table hidden, touch targets, overflow, errors
+  30) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 440px — cards visible, table hidden, touch targets, overflow, errors 
+
+    Error: card title height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    19
+
+      155 |       await expect(title, 'card title button visible').toBeVisible();
+      156 |       const titleBox = await touchBox(title);
+    > 157 |       expect(titleBox.h, 'card title height').toBeGreaterThanOrEqual(TOUCH);
+          |                                               ^
+      158 |
+      159 |       for (const label of ['Details', 'History', 'Edit']) {
+      160 |         const b = action(card, label);
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:157:47
+
+    Error Context: test-results\bmr-registration-charges-m-2bfa2-uch-targets-overflow-errors-chromium\error-context.md
+
+
+[33/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 320px — dialogs contained, dropdowns contained, Escape/outside-click
+  31) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 320px — dialogs contained, dropdowns contained, Escape/outside-click 
+
+    Error: Edit height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    26
+
+      258 |     await expect(edit).toBeVisible({ timeout: 10000 });
+      259 |     const editBox = await touchBox(edit);
+    > 260 |     expect(editBox.h, 'Edit height').toBeGreaterThanOrEqual(TOUCH);
+          |                                      ^
+      261 |     await edit.click({ timeout: 10000 });
+      262 |     const editDlg = page.locator('[role="dialog"]:has(h3:text("Edit registration charge"))');
+      263 |     await expect(editDlg).toBeVisible({ timeout: 10000 });
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:260:38
+
+    Error Context: test-results\bmr-registration-charges-m-c1352-tained-Escape-outside-click-chromium\error-context.md
+
+
+[34/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 390px — dialogs contained, dropdowns contained, Escape/outside-click
+  32) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 390px — dialogs contained, dropdowns contained, Escape/outside-click 
+
+    Error: Edit height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    26
+
+      258 |     await expect(edit).toBeVisible({ timeout: 10000 });
+      259 |     const editBox = await touchBox(edit);
+    > 260 |     expect(editBox.h, 'Edit height').toBeGreaterThanOrEqual(TOUCH);
+          |                                      ^
+      261 |     await edit.click({ timeout: 10000 });
+      262 |     const editDlg = page.locator('[role="dialog"]:has(h3:text("Edit registration charge"))');
+      263 |     await expect(editDlg).toBeVisible({ timeout: 10000 });
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:260:38
+
+    Error Context: test-results\bmr-registration-charges-m-a3fcc-tained-Escape-outside-click-chromium\error-context.md
+
+
+[35/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:301:5 › admin 320px — Void action visible, ≥44px, dialog contained
+  33) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:301:5 › admin 320px — Void action visible, ≥44px, dialog contained 
+
+    Error: Details height ≥ 44
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    26
+
+      322 |     await expect(b, `admin card action ${label} visible`).toBeVisible();
+      323 |     const box = await touchBox(b);
+    > 324 |     expect(box.h, `${label} height ≥ ${TOUCH}`).toBeGreaterThanOrEqual(TOUCH);
+          |                                                 ^
+      325 |     expect(box.w, `${label} width ≥ ${TOUCH}`).toBeGreaterThanOrEqual(TOUCH);
+      326 |   }
+      327 |   // This BMR's charge is UNPAID, so Void must be enabled (business rule:
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:324:49
+
+    Error Context: test-results\bmr-registration-charges-m-bfb66-ible-≥44px-dialog-contained-chromium\error-context.md
+
+
+[36/49] [chromium] › tests\bmr-registration-charges-mobile.spec.ts:352:5 › tablet 768px and desktop 1280px — layout switch + regressions
+  34) [chromium] › tests\bmr-registration-charges-mobile.spec.ts:352:5 › tablet 768px and desktop 1280px — layout switch + regressions 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    26
+
+      373 |     const edit = action(card, 'Edit');
+      374 |     await expect(edit).toBeVisible();
+    > 375 |     expect((await touchBox(edit)).h).toBeGreaterThanOrEqual(TOUCH);
+          |                                      ^
+      376 |     expect(cerrs).toEqual([]);
+      377 |     expect(perrs).toEqual([]);
+      378 |     await page.screenshot({ path: path.join(SHOTS, 'regfix-tablet-768.png'), fullPage: true });
+        at E:\real-estate-management-system\tests\bmr-registration-charges-mobile.spec.ts:375:38
+
+    Error Context: test-results\bmr-registration-charges-m-335f3-—-layout-switch-regressions-chromium\error-context.md
+
+
+[37/49] [chromium] › tests\settlements-search.spec.ts:49:7 › Settlements Search › should load settlements page
+[38/49] [chromium] › tests\settlements-search.spec.ts:54:7 › Settlements Search › should search by existing settlement/reference identifier
+[39/49] [chromium] › tests\settlements-search.spec.ts:76:7 › Settlements Search › should search by full customer name
+[40/49] [chromium] › tests\settlements-search.spec.ts:93:7 › Settlements Search › should search by partial customer name
+[41/49] [chromium] › tests\settlements-search.spec.ts:111:7 › Settlements Search › should handle customer with multiple BMR/settlement records
+[42/49] [chromium] › tests\settlements-search.spec.ts:133:7 › Settlements Search › should handle nonexistent search with clean empty state
+[43/49] [chromium] › tests\settlements-search.spec.ts:142:7 › Settlements Search › should preserve status filter when searching
+[44/49] [chromium] › tests\settlements-search.spec.ts:159:7 › Settlements Search › should preserve active filter when searching
+[45/49] [chromium] › tests\settlements-search.spec.ts:173:7 › Settlements Search › should paginate with search
+[46/49] [chromium] › tests\settlements-search.spec.ts:191:7 › Settlements Search › should handle special characters in search
+[47/49] [chromium] › tests\settlements-search.spec.ts:205:7 › Settlements Search › should remain on /financial/settlements URL
+[48/49] [chromium] › tests\settlements-search.spec.ts:214:7 › Settlements Search › should verify RLS - only visible settlements
+[49/49] [chromium] › tests\settlements-search.spec.ts:232:7 › Settlements Search - Admin (requires MFA) › should search settlements as admin
+  34 failed
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 320px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 360px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 375px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 390px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 393px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 402px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 428px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 430px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:135:9 › bmr refunds mobile › mobile 440px — refund cards, hidden table, tap target, data parity, overflow 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:316:7 › bmr refunds mobile › tablet 768 cards + desktop 1280 table, dialog, shared tabs and global refunds intact 
+    [chromium] › tests\bmr-refunds-mobile.spec.ts:365:7 › bmr refunds mobile › negative control 390px — dev charges, registration charges and global refunds cards intact 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 320px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 360px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 375px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 390px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 393px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 402px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 428px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 430px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:124:9 › bmr registration charges mobile › mobile 440px — cards visible, table hidden, touch targets, overflow, errors 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 320px — dialogs contained, dropdowns contained, Escape/outside-click 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:203:7 › mobile 390px — dialogs contained, dropdowns contained, Escape/outside-click 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:301:5 › admin 320px — Void action visible, ≥44px, dialog contained 
+    [chromium] › tests\bmr-registration-charges-mobile.spec.ts:352:5 › tablet 768px and desktop 1280px — layout switch + regressions 
+  1 skipped
+  14 passed (1.9m)

@@ -1,0 +1,18 @@
+signed in as staff@rems-dev.test -> http://localhost:3000/dashboard
+/dashboard                                 -> http://localhost:3000/dashboard
+/customers                                 -> http://localhost:3000/customers
+/bmrs                                      -> http://localhost:3000/bmrs
+/bmrs/0dedbafb-1a51-46bf-8de1-a3ef4af90ff2 -> http://localhost:3000/bmrs/0dedbafb-1a51-46bf-8de1-a3ef4af90ff2
+/financial/payments                        -> http://localhost:3000/financial/payments
+/financial/installments                    -> http://localhost:3000/financial/installments
+/financial/dev-charges                     -> http://localhost:3000/financial/dev-charges
+/financial/registration-charges            -> http://localhost:3000/financial/registration-charges
+/financial/refunds                         -> http://localhost:3000/financial/refunds
+/financial/settlements                     -> http://localhost:3000/financial/settlements
+/land-registration                         -> http://localhost:3000/dashboard
+/documents                                 -> http://localhost:3000/documents
+/search                                    -> http://localhost:3000/search
+
+console/page errors: 1
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+wrote tests/batch4j/staff-browser-smoke.json and 13 screenshots

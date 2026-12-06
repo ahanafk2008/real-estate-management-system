@@ -1,0 +1,67 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 320px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[2/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 360px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[3/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 375px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[4/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 390px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[5/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 393px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[6/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 402px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[7/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 428px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[8/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 430px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[9/14] [chromium] › tests\trash-mobile.spec.ts:195:9 › global trash mobile › mobile 440px — cards readable, filters usable, no overflow, wrapping, tap targets, errors
+[10/14] [chromium] › tests\trash-mobile.spec.ts:277:9 › global trash mobile › mobile 320px — filters submit, empty state clean, Clear filters resets
+[11/14] [chromium] › tests\trash-mobile.spec.ts:277:9 › global trash mobile › mobile 390px — filters submit, empty state clean, Clear filters resets
+[12/14] [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 320px — kebab menu and dialogs contained, long values wrap
+  1) [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 320px — kebab menu and dialogs contained, long values wrap 
+
+    Error: locator.evaluate: Error: strict mode violation: locator('[role="dialog"]:visible').filter({ hasText: 'Restored record data' }).getByRole('button', { name: 'Close', exact: true }) resolved to 2 elements:
+        1) <button type="button" aria-label="Close" class="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent sm:-mr-2 sm:h-8 sm:w-8">…</button> aka getByLabel('Close', { exact: true })
+        2) <button type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition h-8 px-3.5 text-[12.8px] rounded-[4px] min-h-11 sm:min-h-0">Close</button> aka getByText('Close')
+
+    Call log:
+      - waiting for locator('[role="dialog"]:visible').filter({ hasText: 'Restored record data' }).getByRole('button', { name: 'Close', exact: true })
+
+
+      133 |
+      134 | async function touchBox(el: Locator) {
+    > 135 |   return el.evaluate((node) => {
+          |             ^
+      136 |     const r = (node as HTMLElement).getBoundingClientRect();
+      137 |     return { w: Math.round(r.width), h: Math.round(r.height) };
+      138 |   });
+        at touchBox (E:\real-estate-management-system\tests\trash-mobile.spec.ts:135:13)
+        at E:\real-estate-management-system\tests\trash-mobile.spec.ts:401:30
+
+    Error Context: test-results\trash-mobile-global-trash--1add8--contained-long-values-wrap-chromium\error-context.md
+
+
+[13/14] [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 390px — kebab menu and dialogs contained, long values wrap
+  2) [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 390px — kebab menu and dialogs contained, long values wrap 
+
+    Error: locator.evaluate: Error: strict mode violation: locator('[role="dialog"]:visible').filter({ hasText: 'Restored record data' }).getByRole('button', { name: 'Close', exact: true }) resolved to 2 elements:
+        1) <button type="button" aria-label="Close" class="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent sm:-mr-2 sm:h-8 sm:w-8">…</button> aka getByLabel('Close', { exact: true })
+        2) <button type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition bg-surface text-foreground border border-edge hover:bg-surface-muted btn-transition h-8 px-3.5 text-[12.8px] rounded-[4px] min-h-11 sm:min-h-0">Close</button> aka getByText('Close')
+
+    Call log:
+      - waiting for locator('[role="dialog"]:visible').filter({ hasText: 'Restored record data' }).getByRole('button', { name: 'Close', exact: true })
+
+
+      133 |
+      134 | async function touchBox(el: Locator) {
+    > 135 |   return el.evaluate((node) => {
+          |             ^
+      136 |     const r = (node as HTMLElement).getBoundingClientRect();
+      137 |     return { w: Math.round(r.width), h: Math.round(r.height) };
+      138 |   });
+        at touchBox (E:\real-estate-management-system\tests\trash-mobile.spec.ts:135:13)
+        at E:\real-estate-management-system\tests\trash-mobile.spec.ts:401:30
+
+    Error Context: test-results\trash-mobile-global-trash--6d4c4--contained-long-values-wrap-chromium\error-context.md
+
+
+[14/14] [chromium] › tests\trash-mobile.spec.ts:454:7 › global trash mobile › tablet 768px and desktop 1280px — representations and density parity preserved
+  2 failed
+    [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 320px — kebab menu and dialogs contained, long values wrap 
+    [chromium] › tests\trash-mobile.spec.ts:350:9 › global trash mobile › mobile 390px — kebab menu and dialogs contained, long values wrap 
+  12 passed (37.5s)

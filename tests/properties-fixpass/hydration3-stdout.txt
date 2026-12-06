@@ -1,0 +1,12 @@
+
+### B4 PDF sheet open + generate download: total=4 errors=0 hydration=0
+
+### B5 edit save round-trip + restore: total=28 errors=0 hydration=0
+
+### B6 remove sheet open + dismiss: total=0 errors=0 hydration=0
+
+### B7 linked detail + BMR link click: total=9 errors=0 hydration=0
+
+### C2 create flow validation + dropdowns: total=4 errors=0 hydration=0
+
+DONE hydration3

@@ -1,0 +1,214 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs
+  1) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-06680-le-320px-cards-plus-dialogs-chromium\error-context.md
+
+
+[2/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs
+  2) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-f809c-le-360px-cards-plus-dialogs-chromium\error-context.md
+
+
+[3/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs
+  3) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-77876-le-375px-cards-plus-dialogs-chromium\error-context.md
+
+
+[4/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs
+  4) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-7b528-le-390px-cards-plus-dialogs-chromium\error-context.md
+
+
+[5/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs
+  5) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-ea3c4-le-393px-cards-plus-dialogs-chromium\error-context.md
+
+
+[6/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs
+  6) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-610fa-le-402px-cards-plus-dialogs-chromium\error-context.md
+
+
+[7/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs
+  7) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-e1e48-le-428px-cards-plus-dialogs-chromium\error-context.md
+
+
+[8/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs
+  8) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-d04ed-le-430px-cards-plus-dialogs-chromium\error-context.md
+
+
+[9/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs
+  9) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |       const cards = await page.locator('main ul.lg\\:hidden li').count();
+      39 |       const empty = await page.getByText('No development charges').first().isVisible().catch(() => false);
+    > 40 |       expect(cards > 0 || empty).toBe(true);
+         |                                  ^
+      41 |       expect(await page.locator('main table').first().isVisible().catch(() => false)).toBe(false);
+      42 |       const addBtn = page.locator('main button').filter({ hasText: /Add charge/ }).first();
+      43 |       // Staff is Class A for dev charges — the Add action must be present.
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:40:34
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-9c604-le-440px-cards-plus-dialogs-chromium\error-context.md
+
+
+[10/10] [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard
+  10) [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      118 |     await dp.waitForLoadState('domcontentloaded');
+      119 |     await expect(dp.locator('main table').first()).toBeVisible({ timeout: 15000 });
+    > 120 |     expect(await dp.locator('main ul.lg\\:hidden').count()).toBe(1);
+          |                                                             ^
+      121 |     expect(await dp.locator('main ul.lg\\:hidden li').first().isVisible().catch(() => false)).toBe(false);
+      122 |     await d.close();
+      123 |     const p = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        at E:\real-estate-management-system\tests\bmr-dev-charges-mobile.spec.ts:120:61
+
+    Error Context: test-results\bmr-dev-charges-mobile-bmr-b1b92-op-1280-plus-payments-guard-chromium\error-context.md
+
+
+  10 failed
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 320px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 360px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 375px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 390px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 393px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 402px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 428px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 430px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:21:9 › bmr dev charges mobile › mobile 440px cards plus dialogs 
+    [chromium] › tests\bmr-dev-charges-mobile.spec.ts:102:7 › bmr dev charges mobile › tablet 768 plus desktop 1280 plus payments guard 

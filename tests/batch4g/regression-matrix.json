@@ -1,0 +1,90 @@
+{
+  "batch": "4G",
+  "date": "2026-09-17",
+  "note": "Machine-observed results for the previous-batch regression suite required by Batch 4G sections 12/13/14/15. All observations taken on the running app (localhost:3000) AFTER the Batch 4G edit, to prove previous batches were not disturbed.",
+  "batch4B": {
+    "requirement": "Each of the six real financial routes must have exactly one correct active financial navigation item.",
+    "detectionMethod": "Batch 4B's documented method: count nav links whose accent-indicator <span> has a non-transparent computed background-color; deduplicate desktop sidebar + mobile drawer by href.",
+    "routes": [
+      { "route": "/financial/payments", "activeCount": 1, "active": ["Payments"], "correct": true },
+      { "route": "/financial/installments", "activeCount": 1, "active": ["Installments"], "correct": true },
+      { "route": "/financial/dev-charges", "activeCount": 1, "active": ["Development Charges"], "correct": true },
+      { "route": "/financial/registration-charges", "activeCount": 1, "active": ["Registration Charges"], "correct": true },
+      { "route": "/financial/refunds", "activeCount": 1, "active": ["Refunds"], "correct": true },
+      { "route": "/financial/settlements", "activeCount": 1, "active": ["Settlements"], "correct": true }
+    ],
+    "verdict": "PASS — intact, not modified by 4G"
+  },
+  "batch4D": {
+    "requirement": "Notification -> Search must still appear in the mobile header at 390px and 320px; Search button exists; Search opens the existing GlobalSearch; typing works; no avatar unexpectedly returns; drawer remains functional; no horizontal overflow.",
+    "viewport390": {
+      "searchButtonFound": true,
+      "searchAriaLabel": "Search",
+      "searchButtonBox": { "w": 36, "h": 36, "x": 342 },
+      "notificationBellFound": true,
+      "bellImmediatelyLeftOfSearch": true,
+      "nonButtonRoundAvatarElements": 0,
+      "searchOpensGlobalSearch": true,
+      "inputAutofocused": true,
+      "inputValueAfterTyping": "BMR",
+      "listboxRendered": true,
+      "engineResponse": "No results for \u201cBMR\u201d. Try a name, phone, BMR number, plot or receipt reference.",
+      "emptyStateIsCorrectBecauseDevDatasetIsEmpty": true,
+      "secondQuery": { "input": "a", "response": "No results for \u201ca\u201d. ..." },
+      "escape1": "closes result listbox (listbox removed, input remains)",
+      "escape2": "closes mobile search surface (trigger aria-label back to 'Search', focus restored to trigger, container hidden)",
+      "drawerOpens": true,
+      "drawerContainsNav": true,
+      "drawerShowsSignedInAs": true,
+      "drawerSignOutButton": true,
+      "horizontalOverflow": false
+    },
+    "viewport320": {
+      "searchButtonFound": true,
+      "searchButtonBox": { "w": 36, "h": 36, "x": 272 },
+      "notificationBellBox": { "w": 36, "h": 36, "x": 230 },
+      "bellLeftOfSearch_noOverlap": true,
+      "nonButtonRoundAvatarElements": 0,
+      "searchOpensGlobalSearch": true,
+      "inputAutofocused": true,
+      "inputBox": { "w": 176, "h": 36, "x": 48, "right": 224 },
+      "clipped": false,
+      "horizontalOverflow": false
+    },
+    "verdict": "PASS — intact, not modified by 4G"
+  },
+  "batch4E": {
+    "requirement": "Correct banner route title on /search and /financial/registration-charges; representative pages still have exactly one <h1>.",
+    "bannerTitles": [
+      { "route": "/search", "bannerTitle": "Search", "correct": true },
+      { "route": "/financial/registration-charges", "bannerTitle": "Registration Charges", "correct": true }
+    ],
+    "documentTitleNote": "document.title is uniformly the static app title 'Real Estate ERP' on every route (pre-existing, unchanged by 4E and by 4G). Batch 4E corrected the in-app banner route title, which is the title this batch re-verified.",
+    "h1Census": [
+      { "route": "/dashboard", "h1Count": 1, "h1": "Dashboard" },
+      { "route": "/bmrs", "h1Count": 1, "h1": "BMR Accounts" },
+      { "route": "/financial/payments", "h1Count": 1, "h1": "Payments" },
+      { "route": "/financial/registration-charges", "h1Count": 1, "h1": "Registration Charges" },
+      { "route": "/search", "h1Count": 1, "h1": "Search" }
+    ],
+    "verdict": "PASS — intact, not modified by 4G"
+  },
+  "batch4F": {
+    "requirement": "Representative interactive filter chips still render at approximately 28px height, remain tappable, retain selected state, preserve filtering URL/query behaviour, and have no overlap/overflow.",
+    "selector": "a.filter-chip",
+    "interactionProof": {
+      "route": "/bmrs",
+      "beforeClick": "chips: All(bg-accent, rgb(76,139,106)) / Active(transparent) / Cancelled(transparent); URL /bmrs?q=&status=",
+      "action": "clicked the 'Active' chip",
+      "afterClick": "URL /bmrs?q=&status=ACTIVE; selected styling MOVED to Active (bg-accent, rgb(76,139,106)); All + Cancelled transparent; all chips still 28px",
+      "conclusion": "selected state + URL/query filtering behaviour preserved"
+    },
+    "routes": [
+      { "route": "/bmrs", "chipCount": 3, "heights": [28, 28, 28], "widths": [38.7, 58.3, 78.4], "horizontalOverflow": false },
+      { "route": "/financial/payments", "chipCount": 4, "heights": [28, 28, 28, 28], "widths": [38.7, 58.3, 78.4, 72.4], "horizontalOverflow": false },
+      { "route": "/financial/dev-charges", "chipCount": 7, "heights": [28, 28, 28, 28], "horizontalOverflow": false },
+      { "route": "/financial/registration-charges", "chipCount": 3, "heights": [28, 28, 28], "widths": [38.7, 58.3, 61.9], "horizontalOverflow": false }
+    ],
+    "verdict": "PASS — intact, not modified by 4G"
+  }
+}

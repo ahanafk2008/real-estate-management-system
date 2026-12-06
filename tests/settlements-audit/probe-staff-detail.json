@@ -1,0 +1,19 @@
+{
+ "detailHref": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+ "adminView": {
+  "h1": "Settlement",
+  "historyCard": true,
+  "auditEvents": false,
+  "pdf": true
+ },
+ "staff": {
+  "signedIn": true,
+  "url": "http://localhost:3000/dashboard",
+  "h1": "Settlement",
+  "subtitle": "BMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+  "historyCard": false,
+  "auditEvents": false,
+  "pdf": true,
+  "allocationRows": 10
+ }
+}

@@ -1,0 +1,249 @@
+[
+ {
+  "viewport": "320x568",
+  "errors": [
+   "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: /Settlement method/i }).first()\u001b[22m\n"
+  ],
+  "pickerMeasure": {
+   "innerWidth": 320,
+   "innerHeight": 568,
+   "docScrollWidth": 320,
+   "docClientWidth": 320,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [],
+   "bodyScrollLocked": ""
+  },
+  "results": [
+   "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+  ],
+  "urlAfterPick": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "formMeasure": {
+   "innerWidth": 320,
+   "innerHeight": 568,
+   "docScrollWidth": 320,
+   "docClientWidth": 320,
+   "pageOverflow": 0,
+   "offenders": [
+    {
+     "tag": "span",
+     "cls": "min-w-0",
+     "text": "BMR 218ActiveMahmud Hasan · DEMO Riverside Extension",
+     "rightOver": -193,
+     "selfOver": 22,
+     "overflowX": "visible"
+    },
+    {
+     "tag": "span",
+     "cls": "flex items-center gap-2",
+     "text": "BMR 218Active",
+     "rightOver": -193,
+     "selfOver": 22,
+     "overflowX": "visible"
+    }
+   ],
+   "offenderCount": 2,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [
+    "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+   ],
+   "bodyScrollLocked": ""
+  }
+ },
+ {
+  "viewport": "360x640",
+  "errors": [
+   "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: /Settlement method/i }).first()\u001b[22m\n"
+  ],
+  "pickerMeasure": {
+   "innerWidth": 360,
+   "innerHeight": 640,
+   "docScrollWidth": 360,
+   "docClientWidth": 360,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [],
+   "bodyScrollLocked": ""
+  },
+  "results": [
+   "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+  ],
+  "urlAfterPick": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "formMeasure": {
+   "innerWidth": 360,
+   "innerHeight": 640,
+   "docScrollWidth": 360,
+   "docClientWidth": 360,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [
+    "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+   ],
+   "bodyScrollLocked": ""
+  }
+ },
+ {
+  "viewport": "375x667",
+  "errors": [
+   "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: /Settlement method/i }).first()\u001b[22m\n"
+  ],
+  "pickerMeasure": {
+   "innerWidth": 375,
+   "innerHeight": 667,
+   "docScrollWidth": 375,
+   "docClientWidth": 375,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [],
+   "bodyScrollLocked": ""
+  },
+  "results": [
+   "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+  ],
+  "urlAfterPick": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "formMeasure": {
+   "innerWidth": 375,
+   "innerHeight": 667,
+   "docScrollWidth": 375,
+   "docClientWidth": 375,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [
+    "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+   ],
+   "bodyScrollLocked": ""
+  }
+ },
+ {
+  "viewport": "390x844",
+  "errors": [
+   "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: /Settlement method/i }).first()\u001b[22m\n"
+  ],
+  "pickerMeasure": {
+   "innerWidth": 390,
+   "innerHeight": 844,
+   "docScrollWidth": 390,
+   "docClientWidth": 390,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [],
+   "bodyScrollLocked": ""
+  },
+  "results": [
+   "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+  ],
+  "urlAfterPick": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "formMeasure": {
+   "innerWidth": 390,
+   "innerHeight": 844,
+   "docScrollWidth": 390,
+   "docClientWidth": 390,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [
+    "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+   ],
+   "bodyScrollLocked": ""
+  }
+ },
+ {
+  "viewport": "414x896",
+  "errors": [
+   "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: /Settlement method/i }).first()\u001b[22m\n"
+  ],
+  "pickerMeasure": {
+   "innerWidth": 414,
+   "innerHeight": 896,
+   "docScrollWidth": 414,
+   "docClientWidth": 414,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [],
+   "bodyScrollLocked": ""
+  },
+  "results": [
+   "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+  ],
+  "urlAfterPick": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+  "formMeasure": {
+   "innerWidth": 414,
+   "innerHeight": 896,
+   "docScrollWidth": 414,
+   "docClientWidth": 414,
+   "pageOverflow": 0,
+   "offenders": [],
+   "offenderCount": 0,
+   "moneyCells": [],
+   "pagerExists": false,
+   "createLink": false,
+   "detailsLinks": 0,
+   "h1": "Early Settlement",
+   "subtitle": "Pay the entire remaining balance in one go",
+   "rowText": [
+    "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88"
+   ],
+   "bodyScrollLocked": ""
+  }
+ }
+]

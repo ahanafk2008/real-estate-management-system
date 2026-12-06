@@ -1,0 +1,159 @@
+{
+ "label": "probe-session",
+ "url": "http://localhost:3000/financial/settlements",
+ "status": 200,
+ "h1": "Settlements",
+ "subtitle": "16 active settlements · completed BMRs",
+ "firstParagraph": "16 active settlements · completed BMRs",
+ "emptyStateTitle": null,
+ "bodyHead": "RE\n\nMeridian\n\nREAL ESTATE OS\n\nWORKSPACE\n\nDashboard\nCustomers\nBMR Accounts\nProperties\nProjects\n\nFINANCIAL\n\nPayments\nInstallments\nDevelopment Charges\nRegistration Charges\nRefunds\nSettlements\n\nOWNERSHIP & REGISTRATION\n\nLand Registration\n\nRECORDS\n\nDocuments\nActivity\nAudit Logs\nTrash\n\nSYSTEM\n\nSettings\n\nINTERNAL WORKSPACE\n\nSigned in as Dev Admin\n\nFINANCIAL\n\nSettlements\n\nCtrl K\n78\nDA\nDev Admin\nADMINISTRATOR\nSettlements\n\n16 active settlements · completed BMRs\n\nNew Settlement\nActive settlements\nBMR\tCUSTOMER\tTOTAL PAID (NET)\tTOTAL PAYABLE\nBMR 307\nView settlement details for BMR 307\n\tMahmuda Khatun\t৳2,46,500\t৳2,46,500\nBMR 301\nView settlement details for BMR 301\n\tAyesha Siddiqua\t৳3,33,000\t৳3,33,000\nBMR ",
+ "rows": [
+  [
+   "BMR 307View settlement details for BMR 307",
+   "Mahmuda Khatun",
+   "৳2,46,500",
+   "৳2,46,500"
+  ],
+  [
+   "BMR 301View settlement details for BMR 301",
+   "Ayesha Siddiqua",
+   "৳3,33,000",
+   "৳3,33,000"
+  ],
+  [
+   "BMR 305View settlement details for BMR 305",
+   "Tania Akther",
+   "৳3,09,000",
+   "৳3,09,000"
+  ],
+  [
+   "BMR 311View settlement details for BMR 311",
+   "Jashim Uddin Talukder",
+   "৳3,35,000",
+   "৳3,35,000"
+  ],
+  [
+   "BMR 313View settlement details for BMR 313",
+   "Mizanur Rahman Mollah",
+   "৳2,31,500",
+   "৳2,31,500"
+  ],
+  [
+   "BMR 223View settlement details for BMR 223",
+   "Asif Rahman (fake)",
+   "৳1,40,000",
+   "৳1,40,000"
+  ],
+  [
+   "BMR 229View settlement details for BMR 229",
+   "Jashim Uddin Talukder",
+   "৳21,20,000",
+   "৳21,20,000"
+  ],
+  [
+   "BMR 228View settlement details for BMR 228",
+   "Mahmuda Khatun",
+   "৳32,50,000",
+   "৳32,50,000"
+  ],
+  [
+   "BMR 243View settlement details for BMR 243",
+   "Tasnim Akter",
+   "৳34,05,000",
+   "৳34,05,000"
+  ],
+  [
+   "BMR 227View settlement details for BMR 227",
+   "Kamrul Hasan",
+   "৳50,00,000",
+   "৳50,00,000"
+  ],
+  [
+   "BMR 226View settlement details for BMR 226",
+   "Tania Akther",
+   "৳37,50,000",
+   "৳37,50,000"
+  ],
+  [
+   "BMR 225View settlement details for BMR 225",
+   "Farhan Siddique",
+   "৳45,85,000",
+   "৳45,85,000"
+  ],
+  [
+   "BMR 244View settlement details for BMR 244",
+   "Shakil Ahmed",
+   "৳22,00,000",
+   "৳22,00,000"
+  ],
+  [
+   "BMR 220View settlement details for BMR 220",
+   "Shirin Sultana",
+   "৳2,42,000",
+   "৳2,42,000"
+  ],
+  [
+   "BMR 217View settlement details for BMR 217",
+   "Rezaul Karim",
+   "৳3,18,000",
+   "৳3,18,000"
+  ],
+  [
+   "BMR 216View settlement details for BMR 216",
+   "Farhana Rahman",
+   "৳3,48,000",
+   "৳3,48,000"
+  ]
+ ],
+ "cardCount": 16,
+ "cardFirst": "BMR 307CustomerMahmuda KhatunTotal paid (net)৳2,46,500Total payable৳2,46,500Details",
+ "pager": null,
+ "paginationLinks": [],
+ "detailLinks": [
+  "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+  "/financial/settlements/f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+  "/financial/settlements/7479ada5-336b-47f2-b8f0-69c95ec6a893",
+  "/financial/settlements/c8a383f9-b305-4bb2-be84-de8a9fc41835",
+  "/financial/settlements/2cb659f9-3465-4c51-afc5-ddaca43c9257",
+  "/financial/settlements/e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+  "/financial/settlements/f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+  "/financial/settlements/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+  "/financial/settlements/168078c2-1911-4418-9a07-f0dd24da553f",
+  "/financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3",
+  "/financial/settlements/8591b9e1-2679-4641-a634-76424825adc4",
+  "/financial/settlements/d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+  "/financial/settlements/26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+  "/financial/settlements/3f27e316-cb1b-4197-a849-bfd8666df7d9",
+  "/financial/settlements/ca3bf684-3242-48c9-bef5-a7f1537c1095",
+  "/financial/settlements/c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+  "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+  "/financial/settlements/f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+  "/financial/settlements/7479ada5-336b-47f2-b8f0-69c95ec6a893",
+  "/financial/settlements/c8a383f9-b305-4bb2-be84-de8a9fc41835",
+  "/financial/settlements/2cb659f9-3465-4c51-afc5-ddaca43c9257",
+  "/financial/settlements/e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+  "/financial/settlements/f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+  "/financial/settlements/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+  "/financial/settlements/168078c2-1911-4418-9a07-f0dd24da553f",
+  "/financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3",
+  "/financial/settlements/8591b9e1-2679-4641-a634-76424825adc4",
+  "/financial/settlements/d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+  "/financial/settlements/26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+  "/financial/settlements/3f27e316-cb1b-4197-a849-bfd8666df7d9",
+  "/financial/settlements/ca3bf684-3242-48c9-bef5-a7f1537c1095",
+  "/financial/settlements/c2420d2a-5fde-44f9-a5f6-05faaba966ec"
+ ],
+ "innerWidth": 1280,
+ "docScrollWidth": 1280,
+ "docClientWidth": 1280,
+ "bodyScrollWidth": 1280,
+ "mainScrollWidth": 1026,
+ "mainClientWidth": 1026,
+ "tableScroll": {
+  "clientWidth": 960,
+  "scrollWidth": 960
+ },
+ "pagerVisible": false,
+ "consoleErrors": [],
+ "badResponses": []
+}

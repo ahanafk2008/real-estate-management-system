@@ -1,0 +1,449 @@
+{
+  "batch_id": "import-batch-20261028",
+  "status": "OFFLINE_PREFLIGHT_NOT_APPROVED",
+  "business_records_written": 0,
+  "scope": {
+    "ready_accounts": 8,
+    "customers": 8,
+    "projects": 1,
+    "properties": 9,
+    "bmr_headers": 8,
+    "booking_links": 8,
+    "official_payments": 0,
+    "official_installments": 0,
+    "staged_payment_rows": 171,
+    "staged_certain_rows": 79,
+    "staged_uncertain_rows": 92
+  },
+  "totals": {
+    "booking_amount_bdt": "145000",
+    "staged_payment_rows_bdt": "766955"
+  },
+  "project": {
+    "name": null,
+    "status": "BLOCKED_PENDING_CLIENT_APPROVED_NAME",
+    "note": "The PDF prints no project name. A single project is planned; its name must be approved before any write."
+  },
+  "schedule_mode": {
+    "value": "LEGACY_PENDING",
+    "status": "BLOCKED_PENDING_APPROVAL",
+    "note": "A BMR header cannot be created with the current schema without 50 installments. A header-only legacy mode is proposed; no installments or payments are created."
+  },
+  "accounts": [
+    {
+      "import_ref": "PDF-P03-BMR105",
+      "source_pages": [
+        3,
+        4
+      ],
+      "bmr_number": "105",
+      "bmr_number_raw": {
+        "printed_bmr": "105",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "মো: রমজান আলী",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "হাজী সোলতান আহমদ",
+        "address_bn": "ও আর নিজাম রোড, চট্টগ্রাম",
+        "phone_raw": "01819626778"
+      },
+      "booking": {
+        "date_raw": "১০/১২/০৪",
+        "date_iso": "2004-12-10",
+        "date_interpretation": "১০/১২/০৪ read as 2004-12-10; two-digit year expanded to 2004",
+        "amount_bdt": "15000"
+      },
+      "katha_raw": "৩ (তিন)",
+      "katha_value": 3.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "329/এ",
+          "plot_raw": "৩২৯/এ",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 48,
+        "certain": 34,
+        "uncertain": 14,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "92455"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows 1-49 are present; installment 50 is absent.",
+        "booking_amount_note": "Header reads ১৫,০০০ (15,000); an earlier working note said 12,000 and is corrected here."
+      }
+    },
+    {
+      "import_ref": "PDF-P05-BMR107",
+      "source_pages": [
+        5
+      ],
+      "bmr_number": "107",
+      "bmr_number_raw": {
+        "printed_bmr": "107",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "মো: মহসীন",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "ওয়াকিল আহমদ",
+        "address_bn": "দ: রাজানগর, দামাইর হাট",
+        "phone_raw": null
+      },
+      "booking": {
+        "date_raw": "11/12/04",
+        "date_iso": "2004-12-11",
+        "date_interpretation": "11/12/04 read as 2004-12-11; two-digit year expanded to 2004",
+        "amount_bdt": "15000"
+      },
+      "katha_raw": "৩ (তিন)",
+      "katha_value": 3.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "388/এ",
+          "plot_raw": "৩৮৮/এ",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 4,
+        "certain": 1,
+        "uncertain": 3,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "55000"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Only rows 1-26 appear; installments 27-50 are absent.",
+        "amount_note": "Installment amounts are variable (6000/3000/27000/19000), incompatible with REMS's one fixed installment_amount per BMR."
+      }
+    },
+    {
+      "import_ref": "PDF-P07-BMR113",
+      "source_pages": [
+        7
+      ],
+      "bmr_number": "113",
+      "bmr_number_raw": {
+        "printed_bmr": "113",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "মো: আনোয়ারুল আলম চৌধুরী",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মৃত শাহআলম চৌধুরী",
+        "address_bn": "রাজানগর, দামাইরহাট, রাঙ্গুনিয়া",
+        "phone_raw": "01818-017603"
+      },
+      "booking": {
+        "date_raw": "14/12/04",
+        "date_iso": "2004-12-14",
+        "date_interpretation": "14/12/04 read as 2004-12-14; two-digit year expanded to 2004",
+        "amount_bdt": "15000"
+      },
+      "katha_raw": "০৩ (তিন)",
+      "katha_value": 3.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/412",
+          "plot_raw": "এ/৪১২",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 26,
+        "certain": 11,
+        "uncertain": 15,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "90300"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows stop at 42; installments 43-50 are absent.",
+        "cheque_note": "Two separate UCBL cheques of 25,000 each are written below the table; their relationship to installment rows is not stated."
+      }
+    },
+    {
+      "import_ref": "PDF-P08-BMR114",
+      "source_pages": [
+        8
+      ],
+      "bmr_number": "114",
+      "bmr_number_raw": {
+        "printed_bmr": "114",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "মিসেস ছেনোয়ারা বেগম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "আলহাজ্ব জাহাঙ্গীর আলম",
+        "address_bn": "হালিমপুর, ঠাকুরছড়া, রাঙ্গুনিয়া",
+        "phone_raw": "01819-646547"
+      },
+      "booking": {
+        "date_raw": "14/12/04",
+        "date_iso": "2004-12-14",
+        "date_interpretation": "14/12/04 read as 2004-12-14; two-digit year expanded to 2004",
+        "amount_bdt": "15000"
+      },
+      "katha_raw": "০৩ (তিন)",
+      "katha_value": 3.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/411",
+          "plot_raw": "এ/৪১১",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 24,
+        "certain": 11,
+        "uncertain": 13,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "105400"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows 1-45 are present; installments 46-50 are absent.",
+        "range_note": "35-36 with 8,400 is internally inconsistent; the range may actually be 35-38."
+      }
+    },
+    {
+      "import_ref": "PDF-P09-BMR115",
+      "source_pages": [
+        9
+      ],
+      "bmr_number": "115",
+      "bmr_number_raw": {
+        "printed_bmr": "115",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "মো: খোরশেদ আলম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মাষ্টার নবীর হোসেন",
+        "address_bn": "রাজানগর, রাঙ্গুনিয়া, দামাইরহাট",
+        "phone_raw": "01819-336142"
+      },
+      "booking": {
+        "date_raw": "14/12/04",
+        "date_iso": "2004-12-14",
+        "date_interpretation": "14/12/04 read as 2004-12-14; two-digit year expanded to 2004",
+        "amount_bdt": "30000"
+      },
+      "katha_raw": "০৬ (ছয়)",
+      "katha_value": 6.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/402",
+          "plot_raw": "এ/৪০২,৪০৩",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        },
+        {
+          "plot_display": "এ/403",
+          "plot_raw": "এ/৪০২,৪০৩",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 14,
+        "certain": 5,
+        "uncertain": 9,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "166000"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows 1-30 are present; installments 31-50 are absent.",
+        "range_note": "21-30 totals 82,000, which is not a multiple of the 4,200 installment amount."
+      }
+    },
+    {
+      "import_ref": "PDF-P10-BMR126",
+      "source_pages": [
+        10
+      ],
+      "bmr_number": "126",
+      "bmr_number_raw": {
+        "printed_bmr": "126",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "আলহাজ্ব নুরুল হুদা",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মরহুম কোরবান আহমদ",
+        "address_bn": "উত্তর সত্তা, রাউজান",
+        "phone_raw": null
+      },
+      "booking": {
+        "date_raw": "25/12/04",
+        "date_iso": "2004-12-25",
+        "date_interpretation": "25/12/04 read as 2004-12-25; two-digit year expanded to 2004",
+        "amount_bdt": "20000"
+      },
+      "katha_raw": "০৪ (চার)",
+      "katha_value": 4.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/85",
+          "plot_raw": "এ/৮৫",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 24,
+        "certain": 3,
+        "uncertain": 21,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "142800"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "dense_handwriting": "Rows 21-50 and the two 20,000 cheques are handwritten and contain several ambiguous dates.",
+        "duplicate_note": "Installment 35 appears twice (printed 2,800 cash plus a later handwritten 2,800). The two cheque notes share IMR 906 with row 45-50."
+      }
+    },
+    {
+      "import_ref": "PDF-P11-BMR127",
+      "source_pages": [
+        11
+      ],
+      "bmr_number": "127",
+      "bmr_number_raw": {
+        "printed_bmr": "127",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "আব্দুল মালেক",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মরহুম হাজী সোলতান আহমদ",
+        "address_bn": "রাজানগর, ধামাইরহাট, রাঙ্গুনিয়া",
+        "phone_raw": null
+      },
+      "booking": {
+        "date_raw": "29/12/04",
+        "date_iso": "2004-12-29",
+        "date_interpretation": "29/12/04 read as 2004-12-29; two-digit year expanded to 2004",
+        "amount_bdt": "15000"
+      },
+      "katha_raw": "০৩ (তিন)",
+      "katha_value": 3.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/384",
+          "plot_raw": "এ/৩৮৪",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 13,
+        "certain": 5,
+        "uncertain": 8,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "52500"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows 1-25 are present; installments 26-50 are absent.",
+        "range_note": "22-25 is four installments but the amount 6,300 equals only three."
+      }
+    },
+    {
+      "import_ref": "PDF-P12-BMR147",
+      "source_pages": [
+        12
+      ],
+      "bmr_number": "147",
+      "bmr_number_raw": {
+        "printed_bmr": "147",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "customer": {
+        "full_name_bn": "কুলসুমা বেগম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মোশতাক",
+        "address_bn": "বাড়ি-৫৬৫ রোড-০৪, ব্লক-বি, চাঁদগাঁও আ/এ",
+        "phone_raw": "011212167"
+      },
+      "booking": {
+        "date_raw": "06/01/05",
+        "date_iso": "2005-01-06",
+        "date_interpretation": "06/01/05 read as 2005-01-06; two-digit year expanded to 2005",
+        "amount_bdt": "20000"
+      },
+      "katha_raw": "০৪ (চার)",
+      "katha_value": 4.0,
+      "katha_note": null,
+      "plots": [
+        {
+          "plot_display": "এ/178",
+          "plot_raw": "এ/১৭৮",
+          "block_raw": "এ",
+          "status_raw": null,
+          "digit_convention": "WESTERN_DIGITS_BLOCK_PRESERVED"
+        }
+      ],
+      "payment_rows": {
+        "total": 18,
+        "certain": 9,
+        "uncertain": 9,
+        "certain_amount_bdt": null,
+        "total_amount_bdt": "62500"
+      },
+      "printed_total_bdt": null,
+      "flags": {
+        "missing_installments": "Rows 1-18 and handwritten rows 26-30 are present; installments 19-25 are absent.",
+        "duplicate_note": "The 3,600 row and the 4,000 cheque note both use IMR 982."
+      }
+    }
+  ],
+  "header_holds": [
+    "PDF-P01-BMR101",
+    "PDF-P06-BMR111"
+  ],
+  "held_accounts": [
+    "PDF-P13-BMR315-TMR1908",
+    "PDF-P14-BMR155-TMR1912",
+    "PDF-P15-BMR1929"
+  ],
+  "warnings": [],
+  "no_write_confirmation": {
+    "database_writes": 0,
+    "schema_changes": 0,
+    "application_changes": 0
+  }
+}

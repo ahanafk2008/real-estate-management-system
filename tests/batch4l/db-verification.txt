@@ -1,0 +1,85 @@
+BATCH 4L — READ-ONLY DATABASE VERIFICATION (all queries SELECT / catalog-only; zero writes)
+
+-- Roles ---------------------------------------------------------------------
+select role, count(*) from public.profiles group by role order by role;
+ADMIN|4
+STAFF|1
+
+-- BMR ownership by profile --------------------------------------------------
+profiles x bmr_accounts (owner_id):
+ahanaf376@gmail.com          | ADMIN | 20
+admin@rems-dev.test          | ADMIN | 15
+mfa-matrix-admin-1789059311  | ADMIN | 0
+mfa-matrix-admin-1788991506  | ADMIN | 0
+staff@rems-dev.test          | STAFF | 0
+
+-- Owner distribution across business tables ---------------------------------
+tables with an owner_id column (information_schema):
+audit_logs, bmr_accounts, customers, deleted_records, land_registrations,
+projects, properties   (payments/installments/etc. inherit via parent owner)
+
+counts by owner (read-only):
+customers           00000000-0000-0000-0000-000000000001 | 12
+customers           8bca58dc-0b65-43f8-bde8-b6583678d3db | 30
+bmr_accounts        00000000-0000-0000-0000-000000000001 | 15
+bmr_accounts        8bca58dc-0b65-43f8-bde8-b6583678d3db | 20
+land_registrations  00000000-0000-0000-0000-000000000001 | 3
+projects            00000000-0000-0000-0000-000000000001 | 6
+projects            8bca58dc-0b65-43f8-bde8-b6583678d3db | 5
+properties          00000000-0000-0000-0000-000000000001 | 30
+properties          8bca58dc-0b65-43f8-bde8-b6583678d3db | 40
+deleted_records     00000000-0000-0000-0000-000000000001 | 2
+audit_logs          00000000-0000-0000-0000-000000000001 | 987 (+ 8 rows from other test-session actors)
+                    => STAFF (…0002) owns ZERO rows in every business table.
+
+-- require_admin() coverage (re-verified 4L) ---------------------------------
+select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+where n.nspname='public' and p.prosrc like '%require_admin%';
+=> 29
+
+Function list (all 29, sorted):
+apply_allocation_plan, bounce_cheque, cancel_bmr, cancel_payment, cancel_refund,
+cancel_settlement, correct_bmr_financials, create_bmr, create_development_charge,
+create_land_registration, create_registration_charge, early_settlement,
+edit_bmr_property_booking_money, edit_development_charge,
+edit_installment_schedule, edit_payment, edit_registration_charge,
+generate_installments, link_plot_to_bmr, rebuild_bmr_caches, record_payment,
+refund_payment, remove_bmr_document, remove_customer, remove_customer_document,
+remove_project, remove_property, transfer_ownership, void_registration_charge
+
+-- require_admin() live body (read-only) ------------------------------------
+  v_session := auth.uid();
+  if v_session is null then raise exception 'no authenticated session ...'; end if;
+  v_actor := coalesce(p_actor_id, v_session);
+  if v_actor is distinct from v_session then raise exception 'actor % does not match the authenticated session %'; end if;
+  select role, is_active into r, act from public.profiles where id = v_actor;
+  if r is null or not act then raise exception 'actor % is not an active staff member'; end if;
+  if r <> 'ADMIN' then raise exception 'actor % does not have ADMIN role'; end if;
+  return v_actor;
+
+-- Ownership-helper functions (owner_id = auth.uid() everywhere) -------------
+owns_bmr              : bmr_accounts      .owner_id = auth.uid()
+owns_customer         : customers         .owner_id = auth.uid()
+owns_deleted_record   : deleted_records   .owner_id = auth.uid()
+owns_land_registration: land_registrations.owner_id = auth.uid()
+owns_project          : projects          .owner_id = auth.uid()
+owns_property         : properties        .owner_id = auth.uid()
+owns_source_row       : customers/projects/properties/customer_documents/bmr_documents — all via owner_id = auth.uid()
+=> No role-based exception exists in any ownership helper.
+
+-- transfer_ownership (live definition, excerpt) -----------------------------
+  v_actor := public.require_admin(p_actor_id);
+  if not public.owns_bmr(p_bmr_id) then raise exception '...not owned by the authenticated user'; end if;
+  if not public.owns_customer(p_new_owner_customer_id) then ... end if;
+  -- closes current ownership_history period, opens new one for the new
+  -- CUSTOMER (owner_customer_id). It NEVER touches bmr_accounts.owner_id
+  -- (the profile-owner column) — that column is immutable per 00021.
+-- Also: docs/BUSINESS_RULES.md lines 137–145 — this workflow is RETIRED
+-- ("no active UI/action path uses transfers").
+
+-- Table triggers on root tables (no owner/role mutation triggers) -----------
+customers : trg_customers_updated_at (updated_at only)
+projects  : trg_projects_updated_at  (updated_at only)
+properties: trg_properties_updated_at, trg_properties_guard (status-transition rules)
+
+Assignment/transfer-of-profile-ownership objects: NONE exist.

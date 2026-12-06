@@ -1,0 +1,787 @@
+{
+ "320x568": {
+  "search": {
+   "rect": {
+    "l": 16,
+    "r": 304,
+    "t": 155,
+    "b": 191,
+    "w": 288,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "chips": [
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 202,
+     "b": 230,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Active",
+    "rect": {
+     "l": 62,
+     "r": 120,
+     "t": 202,
+     "b": 230,
+     "w": 58,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Cancelled",
+    "rect": {
+     "l": 124,
+     "r": 202,
+     "t": 202,
+     "b": 230,
+     "w": 78,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 244,
+     "b": 272,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Paid",
+    "rect": {
+     "l": 62,
+     "r": 110,
+     "t": 244,
+     "b": 272,
+     "w": 48,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Partially paid",
+    "rect": {
+     "l": 114,
+     "r": 210,
+     "t": 244,
+     "b": 272,
+     "w": 96,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Unpaid",
+    "rect": {
+     "l": 214,
+     "r": 278,
+     "t": 244,
+     "b": 272,
+     "w": 63,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   }
+  ],
+  "firstDetails": {
+   "rect": {
+    "l": 196,
+    "r": 287,
+    "t": 514,
+    "b": 550,
+    "w": 91,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "firstBmr": {
+   "rect": {
+    "l": 33,
+    "r": 85,
+    "t": 363,
+    "b": 379,
+    "w": 52,
+    "h": 16
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "pager": {
+   "links": [
+    {
+     "t": "1",
+     "rect": {
+      "l": 175,
+      "r": 203,
+      "t": 7908,
+      "b": 7934,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    },
+    {
+     "t": "2",
+     "rect": {
+      "l": 207,
+      "r": 235,
+      "t": 7908,
+      "b": 7934,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    },
+    {
+     "t": "Next",
+     "rect": {
+      "l": 239,
+      "r": 287,
+      "t": 7908,
+      "b": 7934,
+      "w": 48,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    }
+   ]
+  },
+  "tapOpen": 1,
+  "closeBtn": {
+   "x": 271,
+   "y": 29,
+   "w": 28,
+   "h": 44,
+   "inH": true
+  }
+ },
+ "360x640": {
+  "search": {
+   "rect": {
+    "l": 16,
+    "r": 344,
+    "t": 155,
+    "b": 191,
+    "w": 328,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "chips": [
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 202,
+     "b": 230,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Active",
+    "rect": {
+     "l": 62,
+     "r": 120,
+     "t": 202,
+     "b": 230,
+     "w": 58,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Cancelled",
+    "rect": {
+     "l": 124,
+     "r": 202,
+     "t": 202,
+     "b": 230,
+     "w": 78,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 244,
+     "b": 272,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Paid",
+    "rect": {
+     "l": 62,
+     "r": 110,
+     "t": 244,
+     "b": 272,
+     "w": 48,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Partially paid",
+    "rect": {
+     "l": 114,
+     "r": 210,
+     "t": 244,
+     "b": 272,
+     "w": 96,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Unpaid",
+    "rect": {
+     "l": 214,
+     "r": 278,
+     "t": 244,
+     "b": 272,
+     "w": 63,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   }
+  ],
+  "firstDetails": {
+   "rect": {
+    "l": 236,
+    "r": 327,
+    "t": 496,
+    "b": 532,
+    "w": 91,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "firstBmr": {
+   "rect": {
+    "l": 33,
+    "r": 85,
+    "t": 363,
+    "b": 379,
+    "w": 52,
+    "h": 16
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "pager": {
+   "links": [
+    {
+     "t": "1",
+     "rect": {
+      "l": 215,
+      "r": 243,
+      "t": 7806,
+      "b": 7832,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    },
+    {
+     "t": "2",
+     "rect": {
+      "l": 247,
+      "r": 275,
+      "t": 7806,
+      "b": 7832,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    },
+    {
+     "t": "Next",
+     "rect": {
+      "l": 279,
+      "r": 327,
+      "t": 7806,
+      "b": 7832,
+      "w": 48,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": null
+    }
+   ]
+  },
+  "tapOpen": 1,
+  "closeBtn": {
+   "x": 307,
+   "y": 29,
+   "w": 32,
+   "h": 44,
+   "inH": true
+  }
+ },
+ "390x844": {
+  "search": {
+   "rect": {
+    "l": 16,
+    "r": 374,
+    "t": 155,
+    "b": 191,
+    "w": 358,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "chips": [
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 202,
+     "b": 230,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Active",
+    "rect": {
+     "l": 62,
+     "r": 120,
+     "t": 202,
+     "b": 230,
+     "w": 58,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Cancelled",
+    "rect": {
+     "l": 124,
+     "r": 202,
+     "t": 202,
+     "b": 230,
+     "w": 78,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 244,
+     "b": 272,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Paid",
+    "rect": {
+     "l": 62,
+     "r": 110,
+     "t": 244,
+     "b": 272,
+     "w": 48,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Partially paid",
+    "rect": {
+     "l": 114,
+     "r": 210,
+     "t": 244,
+     "b": 272,
+     "w": 96,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Unpaid",
+    "rect": {
+     "l": 214,
+     "r": 278,
+     "t": 244,
+     "b": 272,
+     "w": 63,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   }
+  ],
+  "firstDetails": {
+   "rect": {
+    "l": 266,
+    "r": 357,
+    "t": 496,
+    "b": 532,
+    "w": 91,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "firstBmr": {
+   "rect": {
+    "l": 33,
+    "r": 85,
+    "t": 363,
+    "b": 379,
+    "w": 52,
+    "h": 16
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "pager": {
+   "links": [
+    {
+     "t": "1",
+     "rect": {
+      "l": 245,
+      "r": 273,
+      "t": 7768,
+      "b": 7794,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    },
+    {
+     "t": "2",
+     "rect": {
+      "l": 277,
+      "r": 305,
+      "t": 7768,
+      "b": 7794,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    },
+    {
+     "t": "Next",
+     "rect": {
+      "l": 309,
+      "r": 357,
+      "t": 7768,
+      "b": 7794,
+      "w": 48,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    }
+   ]
+  },
+  "tapOpen": 1,
+  "closeBtn": {
+   "x": 334,
+   "y": 29,
+   "w": 35,
+   "h": 44,
+   "inH": true
+  }
+ },
+ "430x932": {
+  "search": {
+   "rect": {
+    "l": 16,
+    "r": 414,
+    "t": 155,
+    "b": 191,
+    "w": 398,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "chips": [
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 202,
+     "b": 230,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Active",
+    "rect": {
+     "l": 62,
+     "r": 120,
+     "t": 202,
+     "b": 230,
+     "w": 58,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Cancelled",
+    "rect": {
+     "l": 124,
+     "r": 202,
+     "t": 202,
+     "b": 230,
+     "w": 78,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "All",
+    "rect": {
+     "l": 19,
+     "r": 58,
+     "t": 244,
+     "b": 272,
+     "w": 39,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Paid",
+    "rect": {
+     "l": 62,
+     "r": 110,
+     "t": 244,
+     "b": 272,
+     "w": 48,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Partially paid",
+    "rect": {
+     "l": 114,
+     "r": 210,
+     "t": 244,
+     "b": 272,
+     "w": 96,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   },
+   {
+    "label": "Unpaid",
+    "rect": {
+     "l": 214,
+     "r": 278,
+     "t": 244,
+     "b": 272,
+     "w": 63,
+     "h": 28
+    },
+    "visible": true,
+    "inH": true,
+    "covered": false
+   }
+  ],
+  "firstDetails": {
+   "rect": {
+    "l": 306,
+    "r": 397,
+    "t": 496,
+    "b": 532,
+    "w": 91,
+    "h": 36
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "firstBmr": {
+   "rect": {
+    "l": 33,
+    "r": 85,
+    "t": 364,
+    "b": 380,
+    "w": 52,
+    "h": 16
+   },
+   "visible": true,
+   "inH": true,
+   "covered": false
+  },
+  "pager": {
+   "links": [
+    {
+     "t": "1",
+     "rect": {
+      "l": 285,
+      "r": 313,
+      "t": 7769,
+      "b": 7795,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    },
+    {
+     "t": "2",
+     "rect": {
+      "l": 317,
+      "r": 345,
+      "t": 7769,
+      "b": 7795,
+      "w": 28,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    },
+    {
+     "t": "Next",
+     "rect": {
+      "l": 349,
+      "r": 397,
+      "t": 7769,
+      "b": 7795,
+      "w": 48,
+      "h": 26
+     },
+     "visible": true,
+     "inH": true,
+     "covered": true
+    }
+   ]
+  },
+  "tapOpen": 1,
+  "closeBtn": {
+   "x": 370,
+   "y": 62,
+   "w": 39,
+   "h": 44,
+   "inH": true
+  }
+ },
+ "edge-/bmrs/00000000-0000-0000-0000-000000000000?tab=dev-charges": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charg",
+ "edge-/bmrs/not-a-uuid?tab=dev-charges": "This page couldn’t load A server error occurred. Reload to try again. Reload ERROR 1044805410",
+ "invalidBmrPageErrors": [
+  "invalid input syntax for type uuid: \"not-a-uuid\""
+ ]
+}

@@ -1,0 +1,84 @@
+{
+    "database": "postgres",
+    "functions": [
+        {
+            "name": "apply_import_batch",
+            "identity_args": "p_batch_id text, p_actor_id uuid",
+            "definition_md5": "3fde8ce7a07ad570f823f4a7c2b8de60"
+        },
+        {
+            "name": "apply_import_batch_customers_only",
+            "identity_args": "p_batch_id text, p_actor_id uuid",
+            "definition_md5": "b58887664d85425fb5d11a70009c0cf9"
+        },
+        {
+            "name": "approve_import_batch",
+            "identity_args": "p_batch_id text, p_payload_hash text, p_actor_id uuid",
+            "definition_md5": "9030e053b7ca33ccc543e3aecc428fd0"
+        },
+        {
+            "name": "classify_import_customer",
+            "identity_args": "p_owner_id uuid, p_company_id uuid, p_payload jsonb",
+            "definition_md5": "e6809c8536b868478bd33a9b9c5e1dff"
+        },
+        {
+            "name": "import_batch_payload_hash",
+            "identity_args": "p_batch_id text",
+            "definition_md5": "73de4f38438928de621c537b130edbcc"
+        },
+        {
+            "name": "import_normalize_identity_text",
+            "identity_args": "p_value text",
+            "definition_md5": "15bb0e3f23a36592feddc0f44c187bfc"
+        },
+        {
+            "name": "import_normalize_phone",
+            "identity_args": "p_value text",
+            "definition_md5": "fdb28e392ae29f2a33f891cfafaa166d"
+        },
+        {
+            "name": "preview_import_batch",
+            "identity_args": "p_batch_id text, p_actor_id uuid",
+            "definition_md5": "020ff3cf8b00052c979656d18ee32da7"
+        },
+        {
+            "name": "rollback_import_batch",
+            "identity_args": "p_batch_id text, p_actor_id uuid",
+            "definition_md5": "2b4a80bb53888999a8e0d39dd8644cfb"
+        }
+    ],
+    "batch_state": {
+        "status": "DRAFT",
+        "records": 300,
+        "approved_at": null,
+        "approved_by": null,
+        "approved_payload_hash": null
+    },
+    "entity_origin": {
+        "type": "text",
+        "comment": "For applied business records: CREATED when this batch inserted the entity, REUSED when it attached to a pre-existing entity (customers only). Rollback soft-deletes CREATED customers and never REUSED customers.",
+        "not_null": false
+    },
+    "run_mode_check": "CHECK ((mode = ANY (ARRAY['DRY_RUN'::text, 'APPLY'::text, 'APPLY_CUSTOMERS_ONLY'::text, 'ROLLBACK'::text])))",
+    "migration_history": [
+        {
+            "name": "import_staging",
+            "version": "00085",
+            "statement_count": 43,
+            "first_statement_line": "-- ============================================================================\r"
+        },
+        {
+            "name": "import_apply_gate",
+            "version": "00086",
+            "statement_count": 15,
+            "first_statement_line": "-- ============================================================================"
+        },
+        {
+            "name": "import_identity_and_booking_safety",
+            "version": "00087",
+            "statement_count": 25,
+            "first_statement_line": "-- ============================================================================"
+        }
+    ],
+    "authoritative_hash": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a"
+}

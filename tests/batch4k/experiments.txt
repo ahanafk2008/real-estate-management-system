@@ -1,0 +1,360 @@
+BATCH 4K — RAW EXPERIMENT TRANSCRIPT (design-only security review)
+Target: local Supabase development stack only.
+Container: supabase_db_real-estate-management-system (postgres 17.6.1.155), db "postgres", role postgres.
+No credential of any kind appears in this file. No remote database was contacted.
+
+Every write-capable experiment below ran in an explicit transaction that was ROLLED BACK, or used
+session-local temporary objects that were dropped with the rollback. Verification that nothing
+persisted is in REPORT.md section 25 (baseline counts re-measured after all experiments).
+
+================================================================================
+T1 — PG_SETTINGS: parameter context (read-only)
+================================================================================
+$ psql -c "select name, setting, context, vartype, short_desc from pg_settings
+           where name in ('session_replication_role','row_security');"
+           name           | setting |  context  | vartype |                    short_desc
+--------------------------+---------+-----------+---------+------------------------------------------------
+ row_security             | on      | user      | bool    | Enable row security.
+ session_replication_role | origin  | superuser | enum    | Sets the session's behavior for triggers and rewrite rules.
+
+================================================================================
+T2 — ROLES / IDENTITY OF THE CHANNEL (read-only)
+================================================================================
+$ psql -c "select rolname, rolsuper, rolbypassrls, rolcanlogin from pg_roles where rolname in (...);"
+       rolname       | rolsuper | rolbypassrls | rolcanlogin
+---------------------+----------+--------------+-------------
+ anon                | f        | f            | f
+ authenticated       | f        | f            | f
+ postgres            | f        | t            | t
+ service_role        | f        | t            | f
+ supabase_admin      | t        | t            | t
+ supabase_auth_admin | f        | f            | t
+
+$ psql -c "select current_user, current_setting('is_superuser'),
+                  (select rolsuper from pg_roles where rolname=current_user);"
+   cur    | is_super_setting | rol_super
+----------+------------------+-----------
+ postgres | off              | f
+
+$ psql -c "select coalesce(d.datname,'(all)') db, coalesce(r.rolname,'(all roles)') role,
+                  array_to_string(s.setconfig,' ') config from pg_db_role_setting s
+             left join pg_database d on d.oid=s.setdatabase
+             left join pg_roles r on r.oid=s.setrole order by 1,2;"
+    db    |           role           |                             config
+----------+--------------------------+-----------------------------------------------------------------
+ (all)    | anon                     | statement_timeout=3s
+ (all)    | authenticated            | statement_timeout=8s
+ (all)    | authenticator            | session_preload_libraries=supautils, safeupdate statement_timeout=8s lock_timeout=8s
+ (all)    | postgres                 | search_path="$user", public, extensions
+ (all)    | supabase_admin           | search_path="$user", public, auth, extensions log_statement=none
+ (all)    | supabase_auth_admin      | search_path=auth idle_in_transaction_session_timeout=60000 log_statement=none
+ (all)    | supabase_functions_admin | search_path=supabase_functions
+ (all)    | supabase_read_only_user  | default_transaction_read_only=on
+ (all)    | supabase_realtime_admin  | search_path=public, extensions, realtime
+ (all)    | supabase_storage_admin   | search_path=storage log_statement=none
+ postgres | (all roles)              | app.settings.jwt_secret=... app.settings.jwt_exp=3600    (value withheld)
+NOTE: nothing in this catalog mentions session_replication_role or app.environment.
+
+$ psql -c "select current_setting('app.environment', true) is null,
+                  coalesce(current_setting('app.environment', true),'<unset>');"
+ app_env_is_null | app_env
+-----------------+---------
+ t               | <unset>
+=> In a fresh psql session against the LOCAL database, app.environment is UNSET (the dev seed guard
+   therefore resolves it to 'production' and fails closed).
+
+================================================================================
+T3 — EXPERIMENT A: session_replication_role privilege (rolled back)
+================================================================================
+begin;
+select 'A1 baseline' , current_setting('session_replication_role'), current_user;
+set local session_replication_role = replica;
+select 'A2 after set as superuser', current_setting('session_replication_role');
+set local session_replication_role = DEFAULT;
+select 'A3 restored', current_setting('session_replication_role');
+rollback;
+begin; set local role authenticated; set local session_replication_role = replica; rollback;
+
+    step     |  val   |   cur
+-------------+--------+----------
+ A1 baseline | origin | postgres
+           step            |   val
+---------------------------+---------
+ A2 after set as superuser | replica
+    step     |  val
+-------------+--------
+ A3 restored | origin
+BEGIN / SET / ROLLBACK
+ERROR:  permission denied to set parameter "session_replication_role"      <-- as `authenticated`
+
+================================================================================
+T4 — EXPERIMENT B: user trigger bypass (temp objects, rolled back)
+================================================================================
+begin;
+create temp table b4k_trg (id int);
+create temp table b4k_log (n int);
+create or replace function pg_temp.b4k_fn() returns trigger language plpgsql as $$
+begin insert into pg_temp.b4k_log(n) values (1); return new; end $$;
+create trigger b4k_t before insert on b4k_trg for each row execute function pg_temp.b4k_fn();
+insert into b4k_trg values (1);
+select 'B1 user trigger fired under DEFAULT', count(*) from b4k_log;
+set local session_replication_role = replica;
+insert into b4k_trg values (2);
+select 'B2 user trigger fired under replica', count(*) from b4k_log;
+set local session_replication_role = DEFAULT;
+select 'B3 trigger rows written', count(*) from b4k_trg;
+rollback;
+
+                step                 | log_rows
+-------------------------------------+----------
+ B1 user trigger fired under DEFAULT |        1
+                step                 | log_rows
+-------------------------------------+----------
+ B2 user trigger fired under replica |        1      <-- trigger did NOT fire again
+          step           | trg_rows
+-------------------------+----------
+ B3 trigger rows written |        2      <-- the row was still inserted
+=> session_replication_role = replica DOES disable user triggers. Temp objects vanished with ROLLBACK.
+
+================================================================================
+T5 — EXPERIMENT C: foreign key enforcement under replica (temp objects, rolled back)
+================================================================================
+begin;
+create temp table b4k_p (id int primary key);
+create temp table b4k_c (id int, pid int references b4k_p(id));
+(detect: insert into b4k_c values (1,999) under DEFAULT, then under replica)
+NOTICE:  C1 CONTROL (DEFAULT): FK violation enforced (expected)
+NOTICE:  C2 REPLICA: FK violation NOT enforced (orphan row accepted)
+     step      | children
+---------------+----------
+ C3 child rows |        1
+=> replica also disables FK enforcement (internally implemented as triggers).
+
+================================================================================
+T6 — EXPERIMENT D: RLS under replica, and direct-insert surface (rolled back)
+================================================================================
+begin;
+set local session_replication_role = replica;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claim.role','authenticated',true);
+select 'D1 identity', auth.uid()::text, current_user, public.is_admin();
+select 'D2 bmr rows visible under replica (RLS on)', count(*) from public.bmr_accounts;
+select 'D3 foreign-owner bmr rows visible', count(*) from public.bmr_accounts
+  where owner_id is distinct from auth.uid();
+reset role;
+rollback;
+
+    step     |                 uid                  |      cur      | is_admin
+-------------+--------------------------------------+---------------+----------
+ D1 identity | 00000000-0000-0000-0000-000000000001 | authenticated | t
+                    step                    | visible
+--------------------------------------------+---------
+ D2 bmr rows visible under replica (RLS on) |      15      <-- 15 of 35 rows: RLS still enforced
+               step                | visible
+-----------------------------------+---------
+ D3 foreign-owner bmr rows visible |       0
+
+begin; set local session_replication_role = replica; set local role authenticated;
+       set_config('request.jwt.claim.sub','...0002',true);   -- STAFF
+do $$ ... three inserts attempted inside exception handlers ... $$;
+reset role; rollback;
+NOTICE:  D4 INSERT foreign-owned project REJECTED: new row violates row-level security policy for table "projects"
+NOTICE:  D5 INSERT staff-owned project SUCCEEDED - RLS admits own rows for STAFF
+NOTICE:  D6 DIRECT INSERT staff-owned bmr_accounts REJECTED: permission denied for table bmr_accounts
+=> replica does NOT bypass RLS. RLS does admit a STAFF session's OWN root rows. Direct INSERT into the
+   financial core tables is blocked one layer lower, by table GRANTs (see T8).
+
+================================================================================
+T7 — EXPERIMENT E: require_admin() / create_bmr() under replica (rolled back)
+================================================================================
+begin;
+set local session_replication_role = replica;
+set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',true);   -- STAFF
+set_config('request.jwt.claim.role','authenticated',true);
+  perform public.require_admin('...0002');
+  perform public.create_bmr('...0200','...0100',1000,'...0002');
+set local session_replication_role = DEFAULT;
+rollback;
+select current_setting('session_replication_role');   -- after rollback
+
+NOTICE:  E1 require_admin REJECTED for STAFF under replica: actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+NOTICE:  E2 create_bmr REJECTED for STAFF under replica:  actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+                    step                    |  val
+--------------------------------------------+--------
+ E3 session_replication_role after rollback | origin
+=> replica changes neither function authorization nor the profiles role check.
+
+================================================================================
+T8 — TABLE PRIVILEGE MATRIX (read-only; has_table_privilege)
+================================================================================
+select c.relname, has_table_privilege('anon',c.oid,'INSERT') anon_i,
+       has_table_privilege('authenticated',c.oid,'SELECT') auth_s,
+       has_table_privilege('authenticated',c.oid,'INSERT') auth_i,
+       has_table_privilege('authenticated',c.oid,'UPDATE') auth_u,
+       has_table_privilege('authenticated',c.oid,'DELETE') auth_d,
+       has_table_privilege('service_role',c.oid,'INSERT') svc_i ...;
+
+            relname             | anon_i | auth_s | auth_i | auth_u | auth_d | svc_i
+--------------------------------+--------+--------+--------+--------+--------+-------
+ audit_logs                     | t      | t      | t      | t      | t      | t
+ bmr_accounts                   | t      | t      | f      | f      | f      | t
+ bmr_documents                  | t      | t      | t      | t      | t      | t
+ bmr_properties                 | t      | t      | f      | f      | f      | t
+ customer_documents             | t      | t      | t      | t      | t      | t
+ customer_phone_numbers         | t      | t      | t      | t      | t      | t
+ customers                      | t      | t      | t      | t      | t      | t
+ deleted_records                | t      | t      | t      | t      | t      | t
+ development_charges            | t      | t      | f      | f      | f      | t
+ financial_adjustments          | t      | t      | t      | t      | t      | t
+ installments                   | t      | t      | f      | f      | f      | t
+ land_registration_plots        | t      | t      | t      | t      | t      | t
+ land_registrations             | t      | t      | t      | t      | t      | t
+ mfa_recovery_codes             | f      | f      | f      | f      | f      | t
+ nominees                       | t      | t      | t      | t      | t      | t
+ notification_preferences       | t      | t      | t      | t      | t      | t
+ notifications                  | t      | t      | t      | t      | t      | t
+ ownership_history              | t      | t      | t      | t      | t      | t
+ payment_allocations            | t      | t      | t      | t      | t      | t
+ payments                       | t      | t      | f      | f      | f      | t
+ pending_password_changes       | t      | t      | t      | t      | t      | t
+ profiles                       | t      | t      | t      | t      | t      | t
+ projects                       | t      | t      | t      | t      | t      | t
+ properties                     | t      | t      | t      | f      | f      | t
+ recovery_email_verifications   | t      | t      | t      | t      | t      | t
+ refund_allocations             | t      | t      | f      | f      | f      | t
+ refunds                        | t      | t      | f      | f      | f      | t
+ registration_charges           | t      | t      | f      | f      | f      | t
+ settlement_cancellation_marker | f      | t      | f      | f      | f      | f
+=> authenticated cannot INSERT/UPDATE/DELETE the financial core at all. service_role can (it also has
+   BYPASSRLS), but service_role CANNOT disable triggers (T9).
+
+================================================================================
+T9 — EXPERIMENT F + G: who may disable triggers (rolled back)
+================================================================================
+begin; set local role service_role; set local session_replication_role = replica; rollback;
+ERROR:  permission denied to set parameter "session_replication_role"
+=> service_role (the Supabase server key) canNOT disable triggers. demo_cleanup.sql therefore needs
+   the postgres role, exactly as its own header says.
+
+begin;
+set session_replication_role = replica;                 -> SET  (works as postgres)
+reset session_replication_role;
+begin; set local session_replication_role = replica;     -> SET LOCAL works as postgres
+rollback;
+select set_config('session_replication_role','replica',false); -> ERROR: permission denied
+begin; select set_config('session_replication_role','replica',true); rollback; -> ERROR: permission denied
+begin; set local role supabase_admin; ... -> ERROR: permission denied to set role "supabase_admin"
+=> `postgres` (rolsuper = f, rolbypassrls = t) can change the setting with the SET statement but NOT
+   with set_config(), and cannot SET ROLE supabase_admin. The local stack preloads supautils for the
+   `authenticator` role (T2); the exact internal reason for the SET / set_config() asymmetry was not
+   resolved by this batch and is recorded as a known limitation (REPORT.md section 24).
+
+================================================================================
+T10 — EXPERIMENT J: does the setting survive session termination? (nothing kept)
+================================================================================
+session 1:  set session_replication_role = replica;  select current_setting(...);
+            J1 in-session value | replica          (session exits WITHOUT reset)
+session 2:  select current_setting('session_replication_role');
+            J2 new-session value | origin
+=> session_replication_role never persists beyond the session/transaction. No ALTER DATABASE/ROLE
+   entry for it exists in pg_db_role_setting (T2).
+
+================================================================================
+T11 — EXPERIMENT K: identity-spoofing surface of auth.uid() (rolled back)
+================================================================================
+begin; set local role authenticated;
+do $$ ... perform set_config('request.jwt.claim.sub','...0002',true) ... $$;
+reset role; rollback;
+NOTICE:  K1 authenticated CAN set request.jwt.claim.sub -> auth.uid() now 00000000-0000-0000-0000-000000000002
+=> The JWT-subject shim is writable by ANY SQL-capable role (inherent to auth.uid()); it is NOT
+   reachable from the browser because PostgREST does not expose pg_catalog.set_config and PostgREST
+   owns the request.* GUCs on the HTTP path.
+
+================================================================================
+T12 — RLS POLICY EXPRESSIONS, MEASURED (read-only; pg_policy)
+================================================================================
+ bmr_accounts_insert_own        | a |                | (owner_id = auth.uid())
+ bmr_accounts_select_own        | r | (owner_id = auth.uid())
+ bmr_accounts_update_own        | w | (owner_id = auth.uid()) | (owner_id = auth.uid())
+ bmr_accounts_delete_own        | d | (owner_id = auth.uid())
+ land_registrations_insert_own  | a |                | (owner_id = auth.uid())
+ projects_insert_own            | a |                | (owner_id = auth.uid())
+ projects_select_own            | r | (owner_id = auth.uid())
+ properties_*                   | ... same shape (update/delete revoked at GRANT level)
+ profiles_select_own            | r | (id = auth.uid())
+ profiles_update_self           | w | (id = auth.uid()) | (id = auth.uid())
+=> RLS is purely per-user ownership; there is NO role-based bypass anywhere in the policies.
+   (29 public tables have relrowsecurity = t, relforcerowsecurity = f, owner = postgres.)
+
+================================================================================
+T13 — TRIGGER INVENTORY, MEASURED (read-only; pg_trigger, non-internal only)
+================================================================================
+46 user triggers across profiles, projects, customers, properties, bmr_accounts, bmr_properties,
+installments, payments, payment_allocations, refunds, registration_charges, development_charges,
+land_registrations, audit_logs, deleted_records. Classes:
+  * cache verifiers      : trg_verify_bmr_customer_cache, trg_verify_booking_cache,
+                           trg_verify_dev_charge_cache, trg_verify_registration_charge_cache,
+                           trg_sync_allocation_caches, payment_allocations_total_guard
+  * no-delete guards     : trg_*_no_delete -> raise_delete_forbidden() (bmr_accounts, payments,
+                           installments, refunds, development_charges, registration_charges, bmr_properties)
+  * immutability guards  : trg_bmr_accounts_guard (incl. owner_id immutability), trg_payments_guard,
+                           trg_refunds_guard, trg_bmr_properties_guard, trg_properties_guard,
+                           trg_audit_logs_immutable, trg_refunds_consistency
+  * authorization guard  : trg_profiles_role_is_active_guard (role / is_active / mfa_enrolled_at)
+  * plumbing             : trg_*_updated_at (set_updated_at)
+All of the above are ordinary user triggers and are therefore SKIPPED under session_replication_role
+= replica (proved behaviourally in T4, not inferred from the trigger list).
+
+================================================================================
+T14 — CANONICAL RPC GATES, MEASURED (read-only; pg_get_functiondef probes)
+================================================================================
+          proname           | req_admin | assert_admin | owns_bmr | owns_cust | owns_proj | writes_audit
+----------------------------+-----------+--------------+----------+-----------+-----------+--------------
+ apply_allocation_plan      | t         | f            | t        | f         | f         | f
+ bounce_cheque              | t         | f            | t        | f         | f         | t
+ cancel_bmr                 | t         | f            | t        | f         | f         | t
+ create_bmr                 | t         | f            | f        | t         | t         | t
+ create_development_charge  | t         | f            | t        | f         | f         | t
+ create_land_registration   | t         | f            | f        | f         | f         | t
+ create_registration_charge | t         | f            | t        | f         | f         | t
+ early_settlement           | t         | f            | t        | f         | f         | t
+ generate_installments      | t         | f            | t        | f         | f         | t
+ link_plot_to_bmr           | t         | f            | t        | f         | f         | t
+ rebuild_bmr_caches         | t         | f            | t        | f         | f         | f
+ record_payment             | t         | f            | t        | f         | f         | t
+ refund_payment             | t         | t            | t        | f         | f         | t
+ transfer_ownership         | t         | f            | t        | t         | f         | t
+require_admin callers in the live database: 29 (re-measured; agrees with Batch 4J).
+All 14 RPCs above are SECURITY DEFINER, owned by `postgres`, `SET search_path TO 'public'`,
+EXECUTE granted to postgres / anon / authenticated / service_role.
+create_bmr   inserts bmr_accounts(owner_id = v_actor) + 50 installments + ownership_history + audit.
+create_land_registration inserts land_registrations(registered_by = v_actor, owner_id = v_bmr.owner_id).
+refund_payment calls assert_active_admin(p_approved_by) -> the approver must be an ACTIVE ADMIN.
+
+================================================================================
+T15 — SEED / DEV INFRASTRUCTURE, MEASURED (read-only)
+================================================================================
+supabase/config.toml          : [db.seed] sql_paths = ["seed/seed.sql"]   (only seed.sql is CLI-wired)
+supabase/seed/                : seed.sql, demo_seed.sql, demo_seed_expansion.sql, demo_cleanup.sql,
+                                demo_verify.sql, demo_documents.ps1
+supabase/seed/demo_cleanup.sql: `set session_replication_role = replica;` ... `= DEFAULT;` inside one
+                                transaction; run manually with
+                                docker exec -i supabase_db_... psql -U postgres -d postgres
+supabase/.temp/               : project-ref = niogbmdctvlncxnylfez ; linked-project.json =
+                                {"ref":"niogbmdctvlncxnylfez","name":"rems-dev",...} ;
+                                pooler-url = postgresql://postgres.niogbmdctvlncxnylfez@aws-0-<region>:5432/postgres
+supabase/.branches/_current_branch = main
+.env.local                    : NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54999 (local), anon + service
+                                keys present (values withheld)
+npx supabase db push --help   : --include-seed "Include seed data from your config."
+                                --linked "Pushes to the linked project."   --local / --db-url also exist
+supabase/tests/run_tests.ps1  : throwaway postgres:15 container; applies migrations + seed.sql;
+                                tests roll back; container removed at the end.
+
+================================================================================
+T16 — BASELINE COUNTS RE-MEASURED AFTER ALL EXPERIMENTS (read-only)
+================================================================================
+ admin_customers 12 | admin_bmrs 15 | admin_installments 750 | admin_payments 44 | admin_refunds 11 |
+ audit_logs 1091 | deleted_records 2 | staff_owned_bmrs 0 | projects_total 11 | bmrs_total 35
+=> byte-for-byte the Batch 4J baseline. No experiment left any persistent mutation.

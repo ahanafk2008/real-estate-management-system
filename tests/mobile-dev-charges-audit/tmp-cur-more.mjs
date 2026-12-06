@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+const OUT = path.join('e:\\real-estate-management-system', 'tests', 'mobile-dev-charges-audit');
+const BASE = 'http://localhost:3000';
+const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Mobile Safari/537.36';
+const BMR = JSON.parse(fs.readFileSync(path.join(OUT, '_bmr.json'), 'utf8')).bmrId;
+const cookies = JSON.parse(fs.readFileSync(path.join(OUT, '_cookies.json'), 'utf8'));
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: UA, locale: 'en-US' });
+await ctx.addCookies(cookies);
+const page = await ctx.newPage();
+await page.goto(BASE + '/bmrs/' + BMR + '?tab=dev-charges', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForTimeout(2200);
+// Real tap on More trigger, then measure the clamped open popover
+await page.getByRole('button', { name: /More/ }).click({ timeout: 10000 });
+await page.waitForTimeout(700);
+const more = await page.evaluate(() => {
+  const pop = document.querySelector('.popover[data-open="true"]');
+  if (!pop) return { open: false };
+  const r = pop.getBoundingClientRect();
+  return { open: true, vw: window.innerWidth, rect: { l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width) }, inH: r.left >= 8 - 1 && r.right <= window.innerWidth - 8 + 1, style: { left: pop.style.left, right: pop.style.right, width: pop.style.width } };
+});
+console.log('MORE-OPEN=' + JSON.stringify(more));
+await page.screenshot({ path: path.join(OUT, 'tmp-cur-more-320.png') });
+await page.mouse.click(160, 500);
+await page.waitForTimeout(400);
+console.log('MORE-AFTER=' + (await page.evaluate(() => !!document.querySelector('.popover[data-open="true"]'))));
+await ctx.close();
+await browser.close();

@@ -1,0 +1,25 @@
+// 844x390 touchscreen vs eval.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, login, mobileCtx, settle, OUT } from './lib.mjs';
+const COOKIE_FILE = path.join(OUT, '_cookies.json');
+const HEADLESS = process.env.HEADLESS !== '0';
+const browser = await chromium.launch({ headless: HEADLESS });
+let cookies = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf8'));
+const ctx = await mobileCtx(browser, cookies, 844, 390);
+const page = await ctx.newPage();
+await page.goto(BASE + '/financial/installments', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await settle(page, 'Installments');
+await page.waitForTimeout(800);
+await page.touchscreen.tap(772, 303);
+await page.waitForTimeout(2000);
+console.log('after touch ' + page.url());
+await page.goto(BASE + '/financial/installments', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await settle(page, 'Installments');
+await page.waitForTimeout(800);
+await page.evaluate(() => { const a = [...document.querySelectorAll('main a')].find((x) => (x.getAttribute('href') || '').includes('paymentState=UNPAID')); a.click(); });
+await page.waitForTimeout(2000);
+console.log('after eval ' + page.url());
+await ctx.close();
+await browser.close();

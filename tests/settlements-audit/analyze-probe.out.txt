@@ -1,0 +1,153 @@
+=== LIST ===
+320: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=154,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":288,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":288,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+360: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=134,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":328,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":328,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+375: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=125,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":343,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":343,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+390: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=119,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":358,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":358,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+393: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=116,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":361,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":361,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+402: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=112,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":291,"w":370,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":370,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+428: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=99,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":247,"w":396,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":396,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+430: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=98,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":247,"w":398,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":398,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+440: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=93,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":16,"y":247,"w":408,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":408,"h":44}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+768: act(doc=0,cards=16,tbl=false,R-esc=0) canc(doc=0,cards=5,R-esc=0) long(doc=0,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":352,"y":211,"w":190,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}] new={"w":125,"h":32} status={"w":190,"h":42}
+   touch canc: details=[{"w":71,"h":36},{"w":71,"h":36}] title=[{"w":59,"h":19},{"w":59,"h":19}]
+   rowsAct="BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+1280: act(doc=0,cards=0,tbl=true,R-esc=0) canc(doc=0,cards=0,R-esc=0) long(doc=0,R-esc=0,empty="No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+   dropdown: {"open":true,"box":{"x":614,"y":219,"w":190,"h":98},"inside":true,"options":[{"t":"Active settlements","h":44},{"t":"Cancelled settlements","h":44}],"expanded":"true","escClosed":true,"outsideClosed":true}
+   touch act: details=[] title=[] new={"w":125,"h":32} status={"w":190,"h":42}
+   touch canc: details=[] title=[]
+   rowsAct="BMR 307CustomerMahmuda KhatunTotal paid (net)৳2,46,500Total payable৳2,46,500Details"
+
+=== DETAIL ===
+active 320 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":286,"scroll":358,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 360 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":326,"scroll":358,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 375 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":341,"scroll":358,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 390 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":356,"scroll":358,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 393 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":359,"scroll":359,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 402 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":368,"scroll":368,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 428 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":394,"scroll":394,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 430 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":396,"scroll":396,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 440 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":406,"scroll":406,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 768 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":718,"scroll":718,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+active 1280 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":633,"scroll":633,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=10
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+   longTexts=["DEMO: full settlement required before land registration"]
+cancelled 320 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":286,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 360 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":326,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 375 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":341,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 390 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":356,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 393 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":359,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 402 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":368,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 428 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":394,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 430 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":396,"scroll":401,"scrollable":true,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 440 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":406,"scroll":406,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 768 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":718,"scroll":718,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+cancelled 1280 (http 200): doc=0 R-esc=0 ddEsc=[] wrappers=[{"client":633,"scroll":633,"scrollable":false,"ovx":"auto"}] refundsTable=false allocRows=51
+   touch: viewBmr={"w":64,"h":20} pdf={"w":111,"h":32} tableHeaders=["Target","Type","Amount","Status"]
+
+=== CREATE ===
+--- 320 --- fatal=none
+  picker: doc=0 R-esc=0 touch={"details":[],"cardTitle":[],"newSettlement":null,"statusTrigger":null,"viewBmr":null,"pdf":null}
+  results=[{"t":"BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88","h":76,"w":244}]
+  form: doc=0 R-esc=0
+  methodDd={"open":true,"inside":true,"box":{"x":37,"y":698,"w":246,"h":98},"options":[{"t":"Cash","h":44},{"t":"Bank","h":44}],"escClosed":true,"outsideClosed":true}
+  methodAfterSelect={"lbClosed":true,"triggerText":"Bank"}
+  validation={"reviewDisabledWhenNoDate":true,"reviewEnabledWithDate":true}
+  dialog={"open":true,"inside":true,"box":{"x":16,"y":248,"w":288,"h":348},"panelHOverflow":0,"bodyScrollable":false,"buttons":[{"t":"Cancel","h":36,"inVP":true},{"t":"Confirm settlement","h":36,"inVP":true}],"hasConfirm":true,"lock":"hidden","escClosed":true,"lockReleased":true,"cancelClosed":true,"overlayClickClosed":true}
+--- 390 --- fatal=none
+  picker: doc=0 R-esc=0 touch={"details":[],"cardTitle":[],"newSettlement":null,"statusTrigger":null,"viewBmr":null,"pdf":null}
+  results=[{"t":"BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88","h":60,"w":314}]
+  form: doc=0 R-esc=0
+  methodDd={"open":true,"inside":true,"box":{"x":37,"y":646,"w":316,"h":98},"options":[{"t":"Cash","h":44},{"t":"Bank","h":44}],"escClosed":true,"outsideClosed":true}
+  methodAfterSelect={"lbClosed":true,"triggerText":"Bank"}
+  validation={"reviewDisabledWhenNoDate":true,"reviewEnabledWithDate":true}
+  dialog={"open":true,"inside":true,"box":{"x":16,"y":256,"w":358,"h":332},"panelHOverflow":0,"bodyScrollable":false,"buttons":[{"t":"Cancel","h":36,"inVP":true},{"t":"Confirm settlement","h":36,"inVP":true}],"hasConfirm":true,"lock":"hidden","escClosed":true,"lockReleased":true,"cancelClosed":true,"overlayClickClosed":true}
+--- 440 --- fatal=none
+  picker: doc=0 R-esc=0 touch={"details":[],"cardTitle":[],"newSettlement":null,"statusTrigger":null,"viewBmr":null,"pdf":null}
+  results=[{"t":"BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88","h":60,"w":364}]
+  form: doc=0 R-esc=0
+  methodDd={"open":true,"inside":true,"box":{"x":37,"y":646,"w":366,"h":98},"options":[{"t":"Cash","h":44},{"t":"Bank","h":44}],"escClosed":true,"outsideClosed":true}
+  methodAfterSelect={"lbClosed":true,"triggerText":"Bank"}
+  validation={"reviewDisabledWhenNoDate":true,"reviewEnabledWithDate":true}
+  dialog={"open":true,"inside":true,"box":{"x":16,"y":256,"w":408,"h":332},"panelHOverflow":0,"bodyScrollable":false,"buttons":[{"t":"Cancel","h":36,"inVP":true},{"t":"Confirm settlement","h":36,"inVP":true}],"hasConfirm":true,"lock":"hidden","escClosed":true,"lockReleased":true,"cancelClosed":true,"overlayClickClosed":true}
+--- 1280 --- fatal=none
+  picker: doc=0 R-esc=0 touch={"details":[],"cardTitle":[],"newSettlement":null,"statusTrigger":null,"viewBmr":null,"pdf":null}
+  results=[{"t":"BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88","h":60,"w":724}]
+  form: doc=0 R-esc=0
+  methodDd={"open":true,"inside":true,"box":{"x":775,"y":591,"w":355,"h":98},"options":[{"t":"Cash","h":44},{"t":"Bank","h":44}],"escClosed":true,"outsideClosed":true}
+  methodAfterSelect={"lbClosed":true,"triggerText":"Bank"}
+  validation={"reviewDisabledWhenNoDate":true,"reviewEnabledWithDate":true}
+  dialog={"open":true,"inside":true,"box":{"x":304,"y":244,"w":672,"h":312},"panelHOverflow":0,"bodyScrollable":false,"buttons":[{"t":"Cancel","h":36,"inVP":true},{"t":"Confirm settlement","h":36,"inVP":true}],"hasConfirm":true,"lock":"hidden","escClosed":true,"lockReleased":true,"cancelClosed":true,"overlayClickClosed":true}
+
+=== STAFF ===
+seesNewSettlement=true detailHasAdminHistory=false fatal=none
+list: doc=0 cards=16 touch={"details":[{"w":71,"h":36},{"w":71,"h":36}],"cardTitle":[{"w":59,"h":19},{"w":59,"h":19}],"newSettlement":{"w":125,"h":32},"statusTrigger":{"w":358,"h":44},"viewBmr":null,"pdf":null}
+errors=[]
+ids={"active":["/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba","/financial/settlements/f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4","/financial/settlements/7479ada5-336b-47f2-b8f0-69c95ec6a893"],"activeRows":["BMR 307 View settlement details for BMR 307 Mahmuda Khatun ৳2,46,500 ৳2,46,500","BMR 301 View settlement details for BMR 301 Ayesha Siddiqua ৳3,33,000 ৳3,33,000","BMR 305 View settlement details for BMR 305 Tania Akther ৳3,09,000 ৳3,09,000","BMR 311 View settlement details for BMR 311 Jashim Uddin Talukder ৳3,35,000 ৳3,35,000","BMR 313 View settlement details for BMR 313 Mizanur Rahman Mollah ৳2,31,500 ৳2,31,500"],"cancelled":["/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f","/financial/settlements/72e09f1a-c8bb-4843-8d34-6ba0e3a696d8"]}

@@ -1,0 +1,83 @@
+diff --git a/app/(app)/financial/payments/[id]/page.tsx b/app/(app)/financial/payments/[id]/page.tsx
+index f597f69..ced60b0 100644
+--- a/app/(app)/financial/payments/[id]/page.tsx
++++ b/app/(app)/financial/payments/[id]/page.tsx
+@@ -47,7 +47,9 @@ export default async function PaymentDetailPage({
+   if (!payment) notFound();
+ 
+   // Cross-link: only shown when this payment is provably the settlement
+-  // payment of its BMR (same-transaction settlement-completion audit row).
++  // payment of its BMR — receipt-less early_settlement fingerprint bound to
++  // the settlement-completion audit row (same-transaction ordinary payments
++  // carry receipts and are rejected before any pairing runs).
+   const settlementAudit = await getSettlementAuditForPayment(payment);
+   const refunds = refundsResult.rows;
+ 
+diff --git a/app/(app)/financial/refunds/[id]/page.tsx b/app/(app)/financial/refunds/[id]/page.tsx
+index b775cbe..4059001 100644
+--- a/app/(app)/financial/refunds/[id]/page.tsx
++++ b/app/(app)/financial/refunds/[id]/page.tsx
+@@ -1,6 +1,7 @@
+ import Link from "next/link";
+ import { notFound } from "next/navigation";
+ import { requireStaff } from "@/lib/server/auth";
++import { isUuid } from "@/lib/server/validation";
+ import { getRefund, listRefundAllocations } from "@/lib/repositories/refund.repository";
+ import { getPayment, listPaymentAllocations } from "@/lib/repositories/payment.repository";
+ import { getLedger } from "@/lib/repositories/ledger.repository";
+@@ -24,6 +25,10 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
+   const { profile } = await requireStaff();
+   const isAdmin = profile.role === "ADMIN";
+   const { id } = await params;
++  // Malformed ids would otherwise reach PostgREST as invalid UUID syntax
++  // ("invalid input syntax for type uuid") and surface the generic error
++  // boundary; resolve through the standard 404 path instead.
++  if (!isUuid(id)) notFound();
+ 
+   const [refund, allocations] = await Promise.all([getRefund(id), listRefundAllocations(id)]);
+   if (!refund) notFound();
+diff --git a/app/(app)/financial/registration-charges/page.tsx b/app/(app)/financial/registration-charges/page.tsx
+index 89d8b47..43d9de7 100644
+--- a/app/(app)/financial/registration-charges/page.tsx
++++ b/app/(app)/financial/registration-charges/page.tsx
+@@ -122,7 +122,7 @@ export default async function RegistrationChargesPage({
+           rows={tableRows}
+           canEdit={caps.normalOperations}
+           isAdmin={caps.destructiveOperations}
+-          pagination={{ page: pageNum, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
++          pagination={{ page: result.page, pageSize: PAGE_SIZE, total: result.total, basePath: withParams(statusFilter ?? "") }}
+         />
+       )}
+     </div>
+diff --git a/app/(app)/financial/settlements/[id]/page.tsx b/app/(app)/financial/settlements/[id]/page.tsx
+index 6f3b8e7..072636e 100644
+--- a/app/(app)/financial/settlements/[id]/page.tsx
++++ b/app/(app)/financial/settlements/[id]/page.tsx
+@@ -63,9 +63,10 @@ export default async function SettlementDetailPage({
+   if (!payment) notFound();
+ 
+   // The route id is the settlement payment id. It is only accepted when the
+-  // payment is provably the settlement payment of its BMR — i.e. a
+-  // settlement-completion audit row exists on the BMR with the same
+-  // transaction timestamp (see settlement.repository for the mechanism).
++  // payment is provably the settlement payment of its BMR — receipt-less
++  // early_settlement fingerprint bound to the settlement-completion audit row
++  // (see settlement.repository for the mechanism). Ordinary payments that
++  // merely share the settlement's transaction timestamp never pass.
+   const settlementAudit = await getSettlementAuditForPayment(payment);
+   if (!settlementAudit) notFound();
+ 
+diff --git a/lib/services/pdf.service.ts b/lib/services/pdf.service.ts
+index 72218c4..16de19b 100644
+--- a/lib/services/pdf.service.ts
++++ b/lib/services/pdf.service.ts
+@@ -694,7 +694,8 @@ export async function generateSettlementPdf(settlementPaymentId: string, section
+ 
+   // Same settlement identity check as the Settlement Details page: the id is
+   // only accepted when the payment is provably the settlement payment of its
+-  // BMR (settlement-completion audit row written in the same transaction).
++  // BMR (receipt-less early_settlement fingerprint bound to the settlement-
++  // completion audit row) — ordinary payments can never produce a statement.
+   const settlementAudit = await getSettlementAuditForPayment(payment);
+   if (!settlementAudit) throw new NotFoundError("Settlement not found.");
+ 

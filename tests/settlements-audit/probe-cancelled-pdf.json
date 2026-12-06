@@ -1,0 +1,42 @@
+{
+ "cancelledRows": [
+  [
+   "BMR 230View cancelled settlement details for BMR 230",
+   "Nusrat Jahan",
+   "Sep 23, 2026",
+   "Sep 21, 2026"
+  ],
+  [
+   "BMR 230View cancelled settlement details for BMR 230",
+   "Nusrat Jahan",
+   "Sep 21, 2026",
+   "Sep 21, 2026"
+  ],
+  [
+   "BMR 230View cancelled settlement details for BMR 230",
+   "Nusrat Jahan",
+   "Sep 21, 2026",
+   "Sep 21, 2026"
+  ],
+  [
+   "BMR 230View cancelled settlement details for BMR 230",
+   "Nusrat Jahan",
+   "Sep 21, 2026",
+   "Sep 21, 2026"
+  ],
+  [
+   "BMR 218View cancelled settlement details for BMR 218",
+   "Mahmud Hasan",
+   "Sep 03, 2026",
+   "Sep 08, 2026"
+  ]
+ ],
+ "pdf": {
+  "dialogOpen": true,
+  "state": {
+   "text": null,
+   "downloadBtn": false,
+   "error": false
+  }
+ }
+}

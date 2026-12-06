@@ -1,0 +1,59 @@
+{
+ "consoleErrors": [],
+ "badResponses": [],
+ "BMR230-old-1": {
+  "id": "b5a1e74a-c0bc-43a0-9d15-2ab03b514d95",
+  "expected": "own cancel 21 Sep 2026 16:52Z",
+  "downloaded": true,
+  "bytes": 9329,
+  "file": "s02-post-BMR230-old-1.pdf",
+  "detailDate": "Settlement date Sep 21, 2026 Method CASH Payment status Canc",
+  "pdfSettlementDate": "Settlement date | Sep 21, 2026 | Payment method | Cash | Set",
+  "pdfCompleted": "Settlement completed | Sep 21, 2026, 04:49 PM | Settlement c",
+  "pdfCancelled": "Settlement cancelled | Sep 21, 2026, 04:52 PM | Recorded by "
+ },
+ "BMR230-old-2": {
+  "id": "aa132c2d-2d8f-4223-b454-832ccd22e034",
+  "expected": "own cancel 21 Sep 2026 16:53Z",
+  "downloaded": true,
+  "bytes": 9326,
+  "file": "s02-post-BMR230-old-2.pdf",
+  "detailDate": "Settlement date Sep 21, 2026 Method CASH Payment status Canc",
+  "pdfSettlementDate": "Settlement date | Sep 21, 2026 | Payment method | Cash | Set",
+  "pdfCompleted": "Settlement completed | Sep 21, 2026, 04:53 PM | Settlement c",
+  "pdfCancelled": "Settlement cancelled | Sep 21, 2026, 04:53 PM | Recorded by "
+ },
+ "BMR230-old-3": {
+  "id": "72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+  "expected": "own cancel 21 Sep 2026 16:55Z",
+  "downloaded": true,
+  "bytes": 9320,
+  "file": "s02-post-BMR230-old-3.pdf",
+  "detailDate": "Settlement date Sep 21, 2026 Method CASH Payment status Canc",
+  "pdfSettlementDate": "Settlement date | Sep 21, 2026 | Payment method | Cash | Set",
+  "pdfCompleted": "Settlement completed | Sep 21, 2026, 04:55 PM | Settlement c",
+  "pdfCancelled": "Settlement cancelled | Sep 21, 2026, 04:55 PM | Recorded by "
+ },
+ "BMR230-new": {
+  "id": "ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+  "expected": "own cancel 23 Sep 2026 08:09Z",
+  "downloaded": true,
+  "bytes": 9323,
+  "file": "s02-post-BMR230-new.pdf",
+  "detailDate": "Settlement date Sep 23, 2026 Method CASH Payment status Canc",
+  "pdfSettlementDate": "Settlement date | Sep 23, 2026 | Payment method | Cash | Set",
+  "pdfCompleted": "Settlement completed | Sep 23, 2026, 08:09 AM | Settlement c",
+  "pdfCancelled": "Settlement cancelled | Sep 23, 2026, 08:09 AM | Recorded by "
+ },
+ "BMR218-only": {
+  "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+  "expected": "own cancel 08 Sep 2026 16:38Z",
+  "downloaded": true,
+  "bytes": 8935,
+  "file": "s02-post-BMR218-only.pdf",
+  "detailDate": "Settlement date Sep 03, 2026 Method CASH Payment status Canc",
+  "pdfSettlementDate": "Settlement date | Sep 03, 2026 | Payment method | Cash | Set",
+  "pdfCompleted": "Settlement completed | Sep 08, 2026, 04:38 PM | Settlement c",
+  "pdfCancelled": "Settlement cancelled | Sep 08, 2026, 04:38 PM | Recorded by "
+ }
+}

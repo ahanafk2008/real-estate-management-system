@@ -1,0 +1,150 @@
+logged in
+  PASS console: clean at login
+using BMR 100 (0dedbafb-1a51-46bf-8de1-a3ef4af90ff2)
+  PASS A:1500.005 canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS A:1500.005 error visible
+  PASS A:1500.005 typed value preserved (no sanitiser): 1500.005
+  PASS A:1500.005 focus stays on the amount input: INPUT
+  PASS A:1500.005 aria-invalid=true: true
+  PASS A:1500.005 aria-describedby resolves to the error: _r_2_
+  PASS A:1500.005 Amount label htmlFor resolves to the input: ('_r_4_', '_r_4_')
+  PASS A:1500.005 Continue disabled
+  PASS A:1500.005 no step advance on Continue: clicked=False heading=Step 1 of 4: Payment information
+  PASS A:1500.005 error inside the viewport (horizontal): {'left': 606, 'right': 944, 'top': 528, 'bottom': 544}
+  PASS A:1500.005 error text not clipped: 0
+  PASS A:0.001 canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS A:0.001 error visible
+  PASS A:0.001 typed value preserved (no sanitiser): 0.001
+  PASS A:0.001 focus stays on the amount input: INPUT
+  PASS A:0.001 aria-invalid=true: true
+  PASS A:0.001 aria-describedby resolves to the error: _r_2_
+  PASS A:0.001 Amount label htmlFor resolves to the input: ('_r_4_', '_r_4_')
+  PASS A:0.001 Continue disabled
+  PASS A:0.001 no step advance on Continue: clicked=False heading=Step 1 of 4: Payment information
+  PASS A:0.001 error inside the viewport (horizontal): {'left': 606, 'right': 944, 'top': 528, 'bottom': 544}
+  PASS A:0.001 error text not clipped: 0
+  PASS A:0 canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS A:0 error visible
+  PASS A:0 typed value preserved (no sanitiser): 0
+  PASS A:0 focus stays on the amount input: INPUT
+  PASS A:0 aria-invalid=true: true
+  PASS A:0 aria-describedby resolves to the error: _r_2_
+  PASS A:0 Amount label htmlFor resolves to the input: ('_r_4_', '_r_4_')
+  PASS A:0 Continue disabled
+  PASS A:0 no step advance on Continue: clicked=False heading=Step 1 of 4: Payment information
+  PASS A:0 error inside the viewport (horizontal): {'left': 606, 'right': 944, 'top': 528, 'bottom': 544}
+  PASS A:0 error text not clipped: 0
+  PASS A:-1 canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS A:-1 error visible
+  PASS A:-1 typed value preserved (no sanitiser): -1
+  PASS A:-1 focus stays on the amount input: INPUT
+  PASS A:-1 aria-invalid=true: true
+  PASS A:-1 aria-describedby resolves to the error: _r_2_
+  PASS A:-1 Amount label htmlFor resolves to the input: ('_r_4_', '_r_4_')
+  PASS A:-1 Continue disabled
+  PASS A:-1 no step advance on Continue: clicked=False heading=Step 1 of 4: Payment information
+  PASS A:-1 error inside the viewport (horizontal): {'left': 606, 'right': 944, 'top': 528, 'bottom': 544}
+  PASS A:-1 error text not clipped: 0
+  PASS B:1500 no error for a valid amount: None
+  PASS B:1500 aria-invalid / aria-describedby cleared: (None, None)
+  PASS B:1500 Continue enabled
+  PASS B:1500 advances to Method details: clicked=True heading=Step 2 of 4: Method details
+  PASS B:1500 step heading takes focus (C2/D2): {'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS B:1500 Previous returns to Step 1 with heading focus: Step 1 of 4: Payment information / {'tag': 'H2', 'text': 'Step 1 of 4: Payment information'}
+  PASS B:1500.5 no error for a valid amount: None
+  PASS B:1500.5 aria-invalid / aria-describedby cleared: (None, None)
+  PASS B:1500.5 Continue enabled
+  PASS B:1500.5 advances to Method details: clicked=True heading=Step 2 of 4: Method details
+  PASS B:1500.5 step heading takes focus (C2/D2): {'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS B:1500.5 Previous returns to Step 1 with heading focus: Step 1 of 4: Payment information / {'tag': 'H2', 'text': 'Step 1 of 4: Payment information'}
+  PASS B:1500.50 no error for a valid amount: None
+  PASS B:1500.50 aria-invalid / aria-describedby cleared: (None, None)
+  PASS B:1500.50 Continue enabled
+  PASS B:1500.50 advances to Method details: clicked=True heading=Step 2 of 4: Method details
+  PASS B:1500.50 step heading takes focus (C2/D2): {'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS B:1500.50 Previous returns to Step 1 with heading focus: Step 1 of 4: Payment information / {'tag': 'H2', 'text': 'Step 1 of 4: Payment information'}
+  PASS C: 1500.005 shows the error and disables Continue: ('Enter a positive amount with no more than 2 decimal places.', True)
+  PASS C: clearing the field keeps the error and Continue disabled: ('Enter a positive amount with no more than 2 decimal places.', True)
+  PASS C: retyping 1500.50 clears the error and re-enables Continue: (None, False, None)
+  PASS C: re-enabled Continue advances to Method details: clicked=True heading=Step 2 of 4: Method details
+  PASS C: step heading takes focus after the edit recovery: {'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS D@320: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@320: error visible
+  PASS D@320: error inside the viewport (horizontal): {'left': 54, 'right': 251, 'top': 545, 'bottom': 577}
+  PASS D@320: error text not clipped: 0
+  PASS D@320: amount input inside the viewport: {'left': 54, 'right': 251}
+  PASS D@320: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@320: Continue disabled for the invalid amount
+  PASS D@320: focus stays on the amount input: INPUT
+  PASS D@320: valid retype clears the error and enables Continue: (None, False)
+  PASS D@320: Step-1 -> Step-2 round trip works: clicked=True heading=Step 2 of 4: Method details focus={'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS D@320: Previous returns to Step 1: Step 1 of 4: Payment information
+  PASS D@360: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@360: error visible
+  PASS D@360: error inside the viewport (horizontal): {'left': 54, 'right': 291, 'top': 529, 'bottom': 561}
+  PASS D@360: error text not clipped: 0
+  PASS D@360: amount input inside the viewport: {'left': 54, 'right': 291}
+  PASS D@360: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@360: Continue disabled for the invalid amount
+  PASS D@360: focus stays on the amount input: INPUT
+  PASS D@360: valid retype clears the error and enables Continue: (None, False)
+  PASS D@375: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@375: error visible
+  PASS D@375: error inside the viewport (horizontal): {'left': 54, 'right': 306, 'top': 529, 'bottom': 561}
+  PASS D@375: error text not clipped: 0
+  PASS D@375: amount input inside the viewport: {'left': 54, 'right': 306}
+  PASS D@375: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@375: Continue disabled for the invalid amount
+  PASS D@375: focus stays on the amount input: INPUT
+  PASS D@375: valid retype clears the error and enables Continue: (None, False)
+  PASS D@390: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@390: error visible
+  PASS D@390: error inside the viewport (horizontal): {'left': 54, 'right': 321, 'top': 529, 'bottom': 561}
+  PASS D@390: error text not clipped: 0
+  PASS D@390: amount input inside the viewport: {'left': 54, 'right': 321}
+  PASS D@390: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@390: Continue disabled for the invalid amount
+  PASS D@390: focus stays on the amount input: INPUT
+  PASS D@390: valid retype clears the error and enables Continue: (None, False)
+  PASS D@393: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@393: error visible
+  PASS D@393: error inside the viewport (horizontal): {'left': 54, 'right': 324, 'top': 529, 'bottom': 561}
+  PASS D@393: error text not clipped: 0
+  PASS D@393: amount input inside the viewport: {'left': 54, 'right': 324}
+  PASS D@393: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@393: Continue disabled for the invalid amount
+  PASS D@393: focus stays on the amount input: INPUT
+  PASS D@393: valid retype clears the error and enables Continue: (None, False)
+  PASS D@402: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@402: error visible
+  PASS D@402: error inside the viewport (horizontal): {'left': 54, 'right': 333, 'top': 519, 'bottom': 551}
+  PASS D@402: error text not clipped: 0
+  PASS D@402: amount input inside the viewport: {'left': 54, 'right': 333}
+  PASS D@402: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@402: Continue disabled for the invalid amount
+  PASS D@402: focus stays on the amount input: INPUT
+  PASS D@402: valid retype clears the error and enables Continue: (None, False)
+  PASS D@412: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@412: error visible
+  PASS D@412: error inside the viewport (horizontal): {'left': 54, 'right': 343, 'top': 519, 'bottom': 551}
+  PASS D@412: error text not clipped: 0
+  PASS D@412: amount input inside the viewport: {'left': 54, 'right': 343}
+  PASS D@412: no NEW horizontal overflow from the error: baseline=572 after=572
+  PASS D@412: Continue disabled for the invalid amount
+  PASS D@412: focus stays on the amount input: INPUT
+  PASS D@412: valid retype clears the error and enables Continue: (None, False)
+  PASS D@1280: canonical error shown: Enter a positive amount with no more than 2 decimal places.
+  PASS D@1280: error visible
+  PASS D@1280: error inside the viewport (horizontal): {'left': 294, 'right': 632, 'top': 485, 'bottom': 501}
+  PASS D@1280: error text not clipped: 0
+  PASS D@1280: amount input inside the viewport: {'left': 294, 'right': 632}
+  PASS D@1280: no NEW horizontal overflow from the error: baseline=1280 after=1280
+  PASS D@1280: Continue disabled for the invalid amount
+  PASS D@1280: focus stays on the amount input: INPUT
+  PASS D@1280: valid retype clears the error and enables Continue: (None, False)
+  PASS D@1280: Step-1 -> Step-2 round trip works: clicked=True heading=Step 2 of 4: Method details focus={'tag': 'H2', 'text': 'Step 2 of 4: Method details'}
+  PASS D@1280: Previous returns to Step 1: Step 1 of 4: Payment information
+  PASS no payment row was written (probe never submits): 33 -> 33
+  PASS console: no errors during the whole workflow
+
+146/146 checks passed

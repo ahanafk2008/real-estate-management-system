@@ -1,0 +1,1616 @@
+{
+ "pass": 322,
+ "fail": 0,
+ "results": [
+  {
+   "name": "BMR id discovered",
+   "pass": true,
+   "detail": "faee0f62-cb6e-4ca5-a7d6-e587fe225119"
+  },
+  {
+   "name": "[320x568] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=43.99993896484375"
+  },
+  {
+   "name": "[320x568] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[320x568] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[320x568] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320"
+  },
+  {
+   "name": "[320x568] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":100.0016860961914,\"width\":288,\"height\":420.0000228881836}"
+  },
+  {
+   "name": "[320x568] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[320x568] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[320x568] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[320x568] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[320x568] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[320x568] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Overview\" -> ?tab=overview",
+   "pass": true,
+   "detail": "url=?tab=overview trigger=\"Overview\""
+  },
+  {
+   "name": "[320x568] list closed after selecting overview",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Properties\" -> ?tab=properties",
+   "pass": true,
+   "detail": "url=?tab=properties trigger=\"Properties\""
+  },
+  {
+   "name": "[320x568] list closed after selecting properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Financial\" -> ?tab=financial",
+   "pass": true,
+   "detail": "url=?tab=financial trigger=\"Financial\""
+  },
+  {
+   "name": "[320x568] list closed after selecting financial",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Installments\" -> ?tab=installments",
+   "pass": true,
+   "detail": "url=?tab=installments trigger=\"Installments\""
+  },
+  {
+   "name": "[320x568] list closed after selecting installments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Payments\" -> ?tab=payments",
+   "pass": true,
+   "detail": "url=?tab=payments trigger=\"Payments\""
+  },
+  {
+   "name": "[320x568] list closed after selecting payments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[320x568] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Registration Charges\" -> ?tab=registration-charges",
+   "pass": true,
+   "detail": "url=?tab=registration-charges trigger=\"Registration Charges\""
+  },
+  {
+   "name": "[320x568] list closed after selecting registration-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Land Registration\" -> ?tab=land-registration",
+   "pass": true,
+   "detail": "url=?tab=land-registration trigger=\"Land Registration\""
+  },
+  {
+   "name": "[320x568] list closed after selecting land-registration",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Refunds\" -> ?tab=refunds",
+   "pass": true,
+   "detail": "url=?tab=refunds trigger=\"Refunds\""
+  },
+  {
+   "name": "[320x568] list closed after selecting refunds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Ownership\" -> ?tab=ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership trigger=\"Ownership\""
+  },
+  {
+   "name": "[320x568] list closed after selecting ownership",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[320x568] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[320x568] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[320x568] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[320x568] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[320x568] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[320x568] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[320x568] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[320x568] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[320x568] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[320x568] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[320x568] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[360x640] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[360x640] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[360x640] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=360 bodyW=360 clientW=360"
+  },
+  {
+   "name": "[360x640] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":172.0016326904297,\"width\":328,\"height\":420.00001525878906}"
+  },
+  {
+   "name": "[360x640] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[360x640] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[360x640] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[360x640] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[360x640] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[360x640] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[360x640] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[360x640] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[360x640] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[360x640] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[360x640] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[360x640] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[360x640] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[360x640] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[360x640] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[360x640] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[360x640] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[360x640] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[375x667] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[375x667] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[375x667] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=375 bodyW=375 clientW=375"
+  },
+  {
+   "name": "[375x667] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":199.001708984375,\"width\":343,\"height\":420}"
+  },
+  {
+   "name": "[375x667] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[375x667] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[375x667] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[375x667] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[375x667] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[375x667] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[375x667] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[375x667] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[375x667] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[375x667] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[375x667] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[375x667] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[375x667] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[375x667] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[375x667] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[375x667] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[375x667] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[375x667] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[390x844] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[390x844] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[390x844] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=390 bodyW=390 clientW=390"
+  },
+  {
+   "name": "[390x844] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":376.25164794921875,\"width\":358,\"height\":420}"
+  },
+  {
+   "name": "[390x844] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[390x844] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[390x844] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[390x844] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[390x844] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[390x844] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Overview\" -> ?tab=overview",
+   "pass": true,
+   "detail": "url=?tab=overview trigger=\"Overview\""
+  },
+  {
+   "name": "[390x844] list closed after selecting overview",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Properties\" -> ?tab=properties",
+   "pass": true,
+   "detail": "url=?tab=properties trigger=\"Properties\""
+  },
+  {
+   "name": "[390x844] list closed after selecting properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Financial\" -> ?tab=financial",
+   "pass": true,
+   "detail": "url=?tab=financial trigger=\"Financial\""
+  },
+  {
+   "name": "[390x844] list closed after selecting financial",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Installments\" -> ?tab=installments",
+   "pass": true,
+   "detail": "url=?tab=installments trigger=\"Installments\""
+  },
+  {
+   "name": "[390x844] list closed after selecting installments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Payments\" -> ?tab=payments",
+   "pass": true,
+   "detail": "url=?tab=payments trigger=\"Payments\""
+  },
+  {
+   "name": "[390x844] list closed after selecting payments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[390x844] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Registration Charges\" -> ?tab=registration-charges",
+   "pass": true,
+   "detail": "url=?tab=registration-charges trigger=\"Registration Charges\""
+  },
+  {
+   "name": "[390x844] list closed after selecting registration-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Land Registration\" -> ?tab=land-registration",
+   "pass": true,
+   "detail": "url=?tab=land-registration trigger=\"Land Registration\""
+  },
+  {
+   "name": "[390x844] list closed after selecting land-registration",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Refunds\" -> ?tab=refunds",
+   "pass": true,
+   "detail": "url=?tab=refunds trigger=\"Refunds\""
+  },
+  {
+   "name": "[390x844] list closed after selecting refunds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Ownership\" -> ?tab=ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership trigger=\"Ownership\""
+  },
+  {
+   "name": "[390x844] list closed after selecting ownership",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[390x844] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[390x844] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[390x844] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[390x844] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[390x844] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[390x844] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[390x844] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[390x844] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[390x844] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[390x844] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390x844] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[393x852-iPhone16] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[393x852-iPhone16] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[393x852-iPhone16] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=393 bodyW=393 clientW=393"
+  },
+  {
+   "name": "[393x852-iPhone16] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":384.2516174316406,\"width\":361,\"height\":419.9999694824219}"
+  },
+  {
+   "name": "[393x852-iPhone16] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[393x852-iPhone16] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[393x852-iPhone16] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[393x852-iPhone16] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[393x852-iPhone16] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[393x852-iPhone16] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[393x852-iPhone16] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[393x852-iPhone16] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[393x852-iPhone16] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[393x852-iPhone16] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[393x852-iPhone16] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[393x852-iPhone16] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[393x852-iPhone16] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[393x852-iPhone16] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[393x852-iPhone16] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[393x852-iPhone16] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[393x852-iPhone16] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[393x852-iPhone16] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=402 bodyW=402 clientW=402"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":406.37664794921875,\"width\":370,\"height\":420}"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[402x874-iPhone16Pro] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[402x874-iPhone16Pro] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[402x874-iPhone16Pro] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=428 bodyW=428 clientW=428"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":365.6266784667969,\"width\":396,\"height\":420.0000305175781}"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[428x926-iPhone16ProMax] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[430x932] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[430x932] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[430x932] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=430 bodyW=430 clientW=430"
+  },
+  {
+   "name": "[430x932] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":365.6265869140625,\"width\":398,\"height\":420}"
+  },
+  {
+   "name": "[430x932] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[430x932] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[430x932] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[430x932] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[430x932] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[430x932] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[430x932] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[430x932] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[430x932] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[430x932] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[430x932] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[430x932] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[430x932] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[430x932] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[430x932] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[430x932] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[430x932] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[430x932] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] dropdown trigger visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] trigger height >= 44px",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] trigger shows current section (Overview)",
+   "pass": true,
+   "detail": "text=\"Overview\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] no visible horizontal tab rail",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=440 bodyW=440 clientW=440"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] dropdown clamped inside viewport",
+   "pass": true,
+   "detail": "{\"x\":16,\"y\":365.6266174316406,\"width\":408,\"height\":419.9999694824219}"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] all 12 sections listed",
+   "pass": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] group \"Account\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] group \"Financial\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] group \"Ownership & Registration\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] group \"Records\" rendered",
+   "pass": true,
+   "detail": "count=1"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] selected option marked aria-selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] Escape closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] select \"Development Charges\" -> ?tab=dev-charges",
+   "pass": true,
+   "detail": "url=?tab=dev-charges trigger=\"Development Charges\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] list closed after selecting dev-charges",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] select \"Documents\" -> ?tab=documents",
+   "pass": true,
+   "detail": "url=?tab=documents trigger=\"Documents\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] list closed after selecting documents",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] select \"Activity\" -> ?tab=audit",
+   "pass": true,
+   "detail": "url=?tab=audit trigger=\"Activity\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] list closed after selecting audit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] direct URL ?tab=dev-charges shows \"Development Charges\"",
+   "pass": true,
+   "detail": "trigger=\"Development Charges\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] direct URL ?tab=land-registration shows \"Land Registration\"",
+   "pass": true,
+   "detail": "trigger=\"Land Registration\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] direct URL ?tab=audit shows \"Activity\"",
+   "pass": true,
+   "detail": "trigger=\"Activity\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] direct URL ?tab=overview shows \"Overview\"",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] unknown ?tab= falls back to Overview",
+   "pass": true,
+   "detail": "trigger=\"Overview\""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] Back returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] Back returns to overview",
+   "pass": true,
+   "detail": "url="
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] Forward returns to ownership",
+   "pass": true,
+   "detail": "url=?tab=ownership"
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] keyboard ArrowDown+Enter selects Properties",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] outside tap closes the dropdown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[440x956-iPhone18Pro-target] no console/page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[tablet-768] dropdown visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[tablet-768] horizontal rail hidden",
+   "pass": true,
+   "detail": "visible=0/12"
+  },
+  {
+   "name": "[tablet-768] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=768 bodyW=768 clientW=768"
+  },
+  {
+   "name": "[desktop-1280x800] mobile dropdown hidden",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[desktop-1280x800] tab rail visible with 12 links",
+   "pass": true,
+   "detail": "visible=12/12"
+  },
+  {
+   "name": "[desktop-1280x800] rail hrefs unchanged",
+   "pass": true,
+   "detail": "[\"overview\",\"properties\",\"financial\",\"installments\",\"payments\",\"dev-charges\",\"registration-charges\",\"land-registration\",\"refunds\",\"ownership\",\"documents\",\"audit\"]"
+  },
+  {
+   "name": "[desktop-1280x800] active tab marked aria-current",
+   "pass": true,
+   "detail": "href=/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119?tab=overview"
+  },
+  {
+   "name": "[desktop-1280x800] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=1280 bodyW=1280 clientW=1280"
+  },
+  {
+   "name": "[desktop-1280x800] rail click still navigates",
+   "pass": true,
+   "detail": "href=/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119?tab=payments"
+  },
+  {
+   "name": "[desktop-1920x1080] mobile dropdown hidden",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[desktop-1920x1080] tab rail visible with 12 links",
+   "pass": true,
+   "detail": "visible=12/12"
+  },
+  {
+   "name": "[desktop-1920x1080] rail hrefs unchanged",
+   "pass": true,
+   "detail": "[\"overview\",\"properties\",\"financial\",\"installments\",\"payments\",\"dev-charges\",\"registration-charges\",\"land-registration\",\"refunds\",\"ownership\",\"documents\",\"audit\"]"
+  },
+  {
+   "name": "[desktop-1920x1080] active tab marked aria-current",
+   "pass": true,
+   "detail": "href=/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119?tab=overview"
+  },
+  {
+   "name": "[desktop-1920x1080] no horizontal doc overflow",
+   "pass": true,
+   "detail": "scrollW=1920 bodyW=1920 clientW=1920"
+  },
+  {
+   "name": "[desktop-1920x1080] rail click still navigates",
+   "pass": true,
+   "detail": "href=/bmrs/faee0f62-cb6e-4ca5-a7d6-e587fe225119?tab=payments"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+﻿counts|56|91|3610|1280|62|118|0
+bmr_md5|f9e15ba45db737122e6a11b047a7b7c4
+props_md5|a588b4e3b813d93f11996d663847f6cb
+bmr_number_type|integer
+bmr_dup_keys|0

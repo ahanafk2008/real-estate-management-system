@@ -1,0 +1,110 @@
+{
+ "320": {
+  "ok": true,
+  "results": {
+   "identifier": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 287,
+    "contained": true
+   },
+   "dd0": {
+    "doc": 0,
+    "inner": 494,
+    "sel": "DIV.min-w-0",
+    "right": 152,
+    "contained": true
+   },
+   "dd1": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 287,
+    "contained": true
+   },
+   "dd2": {
+    "doc": 0,
+    "inner": 494,
+    "sel": "DIV.min-w-0",
+    "right": 152,
+    "contained": true
+   },
+   "finalDoc": 0,
+   "nTargets": 4
+  },
+  "cardText": "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+ },
+ "390": {
+  "ok": true,
+  "results": {
+   "identifier": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 357,
+    "contained": true
+   },
+   "dd0": {
+    "doc": 0,
+    "inner": 459,
+    "sel": "DIV.min-w-0",
+    "right": 187,
+    "contained": true
+   },
+   "dd1": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 357,
+    "contained": true
+   },
+   "dd2": {
+    "doc": 0,
+    "inner": 459,
+    "sel": "DIV.min-w-0",
+    "right": 187,
+    "contained": true
+   },
+   "finalDoc": 0,
+   "nTargets": 4
+  },
+  "cardText": "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+ },
+ "440": {
+  "ok": true,
+  "results": {
+   "identifier": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 407,
+    "contained": true
+   },
+   "dd0": {
+    "doc": 0,
+    "inner": 434,
+    "sel": "DIV.min-w-0",
+    "right": 212,
+    "contained": true
+   },
+   "dd1": {
+    "doc": 0,
+    "inner": 0,
+    "sel": "",
+    "right": 407,
+    "contained": true
+   },
+   "dd2": {
+    "doc": 0,
+    "inner": 434,
+    "sel": "DIV.min-w-0",
+    "right": 212,
+    "contained": true
+   },
+   "finalDoc": 0,
+   "nTargets": 4
+  },
+  "cardText": "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+ }
+}

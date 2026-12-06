@@ -1,0 +1,554 @@
+{
+ "320": {
+  "details": {
+   "panel": {
+    "x": 16,
+    "y": 16,
+    "w": 288,
+    "h": 536,
+    "right": 304,
+    "bottom": 552
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Close",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "t": "Close",
+     "w": 62,
+     "h": 32
+    }
+   ]
+  },
+  "detailsLong": {
+   "ok": true,
+   "dds": [
+    {
+     "label": "Entity type",
+     "inner": 481,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 768,
+     "clipped": true
+    },
+    {
+     "label": "Record",
+     "inner": 0,
+     "sel": "",
+     "right": 287,
+     "clipped": false
+    },
+    {
+     "label": "Entity ID",
+     "inner": 0,
+     "sel": "",
+     "right": 287,
+     "clipped": false
+    },
+    {
+     "label": "Deleted at",
+     "inner": 494,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 781,
+     "clipped": true
+    },
+    {
+     "label": "Deleted by",
+     "inner": 494,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 781,
+     "clipped": true
+    },
+    {
+     "label": "Purges after",
+     "inner": 488,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 775,
+     "clipped": true
+    },
+    {
+     "label": "Id",
+     "inner": 348,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 635,
+     "clipped": true
+    },
+    {
+     "label": "Size",
+     "inner": 360,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 647,
+     "clipped": true
+    },
+    {
+     "label": "Notes",
+     "inner": 371,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 658,
+     "clipped": true
+    },
+    {
+     "label": "Price",
+     "inner": 366,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 653,
+     "clipped": true
+    },
+    {
+     "label": "Status",
+     "inner": 374,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 661,
+     "clipped": true
+    },
+    {
+     "label": "Map Col",
+     "inner": 361,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 648,
+     "clipped": true
+    },
+    {
+     "label": "Map Row",
+     "inner": 361,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 648,
+     "clipped": true
+    },
+    {
+     "label": "Owner Id",
+     "inner": 375,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 662,
+     "clipped": true
+    },
+    {
+     "label": "Size Unit",
+     "inner": 360,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 647,
+     "clipped": true
+    },
+    {
+     "label": "Created At",
+     "inner": 384,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 671,
+     "clipped": true
+    },
+    {
+     "label": "Project Id",
+     "inner": 378,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 665,
+     "clipped": true
+    },
+    {
+     "label": "Updated At",
+     "inner": 388,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 675,
+     "clipped": true
+    },
+    {
+     "label": "Map Polygon",
+     "inner": 383,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 670,
+     "clipped": true
+    },
+    {
+     "label": "Plot Number",
+     "inner": 385,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 672,
+     "clipped": true
+    }
+   ],
+   "doc": 0
+  },
+  "detailsEsc": true,
+  "restore": {
+   "panel": {
+    "x": 16,
+    "y": 184,
+    "w": 288,
+    "h": 199,
+    "right": 304,
+    "bottom": 384
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Cancel",
+     "w": 70,
+     "h": 36
+    },
+    {
+     "t": "Restore",
+     "w": 75,
+     "h": 36
+    }
+   ]
+  },
+  "restoreText": "Restore this record?\n\nThis will return the property to its previous state. The record will leave the Trash.\n\nCancel\nRestore",
+  "restoreCancel": true,
+  "purge": {
+   "panel": {
+    "x": 16,
+    "y": 148,
+    "w": 288,
+    "h": 271,
+    "right": 304,
+    "bottom": 420
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Cancel",
+     "w": 70,
+     "h": 36
+    },
+    {
+     "t": "Permanently delete",
+     "w": 145,
+     "h": 36
+    }
+   ]
+  },
+  "purgeText": "Permanently delete this record?\n\nThis removes the property from the system. Records that are still referenced by other data (for example a customer with BMRs) cannot be permanently deleted.\n\nThis action cannot be undone.\n\nCancel\nPermanently delete",
+  "purgeCancelBtn": 1,
+  "purgeDangerClass": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition h-9 px-3.5 text-[12.8px] rounded-[4px]",
+  "purgeEsc": true,
+  "purgeCancel": true
+ },
+ "390": {
+  "details": {
+   "panel": {
+    "x": 16,
+    "y": 29,
+    "w": 358,
+    "h": 787,
+    "right": 374,
+    "bottom": 816
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Close",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "t": "Close",
+     "w": 62,
+     "h": 32
+    }
+   ]
+  },
+  "detailsLong": {
+   "ok": true,
+   "dds": [
+    {
+     "label": "Entity type",
+     "inner": 411,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 768,
+     "clipped": true
+    },
+    {
+     "label": "Record",
+     "inner": 0,
+     "sel": "",
+     "right": 357,
+     "clipped": false
+    },
+    {
+     "label": "Entity ID",
+     "inner": 0,
+     "sel": "",
+     "right": 357,
+     "clipped": false
+    },
+    {
+     "label": "Deleted at",
+     "inner": 424,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 781,
+     "clipped": true
+    },
+    {
+     "label": "Deleted by",
+     "inner": 424,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 781,
+     "clipped": true
+    },
+    {
+     "label": "Purges after",
+     "inner": 418,
+     "sel": "DL.space-y-2 text-sm",
+     "right": 775,
+     "clipped": true
+    },
+    {
+     "label": "Id",
+     "inner": 278,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 635,
+     "clipped": true
+    },
+    {
+     "label": "Size",
+     "inner": 290,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 647,
+     "clipped": true
+    },
+    {
+     "label": "Notes",
+     "inner": 301,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 658,
+     "clipped": true
+    },
+    {
+     "label": "Price",
+     "inner": 296,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 653,
+     "clipped": true
+    },
+    {
+     "label": "Status",
+     "inner": 304,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 661,
+     "clipped": true
+    },
+    {
+     "label": "Map Col",
+     "inner": 291,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 648,
+     "clipped": true
+    },
+    {
+     "label": "Map Row",
+     "inner": 291,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 648,
+     "clipped": true
+    },
+    {
+     "label": "Owner Id",
+     "inner": 305,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 662,
+     "clipped": true
+    },
+    {
+     "label": "Size Unit",
+     "inner": 290,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 647,
+     "clipped": true
+    },
+    {
+     "label": "Created At",
+     "inner": 314,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 671,
+     "clipped": true
+    },
+    {
+     "label": "Project Id",
+     "inner": 308,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 665,
+     "clipped": true
+    },
+    {
+     "label": "Updated At",
+     "inner": 318,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 675,
+     "clipped": true
+    },
+    {
+     "label": "Map Polygon",
+     "inner": 313,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 670,
+     "clipped": true
+    },
+    {
+     "label": "Plot Number",
+     "inner": 315,
+     "sel": "DIV.mt-4 border-t border-edge pt-3",
+     "right": 672,
+     "clipped": true
+    }
+   ],
+   "doc": 0
+  },
+  "detailsEsc": true,
+  "restore": {
+   "panel": {
+    "x": 16,
+    "y": 332,
+    "w": 358,
+    "h": 179,
+    "right": 374,
+    "bottom": 512
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Cancel",
+     "w": 70,
+     "h": 36
+    },
+    {
+     "t": "Restore",
+     "w": 75,
+     "h": 36
+    }
+   ]
+  },
+  "restoreText": "Restore this record?\n\nThis will return the property to its previous state. The record will leave the Trash.\n\nCancel\nRestore",
+  "restoreCancel": true,
+  "purge": {
+   "panel": {
+    "x": 16,
+    "y": 296,
+    "w": 358,
+    "h": 251,
+    "right": 374,
+    "bottom": 548
+   },
+   "containedX": true,
+   "containedY": true,
+   "inner": {
+    "mi": 0,
+    "sel": ""
+   },
+   "docOverflow": 0,
+   "btns": [
+    {
+     "t": "Cancel",
+     "w": 70,
+     "h": 36
+    },
+    {
+     "t": "Permanently delete",
+     "w": 145,
+     "h": 36
+    }
+   ]
+  },
+  "purgeText": "Permanently delete this record?\n\nThis removes the property from the system. Records that are still referenced by other data (for example a customer with BMRs) cannot be permanently deleted.\n\nThis action cannot be undone.\n\nCancel\nPermanently delete",
+  "purgeCancelBtn": 1,
+  "purgeDangerClass": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition bg-brick text-danger-foreground hover:opacity-90 border border-transparent btn-transition h-9 px-3.5 text-[12.8px] rounded-[4px]",
+  "purgeEsc": true,
+  "purgeCancel": true
+ },
+ "empty": {
+  "320": {
+   "emptyText": "Back Trash Soft-deleted records within the 90-day recovery window Type All types Search Apply Clear filters No matching records Try adjusting your filters.",
+   "overflow": 0,
+   "inner": 0,
+   "listbox": {
+    "x": 16,
+    "y": 272,
+    "w": 176,
+    "h": 274,
+    "right": 192,
+    "bottom": 546
+   },
+   "listboxContained": true,
+   "items": [
+    "All types",
+    "Customer",
+    "Project",
+    "Property",
+    "Customer Document",
+    "BMR Document"
+   ],
+   "itemH": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44
+   ],
+   "escClosed": true,
+   "outClosed": true
+  },
+  "390": {
+   "emptyText": "Back Trash Soft-deleted records within the 90-day recovery window Type All types Search Apply Clear filters No matching records Try adjusting your filters.",
+   "overflow": 0,
+   "inner": 0,
+   "listbox": {
+    "x": 16,
+    "y": 252,
+    "w": 176,
+    "h": 274,
+    "right": 192,
+    "bottom": 526
+   },
+   "listboxContained": true,
+   "items": [
+    "All types",
+    "Customer",
+    "Project",
+    "Property",
+    "Customer Document",
+    "BMR Document"
+   ],
+   "itemH": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44
+   ],
+   "escClosed": true,
+   "outClosed": true
+  }
+ }
+}

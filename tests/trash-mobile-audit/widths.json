@@ -1,0 +1,1385 @@
+[
+ {
+  "w": 320,
+  "h": 568,
+  "sum": {
+   "vw": 320,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 1002,
+   "innerH": 568,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 260,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 243,
+    "right": 287,
+    "top": 561,
+    "bottom": 605
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 243,
+    "right": 287,
+    "top": 821,
+    "bottom": 865
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 224,
+    "bottom": 268
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 16,
+    "right": 196,
+    "top": 300,
+    "bottom": 336
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 208,
+    "right": 272,
+    "top": 304,
+    "bottom": 336
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 224,
+    "bottom": 268
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 243,
+    "right": 287,
+    "top": 560,
+    "bottom": 604
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 243,
+    "right": 287,
+    "top": 820,
+    "bottom": 864
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 360,
+  "h": 640,
+  "sum": {
+   "vw": 360,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 927,
+   "innerH": 640,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 283,
+    "right": 327,
+    "top": 523,
+    "bottom": 567
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 283,
+    "right": 327,
+    "top": 746,
+    "bottom": 790
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 224,
+    "bottom": 268
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 16,
+    "right": 196,
+    "top": 300,
+    "bottom": 336
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 208,
+    "right": 272,
+    "top": 304,
+    "bottom": 336
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 224,
+    "bottom": 268
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 283,
+    "right": 327,
+    "top": 523,
+    "bottom": 567
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 283,
+    "right": 327,
+    "top": 745,
+    "bottom": 789
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 375,
+  "h": 667,
+  "sum": {
+   "vw": 375,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 903,
+   "innerH": 667,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 298,
+    "right": 342,
+    "top": 499,
+    "bottom": 543
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 298,
+    "right": 342,
+    "top": 721,
+    "bottom": 765
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 224,
+    "bottom": 268
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 232,
+    "bottom": 268
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 280,
+    "bottom": 312
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 223,
+    "bottom": 267
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 298,
+    "right": 342,
+    "top": 498,
+    "bottom": 542
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 298,
+    "right": 342,
+    "top": 720,
+    "bottom": 764
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 390,
+  "h": 844,
+  "sum": {
+   "vw": 390,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 883,
+   "innerH": 844,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 313,
+    "right": 357,
+    "top": 480,
+    "bottom": 524
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 313,
+    "right": 357,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 204,
+    "bottom": 248
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 212,
+    "bottom": 248
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 260,
+    "bottom": 292
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 204,
+    "bottom": 248
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 313,
+    "right": 357,
+    "top": 479,
+    "bottom": 523
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 313,
+    "right": 357,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 393,
+  "h": 852,
+  "sum": {
+   "vw": 393,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 883,
+   "innerH": 852,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 316,
+    "right": 360,
+    "top": 480,
+    "bottom": 524
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 316,
+    "right": 360,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 213,
+    "bottom": 249
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 261,
+    "bottom": 293
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 204,
+    "bottom": 248
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 316,
+    "right": 360,
+    "top": 479,
+    "bottom": 523
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 316,
+    "right": 360,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 402,
+  "h": 812,
+  "sum": {
+   "vw": 402,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 883,
+   "innerH": 812,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 325,
+    "right": 369,
+    "top": 480,
+    "bottom": 524
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 325,
+    "right": 369,
+    "top": 703,
+    "bottom": 747
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 213,
+    "bottom": 249
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 261,
+    "bottom": 293
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 325,
+    "right": 369,
+    "top": 479,
+    "bottom": 523
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 325,
+    "right": 369,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 428,
+  "h": 926,
+  "sum": {
+   "vw": 428,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 926,
+   "innerH": 926,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 351,
+    "right": 395,
+    "top": 480,
+    "bottom": 524
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 351,
+    "right": 395,
+    "top": 703,
+    "bottom": 747
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 213,
+    "bottom": 249
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 261,
+    "bottom": 293
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 351,
+    "right": 395,
+    "top": 479,
+    "bottom": 523
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 351,
+    "right": 395,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 430,
+  "h": 932,
+  "sum": {
+   "vw": 430,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 932,
+   "innerH": 932,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 353,
+    "right": 397,
+    "top": 480,
+    "bottom": 524
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 353,
+    "right": 397,
+    "top": 703,
+    "bottom": 747
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 213,
+    "bottom": 249
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 16,
+    "right": 80,
+    "top": 261,
+    "bottom": 293
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 353,
+    "right": 397,
+    "top": 479,
+    "bottom": 523
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 353,
+    "right": 397,
+    "top": 702,
+    "bottom": 746
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 440,
+  "h": 896,
+  "sum": {
+   "vw": 440,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 896,
+   "innerH": 896,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 223,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 363,
+    "right": 407,
+    "top": 436,
+    "bottom": 480
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 363,
+    "right": 407,
+    "top": 659,
+    "bottom": 703
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 168,
+    "right": 348,
+    "top": 213,
+    "bottom": 249
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 360,
+    "right": 424,
+    "top": 217,
+    "bottom": 249
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 44,
+    "x": 16,
+    "right": 156,
+    "top": 205,
+    "bottom": 249
+   }
+  ],
+  "kebab": [
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 363,
+    "right": 407,
+    "top": 435,
+    "bottom": 479
+   },
+   {
+    "label": "Actions",
+    "tag": "button",
+    "w": 44,
+    "h": 44,
+    "x": 363,
+    "right": 407,
+    "top": 658,
+    "bottom": 702
+   }
+  ],
+  "desktopBtns": [],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 768,
+  "h": 1024,
+  "sum": {
+   "vw": 768,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 1024,
+   "innerH": 1024,
+   "tableVisible": false,
+   "tableW": 0,
+   "tableWrapW": 0,
+   "tableScrollOverflow": 0,
+   "cardCount": 2,
+   "cardH": 165,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": [
+    "DEMO-503PropertyDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete",
+    "Rohima KhatunCustomerDeleted atSep 08, 2026, 04:38 PMDeleted byDev AdminPurges afterDec 07, 2026, 04:38 PMView detailsRestorePermanently delete"
+   ]
+  },
+  "cardActions": [
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 393,
+    "right": 495,
+    "top": 398,
+    "bottom": 430
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 499,
+    "right": 574,
+    "top": 398,
+    "bottom": 430
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 578,
+    "right": 723,
+    "top": 398,
+    "bottom": 430
+   },
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 393,
+    "right": 495,
+    "top": 563,
+    "bottom": 595
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 499,
+    "right": 574,
+    "top": 563,
+    "bottom": 595
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 578,
+    "right": 723,
+    "top": 563,
+    "bottom": 595
+   }
+  ],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 42,
+    "x": 24,
+    "right": 164,
+    "top": 214,
+    "bottom": 256
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 176,
+    "right": 356,
+    "top": 220,
+    "bottom": 256
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 368,
+    "right": 432,
+    "top": 224,
+    "bottom": 256
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 42,
+    "x": 24,
+    "right": 164,
+    "top": 214,
+    "bottom": 256
+   }
+  ],
+  "kebab": [],
+  "desktopBtns": [
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 393,
+    "right": 495,
+    "top": 397,
+    "bottom": 429
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 499,
+    "right": 574,
+    "top": 397,
+    "bottom": 429
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 578,
+    "right": 723,
+    "top": 397,
+    "bottom": 429
+   },
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 393,
+    "right": 495,
+    "top": 562,
+    "bottom": 594
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 499,
+    "right": 574,
+    "top": 562,
+    "bottom": 594
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 578,
+    "right": 723,
+    "top": 562,
+    "bottom": 594
+   }
+  ],
+  "tableRowCount": 0,
+  "tableRowH": null,
+  "cerrs": [],
+  "perrs": []
+ },
+ {
+  "w": 1280,
+  "h": 800,
+  "sum": {
+   "vw": 1280,
+   "docOverflow": 0,
+   "innerOverflow": 0,
+   "overflowers": [],
+   "docScrollH": 800,
+   "innerH": 800,
+   "tableVisible": true,
+   "tableW": 960,
+   "tableWrapW": 960,
+   "tableScrollOverflow": 0,
+   "cardCount": 0,
+   "cardH": null,
+   "emptyState": false,
+   "errorState": false,
+   "cardTexts": []
+  },
+  "cardActions": [],
+  "filters": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 42,
+    "x": 286,
+    "right": 426,
+    "top": 222,
+    "bottom": 264
+   },
+   {
+    "label": "",
+    "tag": "input",
+    "w": 180,
+    "h": 36,
+    "x": 438,
+    "right": 618,
+    "top": 228,
+    "bottom": 264
+   },
+   {
+    "label": "Apply",
+    "tag": "button",
+    "w": 64,
+    "h": 32,
+    "x": 630,
+    "right": 694,
+    "top": 232,
+    "bottom": 264
+   }
+  ],
+  "typeTrigger": [
+   {
+    "label": "Trash type",
+    "tag": "button",
+    "w": 140,
+    "h": 42,
+    "x": 286,
+    "right": 426,
+    "top": 222,
+    "bottom": 264
+   }
+  ],
+  "kebab": [],
+  "desktopBtns": [
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 893,
+    "right": 994,
+    "top": 328,
+    "bottom": 360
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 998,
+    "right": 1073,
+    "top": 328,
+    "bottom": 360
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 1077,
+    "right": 1222,
+    "top": 328,
+    "bottom": 360
+   },
+   {
+    "label": "View details",
+    "tag": "button",
+    "w": 101,
+    "h": 32,
+    "x": 893,
+    "right": 994,
+    "top": 401,
+    "bottom": 433
+   },
+   {
+    "label": "Restore",
+    "tag": "button",
+    "w": 75,
+    "h": 32,
+    "x": 998,
+    "right": 1073,
+    "top": 401,
+    "bottom": 433
+   },
+   {
+    "label": "Permanently delete",
+    "tag": "button",
+    "w": 145,
+    "h": 32,
+    "x": 1077,
+    "right": 1222,
+    "top": 401,
+    "bottom": 433
+   }
+  ],
+  "tableRowCount": 2,
+  "tableRowH": 73,
+  "cerrs": [],
+  "perrs": []
+ }
+]

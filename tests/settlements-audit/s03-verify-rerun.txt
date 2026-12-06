@@ -1,0 +1,18 @@
+PASS  detail-abc  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  detail-not-a-uuid  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  new-bmr-abc  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  new-bmr-not-a-uuid  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  detail-valid-nonexistent  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  detail-control-123e  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  new-bmr-valid-nonexistent  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  new-bmr-real-active  http=200 nf=false detail=false form=true malformedDb=0 errMark=false
+PASS  detail-real-settlement  http=200 nf=false detail=true form=false malformedDb=0 errMark=false
+PASS  detail-ordinary-same-bmr  http=200 nf=true detail=false form=false malformedDb=0 errMark=false
+PASS  detail-bmr230-cancelled  http=200 nf=false detail=true form=false malformedDb=0 errMark=false
+
+================ S-03 VERIFICATION SUMMARY ================
+PASS  allRoutesBehave
+PASS  noMalformedDbRequests
+PASS  no22P02OrPgrstConsole
+PASS  noPageErrors
+artifacts: tests/settlements-audit/s03-verify.json + shots/s03-*.png

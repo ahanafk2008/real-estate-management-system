@@ -1,0 +1,15 @@
+== starting sweep-forms.mjs @ 2026-09-28T06:39:33.441Z
+{"chunk":[0,28],"ran":28,"stored":28,"problems":28}
+== finished sweep-forms.mjs exit=0 @ 2026-09-28T06:42:57.696Z
+== starting sweep-interact.mjs @ 2026-09-28T06:42:57.697Z
+{"ran":5,"stored":5,"problems":5}
+320x568: chip:subtitle=0 payments ;; pagination:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; listToDetail:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; method:options=0 ;; bounce:dialog-still-mounted:2
+360x640: chip:subtitle=0 payments ;; pagination:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; listToDetail:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; method:options=0 ;; bounce:dialog-still-mounted:2
+390x844: chip:subtitle=0 payments ;; pagination:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; listToDetail:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; method:options=0 ;; bounce:dialog-still-mounted:2
+430x932: chip:subtitle=0 payments ;; pagination:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; listToDetail:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; method:options=0 ;; bounce:dialog-still-mounted:2
+844x390: chip:subtitle=0 payments ;; pagination:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; listToDetail:TimeoutError: locator.click: Timeout 8000ms exceeded. ;; picker:wizard-not-mounted ;; w1:stepnav=null ;; method:options=0 ;; w2:stepnav=null ;; w3:stepnav=null ;; bounce:dialog-still-mounted:2
+== finished sweep-interact.mjs exit=0 @ 2026-09-28T06:46:00.123Z
+== starting sweep-desktop.mjs @ 2026-09-28T06:46:00.123Z
+{"ran":4,"stored":4,"problems":0}
+== finished sweep-desktop.mjs exit=0 @ 2026-09-28T06:46:23.134Z
+== run-rest complete

@@ -1,0 +1,48 @@
+G2 corrected canonical payload hash comparison
+==============================================================================
+generated_at_utc: 2026-11-11T14:29:07.408720+00:00
+batch_id: import-batch-20261028
+hash_contract: SHA-256 over UTF-8 bytes of IMPORT-BATCH-V1|batch_id|jsonb_agg(records)::text
+
+Corrected target hash:
+  fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+
+Authoritative database:
+  public.import_batch_payload_hash: fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+  db-hash.txt:                      fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+  db-preview.json hash:             fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+  db-checks.json hash:              fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+
+Independent Python recomputation from the DB canonical export:
+  fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+
+Corrected offline candidate:
+  fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+
+Canonical payload files:
+  db-canonical-payload.json         bytes=369534 sha256=4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63
+  g2-canonical-payload.json         bytes=369534 sha256=4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63
+  db-canonical-payload-before.json  bytes=369534 sha256=e2cf804b350347a10807e439821d309f6e02f5bd5f01a92c285c76ade7e646a6
+
+Old staged hash (before correction):
+  02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa
+
+Equalities:
+  db_equals_python: PASS
+  db_equals_offline_candidate: PASS
+  db_equals_expected: PASS
+  python_equals_offline_candidate: PASS
+  canonical_files_identical: PASS
+  canonical_file_sha_equals_expected: PASS
+  old_canonical_sha_equals_expected: PASS
+  db_hash_txt_matches_live: PASS
+  db_preview_matches_live: PASS
+  db_checks_matches_live: PASS
+  batch_is_draft: PASS
+  approval_fields_are_null: PASS
+  record_count_is_300: PASS
+
+all_checks_pass: PASS
+
+Database state at generation:
+  status=DRAFT approved_by=null approved_at=null approved_payload_hash=null import_records=300

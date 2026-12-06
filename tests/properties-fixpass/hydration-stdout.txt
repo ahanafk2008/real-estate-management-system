@@ -1,0 +1,20 @@
+
+=== /properties: console errors=0 hydration=0 ===
+
+=== /properties/00000000-0000-4000-8000-de0000000112: console errors=0 hydration=0 ===
+
+=== /properties/00000000-0000-0000-0000-000000000303: console errors=0 hydration=0 ===
+
+=== /projects: console errors=0 hydration=0 ===
+
+=== /dashboard: console errors=0 hydration=0 ===
+
+=== /bmrs: console errors=0 hydration=0 ===
+
+=== /properties/new: console errors=0 hydration=0 ===
+
+=== interact-immediately: search on /properties: hydration=0 ===
+
+=== client-side nav: status chips + view toggle: hydration=0 ===
+
+=== edit save (router.refresh) on detail: hydration=0 ===

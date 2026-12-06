@@ -1,0 +1,7 @@
+captured=0
+---HEADER-FP---
+{
+ "headerClass": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-edge-soft bg-background/95 px-3 py-3 backdrop-blur sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8",
+ "searchHTML": "<form role=\"search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" class=\"pointer-events-none absolute left-2.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-subtle\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z\"></path></svg><input placeholder=\"Search properties…\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"global-search-listbox\" aria-autocomplete=\"list\" autocomplete=\"off\" class=\"h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 text-[13px] text-foreground pr-12 placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent\" value=\"\"><span class=\"pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-edge bg-surface-muted px-1.5 font-mono text-[10px] text-muted\">Ctrl K</span></form>",
+ "url": "http://localhost:3000/properties"
+}

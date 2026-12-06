@@ -1,0 +1,52 @@
+diff --git a/app/auth/mfa-challenge/MfaChallengeForm.tsx b/app/auth/mfa-challenge/MfaChallengeForm.tsx
+index dab573f..82a875a 100644
+--- a/app/auth/mfa-challenge/MfaChallengeForm.tsx
++++ b/app/auth/mfa-challenge/MfaChallengeForm.tsx
+@@ -106,7 +106,7 @@ export default function MfaChallengeForm({ factorId, next }: { factorId: string;
+       <button
+         type="button"
+         onClick={() => setMode(mode === "totp" ? "recovery" : "totp")}
+-        className="text-xs font-medium text-muted hover:text-foreground hover:underline"
++        className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
+       >
+         {mode === "totp"
+           ? "Lost your device? Use a recovery code"
+diff --git a/app/auth/mfa-challenge/page.tsx b/app/auth/mfa-challenge/page.tsx
+index 25cdcfe..b6511ed 100644
+--- a/app/auth/mfa-challenge/page.tsx
++++ b/app/auth/mfa-challenge/page.tsx
+@@ -76,7 +76,7 @@ export default async function MfaChallengePage({
+         <form action={signOutAction} className="mt-6 text-center">
+           <button
+             type="submit"
+-            className="text-xs font-medium text-muted hover:text-foreground hover:underline"
++            className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
+           >
+             Use a different account — sign out
+           </button>
+diff --git a/app/login/LoginForm.tsx b/app/login/LoginForm.tsx
+index f66cb3f..10182f5 100644
+--- a/app/login/LoginForm.tsx
++++ b/app/login/LoginForm.tsx
+@@ -83,7 +83,7 @@ export default function LoginForm({ initialError }: { initialError: string | nul
+           </label>
+           <a
+             href="/forgot-password"
+-            className="text-xs font-medium text-muted hover:text-foreground hover:underline"
++            className="inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline"
+           >
+             Forgot password?
+           </a>
+diff --git a/app/login/page.tsx b/app/login/page.tsx
+index 9393c64..c013ea0 100644
+--- a/app/login/page.tsx
++++ b/app/login/page.tsx
+@@ -78,7 +78,7 @@ export default async function LoginPage({
+         <LoginForm initialError={initialError} />
+         <p className="text-center text-sm text-muted">
+           New here?{" "}
+-          <a href="/signup" className="font-medium text-foreground hover:underline">
++          <a href="/signup" className="inline-flex min-h-[28px] items-center font-medium text-foreground hover:underline">
+             Create an account
+           </a>
+         </p>

@@ -1,0 +1,15 @@
+logged in
+  PASS settlements: page loads: no RSC onChange boundary error
+  PASS settlements: status control rendered: 
+  PASS settlements: active default: {'trigger': 'Active settlements', 'submitted': 'active'}
+  PASS filter: cancelled option selected: Cancelled settlements
+  PASS filter: URL switched to ?status=cancelled: ?status=cancelled
+  PASS filter: page re-rendered (server response): 
+  PASS filter: cancelled list rendered: 5 rows
+  PASS filter: active option selected: Active settlements
+  PASS filter: back to active list: 16 rows
+  PASS detail: settlement detail loads: /financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba
+  PASS detail: cancelled settlement detail loads: /financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f
+  PASS console: no errors: 
+
+12/12 checks passed

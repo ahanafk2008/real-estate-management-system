@@ -1,0 +1,7 @@
+﻿fixtures|3|2
+new_customer|a1136a28-bd2b-4888-a77b-1d926c7e7de9|G1 Smoke Customer 20261107 (fake)|G1-FAKE-NID-20261107|g1.smoke.20261107@example.test
+new_property|15528340-93d2-4a96-b0f0-baccec48fc67|G1-SMOKE-NULL-20261107|NULL|BOOKED
+link|1fd51dd8-a5a0-4ce1-a413-50494a3347b8|15528340-93d2-4a96-b0f0-baccec48fc67|1000.00|0.00|ACTIVE
+legacy_payments|0|0
+staging|0|0|0
+counts|5|7|5

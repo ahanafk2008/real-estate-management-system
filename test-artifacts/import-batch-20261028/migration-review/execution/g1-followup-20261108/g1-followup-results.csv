@@ -1,0 +1,102 @@
+check_id,suite,check,status,evidence
+U01,unit,"en: NULL/undefined prices use the localized placeholder",PASS,unit-test.log
+U02,unit,"en: link-plot option label uses the placeholder for NULL",PASS,unit-test.log
+U03,unit,"en: a genuine zero price is still αº│0",PASS,unit-test.log
+U04,unit,"en: legacy pending copy names the pending schedule",PASS,unit-test.log
+U05,unit,"bn: NULL/undefined prices use the localized placeholder",PASS,unit-test.log
+U06,unit,"bn: link-plot option label uses the placeholder for NULL",PASS,unit-test.log
+U07,unit,"bn: a genuine zero price is still αº│0",PASS,unit-test.log
+U08,unit,"bn: legacy pending copy names the pending schedule",PASS,unit-test.log
+U09,unit,"link-plot picker delegates money formatting to formatTaka",PASS,unit-test.log
+U10,unit,"payment wizard distinguishes LEGACY_PENDING from a fully paid BMR",PASS,unit-test.log
+B01,browser-en-bn,"Authenticated sign-in succeeds: staff@rems-dev.test",PASS,browser-verify.log
+B02,browser-en-bn,"EN picker: NULL price uses 'Price not stated': G1-FOLLOWUP-NULL-20261108 ΓÇö Price not stated",PASS,browser-verify.log
+B03,browser-en-bn,"EN picker: NULL price is not shown as αº│0:",PASS,browser-verify.log
+B04,browser-en-bn,"EN picker: genuine zero price is αº│0: G1-ZERO-PRICE ΓÇö αº│0",PASS,browser-verify.log
+B05,browser-en-bn,"EN picker: selected NULL total cost uses the placeholder:",PASS,browser-verify.log
+B06,browser-en-bn,"EN picker: selected NULL total cost is not αº│0:",PASS,browser-verify.log
+B07,browser-en-bn,"EN picker: selected zero total cost remains αº│0:",PASS,browser-verify.log
+B08,browser-en-bn,"BN picker: NULL price uses the locale placeholder: G1-FOLLOWUP-NULL-20261108 ΓÇö αª«αºéαª▓αºìαª» αªëαª▓αºìαª▓αºçαªû αªòαª░αª╛ αª╣αª»αª╝αª¿αª┐",PASS,browser-verify.log
+B09,browser-en-bn,"BN picker: NULL price is not shown as αº│0:",PASS,browser-verify.log
+B10,browser-en-bn,"BN picker: genuine zero price is αº│0: G1-ZERO-PRICE ΓÇö αº│0",PASS,browser-verify.log
+B11,browser-en-bn,"BN picker: selected NULL total cost uses the placeholder:",PASS,browser-verify.log
+B12,browser-en-bn,"BN picker: selected NULL total cost is not αº│0:",PASS,browser-verify.log
+B13,browser-en-bn,"BN picker: selected zero total cost remains αº│0:",PASS,browser-verify.log
+B14,browser-en-bn,"EN legacy: ledger-zero summary is replaced:",PASS,browser-verify.log
+B15,browser-en-bn,"EN legacy: block explains the pending historical schedule:",PASS,browser-verify.log
+B16,browser-en-bn,"EN legacy: block does not claim no outstanding balance:",PASS,browser-verify.log
+B17,browser-en-bn,"EN legacy: block does not imply the balance is zero:",PASS,browser-verify.log
+B18,browser-en-bn,"EN legacy: Continue is disabled: disabled=True",PASS,browser-verify.log
+B19,browser-en-bn,"EN legacy: block reached for screenshot:",PASS,browser-verify.log
+B20,browser-en-bn,"BN legacy: ledger-zero summary is replaced:",PASS,browser-verify.log
+B21,browser-en-bn,"BN legacy: block explains the pending historical schedule:",PASS,browser-verify.log
+B22,browser-en-bn,"BN legacy: block does not claim the balance is zero:",PASS,browser-verify.log
+B23,browser-en-bn,"BN legacy: block reached for screenshot:",PASS,browser-verify.log
+B24,browser-en-bn,"No browser console errors: none",PASS,browser-verify.log
+A01,allocation-ux,"Found BMR with outstanding balance: 1fd51dd8-a5a0-4ce1-a413-50494a3347b8",PASS,alloc-ux-verify.log
+A02,allocation-ux,"Case5 legacy-pending BMR: schedule-pending block shown: 234fbf24-f7c7-44bd-926a-b917e404b60d",PASS,alloc-ux-verify.log
+A03,allocation-ux,"Case5 blocked BMR: Continue disabled (wizard cannot proceed): Continue disabled: True",PASS,alloc-ux-verify.log
+A04,allocation-ux,"Case1-2800: top summary says 'Total Outstanding Balance':",PASS,alloc-ux-verify.log
+A05,allocation-ux,"Case1-2800: no bare 'Remaining' label anywhere: occurrences: 0",PASS,alloc-ux-verify.log
+A06,allocation-ux,"Case1-2800: amount filled:",PASS,alloc-ux-verify.log
+A07,allocation-ux,"Case1-2800: installment rows present:",PASS,alloc-ux-verify.log
+A08,allocation-ux,"Case1-2800: allocation summary labels:",PASS,alloc-ux-verify.log
+A09,allocation-ux,"Case1-2800: no 'Select all installments':",PASS,alloc-ux-verify.log
+A10,allocation-ux,"Case1-2800: 'Auto-distribute payment' button clicked:",PASS,alloc-ux-verify.log
+A11,allocation-ux,"Case1-2800: Allocated = à§³2,800: found",PASS,alloc-ux-verify.log
+A12,allocation-ux,"Case1-2800: Unallocated = à§³0: found",PASS,alloc-ux-verify.log
+A13,allocation-ux,"Case1-2800: unfunded rows marked 'Not selected Â· à§³0':",PASS,alloc-ux-verify.log
+A14,allocation-ux,"Case1-2800: checkbox alignment consistent: [13]",PASS,alloc-ux-verify.log
+A15,allocation-ux,"Case1-2800: row content alignment consistent: [1]",PASS,alloc-ux-verify.log
+A16,allocation-ux,"Case1-2800: no horizontal overflow: scrollW=1409 innerW=1424",PASS,alloc-ux-verify.log
+A17,allocation-ux,"Case1-2800: review shows 'Current Payment':",PASS,alloc-ux-verify.log
+A18,allocation-ux,"Case2-6000: top summary says 'Total Outstanding Balance':",PASS,alloc-ux-verify.log
+A19,allocation-ux,"Case2-6000: no bare 'Remaining' label anywhere: occurrences: 0",PASS,alloc-ux-verify.log
+A20,allocation-ux,"Case2-6000: amount filled:",PASS,alloc-ux-verify.log
+A21,allocation-ux,"Case2-6000: installment rows present:",PASS,alloc-ux-verify.log
+A22,allocation-ux,"Case2-6000: allocation summary labels:",PASS,alloc-ux-verify.log
+A23,allocation-ux,"Case2-6000: no 'Select all installments':",PASS,alloc-ux-verify.log
+A24,allocation-ux,"Case2-6000: 'Auto-distribute payment' button clicked:",PASS,alloc-ux-verify.log
+A25,allocation-ux,"Case2-6000: Allocated = à§³6,000: found",PASS,alloc-ux-verify.log
+A26,allocation-ux,"Case2-6000: Unallocated = à§³0: found",PASS,alloc-ux-verify.log
+A27,allocation-ux,"Case2-6000: unfunded rows marked 'Not selected Â· à§³0':",PASS,alloc-ux-verify.log
+A28,allocation-ux,"Case2-6000: checkbox alignment consistent: [13]",PASS,alloc-ux-verify.log
+A29,allocation-ux,"Case2-6000: row content alignment consistent: [1]",PASS,alloc-ux-verify.log
+A30,allocation-ux,"Case2-6000: no horizontal overflow: scrollW=1409 innerW=1424",PASS,alloc-ux-verify.log
+A31,allocation-ux,"Case2-6000: review shows 'Current Payment':",PASS,alloc-ux-verify.log
+A32,allocation-ux,"Case3-15000: top summary says 'Total Outstanding Balance':",PASS,alloc-ux-verify.log
+A33,allocation-ux,"Case3-15000: no bare 'Remaining' label anywhere: occurrences: 0",PASS,alloc-ux-verify.log
+A34,allocation-ux,"Case3-15000: amount filled:",PASS,alloc-ux-verify.log
+A35,allocation-ux,"Case3-15000: installment rows present:",PASS,alloc-ux-verify.log
+A36,allocation-ux,"Case3-15000: allocation summary labels:",PASS,alloc-ux-verify.log
+A37,allocation-ux,"Case3-15000: no 'Select all installments':",PASS,alloc-ux-verify.log
+A38,allocation-ux,"Case3-15000: 'Auto-distribute payment' button clicked:",PASS,alloc-ux-verify.log
+A39,allocation-ux,"Case3-15000: Allocated = à§³15,000: found",PASS,alloc-ux-verify.log
+A40,allocation-ux,"Case3-15000: Unallocated = à§³0: found",PASS,alloc-ux-verify.log
+A41,allocation-ux,"Case3-15000: unfunded rows marked 'Not selected Â· à§³0':",PASS,alloc-ux-verify.log
+A42,allocation-ux,"Case3-15000: checkbox alignment consistent: [13]",PASS,alloc-ux-verify.log
+A43,allocation-ux,"Case3-15000: row content alignment consistent: [1]",PASS,alloc-ux-verify.log
+A44,allocation-ux,"Case3-15000: no horizontal overflow: scrollW=1409 innerW=1424",PASS,alloc-ux-verify.log
+A45,allocation-ux,"Case3-15000: review shows 'Current Payment':",PASS,alloc-ux-verify.log
+A46,allocation-ux,"Mobile 375x812: no horizontal overflow: scrollW=375 innerW=375",PASS,alloc-ux-verify.log
+A47,allocation-ux,"Mobile 375x812: labels intact:",PASS,alloc-ux-verify.log
+S01,static,"TypeScript: npx tsc --noEmit exits 0",PASS,tsc.log
+S02,static,"ESLint: targeted changed files exit 0",PASS,eslint.log
+S03,static,"Python: py_compile both browser suites exits 0",PASS,py-compile.log
+S04,static,"Local DB identity and ledger: 00086, 86 migration rows",PASS,final-local-db-invariants.txt
+S05,static,"Local business counts unchanged: 56/91/3610/1280/62/118; 0 NULL prices",PASS,final-local-db-invariants.txt
+S06,static,"Local checksums unchanged: bmr_md5 f9e15ba45db737122e6a11b047a7b7c4; props_md5 a588b4e3b813d93f11996d663847f6cb",PASS,final-local-db-invariants.txt
+S07,static,"Local import staging empty: batches/records/runs 0/0/0",PASS,final-local-db-invariants.txt
+S08,static,"Migration files 00080-00086 SHA-256 match the G1 report: 7/7",PASS,final-migration-hashes.txt
+S09,static,"No migration newer than 00086; migration directory contains 86 SQL files",PASS,final-git-preservation.txt
+S10,static,"Disposable fixture counts: 5 customers, 8 properties, 5 BMRs, 5 links, 3 payments, 6 allocations, 200 installments, 2 dev charges",PASS,final-disposable-db-invariants.txt
+S11,static,"Disposable import staging empty: batches/records/runs 0/0/0",PASS,final-disposable-db-invariants.txt
+S12,static,"Fake BMRs 00102, 102 and LEGACY-G1-001 have 0 payments and 0 allocations",PASS,final-disposable-db-invariants.txt
+S13,static,"Disposable price edge cases present: 3 NULL-priced properties and 1 genuine zero-priced property",PASS,final-disposable-db-invariants.txt
+S14,static,"Local and disposable apps return HTTP 200 on /login",PASS,final-app-http.txt
+S15,static,"Sealed G1 evidence manifest verified: 41/41 files, 0 mismatches",PASS,final-artifact-preservation.txt
+S16,static,"PDF extraction manifest unchanged: 2026-10-28 03:18:26, SHA-256 E3ED45FEAAD12B4391528688FC1D8350FED61164D3A643B2CA5B040042C0081D",PASS,final-artifact-preservation.txt
+S17,static,"Pre-existing import-preview.json unchanged: 2026-10-28 03:18:26, SHA-256 15BB29D2C3AA9F390054006566E5699BD422BF2AB69D6593CE592F6368667BB9",PASS,final-artifact-preservation.txt
+S18,static,"Eight follow-up screenshots present and non-empty in screenshots/",PASS,screenshots/
+S19,static,"HEAD unchanged at bc37badbb2e5f6616edbb87eef527baccec7992c; follow-up changes remain uncommitted",PASS,final-git-preservation.txt
+S20,static,"No batch-root artifact modified since 2026-11-01",PASS,final-artifact-preservation.txt

@@ -1,0 +1,40 @@
+{
+ "totalDue": "0",
+ "dialog": {
+  "open": true,
+  "text": "Settle this BMR? A single payment of ৳0 will cover every remaining obligation. The linked plots are marked COMPLETED. BMR 307 Current ACTIVE After COMPLETED This creates a payment record and cannot be undone. Cancel Confirm settlement",
+  "buttons": [
+   {
+    "t": "Cancel",
+    "d": false
+   },
+   {
+    "t": "Confirm settlement",
+    "d": false
+   }
+  ]
+ },
+ "after": {
+  "overlayOpen": true,
+  "text": "Settle this BMR? A single payment of ৳0 will cover every remaining obligation. The linked plots are marked COMPLETED. BMR 307 Current ACTIVE After COMPLETED This creates a payment record and cannot be undone. Cancel Confirm settlement",
+  "alerts": [
+   "Settlement amount must be a positive amount (up to 2 decimals)."
+  ],
+  "pageError": false
+ },
+ "actionPosts": [
+  200,
+  200
+ ],
+ "before": {
+  "payments": 183,
+  "allocs": 1280,
+  "audits": 2104
+ },
+ "afterCounts": {
+  "payments": 183,
+  "allocs": 1280,
+  "audits": 2104
+ },
+ "mutation": false
+}

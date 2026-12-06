@@ -1,0 +1,714 @@
+{
+ "closed-320": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 135,
+   "t": 112,
+   "r": 215,
+   "b": 144,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": -6,
+   "t": 144,
+   "r": 215,
+   "b": 224,
+   "w": 221,
+   "h": 80
+  },
+  "inH": false,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": -5,
+     "t": 149,
+     "r": 214,
+     "b": 184,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": -5,
+     "t": 184,
+     "r": 214,
+     "b": 219,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "open-320": {
+  "moreFound": true,
+  "popFound": true,
+  "open": true,
+  "moreRect": {
+   "l": 135,
+   "t": 112,
+   "r": 215,
+   "b": 144,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 8,
+   "t": 148,
+   "r": 232,
+   "b": 229,
+   "w": 224,
+   "h": 81
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "style": {
+   "left": "-127.25px",
+   "right": "auto",
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 9,
+     "t": 153,
+     "r": 231,
+     "b": 188,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 9,
+     "t": 188,
+     "r": 231,
+     "b": 224,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   }
+  ]
+ },
+ "reclosed-320": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 135,
+   "t": 112,
+   "r": 215,
+   "b": 144,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": -6,
+   "t": 144,
+   "r": 215,
+   "b": 224,
+   "w": 221,
+   "h": 80
+  },
+  "inH": false,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": -5,
+     "t": 149,
+     "r": 214,
+     "b": 184,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": -5,
+     "t": 184,
+     "r": 214,
+     "b": 219,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "errs-320": [],
+ "closed-390": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 294,
+   "t": 81,
+   "r": 374,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 153,
+   "t": 113,
+   "r": 374,
+   "b": 193,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 154,
+     "t": 118,
+     "r": 373,
+     "b": 153,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 154,
+     "t": 153,
+     "r": 373,
+     "b": 188,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "open-390": {
+  "moreFound": true,
+  "popFound": true,
+  "open": true,
+  "moreRect": {
+   "l": 294,
+   "t": 81,
+   "r": 374,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 150,
+   "t": 117,
+   "r": 374,
+   "b": 198,
+   "w": 224,
+   "h": 81
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 151,
+     "t": 122,
+     "r": 373,
+     "b": 158,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 151,
+     "t": 158,
+     "r": 373,
+     "b": 193,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   }
+  ]
+ },
+ "reclosed-390": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 294,
+   "t": 81,
+   "r": 374,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 153,
+   "t": 113,
+   "r": 374,
+   "b": 193,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 154,
+     "t": 118,
+     "r": 373,
+     "b": 153,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 154,
+     "t": 153,
+     "r": 373,
+     "b": 188,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "errs-390": [],
+ "closed-440": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 344,
+   "t": 81,
+   "r": 424,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 203,
+   "t": 113,
+   "r": 424,
+   "b": 193,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 204,
+     "t": 118,
+     "r": 423,
+     "b": 153,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 204,
+     "t": 153,
+     "r": 423,
+     "b": 188,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "open-440": {
+  "moreFound": true,
+  "popFound": true,
+  "open": true,
+  "moreRect": {
+   "l": 344,
+   "t": 81,
+   "r": 424,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 200,
+   "t": 117,
+   "r": 424,
+   "b": 198,
+   "w": 224,
+   "h": 81
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 201,
+     "t": 122,
+     "r": 423,
+     "b": 158,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 201,
+     "t": 158,
+     "r": 423,
+     "b": 193,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   }
+  ]
+ },
+ "reclosed-440": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 344,
+   "t": 81,
+   "r": 424,
+   "b": 113,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 203,
+   "t": 113,
+   "r": 424,
+   "b": 193,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 204,
+     "t": 118,
+     "r": 423,
+     "b": 153,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 204,
+     "t": 153,
+     "r": 423,
+     "b": 188,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "errs-440": [],
+ "closed-1280": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 1168,
+   "t": 99,
+   "r": 1248,
+   "b": 131,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 1027,
+   "t": 131,
+   "r": 1248,
+   "b": 211,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 1028,
+     "t": 136,
+     "r": 1247,
+     "b": 171,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 1028,
+     "t": 171,
+     "r": 1247,
+     "b": 206,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "open-1280": {
+  "moreFound": true,
+  "popFound": true,
+  "open": true,
+  "moreRect": {
+   "l": 1168,
+   "t": 99,
+   "r": 1248,
+   "b": 131,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 1024,
+   "t": 135,
+   "r": 1248,
+   "b": 216,
+   "w": 224,
+   "h": 81
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "visible",
+   "opacity": "1",
+   "pointerEvents": "auto"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 1025,
+     "t": 140,
+     "r": 1247,
+     "b": 176,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 1025,
+     "t": 176,
+     "r": 1247,
+     "b": 211,
+     "w": 222,
+     "h": 36
+    },
+    "vis": true
+   }
+  ]
+ },
+ "reclosed-1280": {
+  "moreFound": true,
+  "popFound": true,
+  "open": false,
+  "moreRect": {
+   "l": 1168,
+   "t": 99,
+   "r": 1248,
+   "b": 131,
+   "w": 80,
+   "h": 32
+  },
+  "rect": {
+   "l": 1027,
+   "t": 131,
+   "r": 1248,
+   "b": 211,
+   "w": 221,
+   "h": 80
+  },
+  "inH": true,
+  "inV": true,
+  "computed": {
+   "visibility": "hidden",
+   "opacity": "0",
+   "pointerEvents": "none"
+  },
+  "style": {
+   "left": null,
+   "right": null,
+   "top": null
+  },
+  "items": [
+   {
+    "text": "View properties",
+    "rect": {
+     "l": 1028,
+     "t": 136,
+     "r": 1247,
+     "b": 171,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   },
+   {
+    "text": "View payments",
+    "rect": {
+     "l": 1028,
+     "t": 171,
+     "r": 1247,
+     "b": 206,
+     "w": 219,
+     "h": 35
+    },
+    "vis": false
+   }
+  ]
+ },
+ "errs-1280": []
+}

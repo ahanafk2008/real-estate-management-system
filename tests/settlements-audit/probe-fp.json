@@ -1,0 +1,89 @@
+{
+ "falsePositives": [
+  {
+   "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "note": "BMR 307 installment payment 128000 (NOT settlement)",
+   "status": 200,
+   "h1": "Settlement",
+   "subtitle": "BMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "dl": {
+    "BMR": "BMR 307",
+    "Customer": "Mahmuda Khatun",
+    "Project": "DEMO Riverside Extension",
+    "Settlement payment": "৳1,28,000",
+    "Net received": "৳1,28,000",
+    "Settlement date": "Feb 16, 2026",
+    "Method": "Bank",
+    "Payment status": "Active",
+    "Recorded by": "Dev Admin",
+    "Notes": "DEMO installments 1-40"
+   },
+   "bodyHead": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements ",
+   "paymentPage": {
+    "viewSettlement": true,
+    "rows": {
+     "Receipt": "DEMO-RCP-0123",
+     "BMR": "BMR 307",
+     "BMR status": "Completed",
+     "Customer": "Mahmuda Khatun",
+     "Amount": "৳1,28,000",
+     "Net received": "৳1,28,000",
+     "Date": "Feb 16, 2026",
+     "Method": "Bank",
+     "Status": "Active",
+     "State": "FinalizedBMR Completed — the payment is valid and recorded, but the BMR is closed: financial records are frozen and editing / refunds are unavailable.",
+     "Recorded by": "Dev Admin",
+     "Notes": "DEMO installments 1-40",
+     "Settlement": "View Settlement"
+    },
+    "buttons": [
+     "Generate Receipt"
+    ]
+   }
+  },
+  {
+   "id": "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "note": "BMR 218 booking payment 45000 (NOT settlement; BMR reopened)",
+   "status": 200,
+   "h1": "Settlement",
+   "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside Extension",
+   "dl": {
+    "BMR": "BMR 218",
+    "Customer": "Mahmud Hasan",
+    "Project": "DEMO Riverside Extension",
+    "Settlement payment": "৳45,000",
+    "Net received": "৳45,000",
+    "Settlement date": "Apr 11, 2026",
+    "Method": "Cash",
+    "Payment status": "Active",
+    "Recorded by": "Dev Admin",
+    "Notes": "DEMO booking money in full"
+   },
+   "bodyHead": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements ",
+   "paymentPage": {
+    "viewSettlement": true,
+    "rows": {
+     "Receipt": "DEMO-RCP-0018",
+     "BMR": "BMR 218",
+     "BMR status": "Active",
+     "Customer": "Mahmud Hasan",
+     "Amount": "৳45,000",
+     "Net received": "৳45,000",
+     "Date": "Apr 11, 2026",
+     "Method": "Cash",
+     "Status": "Active",
+     "Recorded by": "Dev Admin",
+     "Notes": "DEMO booking money in full",
+     "Settlement": "View Settlement"
+    },
+    "buttons": [
+     "Generate Receipt",
+     "Edit",
+     "Bounce cheque",
+     "Refund",
+     "Cancel payment"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1593 @@
+{
+ "stage": "desktop",
+ "base": {
+  "1280x800": {
+   "viewport": "1280x800",
+   "orientation": "desktop",
+   "problems": [],
+   "grid": {
+    "facts": {
+     "cards": 50,
+     "subtitle": "90 plots across all projects",
+     "paginationText": "90 results · page 1 of 2 1 2 Next"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 800,
+       "h": 800,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1011,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "New Property",
+       "h": 32,
+       "w": 110
+      },
+      {
+       "tag": "BUTTON",
+       "text": "New Property",
+       "h": 32,
+       "w": 110
+      },
+      {
+       "tag": "A",
+       "text": "Grid",
+       "h": 28,
+       "w": 64
+      },
+      {
+       "tag": "A",
+       "text": "List",
+       "h": 28,
+       "w": 60
+      },
+      {
+       "tag": "A",
+       "text": "1",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "2",
+       "h": 26,
+       "w": 28
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1265,
+      "h": 800,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-grid-1280x800.png"
+   },
+   "detail": {
+    "facts": {
+     "vw": 1280,
+     "vh": 800,
+     "scrollH": 1341,
+     "url": "/properties/00000000-0000-0000-0000-000000000303",
+     "h1": "Plot 104",
+     "eyebrow": "Fake Alpha Residential",
+     "header": {
+      "l": 254,
+      "t": 0,
+      "r": 1265,
+      "b": 71,
+      "w": 1011,
+      "h": 71
+     },
+     "h1Rect": {
+      "l": 286,
+      "t": 149,
+      "r": 487,
+      "b": 179,
+      "w": 201,
+      "h": 30
+     },
+     "back": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 333,
+       "b": 124,
+       "w": 47,
+       "h": 19
+      },
+      "hit": "self"
+     },
+     "pdf": {
+      "rect": {
+       "l": 1122,
+       "t": 105,
+       "r": 1233,
+       "b": 137,
+       "w": 111,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "edit": {
+      "rect": {
+       "l": 583,
+       "t": 748,
+       "r": 636,
+       "b": 780,
+       "w": 53,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "remove": null,
+     "kvRows": [
+      {
+       "label": "Project",
+       "value": "Fake Alpha Residential",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 133,
+       "ddClientW": 133
+      },
+      {
+       "label": "BMR",
+       "value": "BMR 270",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 54,
+       "ddClientW": 54
+      },
+      {
+       "label": "Size",
+       "value": "4 katha",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 44,
+       "ddClientW": 44
+      },
+      {
+       "label": "Price",
+       "value": "৳4,20,000",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 76,
+       "ddClientW": 76
+      },
+      {
+       "label": "Status",
+       "value": "Booked",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 68,
+       "ddClientW": 68
+      },
+      {
+       "label": "Notes",
+       "value": "—",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 10,
+       "ddClientW": 10
+      }
+     ],
+     "currentBmrText": "Current BMR BMR 270 Fatema Begum (fake) BOOKING MONEY ৳50,000 (received ৳0) Active",
+     "historyText": "HISTORY BMR / Ownership History Every BMR that has held this plot BMR 270 Booked Sep 19, 2026 · Fatema Begum (fake) ৳50,000 Active",
+     "activityText": "Activity Every recorded action on this plot and its related BMRs 20 SEPT 2026 Dev Admin · Updated 2:01 am Plot PLOT Updated plot plot 104 CHANGED Status: AVAILABLE→BOOKED Dev Admin · Created 2:01 am BMR plot link BMR PLOT LINK plot linked to BMR CHANGED Bmr Id: 18ecfd9e-063c-473a-8544-669e87715a78 P"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 800,
+       "h": 800,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1011,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Back",
+       "h": 19,
+       "w": 47
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 17,
+       "w": 54
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 22,
+       "w": 79
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 19,
+       "w": 66
+      },
+      {
+       "tag": "A",
+       "text": "Plot",
+       "h": 19,
+       "w": 23
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1265,
+      "h": 800,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-detail-1280x800.png"
+   },
+   "editDialog": {
+    "open": true,
+    "title": "Edit Property",
+    "panel": {
+     "l": 352,
+     "t": 171,
+     "r": 928,
+     "b": 629,
+     "w": 576,
+     "h": 458,
+     "fullyInViewport": true
+    },
+    "panelCss": {
+     "maxHeight": "768px",
+     "overflow": "hidden",
+     "position": "static"
+    },
+    "bodyScroll": {
+     "scrollH": 338,
+     "clientH": 338,
+     "scrollable": false,
+     "rect": {
+      "l": 353,
+      "t": 229,
+      "r": 927,
+      "b": 567,
+      "w": 574,
+      "h": 338
+     }
+    },
+    "buttons": [
+     {
+      "text": "",
+      "aria": "Close",
+      "disabled": false,
+      "rect": {
+       "l": 887,
+       "t": 184,
+       "r": 919,
+       "b": 216,
+       "w": 32,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Cancel",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 775,
+       "t": 580,
+       "r": 845,
+       "b": 616,
+       "w": 70,
+       "h": 36
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Save",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 853,
+       "t": 580,
+       "r": 911,
+       "b": 616,
+       "w": 58,
+       "h": 36
+      },
+      "hit": "self"
+     }
+    ],
+    "inViewportButtons": 3,
+    "footerButtons": [
+     {
+      "text": "Close",
+      "hit": "self",
+      "rect": {
+       "l": 887,
+       "t": 184,
+       "r": 919,
+       "b": 216,
+       "w": 32,
+       "h": 32
+      }
+     },
+     {
+      "text": "Cancel",
+      "hit": "self",
+      "rect": {
+       "l": 775,
+       "t": 580,
+       "r": 845,
+       "b": 616,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Save",
+      "hit": "self",
+      "rect": {
+       "l": 853,
+       "t": 580,
+       "r": 911,
+       "b": 616,
+       "w": 58,
+       "h": 36
+      }
+     }
+    ]
+   },
+   "editDialogScreenshot": "desktop-dialog-edit-1280x800.png"
+  },
+  "1536x864": {
+   "viewport": "1536x864",
+   "orientation": "desktop",
+   "problems": [],
+   "grid": {
+    "facts": {
+     "cards": 50,
+     "subtitle": "90 plots across all projects",
+     "paginationText": "90 results · page 1 of 2 1 2 Next"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 864,
+       "h": 864,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1267,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Grid",
+       "h": 28,
+       "w": 64
+      },
+      {
+       "tag": "A",
+       "text": "List",
+       "h": 28,
+       "w": 60
+      },
+      {
+       "tag": "A",
+       "text": "1",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "2",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "Next",
+       "h": 26,
+       "w": 48
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1521,
+      "h": 864,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-grid-1536x864.png"
+   },
+   "detail": {
+    "facts": {
+     "vw": 1536,
+     "vh": 864,
+     "scrollH": 1341,
+     "url": "/properties/00000000-0000-0000-0000-000000000303",
+     "h1": "Plot 104",
+     "eyebrow": "Fake Alpha Residential",
+     "header": {
+      "l": 254,
+      "t": 0,
+      "r": 1521,
+      "b": 71,
+      "w": 1267,
+      "h": 71
+     },
+     "h1Rect": {
+      "l": 286,
+      "t": 149,
+      "r": 487,
+      "b": 179,
+      "w": 201,
+      "h": 30
+     },
+     "back": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 333,
+       "b": 124,
+       "w": 47,
+       "h": 19
+      },
+      "hit": "self"
+     },
+     "pdf": {
+      "rect": {
+       "l": 1378,
+       "t": 105,
+       "r": 1489,
+       "b": 137,
+       "w": 111,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "edit": {
+      "rect": {
+       "l": 685,
+       "t": 748,
+       "r": 738,
+       "b": 780,
+       "w": 53,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "remove": null,
+     "kvRows": [
+      {
+       "label": "Project",
+       "value": "Fake Alpha Residential",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 133,
+       "ddClientW": 133
+      },
+      {
+       "label": "BMR",
+       "value": "BMR 270",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 54,
+       "ddClientW": 54
+      },
+      {
+       "label": "Size",
+       "value": "4 katha",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 44,
+       "ddClientW": 44
+      },
+      {
+       "label": "Price",
+       "value": "৳4,20,000",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 76,
+       "ddClientW": 76
+      },
+      {
+       "label": "Status",
+       "value": "Booked",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 68,
+       "ddClientW": 68
+      },
+      {
+       "label": "Notes",
+       "value": "—",
+       "rect": {
+        "l": 287,
+        "r": 754
+       },
+       "ddScrollW": 10,
+       "ddClientW": 10
+      }
+     ],
+     "currentBmrText": "Current BMR BMR 270 Fatema Begum (fake) BOOKING MONEY ৳50,000 (received ৳0) Active",
+     "historyText": "HISTORY BMR / Ownership History Every BMR that has held this plot BMR 270 Booked Sep 19, 2026 · Fatema Begum (fake) ৳50,000 Active",
+     "activityText": "Activity Every recorded action on this plot and its related BMRs 20 SEPT 2026 Dev Admin · Updated 2:01 am Plot PLOT Updated plot plot 104 CHANGED Status: AVAILABLE→BOOKED Dev Admin · Created 2:01 am BMR plot link BMR PLOT LINK plot linked to BMR CHANGED Bmr Id: 18ecfd9e-063c-473a-8544-669e87715a78 P"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 864,
+       "h": 864,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1267,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Back",
+       "h": 19,
+       "w": 47
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 17,
+       "w": 54
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 22,
+       "w": 79
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 19,
+       "w": 66
+      },
+      {
+       "tag": "A",
+       "text": "Plot",
+       "h": 19,
+       "w": 23
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1521,
+      "h": 864,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-detail-1536x864.png"
+   },
+   "editDialog": {
+    "open": true,
+    "title": "Edit Property",
+    "panel": {
+     "l": 480,
+     "t": 203,
+     "r": 1056,
+     "b": 661,
+     "w": 576,
+     "h": 458,
+     "fullyInViewport": true
+    },
+    "panelCss": {
+     "maxHeight": "832px",
+     "overflow": "hidden",
+     "position": "static"
+    },
+    "bodyScroll": {
+     "scrollH": 338,
+     "clientH": 338,
+     "scrollable": false,
+     "rect": {
+      "l": 481,
+      "t": 261,
+      "r": 1055,
+      "b": 599,
+      "w": 574,
+      "h": 338
+     }
+    },
+    "buttons": [
+     {
+      "text": "",
+      "aria": "Close",
+      "disabled": false,
+      "rect": {
+       "l": 1015,
+       "t": 216,
+       "r": 1047,
+       "b": 248,
+       "w": 32,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Cancel",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 903,
+       "t": 612,
+       "r": 973,
+       "b": 648,
+       "w": 70,
+       "h": 36
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Save",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 981,
+       "t": 612,
+       "r": 1039,
+       "b": 648,
+       "w": 58,
+       "h": 36
+      },
+      "hit": "self"
+     }
+    ],
+    "inViewportButtons": 3,
+    "footerButtons": [
+     {
+      "text": "Close",
+      "hit": "self",
+      "rect": {
+       "l": 1015,
+       "t": 216,
+       "r": 1047,
+       "b": 248,
+       "w": 32,
+       "h": 32
+      }
+     },
+     {
+      "text": "Cancel",
+      "hit": "self",
+      "rect": {
+       "l": 903,
+       "t": 612,
+       "r": 973,
+       "b": 648,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Save",
+      "hit": "self",
+      "rect": {
+       "l": 981,
+       "t": 612,
+       "r": 1039,
+       "b": 648,
+       "w": 58,
+       "h": 36
+      }
+     }
+    ]
+   },
+   "editDialogScreenshot": "desktop-dialog-edit-1536x864.png"
+  },
+  "1280x720": {
+   "viewport": "1280x720",
+   "orientation": "desktop",
+   "problems": [],
+   "grid": {
+    "facts": {
+     "cards": 50,
+     "subtitle": "90 plots across all projects",
+     "paginationText": "90 results · page 1 of 2 1 2 Next"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 720,
+       "h": 720,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1011,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "New Property",
+       "h": 32,
+       "w": 110
+      },
+      {
+       "tag": "BUTTON",
+       "text": "New Property",
+       "h": 32,
+       "w": 110
+      },
+      {
+       "tag": "A",
+       "text": "Grid",
+       "h": 28,
+       "w": 64
+      },
+      {
+       "tag": "A",
+       "text": "List",
+       "h": 28,
+       "w": 60
+      },
+      {
+       "tag": "A",
+       "text": "1",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "2",
+       "h": 26,
+       "w": 28
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1265,
+      "h": 720,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-grid-1280x720.png"
+   },
+   "detail": {
+    "facts": {
+     "vw": 1280,
+     "vh": 720,
+     "scrollH": 1341,
+     "url": "/properties/00000000-0000-0000-0000-000000000303",
+     "h1": "Plot 104",
+     "eyebrow": "Fake Alpha Residential",
+     "header": {
+      "l": 254,
+      "t": 0,
+      "r": 1265,
+      "b": 71,
+      "w": 1011,
+      "h": 71
+     },
+     "h1Rect": {
+      "l": 286,
+      "t": 149,
+      "r": 487,
+      "b": 179,
+      "w": 201,
+      "h": 30
+     },
+     "back": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 333,
+       "b": 124,
+       "w": 47,
+       "h": 19
+      },
+      "hit": "self"
+     },
+     "pdf": {
+      "rect": {
+       "l": 1122,
+       "t": 105,
+       "r": 1233,
+       "b": 137,
+       "w": 111,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "edit": {
+      "rect": {
+       "l": 583,
+       "t": 748,
+       "r": 636,
+       "b": 780,
+       "w": 53,
+       "h": 32
+      },
+      "hit": "not-visible"
+     },
+     "remove": null,
+     "kvRows": [
+      {
+       "label": "Project",
+       "value": "Fake Alpha Residential",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 133,
+       "ddClientW": 133
+      },
+      {
+       "label": "BMR",
+       "value": "BMR 270",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 54,
+       "ddClientW": 54
+      },
+      {
+       "label": "Size",
+       "value": "4 katha",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 44,
+       "ddClientW": 44
+      },
+      {
+       "label": "Price",
+       "value": "৳4,20,000",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 76,
+       "ddClientW": 76
+      },
+      {
+       "label": "Status",
+       "value": "Booked",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 68,
+       "ddClientW": 68
+      },
+      {
+       "label": "Notes",
+       "value": "—",
+       "rect": {
+        "l": 287,
+        "r": 652
+       },
+       "ddScrollW": 10,
+       "ddClientW": 10
+      }
+     ],
+     "currentBmrText": "Current BMR BMR 270 Fatema Begum (fake) BOOKING MONEY ৳50,000 (received ৳0) Active",
+     "historyText": "HISTORY BMR / Ownership History Every BMR that has held this plot BMR 270 Booked Sep 19, 2026 · Fatema Begum (fake) ৳50,000 Active",
+     "activityText": "Activity Every recorded action on this plot and its related BMRs 20 SEPT 2026 Dev Admin · Updated 2:01 am Plot PLOT Updated plot plot 104 CHANGED Status: AVAILABLE→BOOKED Dev Admin · Created 2:01 am BMR plot link BMR PLOT LINK plot linked to BMR CHANGED Bmr Id: 18ecfd9e-063c-473a-8544-669e87715a78 P"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 720,
+       "h": 720,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1011,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Back",
+       "h": 19,
+       "w": 47
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 17,
+       "w": 54
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 22,
+       "w": 79
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 19,
+       "w": 66
+      },
+      {
+       "tag": "A",
+       "text": "Plot",
+       "h": 19,
+       "w": 23
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1265,
+      "h": 720,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-detail-1280x720.png"
+   },
+   "editDialog": {
+    "open": true,
+    "title": "Edit Property",
+    "panel": {
+     "l": 352,
+     "t": 131,
+     "r": 928,
+     "b": 589,
+     "w": 576,
+     "h": 458,
+     "fullyInViewport": true
+    },
+    "panelCss": {
+     "maxHeight": "688px",
+     "overflow": "hidden",
+     "position": "static"
+    },
+    "bodyScroll": {
+     "scrollH": 338,
+     "clientH": 338,
+     "scrollable": false,
+     "rect": {
+      "l": 353,
+      "t": 189,
+      "r": 927,
+      "b": 527,
+      "w": 574,
+      "h": 338
+     }
+    },
+    "buttons": [
+     {
+      "text": "",
+      "aria": "Close",
+      "disabled": false,
+      "rect": {
+       "l": 887,
+       "t": 144,
+       "r": 919,
+       "b": 176,
+       "w": 32,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Cancel",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 775,
+       "t": 540,
+       "r": 845,
+       "b": 576,
+       "w": 70,
+       "h": 36
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Save",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 853,
+       "t": 540,
+       "r": 911,
+       "b": 576,
+       "w": 58,
+       "h": 36
+      },
+      "hit": "self"
+     }
+    ],
+    "inViewportButtons": 3,
+    "footerButtons": [
+     {
+      "text": "Close",
+      "hit": "self",
+      "rect": {
+       "l": 887,
+       "t": 144,
+       "r": 919,
+       "b": 176,
+       "w": 32,
+       "h": 32
+      }
+     },
+     {
+      "text": "Cancel",
+      "hit": "self",
+      "rect": {
+       "l": 775,
+       "t": 540,
+       "r": 845,
+       "b": 576,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Save",
+      "hit": "self",
+      "rect": {
+       "l": 853,
+       "t": 540,
+       "r": 911,
+       "b": 576,
+       "w": 58,
+       "h": 36
+      }
+     }
+    ]
+   },
+   "editDialogScreenshot": "desktop-dialog-edit-1280x720.png"
+  },
+  "1920x1080": {
+   "viewport": "1920x1080",
+   "orientation": "desktop",
+   "problems": [],
+   "grid": {
+    "facts": {
+     "cards": 50,
+     "subtitle": "90 plots across all projects",
+     "paginationText": "90 results · page 1 of 2 1 2 Next"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 1080,
+       "h": 1080,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1651,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Grid",
+       "h": 28,
+       "w": 64
+      },
+      {
+       "tag": "A",
+       "text": "List",
+       "h": 28,
+       "w": 60
+      },
+      {
+       "tag": "A",
+       "text": "1",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "2",
+       "h": 26,
+       "w": 28
+      },
+      {
+       "tag": "A",
+       "text": "Next",
+       "h": 26,
+       "w": 48
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1905,
+      "h": 1080,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-grid-1920x1080.png"
+   },
+   "detail": {
+    "facts": {
+     "vw": 1920,
+     "vh": 1080,
+     "scrollH": 1341,
+     "url": "/properties/00000000-0000-0000-0000-000000000303",
+     "h1": "Plot 104",
+     "eyebrow": "Fake Alpha Residential",
+     "header": {
+      "l": 254,
+      "t": 0,
+      "r": 1905,
+      "b": 71,
+      "w": 1651,
+      "h": 71
+     },
+     "h1Rect": {
+      "l": 286,
+      "t": 149,
+      "r": 487,
+      "b": 179,
+      "w": 201,
+      "h": 30
+     },
+     "back": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 333,
+       "b": 124,
+       "w": 47,
+       "h": 19
+      },
+      "hit": "self"
+     },
+     "pdf": {
+      "rect": {
+       "l": 1762,
+       "t": 105,
+       "r": 1873,
+       "b": 137,
+       "w": 111,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "edit": {
+      "rect": {
+       "l": 839,
+       "t": 748,
+       "r": 892,
+       "b": 780,
+       "w": 53,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     "remove": null,
+     "kvRows": [
+      {
+       "label": "Project",
+       "value": "Fake Alpha Residential",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 133,
+       "ddClientW": 133
+      },
+      {
+       "label": "BMR",
+       "value": "BMR 270",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 54,
+       "ddClientW": 54
+      },
+      {
+       "label": "Size",
+       "value": "4 katha",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 44,
+       "ddClientW": 44
+      },
+      {
+       "label": "Price",
+       "value": "৳4,20,000",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 76,
+       "ddClientW": 76
+      },
+      {
+       "label": "Status",
+       "value": "Booked",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 68,
+       "ddClientW": 68
+      },
+      {
+       "label": "Notes",
+       "value": "—",
+       "rect": {
+        "l": 287,
+        "r": 908
+       },
+       "ddScrollW": 10,
+       "ddClientW": 10
+      }
+     ],
+     "currentBmrText": "Current BMR BMR 270 Fatema Begum (fake) BOOKING MONEY ৳50,000 (received ৳0) Active",
+     "historyText": "HISTORY BMR / Ownership History Every BMR that has held this plot BMR 270 Booked Sep 19, 2026 · Fatema Begum (fake) ৳50,000 Active",
+     "activityText": "Activity Every recorded action on this plot and its related BMRs 20 SEPT 2026 Dev Admin · Updated 2:01 am Plot PLOT Updated plot plot 104 CHANGED Status: AVAILABLE→BOOKED Dev Admin · Created 2:01 am BMR plot link BMR PLOT LINK plot linked to BMR CHANGED Bmr Id: 18ecfd9e-063c-473a-8544-669e87715a78 P"
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 1080,
+       "h": 1080,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1651,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "Back",
+       "h": 19,
+       "w": 47
+      },
+      {
+       "tag": "BUTTON",
+       "text": "Generate PDF",
+       "h": 32,
+       "w": 111
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 17,
+       "w": 54
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 22,
+       "w": 79
+      },
+      {
+       "tag": "A",
+       "text": "BMR 270",
+       "h": 19,
+       "w": 66
+      },
+      {
+       "tag": "A",
+       "text": "Plot",
+       "h": 19,
+       "w": 23
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1905,
+      "h": 1080,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "screenshot": "desktop-detail-1920x1080.png"
+   },
+   "editDialog": {
+    "open": true,
+    "title": "Edit Property",
+    "panel": {
+     "l": 672,
+     "t": 311,
+     "r": 1248,
+     "b": 769,
+     "w": 576,
+     "h": 458,
+     "fullyInViewport": true
+    },
+    "panelCss": {
+     "maxHeight": "1048px",
+     "overflow": "hidden",
+     "position": "static"
+    },
+    "bodyScroll": {
+     "scrollH": 338,
+     "clientH": 338,
+     "scrollable": false,
+     "rect": {
+      "l": 673,
+      "t": 369,
+      "r": 1247,
+      "b": 707,
+      "w": 574,
+      "h": 338
+     }
+    },
+    "buttons": [
+     {
+      "text": "",
+      "aria": "Close",
+      "disabled": false,
+      "rect": {
+       "l": 1207,
+       "t": 324,
+       "r": 1239,
+       "b": 356,
+       "w": 32,
+       "h": 32
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Cancel",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 1095,
+       "t": 720,
+       "r": 1165,
+       "b": 756,
+       "w": 70,
+       "h": 36
+      },
+      "hit": "self"
+     },
+     {
+      "text": "Save",
+      "aria": null,
+      "disabled": false,
+      "rect": {
+       "l": 1173,
+       "t": 720,
+       "r": 1231,
+       "b": 756,
+       "w": 58,
+       "h": 36
+      },
+      "hit": "self"
+     }
+    ],
+    "inViewportButtons": 3,
+    "footerButtons": [
+     {
+      "text": "Close",
+      "hit": "self",
+      "rect": {
+       "l": 1207,
+       "t": 324,
+       "r": 1239,
+       "b": 356,
+       "w": 32,
+       "h": 32
+      }
+     },
+     {
+      "text": "Cancel",
+      "hit": "self",
+      "rect": {
+       "l": 1095,
+       "t": 720,
+       "r": 1165,
+       "b": 756,
+       "w": 70,
+       "h": 36
+      }
+     },
+     {
+      "text": "Save",
+      "hit": "self",
+      "rect": {
+       "l": 1173,
+       "t": 720,
+       "r": 1231,
+       "b": 756,
+       "w": 58,
+       "h": 36
+      }
+     }
+    ]
+   },
+   "editDialogScreenshot": "desktop-dialog-edit-1920x1080.png"
+  }
+ },
+ "problems": [],
+ "generatedAt": "2026-09-27T18:44:18.447Z"
+}

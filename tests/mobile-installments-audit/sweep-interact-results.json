@@ -1,0 +1,1596 @@
+{
+ "stage": "interact",
+ "base": {
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 373,
+      "b": 7942,
+      "w": 356,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x852": {
+   "viewport": "393x852",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 376,
+      "b": 7942,
+      "w": 359,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7891,
+      "r": 303,
+      "b": 7962,
+      "w": 286,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "320x640": {
+   "viewport": "320x640",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7891,
+      "r": 303,
+      "b": 7962,
+      "w": 286,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 343,
+      "b": 7942,
+      "w": 326,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x720": {
+   "viewport": "360x720",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 343,
+      "b": 7942,
+      "w": 326,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x780": {
+   "viewport": "360x780",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 343,
+      "b": 7942,
+      "w": 326,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x800": {
+   "viewport": "360x800",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 343,
+      "b": 7942,
+      "w": 326,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x667": {
+   "viewport": "375x667",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 358,
+      "b": 7942,
+      "w": 341,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 358,
+      "b": 7942,
+      "w": 341,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x873": {
+   "viewport": "393x873",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7871,
+      "r": 376,
+      "b": 7942,
+      "w": 359,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "400x800": {
+   "viewport": "400x800",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7872,
+      "r": 383,
+      "b": 7943,
+      "w": 366,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x869": {
+   "viewport": "412x869",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7872,
+      "r": 395,
+      "b": 7943,
+      "w": 378,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7872,
+      "r": 395,
+      "b": 7943,
+      "w": 378,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "414x896": {
+   "viewport": "414x896",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7872,
+      "r": 397,
+      "b": 7943,
+      "w": 380,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "428x926": {
+   "viewport": "428x926",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 411,
+      "b": 7901,
+      "w": 394,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 413,
+      "b": 7901,
+      "w": 396,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x854": {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 463,
+      "b": 7901,
+      "w": 446,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 463,
+      "b": 7901,
+      "w": 446,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "540x960": {
+   "viewport": "540x960",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 523,
+      "b": 7877,
+      "w": 506,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 17,
+      "t": 7830,
+      "r": 551,
+      "b": 7877,
+      "w": 534,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6467,
+      "r": 615,
+      "b": 6514,
+      "w": 590,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "667x375": {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6467,
+      "r": 642,
+      "b": 6514,
+      "w": 617,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "812x375": {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6425,
+      "r": 787,
+      "b": 6472,
+      "w": 762,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "844x390": {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6425,
+      "r": 819,
+      "b": 6472,
+      "w": 794,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "852x393": {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6425,
+      "r": 827,
+      "b": 6472,
+      "w": 802,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "915x412": {
+   "viewport": "915x412",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments?paymentState=UNPAID&sortDir=asc"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6425,
+      "r": 890,
+      "b": 6472,
+      "w": 865,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ],
+   "searchType": {
+    "q": "232",
+    "typed": "232",
+    "url": "/financial/installments?q=232",
+    "cards": 30
+   },
+   "unpaidRetry": "/financial/installments",
+   "chipTap": {
+    "activeUrl": "/financial/installments?status=ACTIVE&sortDir=asc",
+    "cancelledUrl": "/financial/installments?status=CANCELLED&sortDir=asc",
+    "unpaidUrl": "/financial/installments"
+   },
+   "paginationTap": {
+    "url": "/financial/installments?sortDir=asc&page=2",
+    "pagination": {
+     "text": "3460 results · page 2 of 116 Previous 1 2 3 … 116 Next",
+     "rect": {
+      "l": 25,
+      "t": 6425,
+      "r": 907,
+      "b": 6472,
+      "w": 882,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+    "backUrl": "http://localhost:3000/financial/installments"
+   },
+   "recordSheet": {
+    "opened": true,
+    "step": "Step 1 of 4: Payment informationAmount (৳) *Payment date *Method *CashReceipt numberNotesBa"
+   },
+   "sortUrl": {
+    "url": "/financial/installments?sort=amount&sortDir=desc",
+    "cards": 30
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  }
+ },
+ "problems": [
+  {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  },
+  {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "problems": [
+    "chip:unpaid-url=/financial/installments"
+   ]
+  }
+ ],
+ "ledgers": [
+  {
+   "viewport": "320x568",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "320x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x720",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x780",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x667",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x812",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "390x844",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x852",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x873",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "400x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x869",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x915",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "428x926",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "430x932",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "414x896",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x854",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "540x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "568x320",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "640x360",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "667x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "812x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "844x390",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "852x393",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "915x412",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "932x430",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  }
+ ],
+ "generatedAt": "2026-09-28T17:51:17.193Z"
+}

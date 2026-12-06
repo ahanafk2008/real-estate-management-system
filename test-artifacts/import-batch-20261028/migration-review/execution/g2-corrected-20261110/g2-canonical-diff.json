@@ -1,0 +1,67 @@
+{
+  "batch_id": "import-batch-20261028",
+  "old_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "new_hash": "fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a",
+  "records_compared": 300,
+  "changed_record_count": 5,
+  "changed_records": [
+    {
+      "import_ref": "PDF-P04-R23",
+      "entity_type": "SCHEDULE_ROW",
+      "changed_paths": [
+        "payload.amount"
+      ],
+      "old_payload_amount": "11",
+      "new_payload_amount": null,
+      "raw_amount_unchanged": "11"
+    },
+    {
+      "import_ref": "PDF-P04-R24",
+      "entity_type": "SCHEDULE_ROW",
+      "changed_paths": [
+        "payload.amount"
+      ],
+      "old_payload_amount": "11",
+      "new_payload_amount": null,
+      "raw_amount_unchanged": "11"
+    },
+    {
+      "import_ref": "PDF-P04-R25",
+      "entity_type": "SCHEDULE_ROW",
+      "changed_paths": [
+        "payload.amount"
+      ],
+      "old_payload_amount": "11",
+      "new_payload_amount": null,
+      "raw_amount_unchanged": "11"
+    },
+    {
+      "import_ref": "PDF-P04-R26",
+      "entity_type": "SCHEDULE_ROW",
+      "changed_paths": [
+        "payload.amount"
+      ],
+      "old_payload_amount": "11",
+      "new_payload_amount": null,
+      "raw_amount_unchanged": "11"
+    },
+    {
+      "import_ref": "PDF-P04-R27",
+      "entity_type": "SCHEDULE_ROW",
+      "changed_paths": [
+        "payload.amount"
+      ],
+      "old_payload_amount": "11",
+      "new_payload_amount": null,
+      "raw_amount_unchanged": "11"
+    }
+  ],
+  "expected_changed_refs": [
+    "PDF-P04-R23",
+    "PDF-P04-R24",
+    "PDF-P04-R25",
+    "PDF-P04-R26",
+    "PDF-P04-R27"
+  ],
+  "all_other_records_byte_identical": true
+}

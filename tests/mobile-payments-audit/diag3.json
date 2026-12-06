@@ -1,0 +1,129 @@
+{
+ "wizard812x375": {
+  "innerW": 812,
+  "innerH": 375,
+  "deClientW": 812,
+  "deScrollW": 812,
+  "deClientH": 375,
+  "deScrollH": 967,
+  "vv": {
+   "w": 812,
+   "h": 375,
+   "scale": 1,
+   "offsetTop": 0
+  },
+  "scrollY": 491,
+  "listbox": {
+   "rect": {
+    "t": 212,
+    "b": 363,
+    "l": 45,
+    "r": 398
+   },
+   "position": "fixed",
+   "top": "212.078px",
+   "bottom": "12px",
+   "maxHeight": "150.922px",
+   "overflowY": "auto",
+   "scrollH": 184,
+   "clientH": 149
+  },
+  "trigger": {
+   "t": 166,
+   "b": 208
+  },
+  "options": [
+   {
+    "text": "Cash",
+    "t": 217,
+    "b": 261,
+    "inLb": true
+   },
+   {
+    "text": "Cheque",
+    "t": 261,
+    "b": 305,
+    "inLb": true
+   },
+   {
+    "text": "Bank",
+    "t": 305,
+    "b": 349,
+    "inLb": true
+   },
+   {
+    "text": "Mobile Banking",
+    "t": 349,
+    "b": 393,
+    "inLb": false
+   }
+  ],
+  "optionsBeyondInnerH": [
+   "Mobile Banking"
+  ],
+  "amountFill": "ok"
+ },
+ "edit844x390": {
+  "innerW": 844,
+  "innerH": 390,
+  "deClientW": 844,
+  "deScrollW": 844,
+  "deClientH": 390,
+  "deScrollH": 953,
+  "vv": {
+   "w": 844,
+   "h": 390,
+   "scale": 1,
+   "offsetTop": 0
+  },
+  "scrollY": 223,
+  "listbox": {
+   "rect": {
+    "t": 220,
+    "b": 378,
+    "l": 59,
+    "r": 414
+   },
+   "position": "fixed",
+   "top": "219.578px",
+   "bottom": "12px",
+   "maxHeight": "158.422px",
+   "overflowY": "auto",
+   "scrollH": 184,
+   "clientH": 156
+  },
+  "trigger": {
+   "t": 174,
+   "b": 216
+  },
+  "options": [
+   {
+    "text": "Cash",
+    "t": 225,
+    "b": 269,
+    "inLb": true
+   },
+   {
+    "text": "Cheque",
+    "t": 269,
+    "b": 313,
+    "inLb": true
+   },
+   {
+    "text": "Bank",
+    "t": 313,
+    "b": 357,
+    "inLb": true
+   },
+   {
+    "text": "Mobile Banking",
+    "t": 357,
+    "b": 401,
+    "inLb": false
+   }
+  ],
+  "optionsBeyondInnerH": [
+   "Mobile Banking"
+  ]
+ }
+}

@@ -1,0 +1,1753 @@
+{
+  "database": "g2_disposable_20261110",
+  "token": "20261110C",
+  "state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 66,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 19
+    },
+    "scoped": {
+      "phones": 0,
+      "customers": 0
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c3_preview_early": {
+    "hash": "81ac37de5e06253cabfc8b3084a04a7811e3fb6c9eae647a48ecf282481e8671",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c3_row_after_early_preview": {
+    "error": null,
+    "status": "VALIDATED",
+    "updated_at": "2026-11-10T04:48:15.881999+00:00",
+    "entity_origin": null,
+    "created_entity_id": null
+  },
+  "c1_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 66,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 19
+    },
+    "scoped": {
+      "phones": 0,
+      "customers": 0
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c1_preview": {
+    "hash": "c4ecd2067c78cd14ad5cc0ac9d1a0721e9235e692fcba5dda696f8b967fa4aeb",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c1_apply": 1,
+  "c1_state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 67,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 20
+    },
+    "scoped": {
+      "phones": 1,
+      "customers": 1
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c1_row": {
+    "error": null,
+    "status": "IMPORTED",
+    "updated_at": "2026-11-10T04:48:16.374966+00:00",
+    "entity_origin": "CREATED",
+    "created_entity_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+  },
+  "c1_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+  "c2_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 67,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 20
+    },
+    "scoped": {
+      "phones": 1,
+      "customers": 1
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c2_preview": {
+    "hash": "a1de9e96f5ab25de7e5af10ec926bb9b93e7e53c7b5fb82a4e7250c0a9f5794a",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c2_apply": 1,
+  "c2_state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 67,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 20
+    },
+    "scoped": {
+      "phones": 1,
+      "customers": 1
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c2_row": {
+    "error": null,
+    "status": "IMPORTED",
+    "updated_at": "2026-11-10T04:48:16.989816+00:00",
+    "entity_origin": "REUSED",
+    "created_entity_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+  },
+  "c2_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+  "c4_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 67,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 20
+    },
+    "scoped": {
+      "phones": 1,
+      "customers": 1
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c4_preview": {
+    "hash": "b20f7d8a09237bed1097252030a9879532a16552970a894e41ac827c5a58c425",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c4_apply": 1,
+  "c4_state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 68,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 2
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c4_row": {
+    "error": null,
+    "status": "IMPORTED",
+    "updated_at": "2026-11-10T04:48:17.55779+00:00",
+    "entity_origin": "CREATED",
+    "created_entity_id": "3119a271-837d-4887-82f1-e2ae91f39447"
+  },
+  "c4_id": "3119a271-837d-4887-82f1-e2ae91f39447",
+  "c5_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 68,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 2
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c5_preview": {
+    "hash": "f0c9a7c14ef45819acf4b651204b67961ba1219dcdd10dc235437d16f0df9b1e",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c5_apply": 1,
+  "c5_state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 68,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 2
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c5_row": {
+    "error": null,
+    "status": "IMPORTED",
+    "updated_at": "2026-11-10T04:48:18.129997+00:00",
+    "entity_origin": "REUSED",
+    "created_entity_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+  },
+  "c5_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+  "c3_state_before_apply": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 68,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 2
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c3_apply": 0,
+  "c3_state_after_apply": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 68,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 2
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      }
+    ]
+  },
+  "c3_row": {
+    "error": "HOLD|phone number matches but full_name conflicts; manual review required",
+    "status": "DEFERRED",
+    "updated_at": "2026-11-10T04:48:18.517738+00:00",
+    "entity_origin": null,
+    "created_entity_id": null
+  },
+  "c3_preview_after": {
+    "hash": "d27db4e13411e1956e15dcccd590f1a39378fa44e6cbcfd05705e3186c5bab3e",
+    "record_count": 1,
+    "blocking_errors": {
+      "T-20261110C-C3": "customer identity requires manual review: HOLD|phone number matches but full_name conflicts; manual review required"
+    }
+  },
+  "c6_preview_early": {
+    "hash": "3dd35ec71a15b13d0ecdc0acba571ff337eb89d018b2e0d0655996c8a93ad85a",
+    "record_count": 1,
+    "blocking_errors": {}
+  },
+  "c6_state_before_apply": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 70,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "c6_apply": 0,
+  "c6_state_after_apply": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 70,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "c6_row": {
+    "error": "HOLD|multiple matching customers (2); manual review required",
+    "status": "DEFERRED",
+    "updated_at": "2026-11-10T04:48:19.346517+00:00",
+    "entity_origin": null,
+    "created_entity_id": null
+  },
+  "c6_candidates": [
+    {
+      "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+      "name": "G2 TEST CANDIDATE SIX B 20261110C",
+      "phone": "01799000006"
+    },
+    {
+      "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+      "name": "G2 TEST CANDIDATE SIX A 20261110C",
+      "phone": "01799000006"
+    }
+  ],
+  "c6_preview_after": {
+    "hash": "0d7f105b378537962c73116750109ab207d8ee4f98ea59c0a363defb12656700",
+    "record_count": 1,
+    "blocking_errors": {
+      "T-20261110C-C6": "customer identity requires manual review: HOLD|multiple matching customers (2); manual review required"
+    }
+  },
+  "c1_replay_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 70,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "c1_replay": 0,
+  "c1_replay_state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 70,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "c1_replay_row": {
+    "error": null,
+    "status": "IMPORTED",
+    "updated_at": "2026-11-10T04:48:16.374966+00:00",
+    "entity_origin": "CREATED",
+    "created_entity_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+  },
+  "bmr_state_before": {
+    "global": {
+      "payments": 183,
+      "projects": 14,
+      "customers": 70,
+      "properties": 93,
+      "bmr_accounts": 57,
+      "installments": 3610,
+      "bmr_properties": 40,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "bmr_preview": {
+    "hash": "4a7bbbcf6f60abbf7dba66cda937bb12ba36ab70b8d96f361f84bd791710cade",
+    "record_count": 6,
+    "blocking_errors": {}
+  },
+  "bmr_apply": "b8afaf14-ee53-4755-861a-69db493d6fa4",
+  "bmr_after_apply": {
+    "bmr": {
+      "id": "b2eeb1d3-ed64-41b8-b7e9-d7789b2b37b6",
+      "status": "ACTIVE",
+      "customer_id": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+    },
+    "links": [
+      {
+        "id": "b3c38633-3275-435a-8baa-35014b2ababb",
+        "amount": 15000.0,
+        "status": "ACTIVE",
+        "property_id": "7099b3f1-0de3-4ba5-ac80-d37ce4c082de"
+      },
+      {
+        "id": "cd4e5717-07d8-4bfe-82bf-76b43a3141c2",
+        "amount": 15000.0,
+        "status": "ACTIVE",
+        "property_id": "bc819620-f560-479f-ab35-834d82ee75e9"
+      }
+    ],
+    "records": [
+      {
+        "type": "BMR_HEADER",
+        "origin": "CREATED",
+        "status": "IMPORTED",
+        "created": "b2eeb1d3-ed64-41b8-b7e9-d7789b2b37b6"
+      },
+      {
+        "type": "BOOKING",
+        "origin": "CREATED",
+        "status": "IMPORTED",
+        "created": "b3c38633-3275-435a-8baa-35014b2ababb"
+      },
+      {
+        "type": "CUSTOMER",
+        "origin": "REUSED",
+        "status": "IMPORTED",
+        "created": "6c78c5a8-454d-4965-8781-e0fd899fbe45"
+      },
+      {
+        "type": "PROJECT",
+        "origin": "CREATED",
+        "status": "IMPORTED",
+        "created": "792be2e6-8209-4720-ae8d-d6872d82b500"
+      },
+      {
+        "type": "PROPERTY",
+        "origin": "CREATED",
+        "status": "IMPORTED",
+        "created": "7099b3f1-0de3-4ba5-ac80-d37ce4c082de"
+      },
+      {
+        "type": "PROPERTY",
+        "origin": "CREATED",
+        "status": "IMPORTED",
+        "created": "bc819620-f560-479f-ab35-834d82ee75e9"
+      }
+    ],
+    "customer": {
+      "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "deleted_at": null
+    },
+    "amount_sum": 30000.0,
+    "link_count": 2,
+    "booking_records": 1
+  },
+  "bmr_state_after_apply": {
+    "global": {
+      "payments": 183,
+      "projects": 15,
+      "customers": 70,
+      "properties": 95,
+      "bmr_accounts": 58,
+      "installments": 3610,
+      "bmr_properties": 42,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      },
+      {
+        "id": "b2eeb1d3-ed64-41b8-b7e9-d7789b2b37b6",
+        "status": "ACTIVE",
+        "bmr_number": "G2T-BMR115-20261110C"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "bmr_replay": "b8afaf14-ee53-4755-861a-69db493d6fa4",
+  "bmr_after_replay": {
+    "runs": [
+      {
+        "mode": "DRY_RUN",
+        "status": "PASSED",
+        "applied": null
+      },
+      {
+        "mode": "APPLY",
+        "status": "PASSED",
+        "applied": "6"
+      },
+      {
+        "mode": "APPLY",
+        "status": "PASSED",
+        "applied": "0"
+      }
+    ],
+    "amount_sum": 30000.0,
+    "link_count": 2,
+    "booking_records": 1
+  },
+  "bmr_after_rollback": {
+    "links": [
+      {
+        "id": "b3c38633-3275-435a-8baa-35014b2ababb",
+        "amount": 15000.0,
+        "status": "CANCELLED"
+      },
+      {
+        "id": "cd4e5717-07d8-4bfe-82bf-76b43a3141c2",
+        "amount": 15000.0,
+        "status": "CANCELLED"
+      }
+    ],
+    "bmr_status": "CANCELLED",
+    "batch_status": "ROLLED_BACK",
+    "customer_deleted_at": null,
+    "customer_phone_rows": 1
+  },
+  "state_after": {
+    "global": {
+      "payments": 183,
+      "projects": 15,
+      "customers": 70,
+      "properties": 95,
+      "bmr_accounts": 58,
+      "installments": 3610,
+      "bmr_properties": 42,
+      "customer_phone_numbers": 21
+    },
+    "scoped": {
+      "phones": 2,
+      "customers": 4
+    },
+    "test_bmrs": [
+      {
+        "id": "30cac1e0-f605-4354-8f0b-b4d950ec6497",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110A"
+      },
+      {
+        "id": "b2eeb1d3-ed64-41b8-b7e9-d7789b2b37b6",
+        "status": "CANCELLED",
+        "bmr_number": "G2T-BMR115-20261110C"
+      }
+    ],
+    "test_customers": [
+      {
+        "id": "0e685c96-66ee-4be7-b000-0638c20e3b5b",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000001",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "3119a271-837d-4887-82f1-e2ae91f39447",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000004",
+        "deleted_at": null
+      },
+      {
+        "id": "659e45ba-ec0d-4b07-84cd-caa8fb5edc44",
+        "name": "G2 TEST CANDIDATE SIX B 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      },
+      {
+        "id": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+        "name": "G2 TEST CUSTOMER ONE 20261110C",
+        "phone": "01799000001",
+        "deleted_at": null
+      },
+      {
+        "id": "bb87e8fd-ed35-45aa-9ae6-3d2346f7efe0",
+        "name": "G2 TEST CANDIDATE SIX A",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "d77c6767-abce-4d68-b1f9-537e6ce431f6",
+        "name": "G2 TEST CANDIDATE SIX B",
+        "phone": "01799000006",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fd9d23f0-8293-4057-8db1-c45250c1b1e1",
+        "name": "G2 TEST CUSTOMER ONE 20261110A",
+        "phone": "01799000004",
+        "deleted_at": "2026-11-10T04:48:15.607017+00:00"
+      },
+      {
+        "id": "fe26ab39-6799-4e74-8a36-ab79c70b41ee",
+        "name": "G2 TEST CANDIDATE SIX A 20261110C",
+        "phone": "01799000006",
+        "deleted_at": null
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "name": "C1 created one customer",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A02",
+      "name": "C1 customer id is not null",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A03",
+      "name": "C1 customer count increased by one",
+      "expected": 67,
+      "actual": 67,
+      "status": "PASS"
+    },
+    {
+      "id": "A04",
+      "name": "C1 phone count increased by one",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "A05",
+      "name": "C1 origin is CREATED",
+      "expected": "CREATED",
+      "actual": "CREATED",
+      "status": "PASS"
+    },
+    {
+      "id": "A06",
+      "name": "C2 reuses one customer",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A07",
+      "name": "C2 reuses C1's exact id",
+      "expected": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "actual": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "status": "PASS"
+    },
+    {
+      "id": "A08",
+      "name": "C2 customer count unchanged",
+      "expected": 67,
+      "actual": 67,
+      "status": "PASS"
+    },
+    {
+      "id": "A09",
+      "name": "C2 phone count unchanged",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "id": "A10",
+      "name": "C2 origin is REUSED",
+      "expected": "REUSED",
+      "actual": "REUSED",
+      "status": "PASS"
+    },
+    {
+      "id": "A11",
+      "name": "C4 creates a distinct customer",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A12",
+      "name": "C4 id differs from C1",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A13",
+      "name": "C4 customer count increased by one",
+      "expected": 68,
+      "actual": 68,
+      "status": "PASS"
+    },
+    {
+      "id": "A14",
+      "name": "C4 origin is CREATED",
+      "expected": "CREATED",
+      "actual": "CREATED",
+      "status": "PASS"
+    },
+    {
+      "id": "A15",
+      "name": "C5 reuses one customer when phone is missing",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A16",
+      "name": "C5 reuses C1's exact id",
+      "expected": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "actual": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "status": "PASS"
+    },
+    {
+      "id": "A17",
+      "name": "C5 customer count unchanged",
+      "expected": 68,
+      "actual": 68,
+      "status": "PASS"
+    },
+    {
+      "id": "A18",
+      "name": "C5 origin is REUSED",
+      "expected": "REUSED",
+      "actual": "REUSED",
+      "status": "PASS"
+    },
+    {
+      "id": "A19",
+      "name": "C3 applies zero customers",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "A20",
+      "name": "C3 record is DEFERRED",
+      "expected": "DEFERRED",
+      "actual": "DEFERRED",
+      "status": "PASS"
+    },
+    {
+      "id": "A21",
+      "name": "C3 has no created_entity_id",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "A22",
+      "name": "C3 error explains the phone/name conflict",
+      "expected": "HOLD|phone number matches but full_name conflicts; manual review required",
+      "actual": "HOLD|phone number matches but full_name conflicts; manual review required",
+      "status": "PASS"
+    },
+    {
+      "id": "A23",
+      "name": "C3 customer count unchanged",
+      "expected": 68,
+      "actual": 68,
+      "status": "PASS"
+    },
+    {
+      "id": "A24",
+      "name": "C3 preview blocks the conflicting identity",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A25",
+      "name": "C3 preview error mentions HOLD",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A26",
+      "name": "C6 applies zero customers",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "A27",
+      "name": "C6 record is DEFERRED",
+      "expected": "DEFERRED",
+      "actual": "DEFERRED",
+      "status": "PASS"
+    },
+    {
+      "id": "A28",
+      "name": "C6 has no created_entity_id",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "A29",
+      "name": "C6 error reports both candidates",
+      "expected": "HOLD|multiple matching customers (2); manual review required",
+      "actual": "HOLD|multiple matching customers (2); manual review required",
+      "status": "PASS"
+    },
+    {
+      "id": "A30",
+      "name": "C6 customer count unchanged",
+      "expected": 70,
+      "actual": 70,
+      "status": "PASS"
+    },
+    {
+      "id": "A31",
+      "name": "C6 preview blocks multiple candidates",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A32",
+      "name": "C6 preview error mentions multiple matches",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A33",
+      "name": "C6 has exactly two candidate rows",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "A34",
+      "name": "C1 replay applies zero",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "A35",
+      "name": "C1 replay customer count unchanged",
+      "expected": 70,
+      "actual": 70,
+      "status": "PASS"
+    },
+    {
+      "id": "A36",
+      "name": "C1 replay keeps the same id",
+      "expected": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "actual": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "status": "PASS"
+    },
+    {
+      "id": "A37",
+      "name": "BMR 115 created one BMR account",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A38",
+      "name": "BMR 115 has exactly two property links",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "A39",
+      "name": "BMR 115 link amounts split 15,000 + 15,000",
+      "expected": [
+        15000,
+        15000
+      ],
+      "actual": [
+        15000.0,
+        15000.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A40",
+      "name": "BMR 115 total amount is 30,000",
+      "expected": 30000,
+      "actual": 30000.0,
+      "status": "PASS"
+    },
+    {
+      "id": "A41",
+      "name": "BMR 115 has exactly one BOOKING record",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A42",
+      "name": "BMR 115 reuses C1",
+      "expected": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "actual": "6c78c5a8-454d-4965-8781-e0fd899fbe45",
+      "status": "PASS"
+    },
+    {
+      "id": "A43",
+      "name": "BMR 115 customer origin is REUSED",
+      "expected": "REUSED",
+      "actual": "REUSED",
+      "status": "PASS"
+    },
+    {
+      "id": "A44",
+      "name": "BMR 115 replay keeps two links",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "A45",
+      "name": "BMR 115 replay keeps 30,000 total",
+      "expected": 30000,
+      "actual": 30000.0,
+      "status": "PASS"
+    },
+    {
+      "id": "A46",
+      "name": "BMR 115 replay keeps one BOOKING record",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "A47",
+      "name": "BMR 115 replay applies zero",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "A48",
+      "name": "BMR 115 rollback cancels both links",
+      "expected": [
+        "CANCELLED",
+        "CANCELLED"
+      ],
+      "actual": [
+        "CANCELLED",
+        "CANCELLED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A49",
+      "name": "BMR 115 rollback cancels the BMR",
+      "expected": "CANCELLED",
+      "actual": "CANCELLED",
+      "status": "PASS"
+    },
+    {
+      "id": "A50",
+      "name": "BMR 115 rollback keeps the reused customer live",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "passed": 50,
+    "failed": 0
+  }
+}

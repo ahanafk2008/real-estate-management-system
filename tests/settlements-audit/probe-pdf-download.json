@@ -1,0 +1,26 @@
+[
+ {
+  "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+  "expect": "true settlement (BMR 227, 50,00,000)",
+  "h1": "Settlement",
+  "filename": "Settlement-BMR-227.pdf",
+  "bytes": 8797,
+  "pdfHasSettlementStatement": false,
+  "mentions_128000": false,
+  "mentions_5000000": false,
+  "mentionsNotes": false,
+  "mentionsSettlementPayment": false
+ },
+ {
+  "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+  "expect": "false positive (BMR 307 installment 1,28,000)",
+  "h1": "Settlement",
+  "filename": "Settlement-BMR-307.pdf",
+  "bytes": 7980,
+  "pdfHasSettlementStatement": false,
+  "mentions_128000": false,
+  "mentions_5000000": false,
+  "mentionsNotes": false,
+  "mentionsSettlementPayment": false
+ }
+]

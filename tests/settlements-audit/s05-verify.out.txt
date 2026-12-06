@@ -1,0 +1,18 @@
+DB: BMR 307 -> #307 status=COMPLETED
+DB: ACTIVE candidate -> #100 0dedbafb-1a51-46bf-8de1-a3ef4af90ff2 remaining=165600.00 customer=Asif Rahman (fake)
+DB: CANCELLED candidate -> #315 75ce5feb-7d2b-4460-acca-cee25867bed6 status=CANCELLED
+ACTIVE #100 -> HTTP 200 form=true due=1,65,600 (db 165600.00) match=true review=true disabled=false err=false console=0 bad=0
+ACTIVE dialog -> open=true currentActive=true confirmBtn=true fits=true
+COMPLETED #307 (bef203ed-190c-46f3-a98c-752b4498d91f) -> HTTP 200 unavailable=true review=false form=false currentActive=false err=false console=0 bad=0
+   line: Settlement unavailable
+
+BMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above.
+CANCELLED #315 -> HTTP 200 unavailable=true review=false form=false trueStatus=true err=false console=0 bad=0
+MOBILE 320x568 active -> 200 overflowX=0 reviewVisible=true fields=true/true/true dialog=open=true fits=true confirm=true
+MOBILE 360x640 active -> 200 overflowX=0 reviewVisible=true fields=true/true/true dialog=-
+MOBILE 375x667 active -> 200 overflowX=0 reviewVisible=true fields=true/true/true dialog=-
+MOBILE 390x844 active -> 200 overflowX=0 reviewVisible=true fields=true/true/true dialog=-
+MOBILE 390 completed307 -> 200 overflowX=0 unavailable=true review=false err=false
+MOBILE 414x896 active -> 200 overflowX=0 reviewVisible=true fields=true/true/true dialog=-
+COUNTS before={"payments":183,"allocs":1280,"audits":2110} after={"payments":183,"allocs":1280,"audits":2110} mutated=false
+DONE

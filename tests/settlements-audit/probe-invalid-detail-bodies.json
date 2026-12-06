@@ -1,0 +1,68 @@
+[
+ {
+  "url": "/financial/settlements/abc",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-abc.png"
+ },
+ {
+  "url": "/financial/settlements/not-a-uuid",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-not-a-uuid.png"
+ },
+ {
+  "url": "/financial/settlements/%20",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-_20.png"
+ },
+ {
+  "url": "/financial/settlements/1",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-1.png"
+ },
+ {
+  "url": "/financial/settlements/00000000-0000-0000-0000-000000000000",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-00000000-0000-0000-0000-000000000000.png"
+ },
+ {
+  "url": "/financial/settlements/123e4567-e89b-12d3-a456-426614174000",
+  "status": 200,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR 404 This page could not be found.",
+  "mainText": "404 This page could not be found.",
+  "title": "Real Estate ERP",
+  "hasErrorDigest": true,
+  "consoleErrors": [],
+  "badResponses": [],
+  "shot": "invalid-detail-123e4567-e89b-12d3-a456-426614174000.png"
+ }
+]

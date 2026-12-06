@@ -1,0 +1,8649 @@
+{
+ "stage": 3,
+ "route": "/bmrs/[id]",
+ "bmr": "a445b298-fa85-4e1b-8e1a-8c808bfe55a6",
+ "detail": {
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 252,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Generate PDF",
+      "h": 32,
+      "w": 111
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Record Payment",
+      "h": 32,
+      "w": 146
+     },
+     {
+      "tag": "A",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Refund",
+      "h": 32,
+      "w": 92
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 320,
+     "h": 568,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2845,
+    "scrollTop": 1829,
+    "innerHeight": 1016,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:252",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-320x568.png"
+  },
+  "320x640": {
+   "viewport": "320x640",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 252,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 320,
+     "h": 640,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2845,
+    "scrollTop": 1701,
+    "innerHeight": 1144,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:252",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-320x640.png"
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 212,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 640,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2681,
+    "scrollTop": 1664,
+    "innerHeight": 1017,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-360x640.png"
+  },
+  "360x720": {
+   "viewport": "360x720",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 212,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 720,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2681,
+    "scrollTop": 1537,
+    "innerHeight": 1144,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-360x720.png"
+  },
+  "360x780": {
+   "viewport": "360x780",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 212,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Generate PDF",
+      "h": 32,
+      "w": 111
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Record Payment",
+      "h": 32,
+      "w": 146
+     },
+     {
+      "tag": "A",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Refund",
+      "h": 32,
+      "w": 92
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 780,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2681,
+    "scrollTop": 1441,
+    "innerHeight": 1240,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-360x780.png"
+  },
+  "360x800": {
+   "viewport": "360x800",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 212,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Installments/bmrs/a445b298-fa85-4e1b-8e1",
+      "left": 266,
+      "right": 367,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 360,
+     "h": 800,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2681,
+    "scrollTop": 1409,
+    "innerHeight": 1272,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-360x800.png"
+  },
+  "375x667": {
+   "viewport": "375x667",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 197,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 343
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1018,
+      "h": 1018,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1018,
+      "h": 1018,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 375,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 375,
+     "h": 667,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2665,
+    "scrollTop": 1647,
+    "innerHeight": 1018,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:197",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-375x667.png"
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 197,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 343
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1239,
+      "h": 1239,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1239,
+      "h": 1239,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 375,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 375,
+     "h": 812,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2665,
+    "scrollTop": 1426,
+    "innerHeight": 1239,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:197",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-375x812.png"
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 182,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 358
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 390,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 390,
+     "h": 844,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1360,
+    "innerHeight": 1238,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:182",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-390x844.png"
+  },
+  "393x852": {
+   "viewport": "393x852",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 179,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 361
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1241,
+      "h": 1241,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1241,
+      "h": 1241,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 393,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 393,
+     "h": 852,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1357,
+    "innerHeight": 1241,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:179",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-393x852.png"
+  },
+  "393x873": {
+   "viewport": "393x873",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 179,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 361
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1271,
+      "h": 1271,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1271,
+      "h": 1271,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 393,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 393,
+     "h": 873,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1327,
+    "innerHeight": 1271,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:179",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-393x873.png"
+  },
+  "400x800": {
+   "viewport": "400x800",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 172,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 368
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 400,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Generate PDF",
+      "h": 32,
+      "w": 111
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Record Payment",
+      "h": 32,
+      "w": 146
+     },
+     {
+      "tag": "A",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Refund",
+      "h": 32,
+      "w": 92
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 400,
+     "h": 800,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1454,
+    "innerHeight": 1144,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:172",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-400x800.png"
+  },
+  "412x869": {
+   "viewport": "412x869",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 160,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 380
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1207,
+      "h": 1207,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1207,
+      "h": 1207,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 412,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 412,
+     "h": 869,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1391,
+    "innerHeight": 1207,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:160",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-412x869.png"
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 160,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 380
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1271,
+      "h": 1271,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1271,
+      "h": 1271,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 412,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 412,
+     "h": 915,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1327,
+    "innerHeight": 1271,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:160",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-412x915.png"
+  },
+  "414x896": {
+   "viewport": "414x896",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 158,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 408,
+      "right": 422,
+      "text": ""
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 382
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 414,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 414,
+     "h": 896,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2598,
+    "scrollTop": 1360,
+    "innerHeight": 1238,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:158",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-414x896.png"
+  },
+  "428x926": {
+   "viewport": "428x926",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 144,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 543,
+      "right": 557,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 396
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1238,
+      "h": 1238,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 428,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Generate PDF",
+      "h": 32,
+      "w": 111
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Record Payment",
+      "h": 32,
+      "w": 146
+     },
+     {
+      "tag": "A",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Refund",
+      "h": 32,
+      "w": 92
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 428,
+     "h": 926,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2565,
+    "scrollTop": 1327,
+    "innerHeight": 1238,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:144",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-428x926.png"
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 142,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 543,
+      "right": 557,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 398
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 430,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 430,
+     "h": 932,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2565,
+    "scrollTop": 1325,
+    "innerHeight": 1240,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:142",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-430x932.png"
+  },
+  "480x854": {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 92,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 543,
+      "right": 557,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 992,
+      "right": 1085,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 448
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1018,
+      "h": 1018,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1018,
+      "h": 1018,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 480,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 480,
+     "h": 854,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2546,
+    "scrollTop": 1528,
+    "innerHeight": 1018,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:92",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-480x854.png"
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 92,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 543,
+      "right": 557,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 992,
+      "right": 1085,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 448
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 480,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 480,
+     "h": 960,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2546,
+    "scrollTop": 1402,
+    "innerHeight": 1144,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:92",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-480x960.png"
+  },
+  "540x960": {
+   "viewport": "540x960",
+   "orientation": "portrait",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 32,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "left": 543,
+      "right": 557,
+      "text": ""
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 992,
+      "right": 1085,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1085,
+      "right": 1156,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 508
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 540,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 540,
+     "h": 960,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2523,
+    "scrollTop": 1506,
+    "innerHeight": 1017,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:32",
+    "site-overflow:4",
+    "offscreen-controls:8"
+   ],
+   "screenshot": "s3-detail-540x960.png"
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 4,
+    "siteOverflow": [
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "offscreenControls": [
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 902,
+      "right": 992,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 992,
+      "right": 1085,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1085,
+      "right": 1156,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 536
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 323,
+      "h": 323,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 323,
+      "h": 323,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 568,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 74
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 74
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 568,
+     "h": 320,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2523,
+    "scrollTop": 2200,
+    "innerHeight": 323,
+    "atBottom": true
+   },
+   "problems": [
+    "doc-overflow:4",
+    "site-overflow:3",
+    "offscreen-controls:7"
+   ],
+   "screenshot": "s3-detail-568x320.png"
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 559,
+      "right": 706,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 592
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 360,
+      "h": 360,
+      "w": 640,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 360,
+      "h": 360,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 640,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Generate PDF",
+      "h": 32,
+      "w": 111
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Record Payment",
+      "h": 32,
+      "w": 146
+     },
+     {
+      "tag": "A",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Settlement",
+      "h": 32,
+      "w": 95
+     },
+     {
+      "tag": "BUTTON",
+      "text": "Refund",
+      "h": 32,
+      "w": 92
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 640,
+     "h": 360,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2370,
+    "scrollTop": 2010,
+    "innerHeight": 360,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:6"
+   ],
+   "screenshot": "s3-detail-640x360.png"
+  },
+  "667x375": {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 559,
+      "right": 706,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 619
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 667,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 667,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 667,
+     "h": 375,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2370,
+    "scrollTop": 1995,
+    "innerHeight": 375,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:6"
+   ],
+   "screenshot": "s3-detail-667x375.png"
+  },
+  "812x375": {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 764
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 812,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 375,
+      "h": 375,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 812,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 812,
+     "h": 375,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2274,
+    "scrollTop": 1899,
+    "innerHeight": 375,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:5"
+   ],
+   "screenshot": "s3-detail-812x375.png"
+  },
+  "844x390": {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 796
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 390,
+      "h": 390,
+      "w": 844,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 390,
+      "h": 390,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 844,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 844,
+     "h": 390,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2274,
+    "scrollTop": 1884,
+    "innerHeight": 390,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:4"
+   ],
+   "screenshot": "s3-detail-844x390.png"
+  },
+  "852x393": {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 804
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 393,
+      "h": 393,
+      "w": 852,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 393,
+      "h": 393,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 852,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 852,
+     "h": 393,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2274,
+    "scrollTop": 1881,
+    "innerHeight": 393,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:4"
+   ],
+   "screenshot": "s3-detail-852x393.png"
+  },
+  "915x412": {
+   "viewport": "915x412",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 867
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 412,
+      "h": 412,
+      "w": 915,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 412,
+      "h": 412,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 915,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 915,
+     "h": 412,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2274,
+    "scrollTop": 1862,
+    "innerHeight": 412,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:3"
+   ],
+   "screenshot": "s3-detail-915x412.png"
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "tabs": {},
+   "rendered": true,
+   "h1": "BMR 215Jamal Uddin",
+   "tabLinks": [],
+   "m": {
+    "docOverflow": 0,
+    "siteOverflow": [],
+    "offscreenControls": [
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ],
+    "clippedText": [
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 294,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "sr-only",
+      "scrollW": 291,
+      "clientW": 1,
+      "text": "/bmrs/a445b298-fa85-4e1b-8e1a-8c808bfe55a6"
+     }
+    ],
+    "clippedControls": [],
+    "scrolledContainers": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 884
+     }
+    ],
+    "fixedSticky": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 430,
+      "h": 430,
+      "w": 932,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 430,
+      "h": 430,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 67,
+      "h": 67,
+      "w": 932,
+      "z": "20"
+     }
+    ],
+    "smallTargets": [
+     {
+      "tag": "A",
+      "text": "BMR Accounts",
+      "h": 19,
+      "w": 101
+     },
+     {
+      "tag": "A",
+      "text": "BMR 315· Abdul",
+      "h": 27,
+      "w": 129
+     },
+     {
+      "tag": "A",
+      "text": "BMR 314· Shirin",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 313· Mizanur",
+      "h": 27,
+      "w": 142
+     },
+     {
+      "tag": "A",
+      "text": "BMR 312· Rownak",
+      "h": 27,
+      "w": 136
+     },
+     {
+      "tag": "A",
+      "text": "BMR 311· Jashim",
+      "h": 27,
+      "w": 136
+     }
+    ],
+    "h1UnderHeader": false,
+    "vv": {
+     "w": 932,
+     "h": 430,
+     "offsetTop": 0,
+     "scale": 1
+    }
+   },
+   "scroll": {
+    "scrollHeight": 2274,
+    "scrollTop": 1844,
+    "innerHeight": 430,
+    "atBottom": true
+   },
+   "problems": [
+    "offscreen-controls:3"
+   ],
+   "screenshot": "s3-detail-932x430.png"
+  }
+ },
+ "tabshots": {},
+ "problems": [
+  {
+   "viewport": "320x568",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:252",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "320x640",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:252",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "360x640",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "360x720",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "360x780",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "360x800",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:212",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "375x667",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:197",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 197,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "375x812",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:197",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 197,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:182",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 182,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "393x852",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:179",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 179,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "393x873",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:179",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 179,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "400x800",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:172",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 172,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "412x869",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:160",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 160,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "412x915",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:160",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 160,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "414x896",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:158",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 158,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "428x926",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:144",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 144,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "430x932",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:142",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 142,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 367,
+      "right": 452,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "480x854",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:92",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 92,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "480x960",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:92",
+    "site-overflow:6",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 92,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 393,
+      "right": 485,
+      "text": "Refund"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "540x960",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:32",
+    "site-overflow:4",
+    "offscreen-controls:8"
+   ],
+   "m": {
+    "doc": 32,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Dev Charges/bmrs/a445b298-fa85-4e1b-8e1a",
+      "left": 452,
+      "right": 551,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "568x320",
+   "area": "detail-overview",
+   "problems": [
+    "doc-overflow:4",
+    "site-overflow:3",
+    "offscreen-controls:7"
+   ],
+   "m": {
+    "doc": 4,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "DIV",
+      "cls": "relative",
+      "left": 493,
+      "right": 572,
+      "text": "MoreView propertiesView paymentsLink plotCancel BMR…"
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px]",
+      "left": 493,
+      "right": 572,
+      "text": "More"
+     }
+    ],
+    "off": [
+     {
+      "tag": "BUTTON",
+      "label": "More",
+      "left": 493,
+      "right": 572,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 551,
+      "right": 698,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 698,
+      "right": 826,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 826,
+      "right": 902,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "640x360",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:6"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 559,
+      "right": 706,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "667x375",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:6"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Registration Charges/bmrs/a445b298-fa85-",
+      "left": 559,
+      "right": 706,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "812x375",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:5"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Land Registration/bmrs/a445b298-fa85-4e1",
+      "left": 706,
+      "right": 834,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "844x390",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:4"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "852x393",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:4"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Refunds/bmrs/a445b298-fa85-4e1b-8e1a-8c8",
+      "left": 834,
+      "right": 910,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "915x412",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:3"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "932x430",
+   "area": "detail-overview",
+   "problems": [
+    "offscreen-controls:3"
+   ],
+   "m": {
+    "doc": 0,
+    "site": [],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Ownership/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 910,
+      "right": 1000,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Documents/bmrs/a445b298-fa85-4e1b-8e1a-8",
+      "left": 1000,
+      "right": 1093,
+      "clippedByAncestor": true
+     },
+     {
+      "tag": "A",
+      "label": "Activity/bmrs/a445b298-fa85-4e1b-8e1a-8c",
+      "left": 1093,
+      "right": 1164,
+      "clippedByAncestor": true
+     }
+    ]
+   }
+  }
+ ],
+ "generatedAt": "2026-09-27T07:08:12.713Z"
+}

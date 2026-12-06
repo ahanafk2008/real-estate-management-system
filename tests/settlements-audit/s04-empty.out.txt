@@ -1,0 +1,3 @@
+/financial/settlements?q=zzz-no-match -> sub="0 active settlements · completed BMRs" empty="No matching settlements" rows=0 clear=true
+/financial/settlements?q=zzz-no-match&page=999999 -> sub="0 active settlements · completed BMRs" empty="No matching settlements" rows=0 clear=true
+/financial/settlements?status=cancelled&q=zzz-no-match&page=999999 -> sub="0 cancelled settlements" empty="No matching settlements" rows=0 clear=true

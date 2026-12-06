@@ -1,0 +1,327 @@
+
+Running 21 tests using 1 worker
+
+  x   1 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 320px — card listing, no overflow, information and 44px targets (1.7s)
+  x   2 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 360px — card listing, no overflow, information and 44px targets (1.4s)
+  x   3 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 375px — card listing, no overflow, information and 44px targets (1.3s)
+  x   4 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 390px — card listing, no overflow, information and 44px targets (1.3s)
+  x   5 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 393px — card listing, no overflow, information and 44px targets (1.3s)
+  x   6 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 402px — card listing, no overflow, information and 44px targets (1.3s)
+  x   7 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 428px — card listing, no overflow, information and 44px targets (1.3s)
+  x   8 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 430px — card listing, no overflow, information and 44px targets (1.4s)
+  x   9 [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 440px — card listing, no overflow, information and 44px targets (1.3s)
+  x  10 [chromium] › tests\settlements-mobile.spec.ts:255:7 › settlements mobile › mobile 390px — cancelled listing fields, geometry and targets (1.3s)
+  ok 11 [chromium] › tests\settlements-mobile.spec.ts:291:9 › settlements mobile › mobile 320px — status dropdown contained, dismissible, selectable (3.3s)
+  ok 12 [chromium] › tests\settlements-mobile.spec.ts:291:9 › settlements mobile › mobile 390px — status dropdown contained, dismissible, selectable (3.3s)
+  ok 13 [chromium] › tests\settlements-mobile.spec.ts:354:9 › settlements mobile › mobile 320px — long search token never overflows the document (1.3s)
+  ok 14 [chromium] › tests\settlements-mobile.spec.ts:354:9 › settlements mobile › mobile 390px — long search token never overflows the document (1.3s)
+  ok 15 [chromium] › tests\settlements-mobile.spec.ts:354:9 › settlements mobile › mobile 440px — long search token never overflows the document (1.3s)
+  ok 16 [chromium] › tests\settlements-mobile.spec.ts:390:7 › settlements mobile › mobile 320px — details summary, allocations container, View BMR target (1.8s)
+  ok 17 [chromium] › tests\settlements-mobile.spec.ts:455:7 › settlements mobile › mobile 390px — details PDF dialog contained, staff permissions intact (3.4s)
+  ok 18 [chromium] › tests\settlements-mobile.spec.ts:493:7 › settlements mobile › mobile 390px — ADMIN sees settlement audit history (2.9s)
+  x  19 [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled (2.8s)
+  x  20 [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 390px — create flow contained, validated, review safely cancelled (12.6s)
+  x  21 [chromium] › tests\settlements-mobile.spec.ts:643:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact (2.6s)
+
+
+  1) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 320px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-bf6da-nformation-and-44px-targets-chromium\error-context.md
+
+  2) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 360px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-ec215-nformation-and-44px-targets-chromium\error-context.md
+
+  3) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 375px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-02425-nformation-and-44px-targets-chromium\error-context.md
+
+  4) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 390px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-8fe6f-nformation-and-44px-targets-chromium\error-context.md
+
+  5) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 393px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-32d9c-nformation-and-44px-targets-chromium\error-context.md
+
+  6) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 402px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-01ea7-nformation-and-44px-targets-chromium\error-context.md
+
+  7) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 428px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-b8ac4-nformation-and-44px-targets-chromium\error-context.md
+
+  8) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 430px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-01862-nformation-and-44px-targets-chromium\error-context.md
+
+  9) [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 440px — card listing, no overflow, information and 44px targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details"
+
+      217 |       const text = (await card.innerText()).replace(/\s+/g, ' ');
+      218 |       expect(text, 'BMR identifier').toContain('BMR ');
+    > 219 |       expect(text, 'customer label').toContain('Customer');
+          |                                      ^
+      220 |       expect(text, 'total paid label').toContain('Total paid (net)');
+      221 |       expect(text, 'total payable label').toContain('Total payable');
+      222 |       expect(text, 'amounts render with taka symbol').toContain('৳');
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:219:38
+
+    Error Context: test-results\settlements-mobile-settlem-57bbb-nformation-and-44px-targets-chromium\error-context.md
+
+  10) [chromium] › tests\settlements-mobile.spec.ts:255:7 › settlements mobile › mobile 390px — cancelled listing fields, geometry and targets 
+
+    Error: customer label
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details"
+
+      273 |     const text = (await card.innerText()).replace(/\s+/g, ' ');
+      274 |     expect(text, 'BMR identifier').toContain('BMR ');
+    > 275 |     expect(text, 'customer label').toContain('Customer');
+          |                                    ^
+      276 |     expect(text, 'settlement date label').toContain('Settlement date');
+      277 |     expect(text, 'cancelled date label').toContain('Cancelled');
+      278 |     const details = card.getByRole('link', { name: 'Details' });
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:275:36
+
+    Error Context: test-results\settlements-mobile-settlem-2e12a-fields-geometry-and-targets-chromium\error-context.md
+
+  11) [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled 
+
+    Error: form inner offenders
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "cls": "min-w-0",
+    +     "right": 0,
+    +     "selfOver": 22,
+    +     "tag": "span",
+    +   },
+    +   Object {
+    +     "cls": "flex items-center gap-2",
+    +     "right": 0,
+    +     "selfOver": 22,
+    +     "tag": "span",
+    +   },
+    + ]
+
+      566 |       await expect(review, 'review button visible').toBeVisible();
+      567 |       expect(await docOverflow(page), 'form overflow').toBeLessThanOrEqual(1);
+    > 568 |       expect(await innerOffenders(page), 'form inner offenders').toEqual([]);
+          |                                                                  ^
+      569 |       await expect(review, 'review disabled without payment date').toBeDisabled();
+      570 |       await page.locator('input[type="date"]').fill('2026-10-05');
+      571 |       await expect(review, 'review enabled with payment date').toBeEnabled();
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:568:66
+
+    Error Context: test-results\settlements-mobile-settlem-1476a-ted-review-safely-cancelled-chromium\error-context.md
+
+  12) [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 390px — create flow contained, validated, review safely cancelled 
+
+    Error: review disabled without payment date
+
+    expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Review settlement' })
+    Expected: disabled
+    Received: enabled
+    Timeout:  10000ms
+
+    Call log:
+      - review disabled without payment date getByRole('button', { name: 'Review settlement' }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Review settlement' })
+        24 × locator resolved to <button type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 btn-transition bg-accent-strong text-accent-foreground hover:opacity-90 border border-transparent btn-transition h-9 px-3.5 text-[12.8px] rounded-[4px]">Review settlement</button>
+           - unexpected value "enabled"
+
+
+      567 |       expect(await docOverflow(page), 'form overflow').toBeLessThanOrEqual(1);
+      568 |       expect(await innerOffenders(page), 'form inner offenders').toEqual([]);
+    > 569 |       await expect(review, 'review disabled without payment date').toBeDisabled();
+          |                                                                    ^
+      570 |       await page.locator('input[type="date"]').fill('2026-10-05');
+      571 |       await expect(review, 'review enabled with payment date').toBeEnabled();
+      572 |
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:569:68
+
+    Error Context: test-results\settlements-mobile-settlem-0a163-ted-review-safely-cancelled-chromium\error-context.md
+
+  13) [chromium] › tests\settlements-mobile.spec.ts:643:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact 
+
+    Error: customer column
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Customer"
+    Received string:    "BMR CUSTOMER TOTAL PAID (NET) TOTAL PAYABLE "
+
+      681 |       const head = (await page.locator('main table thead').first().innerText()).replace(/\s+/g, ' ');
+      682 |       expect(head, 'BMR column').toContain('BMR');
+    > 683 |       expect(head, 'customer column').toContain('Customer');
+          |                                       ^
+      684 |       expect(head, 'paid column').toContain('Total paid');
+      685 |       expect(head, 'payable column').toContain('Total payable');
+      686 |       expect(await docOverflow(page)).toBeLessThanOrEqual(1);
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:683:39
+
+    Error Context: test-results\settlements-mobile-settlem-df36c-ons-geometry-dialogs-intact-chromium\error-context.md
+
+  13 failed
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 320px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 360px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 375px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 390px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 393px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 402px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 428px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 430px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:189:9 › settlements mobile › mobile 440px — card listing, no overflow, information and 44px targets 
+    [chromium] › tests\settlements-mobile.spec.ts:255:7 › settlements mobile › mobile 390px — cancelled listing fields, geometry and targets 
+    [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled 
+    [chromium] › tests\settlements-mobile.spec.ts:523:9 › settlements mobile › mobile 390px — create flow contained, validated, review safely cancelled 
+    [chromium] › tests\settlements-mobile.spec.ts:643:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact 
+  8 passed (55.2s)
+EXITCODE:0 

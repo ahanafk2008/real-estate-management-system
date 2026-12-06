@@ -1,0 +1,60 @@
+BATCH 4L — STAFF BROWSER VERIFICATION (normal authentication only; STAFF dev account;
+no MFA bypass; no state-changing UI action performed anywhere)
+
+Dev server started detached for the sweep (next dev, port 3000) and stopped afterwards.
+Login via the normal /login form for staff@rems-dev.test. The first server run's log
+confirmed the sign-in server-side:
+{"action":"sign-in","actorId":"00000000-0000-0000-0000-000000000002","role":"STAFF","mfa":"ok"}
+That log was overwritten when the server was restarted to retake screenshots; the surviving
+`next-dev-out.log` is from the second run (session cookie persisted, so no second sign-in)
+and shows the sweep itself: every GET 200 plus the isolation probe
+`GET /bmrs/0dedbafb-… 404`.
+(Console noise during the sweep = dev-server HMR/cross-origin static-chunk warnings on the
+127.0.0.1 vs localhost origin — dev tooling only, unrelated to application behavior.)
+
+ROUTE SWEEP (signed in as STAFF):
+| Route                          | Result                                                      |
+|--------------------------------|-------------------------------------------------------------|
+| /dashboard                     | 200 — rendered; ALL counters 0; "No payments yet"; "No BMR accounts yet"; no Audit card |
+| /customers                     | 200 — "0 customers / No customers found"                    |
+| /bmrs                          | 200 — "No BMR accounts found"                               |
+| /properties                    | 200 — "0 plots / No properties found"                       |
+| /projects                      | 200 — "0 projects / No projects"                            |
+| /financial/payments            | 200 — "0 payments / No payments found"                      |
+| /financial/installments        | 200 — empty ("Installments appear here once…")              |
+| /financial/dev-charges         | 200 — "0 charges"                                           |
+| /financial/registration-charges| 200 — "0 charges"                                           |
+| /financial/refunds             | 200 — "0 refunds / No refunds"                              |
+| /financial/settlements         | 200 — "0 active settlements"                                |
+| /land-registration             | REDIRECT → /dashboard (proxy gate)                          |
+| /ownership                     | 200 — "Completed Land Registrations — Admin access required" (disabled card) |
+| /documents                     | 200 — hub page ("Browse customers →" / BMR documents links)  |
+| /audit-logs                    | REDIRECT → /dashboard (proxy gate)                          |
+| /trash                         | REDIRECT → /dashboard (proxy gate)                          |
+| /settings                      | 200 — role shown as "STAFF"; "Active admins (4)" directory visible |
+| /account                       | 200 — Account Settings workspace renders                    |
+| /search?q=test                 | 200 — "No results for “test”"                               |
+| /customers/new                 | REDIRECT → /dashboard (proxy gate)                          |
+| /bmrs/new                      | REDIRECT → /dashboard (proxy gate)                          |
+| /properties/new                | REDIRECT → /dashboard (proxy gate)                          |
+| /financial/payments/new        | REDIRECT → /dashboard (proxy gate)                          |
+| /financial/refunds/new         | REDIRECT → /dashboard (proxy gate)                          |
+| /financial/settlements/new     | REDIRECT → /dashboard (proxy gate)                          |
+
+ISOLATION PROBES:
+| Probe                                                | Result |
+|------------------------------------------------------|--------|
+| /bmrs/0dedbafb-… (ADMIN-owned BMR id) as STAFF        | HTTP 404 (RLS hides the row; page renders not-found) |
+| /search?q=Asif  (name of an ADMIN-owned customer)     | "No results" — search is owner-scoped, RLS-respecting |
+| /search?q=100   (ADMIN-owned BMR number)              | "No results" |
+| /settings as STAFF                                    | Role "STAFF"; profiles directory (names/roles only) visible |
+
+SCREENSHOTS (tests/batch4l/screens/):
+- staff-dashboard.png
+- staff-ownership-admin-gated.png
+- staff-customers-empty.png
+- staff-settings.png
+
+No button was clicked that performs a mutation. No MFA challenge exists for STAFF (0 enrolled factors).
+ADMIN browser verification: NOT PERFORMED — admin@rems-dev.test is MFA-enrolled and the TOTP
+secret is unavailable (Batches 3D/4C/4I/4J/4K recorded the same limitation). NOT BYPASSED.

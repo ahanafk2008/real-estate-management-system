@@ -1,0 +1,8 @@
+{
+  "bmrId": "22d670fd-c308-4f9c-ae6f-f97b0223c6b2",
+  "bmrNumber": 213,
+  "status": "ACTIVE",
+  "refunds": 0,
+  "refundablePayments": 6,
+  "note": "ACTIVE BMR with six refundable ACTIVE payments (BOOKING, INSTALLMENT, DEV_CHARGE and REG_CHARGE allocations) — the 'New Refund' payment-selection dialog and the refund wizard probe target."
+}

@@ -1,0 +1,70 @@
+{
+  "captured_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "database": "postgres (main local)",
+  "before": {
+    "original_batch": {
+      "batch_id": "import-batch-20261028",
+      "status": "DRAFT",
+      "record_count": 300,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "clarified_batch_direct_insert": {
+      "batch_id": "import-batch-20261028-clarified-20261116",
+      "status": "DRAFT",
+      "record_count": 296,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "migrations_applied": ["00088", "00089"]
+  },
+  "after": {
+    "original_batch": {
+      "batch_id": "import-batch-20261028",
+      "status": "DRAFT",
+      "record_count": 300,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "clarified_batch_direct_insert": {
+      "batch_id": "import-batch-20261028-clarified-20261116",
+      "status": "DRAFT",
+      "record_count": 296,
+      "validated": 219,
+      "error": 77,
+      "held_flag_records": 77,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "clarified_batch_rpc": {
+      "batch_id": "import-batch-20261028-clarified-20261116-rpc",
+      "status": "DRAFT",
+      "record_count": 296,
+      "validated": 219,
+      "error": 77,
+      "held_flag_records": 77,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "dry_run_results": {
+      "batch_id": "import-batch-20261028-clarified-20261116-rpc",
+      "status": "FAILED",
+      "blocking_errors": 77,
+      "hash": "5c4888c439aee8cfb9aea71ebfa9ffdf28de8bd4e3fbd5c65a34b6986de8687e"
+    }
+  },
+  "verification": {
+    "original_batch_unchanged": true,
+    "clarified_batch_direct_insert_unchanged": true,
+    "clarified_batch_rpc_created": true,
+    "no_approval_on_any_batch": true,
+    "no_apply_on_any_batch": true,
+    "business_tables_unchanged": true,
+    "remote_database_untouched": true
+  }
+}

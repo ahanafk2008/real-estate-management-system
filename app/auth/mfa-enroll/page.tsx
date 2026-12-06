@@ -55,9 +55,20 @@ export default async function MfaEnrollPage({
     // Genuinely enrolled (marker AND a verified factor): continue when the
     // session is already verified (aal2 or a valid recovery grant), otherwise
     // go to the challenge. `next` is preserved on both paths.
-    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
-    if (assurance?.currentLevel === "aal2" || (await verifyRecoveryGrantValue(grant, user.id))) {
+    let assuranceLevel: string | null = null;
+    let grantValid = false;
+    try {
+      const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      assuranceLevel = assurance?.currentLevel ?? null;
+      const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
+      grantValid = (await verifyRecoveryGrantValue(grant, user.id)).valid;
+    } catch (err) {
+      console.error(
+        JSON.stringify({ level: "error", action: "mfa-enroll:assurance-check-failed", message: String(err) })
+      );
+      // Fail safe: treat as not satisfied, redirect to challenge
+    }
+    if (assuranceLevel === "aal2" || grantValid) {
       redirect(safeNextPath(next));
     }
     redirect(`/auth/mfa-challenge?next=${encodeURIComponent(safeNextPath(next))}`);

@@ -1,0 +1,81 @@
+{
+ "wrapper": {
+  "top": 1035,
+  "bottom": 4117,
+  "left": 17,
+  "right": 303,
+  "cw": 286,
+  "sw": 382
+ },
+ "point": {
+  "x": 160,
+  "y": 190,
+  "wrapRect": {
+   "top": 150,
+   "bottom": 3232,
+   "left": 17,
+   "right": 303
+  },
+  "hit": "td.px-3 py-2.5 text-muted",
+  "hitInsideWrap": true,
+  "innerHeight": 568
+ },
+ "steps": [
+  {
+   "g": "left-1",
+   "scrollLeft": 96,
+   "tableScrollLeftAll": [
+    96
+   ],
+   "docOverflow": 0,
+   "scrollY": 885,
+   "scrollX": 0,
+   "lastCellVisible": {
+    "right": 303,
+    "inViewport": true
+   }
+  },
+  {
+   "g": "left-2",
+   "scrollLeft": 96,
+   "tableScrollLeftAll": [
+    96
+   ],
+   "docOverflow": 0,
+   "scrollY": 885,
+   "scrollX": 0,
+   "lastCellVisible": {
+    "right": 303,
+    "inViewport": true
+   }
+  },
+  {
+   "g": "left-3",
+   "scrollLeft": 96,
+   "tableScrollLeftAll": [
+    96
+   ],
+   "docOverflow": 0,
+   "scrollY": 885,
+   "scrollX": 0,
+   "lastCellVisible": {
+    "right": 303,
+    "inViewport": true
+   }
+  },
+  {
+   "g": "right-1",
+   "scrollLeft": 0,
+   "tableScrollLeftAll": [
+    0
+   ],
+   "docOverflow": 0,
+   "scrollY": 885,
+   "scrollX": 0,
+   "lastCellVisible": {
+    "right": 399,
+    "inViewport": false
+   }
+  }
+ ]
+}

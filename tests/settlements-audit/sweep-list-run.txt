@@ -1,0 +1,119 @@
+--- desktop list rows ---
+   BMR 307 View settlement details for BMR 307 Mahmuda Khatun ৳2,46,500 ৳2,46,500 => /financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba
+   BMR 301 View settlement details for BMR 301 Ayesha Siddiqua ৳3,33,000 ৳3,33,000 => /financial/settlements/f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4
+   BMR 305 View settlement details for BMR 305 Tania Akther ৳3,09,000 ৳3,09,000 => /financial/settlements/7479ada5-336b-47f2-b8f0-69c95ec6a893
+   BMR 311 View settlement details for BMR 311 Jashim Uddin Talukder ৳3,35,000 ৳3,35,000 => /financial/settlements/c8a383f9-b305-4bb2-be84-de8a9fc41835
+   BMR 313 View settlement details for BMR 313 Mizanur Rahman Mollah ৳2,31,500 ৳2,31,500 => /financial/settlements/2cb659f9-3465-4c51-afc5-ddaca43c9257
+   BMR 223 View settlement details for BMR 223 Asif Rahman (fake) ৳1,40,000 ৳1,40,000 => /financial/settlements/e0b02310-1ddb-494a-bafc-83fd0bf62f2e
+   BMR 229 View settlement details for BMR 229 Jashim Uddin Talukder ৳21,20,000 ৳21,20,000 => /financial/settlements/f2f19123-9d8f-4ca9-8d70-e360eea57b2c
+   BMR 228 View settlement details for BMR 228 Mahmuda Khatun ৳32,50,000 ৳32,50,000 => /financial/settlements/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83
+   BMR 243 View settlement details for BMR 243 Tasnim Akter ৳34,05,000 ৳34,05,000 => /financial/settlements/168078c2-1911-4418-9a07-f0dd24da553f
+   BMR 227 View settlement details for BMR 227 Kamrul Hasan ৳50,00,000 ৳50,00,000 => /financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3
+   BMR 226 View settlement details for BMR 226 Tania Akther ৳37,50,000 ৳37,50,000 => /financial/settlements/8591b9e1-2679-4641-a634-76424825adc4
+   BMR 225 View settlement details for BMR 225 Farhan Siddique ৳45,85,000 ৳45,85,000 => /financial/settlements/d4ef3c25-47f5-410b-8a33-2b7e972b963e
+   BMR 244 View settlement details for BMR 244 Shakil Ahmed ৳22,00,000 ৳22,00,000 => /financial/settlements/26425c69-b497-4c29-8bc8-0cab7bb0eca4
+   BMR 220 View settlement details for BMR 220 Shirin Sultana ৳2,42,000 ৳2,42,000 => /financial/settlements/3f27e316-cb1b-4197-a849-bfd8666df7d9
+   BMR 217 View settlement details for BMR 217 Rezaul Karim ৳3,18,000 ৳3,18,000 => /financial/settlements/ca3bf684-3242-48c9-bef5-a7f1537c1095
+   BMR 216 View settlement details for BMR 216 Farhana Rahman ৳3,48,000 ৳3,48,000 => /financial/settlements/c2420d2a-5fde-44f9-a5f6-05faaba966ec
+largest amount row: {"text":"BMR 227 View settlement details for BMR 227 Kamrul Hasan ৳50,00,000 ৳50,00,000","href":"/financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3","amount":"৳50,00,000","num":5000000}
+320x568 active | 320px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="16 active settlements · completed BMRs" | create=true | details=32 | pager=false | locked=""
+320x568 cancelled | 320px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="5 cancelled settlements" | create=false | details=10 | pager=false | locked=""
+320x568 detail-largest | 320px | pageOverflow=0 | offenders=205 | h1=Settlement | sub="BMR 227 · Kamrul Hasan · Meridian Lakeview" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=79 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ"
+    OFF thead rightOver=79 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=79 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=79 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+320x568 detail-cancelled | 320px | pageOverflow=0 | offenders=189 | h1=Settlement (Cancelled) | sub="BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=95 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse"
+    OFF thead rightOver=95 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=95 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=95 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+360x640 active | 360px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="16 active settlements · completed BMRs" | create=true | details=32 | pager=false | locked=""
+360x640 cancelled | 360px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="5 cancelled settlements" | create=false | details=10 | pager=false | locked=""
+360x640 detail-largest | 360px | pageOverflow=0 | offenders=155 | h1=Settlement | sub="BMR 227 · Kamrul Hasan · Meridian Lakeview" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=39 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ"
+    OFF thead rightOver=39 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=39 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=39 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+360x640 detail-cancelled | 360px | pageOverflow=0 | offenders=143 | h1=Settlement (Cancelled) | sub="BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=55 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse"
+    OFF thead rightOver=55 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=55 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=55 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+375x667 active | 375px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="16 active settlements · completed BMRs" | create=true | details=32 | pager=false | locked=""
+375x667 cancelled | 375px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="5 cancelled settlements" | create=false | details=10 | pager=false | locked=""
+375x667 detail-largest | 375px | pageOverflow=0 | offenders=155 | h1=Settlement | sub="BMR 227 · Kamrul Hasan · Meridian Lakeview" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=24 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ"
+    OFF thead rightOver=24 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=24 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=24 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+375x667 detail-cancelled | 375px | pageOverflow=0 | offenders=143 | h1=Settlement (Cancelled) | sub="BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=40 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse"
+    OFF thead rightOver=40 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=40 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=40 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+390x844 active | 390px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="16 active settlements · completed BMRs" | create=true | details=32 | pager=false | locked=""
+390x844 cancelled | 390px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="5 cancelled settlements" | create=false | details=10 | pager=false | locked=""
+390x844 detail-largest | 390px | pageOverflow=0 | offenders=105 | h1=Settlement | sub="BMR 227 · Kamrul Hasan · Meridian Lakeview" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=9 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ"
+    OFF thead rightOver=9 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=9 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=9 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+    MONEY-OUT "Active" right=399
+390x844 detail-cancelled | 390px | pageOverflow=0 | offenders=143 | h1=Settlement (Cancelled) | sub="BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened" | create=false | details=0 | pager=false | locked=""
+    OFF table rightOver=25 selfOver=0 ovx=visible "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse"
+    OFF thead rightOver=25 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF tr rightOver=25 selfOver=0 ovx=visible "TargetTypeAmountStatus"
+    OFF th rightOver=25 selfOver=0 ovx=visible "Status"
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+    MONEY-OUT "Reversed" right=415
+414x896 active | 414px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="16 active settlements · completed BMRs" | create=true | details=32 | pager=false | locked=""
+414x896 cancelled | 414px | pageOverflow=0 | offenders=0 | h1=Settlements | sub="5 cancelled settlements" | create=false | details=10 | pager=false | locked=""
+414x896 detail-largest | 414px | pageOverflow=0 | offenders=0 | h1=Settlement | sub="BMR 227 · Kamrul Hasan · Meridian Lakeview" | create=false | details=0 | pager=false | locked=""
+414x896 detail-cancelled | 414px | pageOverflow=0 | offenders=0 | h1=Settlement (Cancelled) | sub="BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened" | create=false | details=0 | pager=false | locked=""
+list+detail sweep complete

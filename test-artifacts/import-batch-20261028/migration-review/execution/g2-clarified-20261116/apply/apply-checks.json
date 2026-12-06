@@ -1,0 +1,599 @@
+{
+  "phase": "apply",
+  "database": "g2_clarified_apply_20261116",
+  "derived_batch_id": "import-batch-20261028-clarified-eligible-20261116",
+  "real_batch_id": "import-batch-20261028-clarified-20261116",
+  "executed_at_utc": "2026-11-16T08:55:38.718419+00:00",
+  "derived_hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+  "real_batch_hash": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "audit_delta_business": {
+    "bmr_accounts": 9,
+    "bmr_properties": 9,
+    "customer_phone_numbers": 6,
+    "customers": 9,
+    "ownership_history": 9,
+    "projects": 1,
+    "properties": 9
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "name": "real clarified batch hash unchanged",
+      "expected": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+      "actual": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+      "status": "PASS"
+    },
+    {
+      "id": "A02",
+      "name": "real clarified batch remains DRAFT",
+      "expected": "DRAFT",
+      "actual": "DRAFT",
+      "status": "PASS"
+    },
+    {
+      "id": "A03",
+      "name": "real clarified batch approval fields null",
+      "expected": [
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A04",
+      "name": "derived stage record count",
+      "expected": 37,
+      "actual": 37,
+      "status": "PASS"
+    },
+    {
+      "id": "A05",
+      "name": "derived preview record count",
+      "expected": 37,
+      "actual": 37,
+      "status": "PASS"
+    },
+    {
+      "id": "A06",
+      "name": "derived preview blocking errors",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "A07",
+      "name": "derived batch is DRY_RUN_OK",
+      "expected": "DRY_RUN_OK",
+      "actual": "DRY_RUN_OK",
+      "status": "PASS"
+    },
+    {
+      "id": "A08",
+      "name": "derived batch entity split",
+      "expected": {
+        "PROJECT": 1,
+        "CUSTOMER": 9,
+        "PROPERTY": 9,
+        "BMR_HEADER": 9,
+        "BOOKING": 9
+      },
+      "actual": {
+        "BOOKING": 9,
+        "PROJECT": 1,
+        "CUSTOMER": 9,
+        "PROPERTY": 9,
+        "BMR_HEADER": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A09",
+      "name": "derived batch approved",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "status": "PASS"
+    },
+    {
+      "id": "A10",
+      "name": "approved hash is the preview hash",
+      "expected": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+      "actual": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+      "status": "PASS"
+    },
+    {
+      "id": "A11",
+      "name": "all derived records APPROVED",
+      "expected": {
+        "APPROVED": 37
+      },
+      "actual": {
+        "APPROVED": 37
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A12",
+      "name": "batch status after apply",
+      "expected": "IMPORTED",
+      "actual": "IMPORTED",
+      "status": "PASS"
+    },
+    {
+      "id": "A13",
+      "name": "all 37 derived records IMPORTED",
+      "expected": {
+        "IMPORTED": 37
+      },
+      "actual": {
+        "IMPORTED": 37
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A14",
+      "name": "every created entity id populated",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "A15",
+      "name": "every origin CREATED",
+      "expected": [
+        "CREATED"
+      ],
+      "actual": [
+        "CREATED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A16",
+      "name": "one apply run PASSED with 37 applied",
+      "expected": {
+        "mode": "APPLY",
+        "status": "PASSED",
+        "applied_this_run": 37,
+        "imported_total": 37
+      },
+      "actual": {
+        "mode": "APPLY",
+        "status": "PASSED",
+        "applied_this_run": 37,
+        "imported_total": 37
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A17",
+      "name": "nine new accounts",
+      "expected": [
+        "105",
+        "107",
+        "111",
+        "113",
+        "114",
+        "115",
+        "126",
+        "127",
+        "147"
+      ],
+      "actual": [
+        "105",
+        "107",
+        "111",
+        "113",
+        "114",
+        "115",
+        "126",
+        "127",
+        "147"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A18",
+      "name": "project name and location",
+      "expected": {
+        "name": "Mis Falah Properties Pvt. Ltd",
+        "location": null
+      },
+      "actual": {
+        "name": "Mis Falah Properties Pvt. Ltd",
+        "location": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A19",
+      "name": "BMR 115 account-level 30,000",
+      "expected": {
+        "account_amount": "30000.00",
+        "model": "ACCOUNT",
+        "payable": "30000.00",
+        "allocated": "0.00",
+        "unallocated": "30000.00",
+        "links": 1,
+        "link_amount": null,
+        "link_received": "0.00"
+      },
+      "actual": {
+        "account_amount": "30000.00",
+        "model": "ACCOUNT",
+        "payable": "30000.00",
+        "allocated": "0.00",
+        "unallocated": "30000.00",
+        "links": 1,
+        "link_amount": null,
+        "link_received": "0.00"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A20",
+      "name": "BMR 111 released and account-level 30,000",
+      "expected": {
+        "account_amount": "30000.00",
+        "model": "ACCOUNT",
+        "payable": "30000.00",
+        "allocated": "0.00",
+        "links": 1,
+        "link_amount": null
+      },
+      "actual": {
+        "account_amount": "30000.00",
+        "model": "ACCOUNT",
+        "payable": "30000.00",
+        "allocated": "0.00",
+        "links": 1,
+        "link_amount": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A21",
+      "name": "BMR 105 keeps plot-level 15,000",
+      "expected": {
+        "account_amount": null,
+        "model": "PLOT",
+        "payable": "15000.00",
+        "allocated": "15000.00",
+        "links": 1,
+        "link_amount": "15000.00"
+      },
+      "actual": {
+        "account_amount": null,
+        "model": "PLOT",
+        "payable": "15000.00",
+        "allocated": "15000.00",
+        "links": 1,
+        "link_amount": "15000.00"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A22",
+      "name": "per-BMR Katha sizes",
+      "expected": {
+        "105": "3.00",
+        "107": "3.00",
+        "111": "6.00",
+        "113": "3.00",
+        "114": "3.00",
+        "115": "6.00",
+        "126": "4.00",
+        "127": "3.00",
+        "147": "4.00"
+      },
+      "actual": {
+        "105": "3.00",
+        "107": "3.00",
+        "111": "6.00",
+        "113": "3.00",
+        "114": "3.00",
+        "115": "6.00",
+        "126": "4.00",
+        "127": "3.00",
+        "147": "4.00"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A23",
+      "name": "all plot units are Katha",
+      "expected": [
+        "কাঠা"
+      ],
+      "actual": [
+        "কাঠা"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A24",
+      "name": "booking payable total 175,000",
+      "expected": "175000.00",
+      "actual": "175000.00",
+      "status": "PASS"
+    },
+    {
+      "id": "A25",
+      "name": "account-level total 60,000",
+      "expected": "60000.00",
+      "actual": "60000.00",
+      "status": "PASS"
+    },
+    {
+      "id": "A26",
+      "name": "plot-level total 115,000",
+      "expected": "115000.00",
+      "actual": "115000.00",
+      "status": "PASS"
+    },
+    {
+      "id": "A27",
+      "name": "held BMR ids unchanged",
+      "expected": {
+        "101": "ac2c6618-9ae6-4a5b-88af-6e1eae34032e"
+      },
+      "actual": {
+        "101": "ac2c6618-9ae6-4a5b-88af-6e1eae34032e"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A28",
+      "name": "held customer ids unchanged",
+      "expected": {},
+      "actual": {},
+      "status": "PASS"
+    },
+    {
+      "id": "A29",
+      "name": "no held plot numbers in target project",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "A30",
+      "name": "target project contains only nine BMR plots",
+      "expected": [
+        "105",
+        "107",
+        "111",
+        "113",
+        "114",
+        "115",
+        "126",
+        "127",
+        "147"
+      ],
+      "actual": [
+        "105",
+        "107",
+        "111",
+        "113",
+        "114",
+        "115",
+        "126",
+        "127",
+        "147"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "A31",
+      "name": "business count delta",
+      "expected": {
+        "customers": 9,
+        "customer_phone_numbers": 6,
+        "projects": 1,
+        "properties": 9,
+        "bmr_accounts": 9,
+        "bmr_properties": 9,
+        "ownership_history": 9
+      },
+      "actual": {
+        "bmr_accounts": 9,
+        "bmr_properties": 9,
+        "customer_phone_numbers": 6,
+        "customers": 9,
+        "ownership_history": 9,
+        "projects": 1,
+        "properties": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A32",
+      "name": "no payments/installments/allocations created",
+      "expected": {
+        "payments": 0,
+        "installments": 0,
+        "payment_allocations": 0,
+        "refunds": 0,
+        "refund_allocations": 0,
+        "financial_adjustments": 0
+      },
+      "actual": {
+        "payments": 0,
+        "installments": 0,
+        "payment_allocations": 0,
+        "refunds": 0,
+        "refund_allocations": 0,
+        "financial_adjustments": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A33",
+      "name": "second apply applies zero",
+      "expected": {
+        "status": "PASSED",
+        "applied_this_run": 0,
+        "imported_total": 37
+      },
+      "actual": {
+        "status": "PASSED",
+        "applied_this_run": 0,
+        "imported_total": 37
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A34",
+      "name": "second apply leaves business counts unchanged",
+      "expected": {
+        "refunds": 33,
+        "nominees": 11,
+        "payments": 183,
+        "projects": 14,
+        "customers": 71,
+        "properties": 100,
+        "bmr_accounts": 65,
+        "installments": 3610,
+        "bmr_documents": 2,
+        "bmr_properties": 47,
+        "deleted_records": 2,
+        "ownership_history": 67,
+        "customer_documents": 2,
+        "land_registrations": 11,
+        "refund_allocations": 35,
+        "development_charges": 33,
+        "payment_allocations": 1280,
+        "registration_charges": 41,
+        "financial_adjustments": 0,
+        "customer_phone_numbers": 23,
+        "land_registration_plots": 3,
+        "settlement_cancellation_marker": 0
+      },
+      "actual": {
+        "refunds": 33,
+        "nominees": 11,
+        "payments": 183,
+        "projects": 14,
+        "customers": 71,
+        "properties": 100,
+        "bmr_accounts": 65,
+        "installments": 3610,
+        "bmr_documents": 2,
+        "bmr_properties": 47,
+        "deleted_records": 2,
+        "ownership_history": 67,
+        "customer_documents": 2,
+        "land_registrations": 11,
+        "refund_allocations": 35,
+        "development_charges": 33,
+        "payment_allocations": 1280,
+        "registration_charges": 41,
+        "financial_adjustments": 0,
+        "customer_phone_numbers": 23,
+        "land_registration_plots": 3,
+        "settlement_cancellation_marker": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A35",
+      "name": "cancel inside transaction zeroes the ledger",
+      "expected": {
+        "status": "CANCELLED",
+        "booking_money_payable": "0.00",
+        "total_payable": "0.00",
+        "total_paid": "0",
+        "remaining": "0.00",
+        "active_links": 0
+      },
+      "actual": {
+        "status": "CANCELLED",
+        "remaining": "0.00",
+        "total_paid": "0",
+        "active_links": 0,
+        "total_payable": "0.00",
+        "booking_money_payable": "0.00"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A36",
+      "name": "cancellation rolled back cleanly",
+      "expected": {
+        "status": "ACTIVE",
+        "account_amount": null,
+        "remaining": "15000.00",
+        "total_payable": "15000.00",
+        "active_links": 1
+      },
+      "actual": {
+        "status": "ACTIVE",
+        "remaining": "15000.00",
+        "active_links": 1,
+        "total_payable": "15000.00",
+        "account_amount": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A37",
+      "name": "derived audit actions",
+      "expected": {
+        "IMPORT_STAGE": 37,
+        "IMPORT_DRY_RUN": 1,
+        "IMPORT_APPROVE": 1,
+        "IMPORT_APPLY": 2,
+        "CREATE": 43
+      },
+      "actual": {
+        "CREATE": 43,
+        "IMPORT_APPLY": 2,
+        "IMPORT_STAGE": 37,
+        "IMPORT_APPROVE": 1,
+        "IMPORT_DRY_RUN": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A38",
+      "name": "real 296 batch untouched",
+      "expected": {
+        "status": "DRAFT",
+        "approved_by": null,
+        "approved_at": null,
+        "approved_payload_hash": null,
+        "records": 296,
+        "status_counts": {
+          "VALIDATED": 219,
+          "ERROR": 77
+        },
+        "held_count": 77,
+        "imported_count": 0
+      },
+      "actual": {
+        "status": "DRAFT",
+        "records": 296,
+        "held_count": 77,
+        "approved_at": null,
+        "approved_by": null,
+        "status_counts": {
+          "ERROR": 77,
+          "VALIDATED": 219
+        },
+        "imported_count": 0,
+        "approved_payload_hash": null
+      },
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0
+  }
+}

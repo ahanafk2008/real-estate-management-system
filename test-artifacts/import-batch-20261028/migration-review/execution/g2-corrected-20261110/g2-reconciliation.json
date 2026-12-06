@@ -1,0 +1,235 @@
+{
+  "booking_terms": {
+    "all_bdt": "315000",
+    "eligible_bdt": "145000",
+    "held_bdt": "170000",
+    "rows": 13,
+    "booking_money_received_bdt": "0",
+    "note": "Booking amounts are contractual terms written in the PDF, not confirmed money received. No payment or allocation is created."
+  },
+  "schedule_rows": {
+    "all_rows": 243,
+    "all_staged_amount_bdt": "1296730",
+    "eligible_rows": 171,
+    "eligible_amount_bdt": "860900",
+    "held_rows": 72,
+    "held_amount_bdt": "435830",
+    "outside_table_cheque_notes_bdt": "94000",
+    "eligible_written_installment_terms_bdt": "766900",
+    "held_written_installment_terms_bdt": "410400",
+    "forfeiture_bdt": "2350",
+    "refund_bdt": "23080",
+    "official_payments_created": 0,
+    "official_installments_created": 0,
+    "official_allocations_created": 0,
+    "note": "All 243 rows are staging-only written terms. Outside-table cheque notes, forfeiture, and refund entries are preserved with their financial class and never counted as confirmed receipts."
+  },
+  "per_account": [
+    {
+      "account_ref": "PDF-P01-BMR101",
+      "eligibility": "HELD",
+      "bmr_number": "101",
+      "booking_term_bdt": "20000",
+      "schedule_rows": 42,
+      "schedule_amount_bdt": "136000",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 17,
+      "certain_rows": 25
+    },
+    {
+      "account_ref": "PDF-P03-BMR105",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "105",
+      "booking_term_bdt": "15000",
+      "schedule_rows": 48,
+      "schedule_amount_bdt": "92400",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 14,
+      "certain_rows": 34
+    },
+    {
+      "account_ref": "PDF-P05-BMR107",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "107",
+      "booking_term_bdt": "15000",
+      "schedule_rows": 4,
+      "schedule_amount_bdt": "55000",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 3,
+      "certain_rows": 1
+    },
+    {
+      "account_ref": "PDF-P06-BMR111",
+      "eligibility": "HELD",
+      "bmr_number": "111",
+      "booking_term_bdt": "30000",
+      "schedule_rows": 11,
+      "schedule_amount_bdt": "121800",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 6,
+      "certain_rows": 5
+    },
+    {
+      "account_ref": "PDF-P07-BMR113",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "113",
+      "booking_term_bdt": "15000",
+      "schedule_rows": 26,
+      "schedule_amount_bdt": "140300",
+      "outside_table_amount_bdt": "50000",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 15,
+      "certain_rows": 11
+    },
+    {
+      "account_ref": "PDF-P08-BMR114",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "114",
+      "booking_term_bdt": "15000",
+      "schedule_rows": 24,
+      "schedule_amount_bdt": "105400",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 13,
+      "certain_rows": 11
+    },
+    {
+      "account_ref": "PDF-P09-BMR115",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "115",
+      "booking_term_bdt": "30000",
+      "schedule_rows": 14,
+      "schedule_amount_bdt": "166000",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 9,
+      "certain_rows": 5
+    },
+    {
+      "account_ref": "PDF-P10-BMR126",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "126",
+      "booking_term_bdt": "20000",
+      "schedule_rows": 24,
+      "schedule_amount_bdt": "182800",
+      "outside_table_amount_bdt": "40000",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 21,
+      "certain_rows": 3
+    },
+    {
+      "account_ref": "PDF-P11-BMR127",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "127",
+      "booking_term_bdt": "15000",
+      "schedule_rows": 13,
+      "schedule_amount_bdt": "52500",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 8,
+      "certain_rows": 5
+    },
+    {
+      "account_ref": "PDF-P12-BMR147",
+      "eligibility": "ELIGIBLE",
+      "bmr_number": "147",
+      "booking_term_bdt": "20000",
+      "schedule_rows": 18,
+      "schedule_amount_bdt": "66500",
+      "outside_table_amount_bdt": "4000",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 9,
+      "certain_rows": 9
+    },
+    {
+      "account_ref": "PDF-P13-BMR315-TMR1908",
+      "eligibility": "HELD",
+      "bmr_number": "315/1908",
+      "booking_term_bdt": "80000",
+      "schedule_rows": 3,
+      "schedule_amount_bdt": "108600",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 3,
+      "certain_rows": 0
+    },
+    {
+      "account_ref": "PDF-P14-BMR155-TMR1912",
+      "eligibility": "HELD",
+      "bmr_number": "155/1912",
+      "booking_term_bdt": "20000",
+      "schedule_rows": 4,
+      "schedule_amount_bdt": "31030",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "2350",
+      "refund_bdt": "23080",
+      "uncertain_rows": 2,
+      "certain_rows": 2
+    },
+    {
+      "account_ref": "PDF-P15-BMR1929",
+      "eligibility": "HELD",
+      "bmr_number": "1929",
+      "booking_term_bdt": "20000",
+      "schedule_rows": 12,
+      "schedule_amount_bdt": "38400",
+      "outside_table_amount_bdt": "0",
+      "forfeiture_bdt": "0",
+      "refund_bdt": "0",
+      "uncertain_rows": 0,
+      "certain_rows": 12
+    }
+  ],
+  "reconciliation_checks": [
+    {
+      "id": "R1",
+      "name": "booking terms: eligible + held = all",
+      "expected": "315000",
+      "actual": "315000",
+      "status": "PASS"
+    },
+    {
+      "id": "R2",
+      "name": "schedule row amounts: eligible + held = all",
+      "expected": "1296730",
+      "actual": "1296730",
+      "status": "PASS"
+    },
+    {
+      "id": "R3",
+      "name": "eligible written installment terms + held written installment terms + outside-table + forfeiture + refund = all schedule rows",
+      "expected": "1296730",
+      "actual": "1296730",
+      "status": "PASS"
+    },
+    {
+      "id": "R4",
+      "name": "per-account schedule amounts sum to all schedule row amounts",
+      "expected": "1296730",
+      "actual": "1296730",
+      "status": "PASS"
+    },
+    {
+      "id": "R5",
+      "name": "per-account booking terms sum to all booking terms",
+      "expected": "315000",
+      "actual": "315000",
+      "status": "PASS"
+    }
+  ]
+}

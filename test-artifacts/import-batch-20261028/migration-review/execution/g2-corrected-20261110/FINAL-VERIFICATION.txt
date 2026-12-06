@@ -1,0 +1,47 @@
+G2 corrected final verification
+==============================================================================
+verified_at_utc: 2026-11-11T14:35:58.373169+00:00
+database: postgres
+batch: import-batch-20261028
+
+authoritative_hash: fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a
+batch_status: DRAFT
+approved_by: None
+approved_at: None
+approved_payload_hash: None
+record_count: 300
+status_counts: {"ERROR": 96, "VALIDATED": 204}
+run_modes: {"DRY_RUN": 2}
+audit_actions: {"IMPORT_BATCH_CREATE": 1, "IMPORT_DRY_RUN": 2, "IMPORT_STAGE": 600}
+migrations: ['00086:import_apply_gate', '00087:import_identity_and_booking_safety']
+
+Evidence summaries:
+  db_checks: {'total': 41, 'passed': 41, 'failed': 0}
+  offline_checks: {'total': 48, 'passed': 48, 'failed': 0}
+  apply_checks: {'total': 50, 'passed': 50, 'failed': 0}
+  BMR 115: id=b2eeb1d3-ed64-41b8-b7e9-d7789b2b37b6 links=2 total=30000.0 booking_records=1
+
+Checks:
+  database_is_local_postgres: PASS
+  authoritative_hash_matches_target: PASS
+  batch_is_draft: PASS
+  approval_fields_are_null: PASS
+  record_count_is_300: PASS
+  status_counts_are_204_validated_96_error: PASS
+  no_apply_or_rollback_runs: PASS
+  no_approve_apply_audit_actions: PASS
+  migration_00086_present: PASS
+  migration_00087_present: PASS
+  classify_import_customer_exists: PASS
+  entity_origin_exists: PASS
+  db_checks_41_of_41: PASS
+  offline_checks_48_of_48: PASS
+  apply_checks_50_of_50: PASS
+  apply_tests_used_disposable_db: PASS
+  bmr_115_has_two_links: PASS
+  bmr_115_total_is_30000: PASS
+  bmr_115_has_one_booking_record: PASS
+  old_evidence_db_hash_unchanged: PASS
+  old_evidence_predates_corrected_work: PASS
+
+all_checks_pass: PASS

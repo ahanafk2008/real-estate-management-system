@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+    "role": "ADMIN",
+    "full_name": "Ahanaf Kabir",
+    "is_active": true,
+    "company_id": "bbb0618c-60f7-4f16-8d1d-66c7b1e0008c"
+  },
+  "schema": {
+    "price_notnull": false,
+    "bmr_number_type": "text",
+    "schedule_source": true
+  },
+  "company": {
+    "id": "bbb0618c-60f7-4f16-8d1d-66c7b1e0008c",
+    "name": "Shaheda Begum's Workspace"
+  },
+  "staging": {
+    "runs": 0,
+    "batches": 0,
+    "records": 0
+  },
+  "migration_00086": true,
+  "global_customer_identity": {
+    "name_matches": 0,
+    "exact_matches": 0,
+    "phone_matches": 0,
+    "name_match_details": [],
+    "exact_match_details": []
+  }
+}

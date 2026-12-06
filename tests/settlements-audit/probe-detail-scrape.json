@@ -1,0 +1,1101 @@
+{
+ "BMR 227 (active, largest)": {
+  "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+  "ui": {
+   "h1": "Settlement",
+   "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+   "cards": [],
+   "dl": [
+    [
+     "BMR",
+     "BMR 227"
+    ],
+    [
+     "Customer",
+     "Kamrul Hasan"
+    ],
+    [
+     "Project",
+     "Meridian Lakeview"
+    ],
+    [
+     "Settlement payment",
+     "৳50,00,000"
+    ],
+    [
+     "Net received",
+     "৳50,00,000"
+    ],
+    [
+     "Settlement date",
+     "Sep 11, 2026"
+    ],
+    [
+     "Method",
+     "Cash"
+    ],
+    [
+     "Payment status",
+     "Active"
+    ],
+    [
+     "Recorded by",
+     "Ahanaf Kabir"
+    ],
+    [
+     "Notes",
+     "—"
+    ]
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Target",
+      "Type",
+      "Amount",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Installment 1",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 2",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 3",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 4",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 5",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 6",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 7",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 8",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 9",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 10",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 11",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 12",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 13",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 14",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 15",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 16",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 17",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 18",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 19",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 20",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 21",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 22",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 23",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 24",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 25",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 26",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 27",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 28",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 29",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 30",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 31",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 32",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 33",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 34",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 35",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 36",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 37",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 38",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 39",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 40",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 41",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 42",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 43",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 44",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 45",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 46",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 47",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 48",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 49",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ],
+      [
+       "Installment 50",
+       "Installment",
+       "৳1,00,000",
+       "Active"
+      ]
+     ]
+    }
+   ]
+  },
+  "db": {
+   "payment": {
+    "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+    "bmr_id": "813373a7-cada-4bb1-9273-becc9efc1447",
+    "amount": 5000000,
+    "status": "ACTIVE",
+    "payment_date": "2026-09-10T18:00:00.000Z",
+    "method": "CASH",
+    "notes": null
+   },
+   "ledger": {
+    "bmr_status": "COMPLETED",
+    "total_payable": 5000000,
+    "total_paid": 5000000,
+    "remaining": 0
+   },
+   "allocations": {
+    "count": 50,
+    "active": 50,
+    "reversed": 0,
+    "sum": 5000000
+   },
+   "refunds": [],
+   "netReceived": 5000000
+  }
+ },
+ "BMR 218 (cancelled)": {
+  "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+  "ui": {
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+   "cards": [],
+   "dl": [
+    [
+     "BMR",
+     "BMR 218"
+    ],
+    [
+     "Customer",
+     "Mahmud Hasan"
+    ],
+    [
+     "Project",
+     "DEMO Riverside Extension"
+    ],
+    [
+     "Settlement payment",
+     "৳1,38,000"
+    ],
+    [
+     "Net received",
+     "৳1,38,000"
+    ],
+    [
+     "Settlement date",
+     "Sep 03, 2026"
+    ],
+    [
+     "Method",
+     "Cash"
+    ],
+    [
+     "Payment status",
+     "Cancelled"
+    ],
+    [
+     "Recorded by",
+     "Dev Admin"
+    ],
+    [
+     "Notes",
+     "DEMO: settlement for the reversal test"
+    ],
+    [
+     "Settlement state",
+     "Cancelled"
+    ]
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Target",
+      "Type",
+      "Amount",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Installment 25",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 28",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 8",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 24",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 38",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 12",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 49",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 9",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 21",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 41",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 19",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 32",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 40",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 48",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 43",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 22",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 20",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 39",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 45",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 37",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 17",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Document / Deed Fee — DEMO deed documentation",
+       "Registration charge",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 47",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 27",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 7",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 44",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 6",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 31",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 14",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 11",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 35",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 13",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 50",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 34",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 18",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 46",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 33",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 23",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 42",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 15",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 36",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 30",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 26",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 29",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 10",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ],
+      [
+       "Installment 16",
+       "Installment",
+       "৳3,000",
+       "Reversed"
+      ]
+     ]
+    }
+   ]
+  },
+  "db": {
+   "payment": {
+    "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+    "bmr_id": "7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+    "amount": 138000,
+    "status": "CANCELLED",
+    "payment_date": "2026-09-02T18:00:00.000Z",
+    "method": "CASH",
+    "notes": "DEMO: settlement for the reversal test"
+   },
+   "ledger": {
+    "bmr_status": "ACTIVE",
+    "total_payable": 198000,
+    "total_paid": 75100.12,
+    "remaining": 122899.88
+   },
+   "allocations": {
+    "count": 46,
+    "active": 0,
+    "reversed": 46,
+    "sum": 138000
+   },
+   "refunds": [],
+   "netReceived": 138000
+  }
+ },
+ "BMR 243 (active, refunds)": {
+  "id": "168078c2-1911-4418-9a07-f0dd24da553f",
+  "ui": {
+   "h1": "Settlement",
+   "subtitle": "BMR 243 · Tasnim Akter · Shapla Residential Park",
+   "cards": [],
+   "dl": [
+    [
+     "BMR",
+     "BMR 243"
+    ],
+    [
+     "Customer",
+     "Tasnim Akter"
+    ],
+    [
+     "Project",
+     "Shapla Residential Park"
+    ],
+    [
+     "Settlement payment",
+     "৳28,61,000"
+    ],
+    [
+     "Net received",
+     "৳28,61,000"
+    ],
+    [
+     "Settlement date",
+     "Sep 11, 2026"
+    ],
+    [
+     "Method",
+     "Cash"
+    ],
+    [
+     "Payment status",
+     "Active"
+    ],
+    [
+     "Recorded by",
+     "Ahanaf Kabir"
+    ],
+    [
+     "Notes",
+     "—"
+    ]
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Target",
+      "Type",
+      "Amount",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Installment 9",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 11",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 12",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 13",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 14",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 15",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 16",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 17",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 18",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 19",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 20",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 21",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 22",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 23",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 24",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 25",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 26",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 27",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 28",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 29",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 30",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 31",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 32",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 33",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 34",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 35",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 36",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 37",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 38",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 39",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 40",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 41",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 42",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 43",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 44",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 45",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 46",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 47",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 48",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 49",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 50",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Installment 1",
+       "Installment",
+       "৳68,000",
+       "Active"
+      ],
+      [
+       "Registration Fee — Registration fee - BMR 243",
+       "Registration charge",
+       "৳5,000",
+       "Active"
+      ]
+     ]
+    }
+   ]
+  },
+  "db": {
+   "payment": {
+    "id": "168078c2-1911-4418-9a07-f0dd24da553f",
+    "bmr_id": "10c11513-1066-40e6-88a4-0e5c2472c4d7",
+    "amount": 2861000,
+    "status": "ACTIVE",
+    "payment_date": "2026-09-10T18:00:00.000Z",
+    "method": "CASH",
+    "notes": null
+   },
+   "ledger": {
+    "bmr_status": "COMPLETED",
+    "total_payable": 3405000,
+    "total_paid": 3405000,
+    "remaining": 0
+   },
+   "allocations": {
+    "count": 43,
+    "active": 43,
+    "reversed": 0,
+    "sum": 2861000
+   },
+   "refunds": [],
+   "netReceived": 2861000
+  }
+ }
+}

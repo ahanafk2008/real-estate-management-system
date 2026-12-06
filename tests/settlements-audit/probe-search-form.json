@@ -1,0 +1,37 @@
+{
+ "search": {
+  "Rezaul": {
+   "subtitle": "1 active settlement · completed BMRs",
+   "rows": [
+    "BMR 217 View settlement details for BMR 217 Rezaul Karim ৳3,18,000 ৳3,"
+   ],
+   "empty": false
+  },
+  "Mahmuda Khatun": {
+   "subtitle": "2 active settlements · completed BMRs",
+   "rows": [
+    "BMR 307 View settlement details for BMR 307 Mahmuda Khatun ৳2,46,500 ৳",
+    "BMR 228 View settlement details for BMR 228 Mahmuda Khatun ৳32,50,000 "
+   ],
+   "empty": false
+  },
+  "Tasnim": {
+   "subtitle": "1 active settlement · completed BMRs",
+   "rows": [
+    "BMR 243 View settlement details for BMR 243 Tasnim Akter ৳34,05,000 ৳3"
+   ],
+   "empty": false
+  },
+  "zzz-nobody": {
+   "subtitle": "0 active settlements · completed BMRs",
+   "rows": [],
+   "empty": true
+  }
+ },
+ "completedForm": {
+  "h1": "Early Settlement",
+  "body": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR Back Early Settlement Pay the entire remaining balance in one go BMR #307 selected — you can switch below. SELECT ACTIVE BMR Search by BMR number or customer name Find Settlement unavailable BMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above.",
+  "reviewDisabled": null,
+  "reviewExists": false
+ }
+}

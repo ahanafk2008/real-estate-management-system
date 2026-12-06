@@ -1,0 +1,43 @@
+{
+  "staged_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "batch_id": "import-batch-20261028-clarified-20261116",
+  "method": "direct INSERT from db-staged-records.json",
+  "records": {
+    "total": 296,
+    "by_status": {
+      "VALIDATED": 219,
+      "ERROR": 77
+    },
+    "by_entity_type": {
+      "PROJECT": 1,
+      "CUSTOMER": 13,
+      "PROPERTY": 13,
+      "BMR_HEADER": 13,
+      "BOOKING": 13,
+      "SCHEDULE_ROW": 243
+    },
+    "held_flag_records": 77
+  },
+  "project_record": {
+    "import_ref": "IMPORT-PROJECT-01",
+    "name": "Mis Falah Properties Pvt. Ltd",
+    "status": "VALIDATED"
+  },
+  "eligible_bmrs": ["105", "107", "111", "113", "114", "115", "126", "127", "147"],
+  "held_bmrs": ["101", "315/1908", "155/1912", "1929"],
+  "booking_scopes": {
+    "101": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+    "105": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "107": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "111": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+    "113": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "114": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "115": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+    "126": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+    "127": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "147": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+    "315/1908": { "scope": "ACCOUNT", "amount": "80000", "status": "ERROR" },
+    "155/1912": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+    "1929": { "scope": "PLOT", "amount": "20000", "status": "ERROR" }
+  }
+}

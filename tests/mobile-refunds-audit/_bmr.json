@@ -1,0 +1,8 @@
+{
+  "bmrId": "9f76d277-531c-41b3-8eb8-5fc21c06a8cb",
+  "bmrNumber": 240,
+  "status": "ACTIVE",
+  "refunds": 3,
+  "refundablePayments": 1,
+  "note": "ACTIVE BMR holding 3 refund records (2 ACTIVE, 1 CANCELLED) so the Refunds tab renders rows, plus one ACTIVE payment with a refundable allocation so the ADMIN entry point renders."
+}

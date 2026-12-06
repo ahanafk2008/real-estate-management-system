@@ -1,0 +1,61 @@
+{
+ "load1": {
+  "errs": [],
+  "total": 4
+ },
+ "load2": {
+  "errs": [],
+  "total": 2
+ },
+ "rows": [
+  {
+   "btn": {
+    "x": 38,
+    "right": 282,
+    "w": 244,
+    "self": 0
+   },
+   "minw": {
+    "x": 50,
+    "right": 127,
+    "w": 77,
+    "self": 22
+   },
+   "line1": {
+    "x": 50,
+    "right": 127,
+    "w": 77,
+    "self": 22
+   },
+   "rem": {
+    "x": 135,
+    "right": 270,
+    "w": 135,
+    "self": 0
+   },
+   "overlapPx": -8
+  }
+ ],
+ "formStage": {
+  "minw": {
+   "x": 50,
+   "right": 127,
+   "w": 77,
+   "self": 22
+  },
+  "line1": {
+   "x": 50,
+   "right": 127,
+   "w": 77,
+   "self": 22
+  },
+  "rem": {
+   "x": 135,
+   "right": 270,
+   "w": 135,
+   "self": 0
+  },
+  "overlapPx": -8,
+  "url": "http://localhost:3000/financial/settlements/new?bmr=7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce"
+ }
+}

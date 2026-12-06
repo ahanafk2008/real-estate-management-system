@@ -1,0 +1,198 @@
+{
+  "generated_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "database": "g2_clarified_20261116 (staging) / g2_clarified_apply_20261116 (apply test)",
+  "database_kind": "disposable clones; remote database never touched",
+  "actor_id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+  "clarification": "CLIENT-CLARIFICATION-20261116",
+  "project_name": "Mis Falah Properties Pvt. Ltd",
+  "property_model": "A_ONE_OPERATIONAL_PROPERTY_PER_BMR",
+  "migration": {
+    "new_migration": "00089_import_explicit_booking_scope.sql",
+    "sha256": "3B9349702E772C7AD7B70EE02F8D5155C2D14118C370C0824B0142372A1EE986",
+    "prerequisite_migration": "00088_import_account_level_booking_amount.sql",
+    "prerequisite_sha256": "8D53B531D761B696CB1129528AD55B16A717D00A089B52A1D4E0A6AC2D99302A",
+    "migrations_applied_to_clone": ["00088", "00089"],
+    "main_db_migration_max": "00087",
+    "main_db_has_00088": false,
+    "main_db_has_00089": false
+  },
+  "staging_batch": {
+    "batch_id": "import-batch-20261028-clarified-20261116",
+    "status": "DRAFT",
+    "records_total": 296,
+    "validated": 219,
+    "error": 77,
+    "held_flag_records": 77,
+    "approval_fields_null": true,
+    "project_record": {
+      "name": "Mis Falah Properties Pvt. Ltd",
+      "status": "VALIDATED",
+      "flags": []
+    },
+    "entity_breakdown": {
+      "PROJECT": 1,
+      "CUSTOMER": 13,
+      "PROPERTY": 13,
+      "BMR_HEADER": 13,
+      "BOOKING": 13,
+      "SCHEDULE_ROW": 243
+    },
+    "status_by_entity": {
+      "PROJECT": { "VALIDATED": 1 },
+      "CUSTOMER": { "VALIDATED": 9, "ERROR": 4 },
+      "PROPERTY": { "VALIDATED": 9, "ERROR": 4 },
+      "BMR_HEADER": { "VALIDATED": 9, "ERROR": 4 },
+      "BOOKING": { "VALIDATED": 9, "ERROR": 4 },
+      "SCHEDULE_ROW": { "VALIDATED": 182, "ERROR": 61 }
+    },
+    "schedule_view": {
+      "rows": 243,
+      "amount_sum_bdt": 1296730
+    },
+    "booking_scopes": {
+      "101": { "scope": "PLOT", "amount": "20000", "eligibility": "HELD" },
+      "105": { "scope": "PLOT", "amount": "15000", "eligibility": "ELIGIBLE" },
+      "107": { "scope": "PLOT", "amount": "15000", "eligibility": "ELIGIBLE" },
+      "111": { "scope": "ACCOUNT", "amount": "30000", "eligibility": "ELIGIBLE" },
+      "113": { "scope": "PLOT", "amount": "15000", "eligibility": "ELIGIBLE" },
+      "114": { "scope": "PLOT", "amount": "15000", "eligibility": "ELIGIBLE" },
+      "115": { "scope": "ACCOUNT", "amount": "30000", "eligibility": "ELIGIBLE" },
+      "126": { "scope": "PLOT", "amount": "20000", "eligibility": "ELIGIBLE" },
+      "127": { "scope": "PLOT", "amount": "15000", "eligibility": "ELIGIBLE" },
+      "147": { "scope": "PLOT", "amount": "20000", "eligibility": "ELIGIBLE" },
+      "1929": { "scope": "PLOT", "amount": "20000", "eligibility": "HELD" },
+      "155/1912": { "scope": "PLOT", "amount": "20000", "eligibility": "HELD" },
+      "315/1908": { "scope": "ACCOUNT", "amount": "80000", "eligibility": "HELD" }
+    },
+    "eligible_accounts": ["105", "107", "111", "113", "114", "115", "126", "127", "147"],
+    "held_accounts": ["101", "315/1908", "155/1912", "1929"],
+    "audit_delta": { "IMPORT_STAGE": 296, "IMPORT_DRY_RUN": 1 }
+  },
+  "apply_test": {
+    "apply_clone": "g2_clarified_apply_20261116",
+    "derived_batch_id": "import-batch-20261028-clarified-eligible-20261116",
+    "derived_batch_records": 37,
+    "derived_batch_status": "IMPORTED",
+    "derived_batch_hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+    "real_batch_untouched": true,
+    "real_batch_status": "DRAFT",
+    "real_batch_records": 296,
+    "real_batch_held": 77,
+    "imported_accounts": [
+      { "bmr": "105", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "15000", "payable_bdt": "15000", "links": 1 },
+      { "bmr": "107", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "15000", "payable_bdt": "15000", "links": 1 },
+      { "bmr": "111", "scope": "ACCOUNT", "account_amount_bdt": "30000", "plot_amount_bdt": null, "payable_bdt": "30000", "links": 1 },
+      { "bmr": "113", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "15000", "payable_bdt": "15000", "links": 1 },
+      { "bmr": "114", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "15000", "payable_bdt": "15000", "links": 1 },
+      { "bmr": "115", "scope": "ACCOUNT", "account_amount_bdt": "30000", "plot_amount_bdt": null, "payable_bdt": "30000", "links": 1 },
+      { "bmr": "126", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "20000", "payable_bdt": "20000", "links": 1 },
+      { "bmr": "127", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "15000", "payable_bdt": "15000", "links": 1 },
+      { "bmr": "147", "scope": "PLOT", "account_amount_bdt": null, "plot_amount_bdt": "20000", "payable_bdt": "20000", "links": 1 }
+    ],
+    "payable_totals": {
+      "account_level_bdt": 60000,
+      "plot_level_bdt": 115000,
+      "total_bdt": 175000
+    },
+    "count_deltas": {
+      "customers": 9,
+      "customer_phone_numbers": 6,
+      "projects": 1,
+      "properties": 9,
+      "bmr_accounts": 9,
+      "bmr_properties": 9,
+      "ownership_history": 9,
+      "installments": 0,
+      "payments": 0,
+      "payment_allocations": 0,
+      "refunds": 0,
+      "financial_adjustments": 0
+    },
+    "cancellation_test": {
+      "bmr_id": "4d28cada-4f9f-4bdb-bc32-02f84b42c21b",
+      "inside_transaction": { "status": "CANCELLED", "remaining": "0.00", "total_paid": "0", "active_links": 0, "total_payable": "0.00", "booking_money_payable": "0.00" },
+      "after_rollback": { "status": "ACTIVE", "remaining": "15000.00", "active_links": 1, "total_payable": "15000.00", "account_amount": null },
+      "rollback_marker_seen": true
+    },
+    "second_apply_idempotent": true,
+    "checks_passed": 38,
+    "checks_failed": 0
+  },
+  "hashes": {
+    "contract": "IMPORT-BATCH-V1|batch_id|jsonb_agg(record_fields)::text",
+    "offline_candidate_sha256": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "db_rpc_sha256": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "independent_python_hash_from_db_canonical": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "all_three_match": true,
+    "offline_canonical_file_sha256": "81f5c396d1e6c1951731acdc98761afb8f520e1ce79a0c34cadb30496bfab139",
+    "db_canonical_text_sha256": "81f5c396d1e6c1951731acdc98761afb8f520e1ce79a0c34cadb30496bfab139",
+    "canonical_files_byte_identical": true,
+    "canonical_bytes": 381248,
+    "db_record_count": 296
+  },
+  "reconciliation": {
+    "booking_terms": {
+      "all_bdt": 315000,
+      "eligible_bdt": 175000,
+      "held_bdt": 140000,
+      "rows": 13
+    },
+    "schedule_rows": {
+      "all_rows": 243,
+      "all_staged_amount_bdt": 1296730,
+      "eligible_rows": 182,
+      "eligible_amount_bdt": 982700,
+      "held_rows": 61,
+      "held_amount_bdt": 314030,
+      "outside_table_cheque_notes_bdt": 94000,
+      "eligible_written_installment_terms_bdt": 888700,
+      "held_written_installment_terms_bdt": 288600,
+      "forfeiture_bdt": 2350,
+      "refund_bdt": 23080,
+      "official_payments_created": 0,
+      "official_installments_created": 0,
+      "official_allocations_created": 0
+    },
+    "checks": [
+      { "id": "R1", "name": "booking terms: eligible + held = all", "expected": "315000", "actual": "315000", "status": "PASS" },
+      { "id": "R2", "name": "schedule row amounts: eligible + held = all", "expected": "1296730", "actual": "1296730", "status": "PASS" },
+      { "id": "R3", "name": "eligible written installment terms + held written installment terms + outside-table + forfeiture + refund = all schedule rows", "expected": "1296730", "actual": "1296730", "status": "PASS" },
+      { "id": "R4", "name": "per-account schedule amounts sum to all schedule row amounts", "expected": "1296730", "actual": "1296730", "status": "PASS" },
+      { "id": "R5", "name": "per-account booking terms sum to all booking terms", "expected": "315000", "actual": "315000", "status": "PASS" }
+    ]
+  },
+  "offline_builder_checks": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0
+  },
+  "staging_checks": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0
+  },
+  "apply_checks": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0
+  },
+  "app_validation": {
+    "typecheck": "passed",
+    "production_build": "passed"
+  },
+  "safety": {
+    "approve_import_batch_called_on_original": false,
+    "apply_import_batch_called_on_original": false,
+    "apply_import_batch_customers_only_called_again": false,
+    "supabase_db_push_run": false,
+    "remote_database_modified": false,
+    "main_database_reset": false,
+    "docker_volumes_deleted": false,
+    "previous_evidence_overwritten": false,
+    "git_destructive_commands_run": false,
+    "original_batch_status": "DRAFT",
+    "original_batch_approval_fields_null": true,
+    "migrations_00080_00088_unmodified": true,
+    "missing_source_data_invented": false
+  }
+}

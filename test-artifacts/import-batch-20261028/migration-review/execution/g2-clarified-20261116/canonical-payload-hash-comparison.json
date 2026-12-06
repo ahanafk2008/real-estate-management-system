@@ -1,0 +1,14 @@
+{
+  "batch_id": "import-batch-20261028-clarified-20261116",
+  "contract": "IMPORT-BATCH-V1|batch_id|jsonb_agg(record_fields)::text",
+  "offline_candidate_sha256": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "db_rpc_sha256": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "independent_python_hash_from_db_canonical": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "all_three_hashes_match": true,
+  "offline_canonical_file_sha256": "81f5c396d1e6c1951731acdc98761afb8f520e1ce79a0c34cadb30496bfab139",
+  "db_canonical_text_sha256": "81f5c396d1e6c1951731acdc98761afb8f520e1ce79a0c34cadb30496bfab139",
+  "canonical_files_byte_identical": true,
+  "offline_canonical_bytes": 381248,
+  "db_canonical_bytes": 381248,
+  "db_record_count": 296
+}

@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const secret = fs.readFileSync('scripts/_mfa_secret.txt','utf8').trim();
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function base32Decode(s){let bits='';for(const ch of s.replace(/=+$/,'').toUpperCase()){const idx=alphabet.indexOf(ch);if(idx<0)continue;bits+=idx.toString(2).padStart(5,'0');}const bytes=[];for(let i=0;i+8<=bits.length;i+=8)bytes.push(parseInt(bits.slice(i,i+8),2));return Buffer.from(bytes);}
+const counter=Math.floor(Date.now()/1000/30);const buf=Buffer.alloc(8);buf.writeUInt32BE(Math.floor(counter/2**32),0);buf.writeUInt32BE(counter>>>0,4);
+const h=crypto.createHmac('sha1',base32Decode(secret)).update(buf).digest();const o=h[19]&0xf;const code=((h.readUInt32BE(o)&0x7fffffff)%1e6).toString().padStart(6,'0');
+console.log(code);

@@ -1,0 +1,1409 @@
+{
+ "stage": "interact",
+ "base": {
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 303,
+      "b": 1112,
+      "w": 286,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "320x640": {
+   "viewport": "320x640",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 303,
+      "b": 1112,
+      "w": 286,
+      "h": 71
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 343,
+      "b": 1088,
+      "w": 326,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x720": {
+   "viewport": "360x720",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 343,
+      "b": 1088,
+      "w": 326,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x780": {
+   "viewport": "360x780",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 343,
+      "b": 1088,
+      "w": 326,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x800": {
+   "viewport": "360x800",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 343,
+      "b": 1088,
+      "w": 326,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x667": {
+   "viewport": "375x667",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 358,
+      "b": 1088,
+      "w": 341,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 358,
+      "b": 1088,
+      "w": 341,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 373,
+      "b": 1088,
+      "w": 356,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x852": {
+   "viewport": "393x852",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 376,
+      "b": 1088,
+      "w": 359,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x873": {
+   "viewport": "393x873",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 376,
+      "b": 1088,
+      "w": 359,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "400x800": {
+   "viewport": "400x800",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 383,
+      "b": 1088,
+      "w": 366,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x869": {
+   "viewport": "412x869",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 395,
+      "b": 1088,
+      "w": 378,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 395,
+      "b": 1088,
+      "w": 378,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "414x896": {
+   "viewport": "414x896",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 397,
+      "b": 1088,
+      "w": 380,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "428x926": {
+   "viewport": "428x926",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 411,
+      "b": 1088,
+      "w": 394,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 413,
+      "b": 1088,
+      "w": 396,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x854": {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 463,
+      "b": 1088,
+      "w": 446,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 1041,
+      "r": 463,
+      "b": 1088,
+      "w": 446,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "540x960": {
+   "viewport": "540x960",
+   "orientation": "portrait",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 999,
+      "r": 523,
+      "b": 1046,
+      "w": 506,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 17,
+      "t": 999,
+      "r": 551,
+      "b": 1046,
+      "w": 534,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 872,
+      "r": 615,
+      "b": 919,
+      "w": 590,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "667x375": {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 872,
+      "r": 642,
+      "b": 919,
+      "w": 617,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "812x375": {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 872,
+      "r": 787,
+      "b": 919,
+      "w": 762,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "844x390": {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 830,
+      "r": 819,
+      "b": 877,
+      "w": 794,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "852x393": {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 830,
+      "r": 827,
+      "b": 877,
+      "w": 802,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "915x412": {
+   "viewport": "915x412",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 830,
+      "r": 890,
+      "b": 877,
+      "w": 865,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "problems": [],
+   "searchType": {
+    "q": "313",
+    "typed": "313",
+    "url": "/financial/dev-charges?q=313",
+    "cards": 1
+   },
+   "chipTap": {
+    "activeUrl": "/financial/dev-charges?status=ACTIVE",
+    "cancelledUrl": "/financial/dev-charges?status=CANCELLED",
+    "partialUrl": "/financial/dev-charges?paymentState=PARTIALLY_PAID"
+   },
+   "paginationTap": {
+    "url": "/financial/dev-charges?&page=2",
+    "pagination": {
+     "text": "33 results · page 2 of 2 Previous 1 2",
+     "rect": {
+      "l": 25,
+      "t": 830,
+      "r": 907,
+      "b": 877,
+      "w": 882,
+      "h": 47
+     },
+     "visible": true
+    }
+   },
+   "bmrLink": {
+    "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+    "backUrl": "http://localhost:3000/financial/dev-charges"
+   },
+   "titleTap": {
+    "opened": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  }
+ },
+ "problems": [],
+ "ledgers": [
+  {
+   "viewport": "320x568",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "320x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x720",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x780",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x667",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x812",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "390x844",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x852",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x873",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "400x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x869",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x915",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "414x896",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "428x926",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "430x932",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x854",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "540x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "568x320",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "640x360",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "667x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "812x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "844x390",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "852x393",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "915x412",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "932x430",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  }
+ ],
+ "generatedAt": "2026-09-29T06:05:18.180Z"
+}

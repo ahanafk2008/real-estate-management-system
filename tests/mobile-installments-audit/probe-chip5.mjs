@@ -1,0 +1,36 @@
+// Exact sequence with diagnostics.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, login, mobileCtx, settle, OUT } from './lib.mjs';
+const COOKIE_FILE = path.join(OUT, '_cookies.json');
+const HEADLESS = process.env.HEADLESS !== '0';
+const browser = await chromium.launch({ headless: HEADLESS });
+let cookies = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf8'));
+const ctx = await mobileCtx(browser, cookies, 390, 844);
+const page = await ctx.newPage();
+const go = async (url) => { await page.goto(BASE + url, { waitUntil: 'domcontentloaded', timeout: 60000 }); await settle(page, 'Installments'); await page.waitForTimeout(800); };
+await go('/financial/installments');
+const chip = (label) => page.locator('main a').filter({ hasText: new RegExp(`^${label}$`) }).first();
+await chip('Active').click({ timeout: 8000 });
+await settle(page, 'Installments'); await page.waitForTimeout(1200);
+console.log('1 ' + page.url());
+await chip('Cancelled').click({ timeout: 8000 });
+await settle(page, 'Installments'); await page.waitForTimeout(1200);
+console.log('2 ' + page.url());
+await chip('All').first().click({ timeout: 8000 });
+await settle(page, 'Installments'); await page.waitForTimeout(1500);
+console.log('3 ' + page.url());
+// Re-query Unpaid fresh, scroll, click with force diagnostics
+const u = page.locator('main a').filter({ hasText: /^Unpaid$/ }).first();
+console.log('U count ' + await page.locator('main a').filter({ hasText: /^Unpaid$/ }).count());
+console.log('U href ' + await u.getAttribute('href'));
+console.log('U visible ' + await u.isVisible());
+console.log('U box ' + JSON.stringify(await u.boundingBox()));
+await u.scrollIntoViewIfNeeded();
+await page.waitForTimeout(400);
+await u.click({ timeout: 8000 });
+await page.waitForTimeout(2000);
+console.log('4 ' + page.url());
+await ctx.close();
+await browser.close();

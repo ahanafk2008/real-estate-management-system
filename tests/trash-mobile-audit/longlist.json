@@ -1,0 +1,165 @@
+{
+ "320": {
+  "cards": 20,
+  "docH": 5733,
+  "docOf": 0,
+  "inner": 0,
+  "menus": [
+   {
+    "i": 0,
+    "trigTop": 524,
+    "menu": {
+     "x": 111,
+     "y": 310,
+     "right": 287,
+     "bottom": 444,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 10,
+    "trigTop": 262,
+    "menu": {
+     "x": 111,
+     "y": 310,
+     "right": 287,
+     "bottom": 444,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 18,
+    "trigTop": 262,
+    "menu": {
+     "x": 111,
+     "y": 310,
+     "right": 287,
+     "bottom": 444,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 19,
+    "trigTop": 522,
+    "menu": {
+     "x": 111,
+     "y": 384,
+     "right": 287,
+     "bottom": 518,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   }
+  ],
+  "afterScroll": {
+   "menus": 1,
+   "doc": 0,
+   "menuVisible": null,
+   "contained": null
+  }
+ },
+ "390": {
+  "cards": 20,
+  "docH": 4939,
+  "docOf": 0,
+  "inner": 0,
+  "menus": [
+   {
+    "i": 0,
+    "trigTop": 475,
+    "menu": {
+     "x": 181,
+     "y": 523,
+     "right": 357,
+     "bottom": 657,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 10,
+    "trigTop": 400,
+    "menu": {
+     "x": 181,
+     "y": 448,
+     "right": 357,
+     "bottom": 582,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 18,
+    "trigTop": 400,
+    "menu": {
+     "x": 181,
+     "y": 448,
+     "right": 357,
+     "bottom": 582,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   },
+   {
+    "i": 19,
+    "trigTop": 623,
+    "menu": {
+     "x": 181,
+     "y": 671,
+     "right": 357,
+     "bottom": 805,
+     "w": 176,
+     "h": 134
+    },
+    "menusOnPage": 1,
+    "containedX": true,
+    "containedY": true,
+    "anchoredRight": true
+   }
+  ],
+  "afterScroll": {
+   "menus": 1,
+   "doc": 0,
+   "menuVisible": null,
+   "contained": null
+  }
+ },
+ "seed": {
+  "inserted": 24
+ },
+ "cleanup": {
+  "deleted": 24,
+  "remaining": 2
+ }
+}

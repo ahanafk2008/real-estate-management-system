@@ -1,0 +1,55 @@
+{
+  "captured_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "before": {
+    "original_batch": {
+      "batch_id": "import-batch-20261028",
+      "status": "DRAFT",
+      "record_count": 300,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "clarified_batch": {
+      "exists": false
+    },
+    "migrations": {
+      "max_version": "00087",
+      "has_00088": false,
+      "has_00089": false
+    }
+  },
+  "after": {
+    "original_batch": {
+      "batch_id": "import-batch-20261028",
+      "status": "DRAFT",
+      "record_count": 300,
+      "approved_at": null,
+      "approved_by": null,
+      "approved_payload_hash": null
+    },
+    "clarified_batch": {
+      "batch_id": "import-batch-20261028-clarified-20261116",
+      "status": "DRAFT",
+      "record_count": 296,
+      "validated": 219,
+      "error": 77,
+      "held_flag_records": 77,
+      "approval_fields_null": true,
+      "project_name": "Mis Falah Properties Pvt. Ltd"
+    },
+    "migrations": {
+      "max_version": "00089",
+      "has_00088": true,
+      "has_00089": true,
+      "applied_in_order": ["00088", "00089"]
+    }
+  },
+  "verification": {
+    "original_batch_unchanged": true,
+    "clarified_batch_created": true,
+    "clarified_batch_draft": true,
+    "no_approval_on_either_batch": true,
+    "migrations_applied_in_order": true,
+    "business_tables_unchanged": true
+  }
+}

@@ -1,0 +1,170 @@
+ M app/(app)/audit-logs/AuditLogsTable.tsx
+ M app/(app)/bmrs/[id]/cancel/page.tsx
+ M app/(app)/bmrs/page.tsx
+ M app/(app)/customers/page.tsx
+ M app/(app)/dashboard/page.tsx
+ D app/(app)/financial/dev-charges/loading.tsx
+ M app/(app)/financial/dev-charges/page.tsx
+ D app/(app)/financial/installments/loading.tsx
+ M app/(app)/financial/installments/page.tsx
+ D app/(app)/financial/payments/loading.tsx
+ M app/(app)/financial/payments/page.tsx
+ D app/(app)/financial/refunds/loading.tsx
+ D app/(app)/financial/registration-charges/loading.tsx
+ D app/(app)/financial/settlements/loading.tsx
+ M app/(app)/financial/settlements/page.tsx
+ M app/(app)/financial/settlements/status-filter.tsx
+ M app/(app)/properties/new/PropertyForm.tsx
+ M app/(app)/properties/page.tsx
+ M app/(app)/settings/page.tsx
+ M app/(app)/trash/page.tsx
+ D app/actions/document.ts
+ M app/actions/notification.ts
+ M app/actions/pdf.ts
+ M app/api/documents/download/route.ts
+ M app/api/documents/upload/route.ts
+ M app/api/land-registrations/documents/download/route.ts
+ M app/api/land-registrations/documents/upload/route.ts
+ M app/globals.css
+ M components/account/account-settings-workspace.tsx
+ M components/account/preferences-panel.tsx
+ M components/bmr/cancel-form.tsx
+ M components/bmr/create-wizard.tsx
+ M components/bmr/link-plot-form.tsx
+ M components/bmr/record-payment-sheet.tsx
+ M components/dashboard/hero.tsx
+ M components/dashboard/ledger-tape.tsx
+ M components/dev-charge/dev-charges-table.tsx
+ M components/document/upload.tsx
+ M components/installment/installment-details-dialog.tsx
+ M components/installment/installments-table.tsx
+ M components/land-registration/create-form.tsx
+ M components/layout/AppShell.tsx
+ M components/lifecycle/remove-button.tsx
+ M components/payment/edit-form.tsx
+ M components/payment/record-wizard.tsx
+ M components/pdf/generate-pdf-button.tsx
+ M components/project/project-sheet.tsx
+ M components/refund/actions.tsx
+ M components/refund/refunds-table.tsx
+ M components/refund/wizard.tsx
+ M components/registration/add-sheet.tsx
+ M components/registration/edit-sheet.tsx
+ M components/registration/registration-charges-table.tsx
+ M components/settlement/form.tsx
+ M components/trash/TrashFilters.tsx
+ M components/trash/TrashRowActions.tsx
+ M components/ui/card.tsx
+ M lib/audit-display.ts
+ M lib/installments/display.ts
+ M lib/repositories/common.ts
+ M lib/repositories/devCharge.repository.ts
+ M lib/repositories/installment.repository.ts
+ M lib/repositories/ledger.repository.ts
+ M lib/repositories/notification.repository.ts
+ M lib/repositories/profile.repository.ts
+ M lib/services/devCharge.service.ts
+ M lib/services/document.service.ts
+ M lib/services/notification.service.ts
+ M lib/services/pdf.service.ts
+ M lib/services/pdf/sections.ts
+ M package-lock.json
+ M package.json
+ D scripts/_reset_probe.py
+ M supabase/tests/bmr_cancel_test.sql
+ M supabase/tests/completed_bmr_financial_freeze_test.sql
+ M supabase/tests/concurrency_bmr_cancel_test.sql
+ M supabase/tests/run_tests.ps1
+ M supabase/tests/security_rls_test.sql
+ M supabase/tests/settlement_test.sql
+ M tests/reg-charge-runtime-verify.py
+ D tsc-full.txt
+ D tsc-rerun.txt
+?? ARCHITECTURE_AUDIT_REPORT.md
+?? app/(app)/financial/loading.tsx
+?? build-current.txt
+?? build-gs.txt
+?? build-universal.txt
+?? lint-out.txt
+?? opencode.json
+?? properties-tsc-after.txt
+?? scripts/e2e-settlement-create-verify.py
+?? scripts/e2e-settlements.py
+?? supabase/migrations/00049_installments_payment_state_view.sql
+?? supabase/migrations/00050_extend_installments_view.sql
+?? supabase/migrations/00051_development_charges_payment_state_view.sql
+?? supabase/migrations/00052_profiles_privacy.sql
+?? supabase/migrations/00053_revoke_v_profile_directory_dml.sql
+?? supabase/migrations/00054_settlement_cancellation_marker_rls.sql
+?? supabase/migrations/00056_settlement_discount_plan_fix.sql
+?? supabase/migrations/00057_cancel_bmr_refund_guard.sql
+?? supabase/migrations/00058_completed_bmr_financial_creation_void_guard.sql
+?? supabase/seed/demo_cleanup.sql
+?? supabase/seed/demo_documents.ps1
+?? supabase/seed/demo_seed_expansion.sql
+?? supabase/seed/demo_verify.sql
+?? supabase/tests/profiles_privacy_test.sql
+?? tests/audit-modules-runtime.py
+?? tests/batch2c/
+?? tests/batch3a/
+?? tests/batch3b/
+?? tests/batch3c/
+?? tests/batch3d/
+?? tests/batch4a/
+?? tests/batch4b/
+?? tests/batch4c/
+?? tests/bmr-search-verify.py
+?? tests/bmrs-mobile/
+?? tests/customers-mobile/
+?? tests/dash-mob/
+?? tests/documents-reliability-verify.py
+?? tests/fixtures_dump.py
+?? tests/installments-mobile/
+?? tests/land-reg-detail-verify.py
+?? tests/land-reg-ui-after/
+?? tests/land-reg-ui-before/
+?? tests/land-reg-ui-inspect.py
+?? tests/notifications-runtime-verify.py
+?? tests/properties-mobile/
+?? tests/qa-batch1/
+?? tests/receipt-record-verify.py
+?? tests/refund-section-search-debug.py
+?? tests/refund-section-search-final.py
+?? tests/refund-section-search-verify.py
+?? tests/settlements-search.spec.ts
+?? tests/tsc-batch2c-after.txt
+?? tests/tsc-batch2c-after2.txt
+?? tests/tsc-batch2c-baseline.txt
+?? tests/tsc-batch2c-final.txt
+?? tests/tsc-batch3a-after.txt
+?? tests/tsc-batch3a-baseline.txt
+?? tests/tsc-batch3a-diff.txt
+?? tests/tsc-batch3b-after.txt
+?? tests/tsc-batch3b-after2.txt
+?? tests/tsc-batch3b-after3.txt
+?? tests/tsc-batch3b-baseline.txt
+?? tests/tsc-batch3c-after.txt
+?? tests/tsc-batch3c-baseline.txt
+?? tests/tsc-batch3c-final.txt
+?? tests/tsc-batch3d-baseline.txt
+?? tsc-after.txt
+?? tsc-after2.txt
+?? tsc-baseline-universal.txt
+?? tsc-baseline.txt
+?? tsc-batch1-after-f1.txt
+?? tsc-batch1-after.txt
+?? tsc-batch1-after2.txt
+?? tsc-batch1-before.txt
+?? tsc-batch1-final.txt
+?? tsc-batch1-final2.txt
+?? tsc-batch1-final3.txt
+?? tsc-check-bmrs.txt
+?? tsc-check-errors-only.txt
+?? tsc-current.txt
+?? tsc-final-check.txt
+?? tsc-final-verify.txt
+?? tsc-gs-check.txt
+?? tsc-label-check.txt
+?? tsc-probe.txt
+?? tsc-unisearch-pre.txt
+?? tsc-universal-check.txt

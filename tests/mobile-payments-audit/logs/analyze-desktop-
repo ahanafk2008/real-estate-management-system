@@ -1,0 +1,13 @@
+== sweep-desktop-results.json: 4 viewports, 0 problem records, generated 2026-09-28T06:46:22.996Z
+ledger totals: consoleErrors=0 pageErrors=0 http>=400=0
+file:///E:/real-estate-management-system/tests/mobile-payments-audit/analyze.mjs:21
+    line.push(`h1=${f.h1} chips=${f.chips.length} cards=${f.cards} table=${f.desktopTable.present ? 'yes(' + f.desktopTable.cols + 'c/' + f.desktopTable.rows + 'r)' : 'no'} sub="${f.subtitle}" recBtn=${f.recordBtn ? 'y' : 'n'} scrollH=${f.scrollH}`);
+                      ^
+
+TypeError: Cannot read properties of undefined (reading 'h1')
+    at file:///E:/real-estate-management-system/tests/mobile-payments-audit/analyze.mjs:21:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.15.0

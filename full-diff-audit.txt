@@ -1,0 +1,625 @@
+diff --git a/app/actions/payment.ts b/app/actions/payment.ts
+index ff3e92b..703a2f7 100644
+--- a/app/actions/payment.ts
++++ b/app/actions/payment.ts
+@@ -10,8 +10,9 @@ import {
+   type EditPaymentInput,
+   type RecordPaymentInput,
+ } from "@/lib/services/payment.service";
+-import { fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
++import { AppError, fail, mapError, ok, type ActionResult } from "@/lib/server/errors";
+ import { createLogger, newRequestId } from "@/lib/server/logger";
++import { paymentRecordFailureMessage } from "@/lib/services/payment-failure";
+ import { getBmr } from "@/lib/repositories/bmr.repository";
+ import { getLedger } from "@/lib/repositories/ledger.repository";
+ import { getCustomer } from "@/lib/repositories/customer.repository";
+@@ -33,8 +34,10 @@ export async function paymentRecordAction(
+     return ok({ paymentId });
+   } catch (error) {
+     const mapped = mapError(error);
++    // D-3: the log keeps the raw message for diagnostics; the client only
++    // ever receives the sanitized user-facing copy built below.
+     logger.error("payment-record", mapped, { bmrId: input.bmrId });
+-    return fail(error);
++    return fail(new AppError(mapped.code, paymentRecordFailureMessage(mapped)));
+   }
+ }
+ 
+diff --git a/components/payment/record-wizard.tsx b/components/payment/record-wizard.tsx
+index 70ddda2..1cf1222 100644
+--- a/components/payment/record-wizard.tsx
++++ b/components/payment/record-wizard.tsx
+@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
+ import { paymentRecordAction } from "@/app/actions/payment";
+ import type { Target } from "@/app/(app)/financial/payments/types";
+ import type { PaymentMethod } from "@/lib/supabase/types";
+-import type { ActionResult } from "@/lib/server/errors";
++import { PAYMENT_RECORD_FAILURE } from "@/lib/services/payment-failure";
+ import { Stepper } from "@/components/ui/stepper";
+ import { Button } from "@/components/ui/button";
+ import { Field, Input, ActionError } from "@/components/ui/input";
+@@ -364,6 +364,54 @@ export function RecordPaymentWizard({
+   const [busy, setBusy] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+   const methodSelectId = useId();
++  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
++  const wizardActionsRef = useRef<HTMLDivElement>(null);
++  const previousButtonRef = useRef<HTMLButtonElement>(null);
++  /** D-1: target of the post-failure focus move (top of the Review step). */
++  const reviewErrorRef = useRef<HTMLParagraphElement>(null);
++  /* D3 keyboard bypass: the allocation step renders one checkbox per target
++     (≈45 rows), so keyboard users would otherwise Tab through every row to
++     reach Previous / Continue. The skip link below jumps straight to the
++     wizard actions. The container keeps id="wizard-actions" + tabIndex={-1}
++     as the semantic anchor target (outside the Tab order); activation moves
++     focus to the first action button so the next Tab lands on Continue. */
++  const handleSkipInstallments = useCallback(
++    (event: React.MouseEvent<HTMLAnchorElement>) => {
++      event.preventDefault();
++      if (previousButtonRef.current) {
++        previousButtonRef.current.focus();
++      } else {
++        wizardActionsRef.current?.focus();
++      }
++    },
++    []
++  );
++  /* Keyboard focus follows the step. Continue/Previous/stepper clicks can
++     unmount or disable the control that held focus (a newly disabled Continue
++     is blurred by the browser), which would drop the user onto <body>. The
++     step heading is tabIndex={-1} — programmatically focusable but outside the
++     Tab order — so focus lands at the new step's entry point and screen-reader
++     users hear which step is now showing. The mount render is skipped
++     (previousStepRef starts at the mount step), so page load never steals
++     focus, and a failed submit never changes the step (see submit), so it
++     leaves focus to the error effect below instead. */
++  const previousStepRef = useRef(step);
++  useEffect(() => {
++    if (previousStepRef.current === step) return;
++    previousStepRef.current = step;
++    stepHeadingRef.current?.focus();
++  }, [step]);
++
++  /* D-1: a failed submission stays on Review and moves focus to the
++     role="alert" banner at the top of the step, so the rejection is both
++     announced and reachable. submit() clears the message before every
++     attempt, which runs this effect once per failure — even when a retry
++     reproduces the identical text — and never fires on ordinary step
++     navigation, leaving focus where the user put it. */
++  useEffect(() => {
++    if (!error) return;
++    reviewErrorRef.current?.focus();
++  }, [error]);
+ 
+   const steps = ["Payment information", "Method details", "Allocation", "Review"];
+   const paymentAmount = Number(amount) || 0;
+@@ -475,7 +523,12 @@ export function RecordPaymentWizard({
+     const plan = initial.targets
+       .filter((t) => selection[t.key] !== undefined)
+       .map((t) => ({ type: t.type, targetId: t.targetId, amount: String(selection[t.key]), bmrPropertyId: t.bmrPropertyId }));
+-    const result: ActionResult<{ paymentId: string }> = await paymentRecordAction({
++    /* D-1 + D-3: the action resolves failures with sanitized, user-facing
++     copy (raw diagnostics stay in the server log), and a rejected promise —
++     network drop, server restart — is folded into the same generic message
++     so no failure path is silent. Either way the wizard stays on Review and
++     focus lands on the alert; only success navigates away. */
++    const result = await paymentRecordAction({
+       bmrId: initial.bmrId,
+       amount: String(paymentAmount),
+       paymentDate,
+@@ -489,10 +542,16 @@ export function RecordPaymentWizard({
+       mobileBankingProvider: methodFields.mobileBankingProvider || null,
+       transactionReference: methodFields.transactionReference || null,
+     });
++    if (!result) {
++      setBusy(false);
++      setError(PAYMENT_RECORD_FAILURE.unexpected);
++      return;
++    }
+     if (!result.ok) {
++      // Stay on Review (step 3): the alert below the heading announces the
++      // failure instead of dumping the user onto Allocation with no feedback.
+       setBusy(false);
+       setError(result.error.message);
+-      setStep(2);
+       return;
+     }
+     router.push(`/financial/payments/${result.data.paymentId}`);
+@@ -516,9 +575,22 @@ export function RecordPaymentWizard({
+         />
+       </div>
+ 
+-      <Stepper steps={steps} current={step} />
++      <Stepper steps={steps} current={step} onStepClick={setStep} isStepClickable={(i) => i <= step} />
+ 
+       <div className="mt-6">
++        {/* Step landmark: tabIndex={-1} keeps it out of the Tab order while
++            letting the step-transition effect focus it; the sr-only prefix
++            gives screen readers the step number as well as the name. */}
++        <h2
++          ref={stepHeadingRef}
++          tabIndex={-1}
++          className="mb-4 text-sm font-semibold text-foreground focus:outline-none"
++        >
++          <span className="sr-only">
++            Step {step + 1} of {steps.length}:{" "}
++          </span>
++          {steps[step]}
++        </h2>
+         {step === 0 ? (
+           <div className="grid gap-4 sm:grid-cols-2">
+             <Field label="Amount (৳) *">
+@@ -613,7 +685,7 @@ export function RecordPaymentWizard({
+         ) : null}
+ 
+         {step === 2 ? (
+-          <div className="space-y-4">
++          <div className="relative space-y-4">
+             <div className="grid grid-cols-3 gap-2 rounded-md border border-edge bg-surface-muted p-3 text-sm">
+               <div>
+                 <p className="text-xs text-muted">Current Payment</p>
+@@ -665,7 +737,18 @@ export function RecordPaymentWizard({
+               </Button>
+             </div>
+ 
+-            <div className="divide-y divide-edge overflow-hidden rounded-md border border-edge">
++            <a
++              href="#wizard-actions"
++              onClick={handleSkipInstallments}
++              className="sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-10 focus:rounded-[4px] focus:bg-accent-strong focus:px-3.5 focus:py-2 focus:text-[12.8px] focus:font-medium focus:text-accent-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent"
++            >
++              Skip installment list
++            </a>
++
++            <ul
++              aria-label="Allocation targets"
++              className="divide-y divide-edge overflow-hidden rounded-md border border-edge list-none m-0 p-0"
++            >
+               {initial.targets.map((t) => {
+                 const selected = selection[t.key] !== undefined;
+                 const value = selection[t.key] ?? 0;
+@@ -675,7 +758,7 @@ export function RecordPaymentWizard({
+                   t.type === "INSTALLMENT" &&
+                   t.targetId === originatingInstallmentId;
+                 return (
+-                  <div
++                  <li
+                     key={t.key}
+                     className={
+                       "flex items-start gap-3 px-3 py-2.5 " +
+@@ -724,20 +807,24 @@ export function RecordPaymentWizard({
+                         <p className="mt-1 text-xs text-danger">Exceeds available</p>
+                       ) : null}
+                     </div>
+-                  </div>
++                  </li>
+                 );
+               })}
+               {initial.targets.length === 0 ? (
+-                <p className="px-3 py-4 text-sm text-muted">
++                <li className="px-3 py-4 text-sm text-muted list-none">
+                   Nothing left to allocate — this BMR has no unpaid obligations.
+-                </p>
++                </li>
+               ) : null}
+-            </div>
++            </ul>
+           </div>
+         ) : null}
+ 
+         {step === 3 ? (
+           <div className="space-y-4">
++            {/* D-1: the failure banner leads the Review panel — above the
++                summary it describes — so a rejected submission is announced
++                (role="alert") and focused before anything else. */}
++            <ActionError error={error} ref={reviewErrorRef} />
+             <div className="rounded-md border border-edge">
+               <div className="border-b border-edge px-4 py-2.5 text-sm">
+                 <span className="text-muted">Current Payment </span>
+@@ -758,13 +845,22 @@ export function RecordPaymentWizard({
+               </div>
+             </div>
+             {notes ? <p className="text-sm text-muted">Notes: {notes}</p> : null}
+-            <ActionError error={error} />
+           </div>
+         ) : null}
+       </div>
+ 
+-      <div className="mt-6 flex items-center justify-between border-t border-edge pt-4">
+-        <Button type="button" variant="secondary" onClick={() => (step === 0 ? router.back() : setStep(step - 1))}>
++      <div
++        ref={wizardActionsRef}
++        id="wizard-actions"
++        tabIndex={-1}
++        className="mt-6 flex items-center justify-between border-t border-edge pt-4 focus:outline-none"
++      >
++        <Button
++          ref={previousButtonRef}
++          type="button"
++          variant="secondary"
++          onClick={() => (step === 0 ? router.back() : setStep(step - 1))}
++        >
+           {step === 0 ? "Back" : "Previous"}
+         </Button>
+         {step < 3 ? (
+diff --git a/components/ui/input.tsx b/components/ui/input.tsx
+index 43a2296..c51a46c 100644
+--- a/components/ui/input.tsx
++++ b/components/ui/input.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { forwardRef, useId } from "react";
++import { cloneElement, forwardRef, isValidElement, useId } from "react";
+ import { cn } from "@/utils/format";
+ 
+ const baseField =
+@@ -29,6 +29,17 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
+   }
+ );
+ 
++/** Host tags a `<label for>` may legally point at (the HTML labelable set). */
++const LABELABLE_HOST_TAGS = new Set([
++  "button",
++  "input",
++  "meter",
++  "output",
++  "progress",
++  "select",
++  "textarea",
++]);
++
+ export function Field({
+   label,
+   htmlFor,
+@@ -44,27 +55,63 @@ export function Field({
+   children: React.ReactNode;
+   className?: string;
+ }) {
+-  const id = useId();
++  const generatedId = useId();
++  const child = isValidElement(children)
++    ? (children as React.ReactElement<{ id?: string }>)
++    : null;
++  const childId = child && typeof child.props.id === "string" ? child.props.id : undefined;
++  /* The label and its control must resolve to one id. A caller may supply
++     `htmlFor` (plus the matching child `id`, the CustomerForm pattern), or
++     rely on this component to generate one: the generated id is attached to a
++     single labelable control child via cloneElement so `htmlFor` never dangles.
++     Non-labelable wrappers (e.g. a positioning <div>) and non-element children
++     cannot carry the association — for those the label omits `htmlFor` instead
++     of referencing an id that resolves to nothing. */
++  const canAttachId =
++    !!label &&
++    !!child &&
++    childId === undefined &&
++    (typeof child.type !== "string" || LABELABLE_HOST_TAGS.has(child.type));
++  const target = htmlFor ?? childId ?? (canAttachId ? generatedId : undefined);
++  const control = canAttachId ? cloneElement(child, { id: target }) : children;
+   return (
+     <div className={cn("space-y-1.5", className)}>
+       {label ? (
+         <label
+-          htmlFor={htmlFor ?? id}
++          htmlFor={target}
+           className="block font-mono text-[10.5px] uppercase tracking-[0.6px] text-subtle"
+         >
+           {label}
+         </label>
+       ) : null}
+-      {children}
++      {control}
+       {error ? <p className="text-xs text-danger">{error}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null}
+     </div>
+   );
+ }
+ 
+-export function ActionError({ error }: { error?: string | null }) {
++/**
++ * Inline submission-error banner. Pass `ref` when the caller moves focus to
++ * the alert after a failed submission (Record Payment D-1): the paragraph
++ * then gets tabIndex={-1} — programmatically focusable, never in the Tab
++ * order — so focus lands on it and screen readers announce it. Callers
++ * without a ref keep the previous, purely presentational behavior.
++ */
++export function ActionError({
++  error,
++  ref,
++}: {
++  error?: string | null;
++  ref?: React.Ref<HTMLParagraphElement>;
++}) {
+   if (!error) return null;
+   return (
+-    <p role="alert" className="rounded-md border border-brick/30 bg-brick-wash px-3 py-2 text-sm text-brick">
++    <p
++      ref={ref}
++      role="alert"
++      tabIndex={ref ? -1 : undefined}
++      className="rounded-md border border-brick/30 bg-brick-wash px-3 py-2 text-sm text-brick"
++    >
+       {error}
+     </p>
+   );
+diff --git a/components/ui/money.tsx b/components/ui/money.tsx
+index d5cc3e3..4360093 100644
+--- a/components/ui/money.tsx
++++ b/components/ui/money.tsx
+@@ -53,7 +53,7 @@ export function FinancialSummary({
+ }) {
+   if (compact) {
+     return (
+-      <div className="grid grid-cols-3 gap-3">
++      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+         <KvRow label="Total payable" value={<Money value={payable} />} />
+         <KvRow label="Total paid" value={<Money value={paid} tone="positive" />} />
+         <KvRow
+diff --git a/components/ui/stepper.tsx b/components/ui/stepper.tsx
+index 444fac2..1e8f46a 100644
+--- a/components/ui/stepper.tsx
++++ b/components/ui/stepper.tsx
+@@ -1,46 +1,213 @@
+ "use client";
+ 
++import { useId, useState } from "react";
++
+ import { cn } from "@/utils/format";
+ 
+-export function Stepper({ steps, current }: { steps: string[]; current: number }) {
++function StepBadge({ state, index }: { state: "done" | "active" | "todo"; index: number }) {
+   return (
+-    <ol className="flex items-center gap-1.5 overflow-x-auto pb-1">
+-      {steps.map((step, i) => {
+-        const state = i < current ? "done" : i === current ? "active" : "todo";
+-        return (
+-          <li key={step} className="flex shrink-0 items-center gap-1.5">
+-            <span
+-              className={cn(
+-                "flex h-6 w-6 items-center justify-center rounded-full border text-xs font-semibold",
+-                state === "done" && "border-accent bg-accent text-accent-foreground",
+-                state === "active" && "border-accent bg-surface text-foreground",
+-                state === "todo" && "border-edge-strong bg-surface text-subtle"
+-              )}
+-            >
+-              {state === "done" ? (
+-                <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden>
+-                  <path
+-                    fillRule="evenodd"
+-                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+-                    clipRule="evenodd"
+-                  />
+-                </svg>
+-              ) : (
+-                i + 1
+-              )}
+-            </span>
+-            <span
+-              className={cn(
+-                "text-xs font-medium",
+-                state === "active" ? "text-foreground" : state === "done" ? "text-muted" : "text-subtle"
+-              )}
+-            >
+-              {step}
+-            </span>
+-            {i < steps.length - 1 ? <span className="mx-1 h-px w-4 bg-edge-strong" aria-hidden /> : null}
+-          </li>
+-        );
+-      })}
+-    </ol>
++    <span
++      className={cn(
++        "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
++        state === "done" && "border-accent bg-accent text-accent-foreground",
++        state === "active" && "border-accent bg-surface text-foreground",
++        state === "todo" && "border-edge-strong bg-surface text-subtle"
++      )}
++      aria-hidden="true"
++    >
++      {state === "done" ? (
++        <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden>
++          <path
++            fillRule="evenodd"
++            d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
++            clipRule="evenodd"
++          />
++        </svg>
++      ) : (
++        index + 1
++      )}
++    </span>
++  );
++}
++
++function StepLabel({ state, label }: { state: "done" | "active" | "todo"; label: string }) {
++  return (
++    <span
++      className={cn(
++        "min-w-0 flex-1 text-sm font-medium",
++        state === "active" ? "text-foreground" : state === "done" ? "text-muted" : "text-subtle"
++      )}
++    >
++      {label}
++    </span>
++  );
++}
++
++function stepState(i: number, current: number): "done" | "active" | "todo" {
++  if (i < current) return "done";
++  if (i === current) return "active";
++  return "todo";
++}
++
++export function Stepper({
++  steps,
++  current,
++  onStepClick,
++  isStepClickable,
++}: {
++  steps: string[];
++  current: number;
++  /** Optional navigation callback (e.g. wizard `setStep`). When omitted, rows stay static. */
++  onStepClick?: (index: number) => void;
++  /** Optional guard deciding which rows are clickable. Defaults to `i <= current` (backward-only). */
++  isStepClickable?: (index: number) => boolean;
++}) {
++  const [expanded, setExpanded] = useState(false);
++  const listId = useId();
++  const safeCurrent = Math.min(Math.max(current, 0), steps.length - 1);
++  const activeStep = steps[safeCurrent] ?? "";
++  const activeState = stepState(safeCurrent, safeCurrent);
++  const interactive = typeof onStepClick === "function";
++  function clickable(i: number): boolean {
++    if (!interactive) return false;
++    if (isStepClickable) return isStepClickable(i);
++    return i <= safeCurrent;
++  }
++  function handleStepClick(i: number) {
++    // Forward gating lives in `clickable` (wizard: `i <= step`), so an
++    // unreachable row never navigates: no forward jump can bypass a step.
++    if (!clickable(i)) return;
++    onStepClick?.(i);
++    // Collapse after navigation; disclosure toggle stays a separate action.
++    setExpanded(false);
++  }
++
++  return (
++    <div className="min-w-0">
++      {/* Mobile: compact expandable disclosure. No horizontal scrolling. */}
++      <div className="sm:hidden">
++        <button
++          type="button"
++          aria-expanded={expanded}
++          aria-controls={listId}
++          aria-label={`Step ${safeCurrent + 1} of ${steps.length}: ${activeStep}. ${
++            expanded ? "Collapse" : "Expand"
++          } step list.`}
++          onClick={() => setExpanded((v) => !v)}
++          className="flex w-full min-w-0 items-center gap-2 rounded-md border border-edge bg-surface px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
++        >
++          <StepBadge state={activeState} index={safeCurrent} />
++          <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{activeStep}</span>
++          <span className="shrink-0 text-xs font-medium text-subtle" aria-hidden="true">
++            {safeCurrent + 1} of {steps.length}
++          </span>
++          <svg
++            viewBox="0 0 24 24"
++            fill="none"
++            stroke="currentColor"
++            strokeWidth={2}
++            strokeLinecap="round"
++            strokeLinejoin="round"
++            aria-hidden="true"
++            className={cn("h-4 w-4 shrink-0 text-muted transition-transform", expanded && "rotate-180")}
++          >
++            <path d="m6 9 6 6 6-6" />
++          </svg>
++        </button>
++        {expanded ? (
++          <ol id={listId} className="mt-2 space-y-1 rounded-md border border-edge bg-surface p-2">
++            {steps.map((step, i) => {
++              const state = stepState(i, safeCurrent);
++              const isCurrent = i === safeCurrent;
++              const canClick = clickable(i);
++              const isUnavailable = interactive && !canClick;
++              const rowInner = (
++                <>
++                  <StepBadge state={state} index={i} />
++                  <StepLabel state={state} label={step} />
++                  {state === "done" ? (
++                    <span className="sr-only">(completed)</span>
++                  ) : state === "active" ? (
++                    <span className="sr-only">(current step)</span>
++                  ) : null}
++                  {isUnavailable ? (
++                    <>
++                      <span className="shrink-0 text-xs font-medium text-subtle" aria-hidden="true">
++                        unavailable
++                      </span>
++                      <span className="sr-only">(unavailable)</span>
++                    </>
++                  ) : null}
++                </>
++              );
++              if (!interactive) {
++                return (
++                  <li
++                    key={step}
++                    aria-current={isCurrent ? "step" : undefined}
++                    className={cn(
++                      "flex min-w-0 items-center gap-2 rounded px-2 py-2",
++                      isCurrent && "bg-surface-muted"
++                    )}
++                  >
++                    {rowInner}
++                  </li>
++                );
++              }
++              return (
++                <li key={step}>
++                  <button
++                    type="button"
++                    disabled={!canClick}
++                    aria-current={isCurrent ? "step" : undefined}
++                    aria-label={
++                      isCurrent
++                        ? `Step ${i + 1} of ${steps.length}: ${step} (current step)`
++                        : canClick
++                          ? `Go to step ${i + 1} of ${steps.length}: ${step}`
++                          : `Step ${i + 1} of ${steps.length}: ${step} (unavailable)`
++                    }
++                    onClick={() => handleStepClick(i)}
++                    className={cn(
++                      "flex w-full min-w-0 items-center gap-2 rounded px-2 py-2 text-left transition-colors",
++                      // Hover / focus affordances exist only where a tap really
++                      // navigates: unavailable rows stay inert (no hover, no ring).
++                      canClick
++                        ? "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
++                        : "cursor-not-allowed opacity-70",
++                      isCurrent && "bg-surface-muted",
++                      canClick && !isCurrent && "hover:bg-surface-muted"
++                    )}
++                  >
++                    {rowInner}
++                  </button>
++                </li>
++              );
++            })}
++          </ol>
++        ) : null}
++      </div>
++
++      {/* Desktop: existing horizontal presentation, unchanged. */}
++      <ol className="hidden items-center gap-1.5 overflow-x-auto pb-1 sm:flex">
++        {steps.map((step, i) => {
++          const state = stepState(i, current);
++          return (
++            <li key={step} className="flex shrink-0 items-center gap-1.5">
++              <StepBadge state={state} index={i} />
++              <span
++                className={cn(
++                  "text-xs font-medium",
++                  state === "active" ? "text-foreground" : state === "done" ? "text-muted" : "text-subtle"
++                )}
++              >
++                {step}
++              </span>
++              {i < steps.length - 1 ? <span className="mx-1 h-px w-4 bg-edge-strong" aria-hidden /> : null}
++            </li>
++          );
++        })}
++      </ol>
++    </div>
+   );
+ }
+diff --git a/tests/README.md b/tests/README.md
+index 9dee8e3..52e4128 100644
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -61,6 +61,7 @@ clean up / restore what they touch, so they can be re-run on the live stack:
+ | `tests/search-global-verify.py` | Global `/search` smoke test, read-only (CDP) | No |
+ | `tests/receipt-record-verify.py` | Record Payment wizard receipt-number field end-to-end: payment detail, payments list, receipt PDF, DB rows (CDP) | Creates two payments on a dynamically discovered ACTIVE BMR — one with receipt `TEST-REC-001`, one with the field empty; recorded as normal behavior (no cleanup) |
+ | `tests/partial-installment-verify.py` | Partial installment payments (D-2) end-to-end: ৳1,000 manually allocated to one installment, then the remainder completing the same installment — payment detail, ACTIVE allocations, installment cache, `v_installments_with_payment_state`, `v_bmr_ledger`, BMR Installments tab display, and the "no target without a remaining balance" guard (CDP + REST) | Records two real payments on the earliest **untouched** ACTIVE installment of a dynamically discovered ACTIVE BMR, leaving it fully paid — recorded as normal behavior (no cleanup); re-runnable because the next run picks the following installment. Shares CDP port `9227` with the settlement/reg-charge scripts, so run one at a time |
++| `tests/d1d3-payment-failure-verify.py` | Record Payment failure experience (D-1 + D-3): a keyboard-driven failed submission stays on Review with a focused `role="alert"` banner carrying only the canonical friendly copy (no Postgres/RPC internals), Tab exits into Previous/Record Payment, a two-tab stale-allocation probe proves raw plpgsql rejection text is sanitized, retry succeeds with the double-click guard intact (D-2 partial lifecycle), and banner geometry holds at 320/390/412/1280 (CDP + REST) | Records two real payments (the retry success and the probe's first tab) on dynamically discovered **untouched** installments — recorded as normal behavior (no cleanup); re-runnable because the next run picks the following installments. Shares the settlement-harness CDP port `9227` with the settlement-derived scripts, so run one at a time |
+ | `tests/notification-producers-verify.py` | Tier-1 synchronous notification producers — PAYMENT_RECEIVED / REFUND_STATUS_CHANGED / BMR_STATUS_CHANGED (CDP + read-only REST) | Creates payments and refunds through the real UI, then cancels the chosen BMR (the terminal state it verifies); seeds a fresh fixture via the app's `create_bmr` RPC only when no eligible BMR exists |
+ | `tests/documents-reliability-verify.py` | Documents reliability — dead-code removal (static), upload orphan cleanup, download missing-object 404 handling (CDP + REST) | Creates scratch `customer_documents` rows (`RELIABILITY-SCRATCH-*`, `is_current=false`) and scratch upload prefixes, all removed in `finally`; never mutates DEMO rows/objects; requires DEMO BMR/customer/deed fixtures (`demo_seed.sql` + `demo_documents.ps1`) for the download phase; prints per-check PASS/FAIL plus a final `DOCUMENTS RELIABILITY VERIFY: PASS/FAIL` and exits non-zero on failure |
+ 

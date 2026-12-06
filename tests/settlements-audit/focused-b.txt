@@ -1,0 +1,2 @@
+SWIPE: {"before":{"docOverflow":0,"scrollY":0,"wrappers":[{"sl":0,"sw":382,"cw":286}]},"box":{"x":160,"y":284,"w":286},"steps":[{"wrappers":[0],"docOverflow":0,"scrollY":2292},{"wrappers":[0],"docOverflow":0,"scrollY":2292},{"wrappers":[0],"docOverflow":0,"scrollY":2292}]}
+PDF dialog: {"open":true,"lock":"hidden","panel":{"top":0,"bottom":568,"height":568},"bodyScrollable":true,"buttons":["","Cancel","Share PDF","Generate (5)"],"docOverflow":0,"afterEscape":{"overlay":false,"lock":"","scrollY":0},"reopened":true,"afterSecondEscape":{"overlay":false,"lock":""}}

@@ -1,0 +1,86 @@
+
+Running 21 tests using 1 worker
+
+[1/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 320px — card listing, no overflow, information and 44px targets
+[2/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 360px — card listing, no overflow, information and 44px targets
+[3/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 375px — card listing, no overflow, information and 44px targets
+[4/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 390px — card listing, no overflow, information and 44px targets
+[5/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 393px — card listing, no overflow, information and 44px targets
+[6/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 402px — card listing, no overflow, information and 44px targets
+[7/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 428px — card listing, no overflow, information and 44px targets
+[8/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 430px — card listing, no overflow, information and 44px targets
+[9/21] [chromium] › tests\settlements-mobile.spec.ts:231:9 › settlements mobile › mobile 440px — card listing, no overflow, information and 44px targets
+[10/21] [chromium] › tests\settlements-mobile.spec.ts:298:7 › settlements mobile › mobile 390px — cancelled listing fields, geometry and targets
+[11/21] [chromium] › tests\settlements-mobile.spec.ts:334:9 › settlements mobile › mobile 320px — status dropdown contained, dismissible, selectable
+[12/21] [chromium] › tests\settlements-mobile.spec.ts:334:9 › settlements mobile › mobile 390px — status dropdown contained, dismissible, selectable
+[13/21] [chromium] › tests\settlements-mobile.spec.ts:397:9 › settlements mobile › mobile 320px — long search token never overflows the document
+[14/21] [chromium] › tests\settlements-mobile.spec.ts:397:9 › settlements mobile › mobile 390px — long search token never overflows the document
+[15/21] [chromium] › tests\settlements-mobile.spec.ts:397:9 › settlements mobile › mobile 440px — long search token never overflows the document
+[16/21] [chromium] › tests\settlements-mobile.spec.ts:433:7 › settlements mobile › mobile 320px — details summary, allocations container, View BMR target
+[17/21] [chromium] › tests\settlements-mobile.spec.ts:502:7 › settlements mobile › mobile 390px — details PDF dialog contained, staff permissions intact
+[18/21] [chromium] › tests\settlements-mobile.spec.ts:540:7 › settlements mobile › mobile 390px — ADMIN sees settlement audit history
+[19/21] [chromium] › tests\settlements-mobile.spec.ts:570:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled
+  1) [chromium] › tests\settlements-mobile.spec.ts:570:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled 
+
+    Error: picker results inner offenders
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "cls": "min-w-0",
+    +     "right": 0,
+    +     "selfOver": 22,
+    +     "tag": "span",
+    +   },
+    +   Object {
+    +     "cls": "flex items-center gap-2",
+    +     "right": 0,
+    +     "selfOver": 22,
+    +     "tag": "span",
+    +   },
+    + ]
+
+      607 |       // Picker rows: the BMR/status line must not spill into the Remaining
+      608 |       // column (pre-fix at 320: 22px self-overflow, 14px visual collision).
+    > 609 |       expect(await innerOffenders(page), 'picker results inner offenders').toEqual([]);
+          |                                                                            ^
+      610 |       await page.screenshot({ path: path.join(SHOTS, `settlements-picker-results-${w}.png`) });
+      611 |       await result.click();
+      612 |       await page.waitForURL(/bmr=/, { timeout: 15000 });
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:609:76
+
+    Error Context: test-results\settlements-mobile-settlem-1476a-ted-review-safely-cancelled-chromium\error-context.md
+
+
+[20/21] [chromium] › tests\settlements-mobile.spec.ts:570:9 › settlements mobile › mobile 390px — create flow contained, validated, review safely cancelled
+[21/21] [chromium] › tests\settlements-mobile.spec.ts:700:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact
+  2) [chromium] › tests\settlements-mobile.spec.ts:700:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact 
+
+    Error: summary columns at 768
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 1
+
+      727 |       await expect(page.locator('main h1')).toContainText('Settlement', { timeout: 15000 });
+      728 |       const sum768 = await summaryGeometry(page);
+    > 729 |       expect(sum768.columns, 'summary columns at 768').toBe(3);
+          |                                                        ^
+      730 |       expect(sum768.collisions, 'summary label/amount collisions').toEqual([]);
+      731 |       expect(await docOverflow(page), 'details overflow 768').toBeLessThanOrEqual(1);
+      732 |       expect(await innerOffenders(page), 'details inner offenders 768').toEqual([]);
+        at E:\real-estate-management-system\tests\settlements-mobile.spec.ts:729:56
+
+    Error Context: test-results\settlements-mobile-settlem-df36c-ons-geometry-dialogs-intact-chromium\error-context.md
+
+
+  2 failed
+    [chromium] › tests\settlements-mobile.spec.ts:570:9 › settlements mobile › mobile 320px — create flow contained, validated, review safely cancelled 
+    [chromium] › tests\settlements-mobile.spec.ts:700:7 › settlements mobile › tablet 768 and desktop 1280 — representations, geometry, dialogs intact 
+  19 passed (44.1s)

@@ -1,0 +1,80 @@
+{
+ "docOverflow": 154,
+ "culprits": [
+  {
+   "tag": "button",
+   "cls": "relative inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-edge ",
+   "rectOver": -208,
+   "selfOver": 2,
+   "ovx": "visible",
+   "text": "78",
+   "hasToken": false
+  },
+  {
+   "tag": "div",
+   "cls": "page-enter",
+   "rectOver": -170,
+   "selfOver": 169,
+   "ovx": "visible",
+   "text": "Settlements0 active settlements · completed BMRsNew SettlementActive settlements<button ty",
+   "hasToken": true
+  },
+  {
+   "tag": "div",
+   "cls": "pb-16 md:pb-8",
+   "rectOver": -170,
+   "selfOver": 169,
+   "ovx": "visible",
+   "text": "Settlements0 active settlements · completed BMRsNew SettlementActive settlements<button ty",
+   "hasToken": true
+  },
+  {
+   "tag": "div",
+   "cls": "space-y-5",
+   "rectOver": -170,
+   "selfOver": 169,
+   "ovx": "visible",
+   "text": "Settlements0 active settlements · completed BMRsNew SettlementActive settlements<button ty",
+   "hasToken": true
+  },
+  {
+   "tag": "div",
+   "cls": "flex flex-col items-center justify-center gap-1.5 px-6 py-10 text-center",
+   "rectOver": -170,
+   "selfOver": 169,
+   "ovx": "visible",
+   "text": "No matching settlementsNo active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "hasToken": true
+  },
+  {
+   "tag": "p",
+   "cls": "max-w-sm text-[12.5px] text-muted",
+   "rectOver": -122,
+   "selfOver": 121,
+   "ovx": "visible",
+   "text": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "hasToken": true
+  }
+ ],
+ "emptyP": {
+  "rect": {
+   "x": -32,
+   "right": 352,
+   "w": 384
+  },
+  "scrollW": 505,
+  "clientW": 384,
+  "cls": "max-w-sm text-[12.5px] text-muted",
+  "ow": "normal",
+  "wb": "normal"
+ },
+ "input": {
+  "rect": {
+   "x": 16,
+   "right": 304,
+   "w": 288
+  },
+  "scrollW": 554,
+  "clientW": 286
+ }
+}

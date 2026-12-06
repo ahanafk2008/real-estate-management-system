@@ -1,0 +1,8 @@
+{
+  "bmrId": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "bmrNumber": 313,
+  "status": "COMPLETED",
+  "devCharges": 1,
+  "registrationCharges": 1,
+  "note": "Negative control: the shared components/bmr/tabs.tsx module. Holds one ACTIVE development charge and one ACTIVE registration charge, so both previously remediated card lists must keep rendering after the Refunds tab change."
+}

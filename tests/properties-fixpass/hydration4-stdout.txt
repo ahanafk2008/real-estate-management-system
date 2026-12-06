@@ -1,0 +1,16 @@
+
+### after initial goto: total=0 errors=0 hydration=0
+
+### after search: total=8 errors=0 hydration=0
+
+### after chip: total=13 errors=0 hydration=0
+
+### after toggles: total=15 errors=0 hydration=0
+
+### after page 2: total=20 errors=0 hydration=0
+
+### after back to page 1: total=21 errors=0 hydration=0
+
+### after empty search: total=22 errors=0 hydration=0
+
+DONE hydration4

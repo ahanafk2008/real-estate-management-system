@@ -1,0 +1,12 @@
+﻿timestamp=2026-11-07T21:58:14.8841051+06:00
+--- 1a host port ---
+tcp_54998=True
+--- 1b port mapping ---
+0.0.0.0:54998
+[::]:54998
+--- 1c in-container identity ---
+postgres|7682311328174899237|00079|56
+--- 1d direct client identity ---
+direct_client|postgres|7682311328174899237|00079|56
+--- 1e linked ref (must not be target) ---
+niogbmdctvlncxnylfez

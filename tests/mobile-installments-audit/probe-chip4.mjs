@@ -1,0 +1,24 @@
+// Isolated Playwright click on Unpaid from clean base.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, login, mobileCtx, settle, OUT } from './lib.mjs';
+const COOKIE_FILE = path.join(OUT, '_cookies.json');
+const HEADLESS = process.env.HEADLESS !== '0';
+const browser = await chromium.launch({ headless: HEADLESS });
+let cookies = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf8'));
+const ctx = await mobileCtx(browser, cookies, 390, 844);
+const page = await ctx.newPage();
+await page.goto(BASE + '/financial/installments', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await settle(page, 'Installments');
+await page.waitForTimeout(800);
+const loc = page.locator('main a').filter({ hasText: /^Unpaid$/ }).first();
+console.log('COUNT ' + await page.locator('main a').filter({ hasText: /^Unpaid$/ }).count());
+await loc.scrollIntoViewIfNeeded().catch((e) => console.log('SCROLL_ERR ' + e));
+await page.waitForTimeout(300);
+await loc.click({ timeout: 8000 });
+console.log('CLICKED, waiting...');
+await page.waitForTimeout(2000);
+console.log('URL ' + page.url());
+await ctx.close();
+await browser.close();

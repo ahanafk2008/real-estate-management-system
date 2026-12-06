@@ -1,0 +1,11 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at step (E:\real-estate-management-system\tests\properties-fixpass\hydration3.mjs:23:14)
+    at async file:///E:/real-estate-management-system/tests/properties-fixpass/hydration3.mjs:38:1 {
+  log: []
+}
+
+Node.js v24.15.0

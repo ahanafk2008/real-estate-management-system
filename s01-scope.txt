@@ -1,0 +1,315 @@
+diff --git a/lib/repositories/settlement.repository.ts b/lib/repositories/settlement.repository.ts
+index a1f8d2b..58125cd 100644
+--- a/lib/repositories/settlement.repository.ts
++++ b/lib/repositories/settlement.repository.ts
+@@ -33,11 +33,35 @@ export async function earlySettlement(params: SettleParams): Promise<string> {
+ // settlement payment; `payments.created_at` = DB default `now()`, which is the
+ // transaction timestamp) and then writes the audit row
+ // (STATUS_CHANGE / bmr_accounts / 'early settlement completed') whose
+-// `created_at` is the same `now()`. No financial RPC creates more than one
+-// payment per transaction and a BMR can only be settled once (it must be
+-// ACTIVE), so the settlement payment of a completed BMR is uniquely the
+-// payment whose `created_at` equals that audit row's `created_at` on the same
+-// `bmr_id`. These helpers read that existing relationship; they never guess.
++// `created_at` is the same `now()`.
++//
++// S-01 REMEDIATION: sharing that transaction timestamp is NOT identity — a
++// batched transaction (the demo seed settles a BMR in the same transaction as
++// its other payments) gives every payment of the BMR that same `created_at`,
++// so "payment created in the settlement's transaction" matched 53 payments
++// where only 21 are genuine settlements. Identity therefore rests on the two
++// authoritative markers the database implementation itself writes:
++//
++//   1. RECEIPT FINGERPRINT — `early_settlement` exposes no receipt parameter:
++//      `record_payment.p_receipt_number` defaults to NULL and the RPC never
++//      passes one, so a genuine settlement payment ALWAYS has
++//      `receipt_number IS NULL`. A payment carrying a receipt number cannot be
++//      the settlement payment, regardless of when it was created.
++//
++//   2. EXPLICIT PAYMENT REFERENCE — `cancel_settlement` stamps
++//      `new_values.settlement_payment_id` on its 'settlement cancelled - BMR
++//      reopened' audit row: that named payment id IS the settlement payment
++//      (used directly by the cancelled list).
++//
++// The settlement-completion audit row is then BOUND to the payment created
++// for that settlement event (same `bmr_id`, same creation instant) so each
++// settlement payment points at its own event — binding runs only after the
++// fingerprint has rejected every receipted payment of the same transaction,
++// and it keeps receipt-less ordinary payments recorded outside any settlement
++// (e.g. a receipt-less instalment payment made on a later day) from ever
++// resolving to the settlement. Timestamp alone never decides identity: at
++// most one receipt-fingerprinted payment exists per BMR per settlement event,
++// because early_settlement creates exactly one payment per settlement.
+ // ---------------------------------------------------------------------------
+ 
+ const SETTLEMENT_AUDIT_FILTER = {
+@@ -52,10 +76,40 @@ const SETTLEMENT_CANCEL_AUDIT_FILTER = {
+   summary: "settlement cancelled - BMR reopened",
+ } as const;
+ 
+-/** The settlement-completion audit row for a payment's BMR, only if the payment was created in that same transaction (i.e. it IS the settlement payment). */
++const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
++
++/**
++ * `new_values.settlement_payment_id` from a cancel_settlement audit row — the
++ * explicit payment reference cancel_settlement stamps when it cancels a
++ * settlement (audit metadata, no inference involved).
++ */
++function settlementPaymentIdFromAuditMetadata(newValues: unknown): string | null {
++  if (!newValues || typeof newValues !== "object" || Array.isArray(newValues)) return null;
++  const value = (newValues as Record<string, unknown>)["settlement_payment_id"];
++  return typeof value === "string" && UUID_RE.test(value) ? value : null;
++}
++
++/**
++ * The settlement-completion audit row for a payment's BMR — non-null only
++ * when the payment IS the settlement payment of that BMR:
++ *
++ *   1. fingerprint: the payment must be receipt-less (early_settlement cannot
++ *      write a receipt number — see identity notes above). A payment with a
++ *      receipt is an ordinary payment by construction and is rejected before
++ *      any audit pairing runs, so merely sharing the settlement's transaction
++ *      timestamp can never make a payment a settlement payment;
++ *   2. binding: the receipt-fingerprinted payment must be the payment created
++ *      for the settlement event that wrote this audit row (same bmr_id, same
++ *      creation instant) — which excludes receipt-less ordinary payments of
++ *      the same BMR created outside the settlement.
++ */
+ export async function getSettlementAuditForPayment(
+-  payment: Pick<PaymentRow, "bmr_id" | "created_at">
++  payment: Pick<PaymentRow, "bmr_id" | "created_at" | "receipt_number">
+ ): Promise<{ id: string; entity_id: string; created_at: string } | null> {
++  // Identity marker first: early_settlement never passes a receipt number, so
++  // any payment that carries one is not the settlement payment.
++  if (payment.receipt_number != null) return null;
++
+   const supabase = await createClient();
+   const { data, error } = await supabase
+     .from("audit_logs")
+@@ -84,13 +138,17 @@ export async function getSettlementCancelAuditForBmr(bmrId: string): Promise<{ i
+ }
+ 
+ /**
+- * Active (not cancelled) settlements, read from the settlement identity: the
+- * settlement-completion audit row paired with the payment written in the same
+- * transaction. A settlement is active while that payment is ACTIVE;
++ * Active (not cancelled) settlements, read from the settlement identity: each
++ * settlement-completion audit row is resolved to THE payment created for that
++ * settlement event — restricted by the early_settlement receipt fingerprint
++ * (receipt_number IS NULL) and required to be the single fingerprinted
++ * payment bound to the event, so same-transaction ordinary payments are never
++ * listed and selection never depends on unordered rows or map last-wins.
++ * A settlement is active while that payment is ACTIVE;
+  * `cancel_settlement` flips the payment to CANCELLED before reopening the BMR,
+  * so a BMR has at most one active settlement at a time. This is the same
+- * read-only identity mechanism `listCancelledSettlements` and the settlement
+- * detail page use — no settlement table exists.
++ * read-only identity `listCancelledSettlements` and the settlement detail
++ * page use — no settlement table exists.
+  *
+  * Listed per audit row rather than per COMPLETED plot link, because a BMR
+  * without linked plots is settled exactly the same way (the property-status
+@@ -149,22 +207,43 @@ export async function listActiveSettlements(
+   if (auditsError) throwOnError(auditsError);
+   if (!audits || audits.length === 0) return { rows: [], total: 0 };
+ 
+-  // Pair every audit with the payment of its transaction (same bmr_id +
+-  // created_at); an audit whose payment is still ACTIVE is a live settlement.
++  // Resolve each settlement event to THE payment created for it. Candidates
++  // are restricted up front to receipt-less payments — the early_settlement
++  // receipt fingerprint — so same-transaction ordinary payments (which carry
++  // receipts) can never occupy a settlement slot, and a settlement row is
++  // emitted only when exactly one fingerprinted payment is bound to the
++  // event. No unordered-row / map last-wins selection: the map holds every
++  // candidate of an event and ambiguity is skipped, never guessed.
++  // An audit whose settlement payment is still ACTIVE is a live settlement.
+   const allBmrIds = [...new Set(audits.map((a) => a.entity_id))];
+-  const { data: allPayments, error: allPaymentsError } = await supabase
++  const { data: receiptlessPayments, error: allPaymentsError } = await supabase
+     .from("payments")
+     .select("id, bmr_id, created_at, status")
+-    .in("bmr_id", allBmrIds);
++    .in("bmr_id", allBmrIds)
++    .is("receipt_number", null);
+   if (allPaymentsError) throwOnError(allPaymentsError);
+ 
+-  const paymentKey = new Map(
+-    (allPayments ?? []).map((p) => [`${p.bmr_id}|${p.created_at}`, p])
+-  );
++  const candidatesByEvent = new Map<
++    string,
++    Array<{ id: string; bmr_id: string; created_at: string; status: string }>
++  >();
++  for (const p of receiptlessPayments ?? []) {
++    const key = `${p.bmr_id}|${p.created_at}`;
++    const bucket = candidatesByEvent.get(key);
++    if (bucket) bucket.push(p);
++    else candidatesByEvent.set(key, [p]);
++  }
++
+   const activeByBmr = new Map<string, string>();
+   for (const a of audits) {
+-    const payment = paymentKey.get(`${a.entity_id}|${a.created_at}`);
+-    if (payment && payment.status === "ACTIVE") {
++    const candidates = candidatesByEvent.get(`${a.entity_id}|${a.created_at}`) ?? [];
++    // Exactly one receipt-fingerprinted payment per settlement event
++    // (early_settlement creates exactly one). Anything else is not
++    // identifiable as THE settlement payment and is deliberately skipped
++    // rather than guessed from row order.
++    if (candidates.length !== 1) continue;
++    const payment = candidates[0];
++    if (payment.status === "ACTIVE") {
+       // At most one ACTIVE settlement payment per BMR; the overwrite is
+       // defensive only. Map insertion order keeps the newest-first ordering.
+       activeByBmr.set(a.entity_id, payment.id);
+@@ -201,9 +280,10 @@ export async function listActiveSettlements(
+ }
+ 
+ /**
+- * BMRs that had a settlement which was later cancelled.
+- * Finds BMRs with an 'early settlement completed' audit row whose
+- * settlement payment is now CANCELLED.
++ * BMRs whose settlement was later cancelled.
++ * Reads the settlement payment id directly from the cancel_settlement audit
++ * row's `new_values.settlement_payment_id` — an explicit payment reference,
++ * never inferred from timestamps or row order.
+  */
+ export interface CancelledSettlementRow {
+   bmrId: string;
+@@ -219,89 +299,67 @@ export async function listCancelledSettlements(options: { page: number; pageSize
+ 
+   const supabase = await createClient();
+ 
+-  // First, get ALL audit rows for completed settlements (for accurate total count)
+-  const { data: allAudits, error: allAuditsError, count: totalCount } = await supabase
++  // cancel_settlement stamps the settlement payment id on its audit row
++  // (new_values.settlement_payment_id) — the explicit payment reference, so
++  // no timestamp pairing, unordered-row scanning or map construction is
++  // involved. Newest cancellation first: deterministic ordering.
++  const { data: cancelAudits, error: cancelAuditsError } = await supabase
+     .from("audit_logs")
+-    .select("entity_id, created_at", { count: "exact" })
+-    .match(SETTLEMENT_AUDIT_FILTER)
++    .select("entity_id, created_at, new_values")
++    .match(SETTLEMENT_CANCEL_AUDIT_FILTER)
+     .order("created_at", { ascending: false });
+ 
+-  if (allAuditsError) throwOnError(allAuditsError);
++  if (cancelAuditsError) throwOnError(cancelAuditsError);
+ 
+-  if (!allAudits || allAudits.length === 0) {
+-    return { rows: [], total: totalCount ?? 0 };
++  const named: Array<{ bmrId: string; cancelledAt: string; paymentId: string }> = [];
++  for (const row of cancelAudits ?? []) {
++    const paymentId = settlementPaymentIdFromAuditMetadata(row.new_values);
++    if (paymentId) named.push({ bmrId: row.entity_id, cancelledAt: row.created_at, paymentId });
+   }
++  if (named.length === 0) return { rows: [], total: 0 };
+ 
+-  // Get settlement payments for ALL these BMRs to determine which are cancelled
+-  const allBmrIds = allAudits.map((a) => a.entity_id);
+-  const { data: allPayments, error: allPaymentsError } = await supabase
++  // The named payments themselves (RLS-scoped like every other read).
++  const { data: payments, error: paymentsError } = await supabase
+     .from("payments")
+-    .select("id, bmr_id, created_at, payment_date, status")
+-    .in("bmr_id", allBmrIds);
+-
+-  if (allPaymentsError) throwOnError(allPaymentsError);
+-
+-  const allPaymentKey = new Map(
+-    (allPayments ?? []).map((p) => [`${p.bmr_id}|${p.created_at}`, p])
+-  );
+-
+-  // Identify cancelled settlement audit indices
+-  const cancelledIndices: number[] = [];
+-  for (let i = 0; i < allAudits.length; i++) {
+-    const a = allAudits[i];
+-    const payment = allPaymentKey.get(`${a.entity_id}|${a.created_at}`);
+-    if (payment && payment.status === "CANCELLED") {
+-      cancelledIndices.push(i);
+-    }
+-  }
+-
+-  const totalCancelled = cancelledIndices.length;
+-
+-  if (totalCancelled === 0) {
+-    return { rows: [], total: 0 };
+-  }
+-
+-  // Build rows for ALL cancelled settlements (not just the page) so the
+-  // search filter below sees the full set and `total` is the filtered count.
+-  const cancelledAudits = cancelledIndices.map((i) => allAudits[i]);
+-  const cancelledBmrIds = cancelledAudits.map((a) => a.entity_id);
+-
+-  // Get BMR numbers and customer IDs for the cancelled BMRs
++    .select("id, payment_date, status")
++    .in(
++      "id",
++      named.map((n) => n.paymentId)
++    );
++  if (paymentsError) throwOnError(paymentsError);
++  const paymentMap = new Map((payments ?? []).map((p) => [p.id, p]));
++
++  // cancel_settlement flips the named payment to CANCELLED; a named payment
++  // that is missing (BMR removed) or not cancelled is not a cancelled
++  // settlement row.
++  const cancelled = named.filter((n) => paymentMap.get(n.paymentId)?.status === "CANCELLED");
++  if (cancelled.length === 0) return { rows: [], total: 0 };
++
++  // BMR numbers and customer IDs for the cancelled BMRs
+   const { data: bmrs, error: bmrsError } = await supabase
+     .from("bmr_accounts")
+     .select("id, bmr_number, customer_id")
+-    .in("id", cancelledBmrIds);
+-
++    .in(
++      "id",
++      [...new Set(cancelled.map((n) => n.bmrId))]
++    );
+   if (bmrsError) throwOnError(bmrsError);
+   const bmrMap = new Map((bmrs ?? []).map((b) => [b.id, b]));
+ 
+-  // Get cancellation audit timestamps for these BMRs
+-  const { data: cancelAudits, error: cancelAuditsError } = await supabase
+-    .from("audit_logs")
+-    .select("entity_id, created_at")
+-    .match(SETTLEMENT_CANCEL_AUDIT_FILTER)
+-    .in("entity_id", cancelledBmrIds);
+-
+-  if (cancelAuditsError) throwOnError(cancelAuditsError);
+-  const cancelAuditMap = new Map((cancelAudits ?? []).map((a) => [a.entity_id, a.created_at]));
+-
+-  // Build the row list for every cancelled settlement
++  // One row per cancellation audit, in the newest-first order above.
+   const rows: CancelledSettlementRow[] = [];
+-  for (const a of cancelledAudits) {
+-    const payment = allPaymentKey.get(`${a.entity_id}|${a.created_at}`);
+-    if (payment && payment.status === "CANCELLED") {
+-      const bmr = bmrMap.get(a.entity_id);
+-      if (bmr) {
+-        rows.push({
+-          bmrId: a.entity_id,
+-          bmrNumber: bmr.bmr_number,
+-          customerId: bmr.customer_id,
+-          settlementPaymentId: payment.id,
+-          settlementPaymentDate: payment.payment_date,
+-          cancelledAt: cancelAuditMap.get(a.entity_id) ?? a.created_at,
+-        });
+-      }
+-    }
++  for (const entry of cancelled) {
++    const bmr = bmrMap.get(entry.bmrId);
++    const payment = paymentMap.get(entry.paymentId);
++    if (!bmr || !payment) continue;
++    rows.push({
++      bmrId: entry.bmrId,
++      bmrNumber: bmr.bmr_number,
++      customerId: bmr.customer_id,
++      settlementPaymentId: entry.paymentId,
++      settlementPaymentDate: payment.payment_date,
++      cancelledAt: entry.cancelledAt,
++    });
+   }
+ 
+   // Search filter — same convention as the active list (numeric → BMR number,

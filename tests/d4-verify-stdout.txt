@@ -1,0 +1,157 @@
+logged in
+  PASS login: console clean at login
+
+===== 320px (full matrix) =====
+  PASS 320px: allocation step reached
+  PASS 320px R: no horizontal overflow: scrollWidth=320 innerWidth=320
+  PASS 320px R: amount input fully inside the viewport
+  PASS 320px A: Tab enters the allocation amount: amount
+  PASS 320px A: Ctrl+A/Backspace keeps the input mounted and the row checked: ""
+  PASS 320px A: focus stays in the amount input after clearing: amount
+  PASS 320px A: Continue disabled while the amount is empty
+  PASS 320px A: no layout jump when the amount clears: 83 -> 83
+  PASS 320px A: retyped 1500 stays in the field, still focused: "1500"
+  PASS 320px A: allocated / unallocated track the retyped amount: {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}
+  PASS 320px A: Continue still disabled while 1500 of 2800 is allocated
+  PASS 320px B: typing 0 keeps the input mounted / focused / selected: {"value": "0", "focus": "amount", "checked": true}
+  PASS 320px B: 0 -> .5 completes to 0.5 without losing the row: {"value": "0.5", "focus": "amount", "checked": true}
+  PASS 320px B: allocated picks up ৳0.5: {"Allocated": "\u09f30.5", "Unallocated": "\u09f32,799.5"}
+  PASS 320px C: empty amount keeps the row selected and the input mounted: {"focus": "amount", "checked": true}
+  PASS 320px C: empty amount keeps Continue disabled (incomplete allocation)
+  PASS 320px C: row is not replaced by 'Not selected': Installment 7 Available ৳3,000
+  PASS 320px D: 'Exceeds available' still shown: Installment 7 Available ৳3,000 Exceeds available
+  PASS 320px D: excess keeps the input mounted / focused / selected: {"focus": "amount", "value": "9999"}
+  PASS 320px D: Continue disabled on over-allocation
+  PASS 320px E: blur normalises the committed amount (2800.00 -> 2800): "2800"
+  PASS 320px E: Tab moves focus onward (never BODY): Allocate to Installment 8
+  PASS 320px E: valid allocation updates the totals and enables Continue: {"totals": {"Allocated": "\u09f32,800", "Unallocated": "\u09f30"}, "continueDisabled": false}
+  PASS 320px E: Shift+Tab returns to the amount input: amount
+  PASS 320px E: Auto-distribute still re-fills the row
+  PASS 320px E: Auto-distributed row holds the payment amount and Continue stays enabled: {"value": "2800", "continueDisabled": false}
+  PASS 320px E: Review renders the allocation: Back Record Payment Admin decides how the payment is allocated BMR #218 selected — you can switch below. SELECT BMR Find BMR 218 · Mahmud Hasan · DEMO
+
+===== 390px (full matrix) =====
+  PASS 390px: allocation step reached
+  PASS 390px R: no horizontal overflow: scrollWidth=390 innerWidth=390
+  PASS 390px R: amount input fully inside the viewport
+  PASS 390px A: Tab enters the allocation amount: amount
+  PASS 390px A: Ctrl+A/Backspace keeps the input mounted and the row checked: ""
+  PASS 390px A: focus stays in the amount input after clearing: amount
+  PASS 390px A: Continue disabled while the amount is empty
+  PASS 390px A: no layout jump when the amount clears: 83 -> 83
+  PASS 390px A: retyped 1500 stays in the field, still focused: "1500"
+  PASS 390px A: allocated / unallocated track the retyped amount: {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}
+  PASS 390px A: Continue still disabled while 1500 of 2800 is allocated
+  PASS 390px B: typing 0 keeps the input mounted / focused / selected: {"value": "0", "focus": "amount", "checked": true}
+  PASS 390px B: 0 -> .5 completes to 0.5 without losing the row: {"value": "0.5", "focus": "amount", "checked": true}
+  PASS 390px B: allocated picks up ৳0.5: {"Allocated": "\u09f30.5", "Unallocated": "\u09f32,799.5"}
+  PASS 390px C: empty amount keeps the row selected and the input mounted: {"focus": "amount", "checked": true}
+  PASS 390px C: empty amount keeps Continue disabled (incomplete allocation)
+  PASS 390px C: row is not replaced by 'Not selected': Installment 7 Available ৳3,000
+  PASS 390px D: 'Exceeds available' still shown: Installment 7 Available ৳3,000 Exceeds available
+  PASS 390px D: excess keeps the input mounted / focused / selected: {"focus": "amount", "value": "9999"}
+  PASS 390px D: Continue disabled on over-allocation
+  PASS 390px E: blur normalises the committed amount (2800.00 -> 2800): "2800"
+  PASS 390px E: Tab moves focus onward (never BODY): Allocate to Installment 8
+  PASS 390px E: valid allocation updates the totals and enables Continue: {"totals": {"Allocated": "\u09f32,800", "Unallocated": "\u09f30"}, "continueDisabled": false}
+  PASS 390px E: Shift+Tab returns to the amount input: amount
+  PASS 390px E: Auto-distribute still re-fills the row
+  PASS 390px E: Auto-distributed row holds the payment amount and Continue stays enabled: {"value": "2800", "continueDisabled": false}
+  PASS 390px E: Review renders the allocation: Back Record Payment Admin decides how the payment is allocated BMR #218 selected — you can switch below. SELECT BMR Find BMR 218 · Mahmud Hasan · DEMO
+
+===== 412px (full matrix) =====
+  PASS 412px: allocation step reached
+  PASS 412px R: no horizontal overflow: scrollWidth=412 innerWidth=412
+  PASS 412px R: amount input fully inside the viewport
+  PASS 412px A: Tab enters the allocation amount: amount
+  PASS 412px A: Ctrl+A/Backspace keeps the input mounted and the row checked: ""
+  PASS 412px A: focus stays in the amount input after clearing: amount
+  PASS 412px A: Continue disabled while the amount is empty
+  PASS 412px A: no layout jump when the amount clears: 83 -> 83
+  PASS 412px A: retyped 1500 stays in the field, still focused: "1500"
+  PASS 412px A: allocated / unallocated track the retyped amount: {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}
+  PASS 412px A: Continue still disabled while 1500 of 2800 is allocated
+  PASS 412px B: typing 0 keeps the input mounted / focused / selected: {"value": "0", "focus": "amount", "checked": true}
+  PASS 412px B: 0 -> .5 completes to 0.5 without losing the row: {"value": "0.5", "focus": "amount", "checked": true}
+  PASS 412px B: allocated picks up ৳0.5: {"Allocated": "\u09f30.5", "Unallocated": "\u09f32,799.5"}
+  PASS 412px C: empty amount keeps the row selected and the input mounted: {"focus": "amount", "checked": true}
+  PASS 412px C: empty amount keeps Continue disabled (incomplete allocation)
+  PASS 412px C: row is not replaced by 'Not selected': Installment 7 Available ৳3,000
+  PASS 412px D: 'Exceeds available' still shown: Installment 7 Available ৳3,000 Exceeds available
+  PASS 412px D: excess keeps the input mounted / focused / selected: {"focus": "amount", "value": "9999"}
+  PASS 412px D: Continue disabled on over-allocation
+  PASS 412px E: blur normalises the committed amount (2800.00 -> 2800): "2800"
+  PASS 412px E: Tab moves focus onward (never BODY): Allocate to Installment 8
+  PASS 412px E: valid allocation updates the totals and enables Continue: {"totals": {"Allocated": "\u09f32,800", "Unallocated": "\u09f30"}, "continueDisabled": false}
+  PASS 412px E: Shift+Tab returns to the amount input: amount
+  PASS 412px E: Auto-distribute still re-fills the row
+  PASS 412px E: Auto-distributed row holds the payment amount and Continue stays enabled: {"value": "2800", "continueDisabled": false}
+  PASS 412px E: Review renders the allocation: Back Record Payment Admin decides how the payment is allocated BMR #218 selected — you can switch below. SELECT BMR Find BMR 218 · Mahmud Hasan · DEMO
+
+===== 1280px (full matrix) =====
+  PASS 1280px: allocation step reached
+  PASS 1280px R: no horizontal overflow: scrollWidth=1265 innerWidth=1280
+  PASS 1280px R: amount input fully inside the viewport
+  PASS 1280px A: Tab enters the allocation amount: amount
+  PASS 1280px A: Ctrl+A/Backspace keeps the input mounted and the row checked: ""
+  PASS 1280px A: focus stays in the amount input after clearing: amount
+  PASS 1280px A: Continue disabled while the amount is empty
+  PASS 1280px A: no layout jump when the amount clears: 83 -> 83
+  PASS 1280px A: retyped 1500 stays in the field, still focused: "1500"
+  PASS 1280px A: allocated / unallocated track the retyped amount: {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}
+  PASS 1280px A: Continue still disabled while 1500 of 2800 is allocated
+  PASS 1280px B: typing 0 keeps the input mounted / focused / selected: {"value": "0", "focus": "amount", "checked": true}
+  PASS 1280px B: 0 -> .5 completes to 0.5 without losing the row: {"value": "0.5", "focus": "amount", "checked": true}
+  PASS 1280px B: allocated picks up ৳0.5: {"Allocated": "\u09f30.5", "Unallocated": "\u09f32,799.5"}
+  PASS 1280px C: empty amount keeps the row selected and the input mounted: {"focus": "amount", "checked": true}
+  PASS 1280px C: empty amount keeps Continue disabled (incomplete allocation)
+  PASS 1280px C: row is not replaced by 'Not selected': Installment 7 Available ৳3,000
+  PASS 1280px D: 'Exceeds available' still shown: Installment 7 Available ৳3,000 Exceeds available
+  PASS 1280px D: excess keeps the input mounted / focused / selected: {"focus": "amount", "value": "9999"}
+  PASS 1280px D: Continue disabled on over-allocation
+  PASS 1280px E: blur normalises the committed amount (2800.00 -> 2800): "2800"
+  PASS 1280px E: Tab moves focus onward (never BODY): Allocate to Installment 8
+  PASS 1280px E: valid allocation updates the totals and enables Continue: {"totals": {"Allocated": "\u09f32,800", "Unallocated": "\u09f30"}, "continueDisabled": false}
+  PASS 1280px E: Shift+Tab returns to the amount input: amount
+  PASS 1280px E: Auto-distribute still re-fills the row
+  PASS 1280px E: Auto-distributed row holds the payment amount and Continue stays enabled: {"value": "2800", "continueDisabled": false}
+  PASS 1280px E: Review renders the allocation: Back Record Payment Admin decides how the payment is allocated BMR #218 selected — you can switch below. SELECT BMR Find BMR 218 · Mahmud Hasan · DEMO
+
+===== 360px (responsive scan) =====
+  PASS 360px: allocation step reached
+  PASS 360px R: allocation row is readable: Installment 7 Available ৳3,000
+  PASS 360px R: no horizontal overflow: scrollWidth=360 innerWidth=360
+  PASS 360px R: amount input fully inside the viewport
+  PASS 360px R: clearing keeps the row selected and the field mounted: {"was": "2800", "focus": "amount", "checked": true}
+  PASS 360px R: no layout jump when clearing: 83 -> 83
+  PASS 360px R: retyping stays inside the viewport without overflow: {"totals": {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}, "overflow": false}
+
+===== 375px (responsive scan) =====
+  PASS 375px: allocation step reached
+  PASS 375px R: allocation row is readable: Installment 7 Available ৳3,000
+  PASS 375px R: no horizontal overflow: scrollWidth=375 innerWidth=375
+  PASS 375px R: amount input fully inside the viewport
+  PASS 375px R: clearing keeps the row selected and the field mounted: {"was": "2800", "focus": "amount", "checked": true}
+  PASS 375px R: no layout jump when clearing: 83 -> 83
+  PASS 375px R: retyping stays inside the viewport without overflow: {"totals": {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}, "overflow": false}
+
+===== 393px (responsive scan) =====
+  PASS 393px: allocation step reached
+  PASS 393px R: allocation row is readable: Installment 7 Available ৳3,000
+  PASS 393px R: no horizontal overflow: scrollWidth=393 innerWidth=393
+  PASS 393px R: amount input fully inside the viewport
+  PASS 393px R: clearing keeps the row selected and the field mounted: {"was": "2800", "focus": "amount", "checked": true}
+  PASS 393px R: no layout jump when clearing: 83 -> 83
+  PASS 393px R: retyping stays inside the viewport without overflow: {"totals": {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}, "overflow": false}
+
+===== 402px (responsive scan) =====
+  PASS 402px: allocation step reached
+  PASS 402px R: allocation row is readable: Installment 7 Available ৳3,000
+  PASS 402px R: no horizontal overflow: scrollWidth=402 innerWidth=402
+  PASS 402px R: amount input fully inside the viewport
+  PASS 402px R: clearing keeps the row selected and the field mounted: {"was": "2800", "focus": "amount", "checked": true}
+  PASS 402px R: no layout jump when clearing: 83 -> 83
+  PASS 402px R: retyping stays inside the viewport without overflow: {"totals": {"Allocated": "\u09f31,500", "Unallocated": "\u09f31,300"}, "overflow": false}
+  PASS console: no errors during the workflow
+
+138/138 checks passed

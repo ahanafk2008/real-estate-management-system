@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const cookies = JSON.parse(fs.readFileSync('tests/mobile-bmr-audit/_cookies.json', 'utf8'));
+console.log('n=' + cookies.length + ' names=' + cookies.map((c) => c.name).join(','));
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+await ctx.addCookies(cookies);
+const p = await ctx.newPage();
+await p.goto('http://localhost:3000/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=dev-charges', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(2500);
+console.log('URL=' + p.url());
+console.log('H1=' + ((await p.locator('main h1').first().textContent().catch(() => null)) || 'NULL').slice(0, 100));
+await ctx.close();
+await browser.close();

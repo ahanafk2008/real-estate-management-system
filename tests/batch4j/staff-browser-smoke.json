@@ -1,0 +1,143 @@
+{
+  "batch": "4J",
+  "account": "staff@rems-dev.test",
+  "baseUrl": "http://localhost:3000",
+  "generatedBy": "tests/batch4j/staff-qa.mjs",
+  "note": "Empty states are expected: the STAFF-owned dataset could not be created (see REPORT.md §6).",
+  "consoleErrorsTotal": 1,
+  "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "routes": [
+    {
+      "route": "/dashboard",
+      "finalUrl": "http://localhost:3000/dashboard",
+      "h1": "Dashboard",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Dashboard PORTFOLIO PULSE — SEPTEMBER 2026 0 Total collections recorded across active and historical BMR accounts in this workspace. CUSTOMERS 0 ACTIVE BMRS 0 PROPERTIES 0 INVENTORY COMPOSITION 0 plots total Available 0 ",
+      "screenshot": "screens/staff-dashboard.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/customers",
+      "finalUrl": "http://localhost:3000/customers",
+      "h1": "Customers",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Customers 0 customers No customers found",
+      "screenshot": "screens/staff-customers.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/bmrs",
+      "finalUrl": "http://localhost:3000/bmrs",
+      "h1": "BMR Accounts",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "BMR Accounts Search and manage booking-money accounts All Active Cancelled No BMR accounts found Try a different search or filter.",
+      "screenshot": "screens/staff-bmrs.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/bmrs/0dedbafb-1a51-46bf-8de1-a3ef4af90ff2",
+      "finalUrl": "http://localhost:3000/bmrs/0dedbafb-1a51-46bf-8de1-a3ef4af90ff2",
+      "h1": "404",
+      "h1Count": 1,
+      "emptyState": false,
+      "excerpt": "404 This page could not be found.",
+      "screenshot": "screens/staff-bmr-detail-admin-owned.png",
+      "newConsoleErrors": 1
+    },
+    {
+      "route": "/financial/payments",
+      "finalUrl": "http://localhost:3000/financial/payments",
+      "h1": "Payments",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Payments 0 payments All Active Cancelled Bounced No payments found",
+      "screenshot": "screens/staff-financial-payments.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/financial/installments",
+      "finalUrl": "http://localhost:3000/financial/installments",
+      "h1": "Installments",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "FINANCIAL Installments Manage scheduled customer installment payments All Active Cancelled All Paid Unpaid No installments Installments appear here once a BMR is created.",
+      "screenshot": "screens/staff-financial-installments.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/financial/dev-charges",
+      "finalUrl": "http://localhost:3000/financial/dev-charges",
+      "h1": "Development Charges",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Development Charges 0 charges All Active Cancelled All Paid Partially paid Unpaid No development charges Development charges appear here once one is added to a BMR.",
+      "screenshot": "screens/staff-financial-dev-charges.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/financial/registration-charges",
+      "finalUrl": "http://localhost:3000/financial/registration-charges",
+      "h1": "Registration Charges",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Registration Charges 0 charges All Active Voided No registration charges Registration charges appear here once one is added to a BMR.",
+      "screenshot": "screens/staff-financial-registration-charges.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/financial/refunds",
+      "finalUrl": "http://localhost:3000/financial/refunds",
+      "h1": "Refunds",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Refunds 0 refunds All Active Cancelled No refunds Refunds appear here once a payment is refunded.",
+      "screenshot": "screens/staff-financial-refunds.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/financial/settlements",
+      "finalUrl": "http://localhost:3000/financial/settlements",
+      "h1": "Settlements",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Settlements 0 active settlements · completed BMRs Active settlements No settlements yet Completed BMRs appear here once a settlement is recorded.",
+      "screenshot": "screens/staff-financial-settlements.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/land-registration",
+      "finalUrl": "http://localhost:3000/dashboard",
+      "h1": "Dashboard",
+      "h1Count": 1,
+      "emptyState": true,
+      "excerpt": "Dashboard PORTFOLIO PULSE — SEPTEMBER 2026 0 Total collections recorded across active and historical BMR accounts in this workspace. CUSTOMERS 0 ACTIVE BMRS 0 PROPERTIES 0 INVENTORY COMPOSITION 0 plots total Available 0 ",
+      "screenshot": "screens/staff-land-registration.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/documents",
+      "finalUrl": "http://localhost:3000/documents",
+      "h1": "Documents",
+      "h1Count": 1,
+      "emptyState": false,
+      "excerpt": "Back Documents Uploaded files live on customer and BMR records Customer documents NID, photographs and other customer files Browse customers → BMR documents Booking paperwork attached to a BMR account Browse BMR accounts",
+      "screenshot": "screens/staff-documents.png",
+      "newConsoleErrors": 0
+    },
+    {
+      "route": "/search",
+      "finalUrl": "http://localhost:3000/search",
+      "h1": "Search",
+      "h1Count": 1,
+      "emptyState": false,
+      "excerpt": "Search Search customers, BMRs, payments, properties and more",
+      "screenshot": "screens/staff-search.png",
+      "newConsoleErrors": 0
+    }
+  ]
+}

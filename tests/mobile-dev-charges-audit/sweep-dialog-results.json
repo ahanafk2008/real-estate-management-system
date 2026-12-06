@@ -1,0 +1,7492 @@
+{
+ "stage": "dialog",
+ "base": {
+  "320x568": {
+   "viewport": "320x568",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 196,
+    "y": 514,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 320,
+    "vh": 568,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 320,
+     "b": 568,
+     "w": 320,
+     "h": 568
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 304,
+     "b": 552,
+     "w": 288,
+     "h": 536
+    },
+    "panel": {
+     "scrollH": 534,
+     "clientH": 534,
+     "scrollW": 286,
+     "clientW": 286,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 303,
+      "b": 551,
+      "w": 286,
+      "h": 465
+     },
+     "scrollH": 773,
+     "clientH": 465,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 271,
+       "t": 29,
+       "r": 299,
+       "b": 73,
+       "w": 28,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 212,
+       "t": 391,
+       "r": 270,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 116,
+       "t": 433,
+       "r": 270,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 101,
+       "t": 475,
+       "r": 270,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 791,
+       "r": 153,
+       "b": 808,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 271,
+      "t": 29,
+      "r": 299,
+      "b": 73,
+      "w": 28,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 773,
+      "clientH": 465
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-320x568.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 308,
+     "scrollH": 773,
+     "clientH": 465
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 101,
+      "vh": 568
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 143,
+      "vh": 568
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 185,
+      "vh": 568
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 500,
+      "vh": 568
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 304,
+     "t": 16,
+     "b": 552,
+     "vw": 320,
+     "vh": 568
+    }
+   },
+   "shotBottom": "dialog-bottom-320x568.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-320x568.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "320x640": {
+   "viewport": "320x640",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 196,
+    "y": 514,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 320,
+     "b": 640,
+     "w": 320,
+     "h": 640
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 304,
+     "b": 624,
+     "w": 288,
+     "h": 608
+    },
+    "panel": {
+     "scrollH": 606,
+     "clientH": 606,
+     "scrollW": 286,
+     "clientW": 286,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 303,
+      "b": 623,
+      "w": 286,
+      "h": 537
+     },
+     "scrollH": 773,
+     "clientH": 537,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 271,
+       "t": 29,
+       "r": 299,
+       "b": 73,
+       "w": 28,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 212,
+       "t": 391,
+       "r": 270,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 116,
+       "t": 433,
+       "r": 270,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 101,
+       "t": 475,
+       "r": 270,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 791,
+       "r": 153,
+       "b": 808,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 271,
+      "t": 29,
+      "r": 299,
+      "b": 73,
+      "w": 28,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 773,
+      "clientH": 537
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-320x640.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 236,
+     "scrollH": 773,
+     "clientH": 537
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 173,
+      "vh": 640
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 215,
+      "vh": 640
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 257,
+      "vh": 640
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 572,
+      "vh": 640
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 304,
+     "t": 16,
+     "b": 624,
+     "vw": 320,
+     "vh": 640
+    }
+   },
+   "shotBottom": "dialog-bottom-320x640.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-320x640.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x640": {
+   "viewport": "360x640",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 236,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 360,
+    "vh": 640,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 360,
+     "b": 640,
+     "w": 360,
+     "h": 640
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 344,
+     "b": 624,
+     "w": 328,
+     "h": 608
+    },
+    "panel": {
+     "scrollH": 606,
+     "clientH": 606,
+     "scrollW": 326,
+     "clientW": 326,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 343,
+      "b": 623,
+      "w": 326,
+      "h": 537
+     },
+     "scrollH": 762,
+     "clientH": 537,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 307,
+       "t": 29,
+       "r": 339,
+       "b": 73,
+       "w": 32,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 252,
+       "t": 391,
+       "r": 310,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 156,
+       "t": 433,
+       "r": 310,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 141,
+       "t": 475,
+       "r": 310,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 307,
+      "t": 29,
+      "r": 339,
+      "b": 73,
+      "w": 32,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 537
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-360x640.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 225,
+     "scrollH": 762,
+     "clientH": 537
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 184,
+      "vh": 640
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 226,
+      "vh": 640
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 268,
+      "vh": 640
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 573,
+      "vh": 640
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 344,
+     "t": 16,
+     "b": 624,
+     "vw": 360,
+     "vh": 640
+    }
+   },
+   "shotBottom": "dialog-bottom-360x640.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-360x640.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x720": {
+   "viewport": "360x720",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 236,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 360,
+    "vh": 720,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 360,
+     "b": 720,
+     "w": 360,
+     "h": 720
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 344,
+     "b": 704,
+     "w": 328,
+     "h": 688
+    },
+    "panel": {
+     "scrollH": 686,
+     "clientH": 686,
+     "scrollW": 326,
+     "clientW": 326,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 343,
+      "b": 703,
+      "w": 326,
+      "h": 617
+     },
+     "scrollH": 762,
+     "clientH": 617,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 307,
+       "t": 29,
+       "r": 339,
+       "b": 73,
+       "w": 32,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 252,
+       "t": 391,
+       "r": 310,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 156,
+       "t": 433,
+       "r": 310,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 141,
+       "t": 475,
+       "r": 310,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 307,
+      "t": 29,
+      "r": 339,
+      "b": 73,
+      "w": 32,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 617
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-360x720.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 145,
+     "scrollH": 762,
+     "clientH": 617
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 264,
+      "vh": 720
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 306,
+      "vh": 720
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 348,
+      "vh": 720
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 653,
+      "vh": 720
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 344,
+     "t": 16,
+     "b": 704,
+     "vw": 360,
+     "vh": 720
+    }
+   },
+   "shotBottom": "dialog-bottom-360x720.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-360x720.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x780": {
+   "viewport": "360x780",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 236,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 360,
+    "vh": 780,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 360,
+     "b": 780,
+     "w": 360,
+     "h": 780
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 344,
+     "b": 764,
+     "w": 328,
+     "h": 748
+    },
+    "panel": {
+     "scrollH": 746,
+     "clientH": 746,
+     "scrollW": 326,
+     "clientW": 326,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 343,
+      "b": 763,
+      "w": 326,
+      "h": 677
+     },
+     "scrollH": 762,
+     "clientH": 677,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 307,
+       "t": 29,
+       "r": 339,
+       "b": 73,
+       "w": 32,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 252,
+       "t": 391,
+       "r": 310,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 156,
+       "t": 433,
+       "r": 310,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 141,
+       "t": 475,
+       "r": 310,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 307,
+      "t": 29,
+      "r": 339,
+      "b": 73,
+      "w": 32,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 677
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-360x780.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 85,
+     "scrollH": 762,
+     "clientH": 677
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 324,
+      "vh": 780
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 366,
+      "vh": 780
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 408,
+      "vh": 780
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 713,
+      "vh": 780
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 344,
+     "t": 16,
+     "b": 764,
+     "vw": 360,
+     "vh": 780
+    }
+   },
+   "shotBottom": "dialog-bottom-360x780.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-360x780.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "360x800": {
+   "viewport": "360x800",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 236,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 360,
+    "vh": 800,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 360,
+     "b": 800,
+     "w": 360,
+     "h": 800
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 344,
+     "b": 784,
+     "w": 328,
+     "h": 768
+    },
+    "panel": {
+     "scrollH": 766,
+     "clientH": 766,
+     "scrollW": 326,
+     "clientW": 326,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 343,
+      "b": 783,
+      "w": 326,
+      "h": 697
+     },
+     "scrollH": 762,
+     "clientH": 697,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 307,
+       "t": 29,
+       "r": 339,
+       "b": 73,
+       "w": 32,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 252,
+       "t": 391,
+       "r": 310,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 156,
+       "t": 433,
+       "r": 310,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 141,
+       "t": 475,
+       "r": 310,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 307,
+      "t": 29,
+      "r": 339,
+      "b": 73,
+      "w": 32,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 697
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-360x800.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 65,
+     "scrollH": 762,
+     "clientH": 697
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 344,
+      "vh": 800
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 386,
+      "vh": 800
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 428,
+      "vh": 800
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 733,
+      "vh": 800
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 344,
+     "t": 16,
+     "b": 784,
+     "vw": 360,
+     "vh": 800
+    }
+   },
+   "shotBottom": "dialog-bottom-360x800.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-360x800.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x667": {
+   "viewport": "375x667",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 251,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 375,
+    "vh": 667,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 375,
+     "b": 667,
+     "w": 375,
+     "h": 667
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 359,
+     "b": 651,
+     "w": 343,
+     "h": 635
+    },
+    "panel": {
+     "scrollH": 633,
+     "clientH": 633,
+     "scrollW": 341,
+     "clientW": 341,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 358,
+      "b": 650,
+      "w": 341,
+      "h": 564
+     },
+     "scrollH": 762,
+     "clientH": 564,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 321,
+       "t": 29,
+       "r": 354,
+       "b": 73,
+       "w": 33,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 267,
+       "t": 391,
+       "r": 325,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 171,
+       "t": 433,
+       "r": 325,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 156,
+       "t": 475,
+       "r": 325,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 321,
+      "t": 29,
+      "r": 354,
+      "b": 73,
+      "w": 33,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 564
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-375x667.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 198,
+     "scrollH": 762,
+     "clientH": 564
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 211,
+      "vh": 667
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 253,
+      "vh": 667
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 295,
+      "vh": 667
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 600,
+      "vh": 667
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 359,
+     "t": 16,
+     "b": 651,
+     "vw": 375,
+     "vh": 667
+    }
+   },
+   "shotBottom": "dialog-bottom-375x667.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-375x667.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "375x812": {
+   "viewport": "375x812",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 251,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 375,
+    "vh": 812,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 375,
+     "b": 812,
+     "w": 375,
+     "h": 812
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 359,
+     "b": 796,
+     "w": 343,
+     "h": 780
+    },
+    "panel": {
+     "scrollH": 778,
+     "clientH": 778,
+     "scrollW": 341,
+     "clientW": 341,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 358,
+      "b": 795,
+      "w": 341,
+      "h": 709
+     },
+     "scrollH": 762,
+     "clientH": 709,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 321,
+       "t": 29,
+       "r": 354,
+       "b": 73,
+       "w": 33,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 267,
+       "t": 391,
+       "r": 325,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 171,
+       "t": 433,
+       "r": 325,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 156,
+       "t": 475,
+       "r": 325,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 321,
+      "t": 29,
+      "r": 354,
+      "b": 73,
+      "w": 33,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 709
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-375x812.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 53,
+     "scrollH": 762,
+     "clientH": 709
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 356,
+      "vh": 812
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 398,
+      "vh": 812
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 440,
+      "vh": 812
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 745,
+      "vh": 812
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 359,
+     "t": 16,
+     "b": 796,
+     "vw": 375,
+     "vh": 812
+    }
+   },
+   "shotBottom": "dialog-bottom-375x812.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-375x812.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 266,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 390,
+     "b": 844,
+     "w": 390,
+     "h": 844
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 374,
+     "b": 828,
+     "w": 358,
+     "h": 812
+    },
+    "panel": {
+     "scrollH": 810,
+     "clientH": 810,
+     "scrollW": 356,
+     "clientW": 356,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 373,
+      "b": 827,
+      "w": 356,
+      "h": 741
+     },
+     "scrollH": 762,
+     "clientH": 741,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 334,
+       "t": 29,
+       "r": 369,
+       "b": 73,
+       "w": 35,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 282,
+       "t": 391,
+       "r": 340,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 186,
+       "t": 433,
+       "r": 340,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 171,
+       "t": 475,
+       "r": 340,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 334,
+      "t": 29,
+      "r": 369,
+      "b": 73,
+      "w": 35,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 741
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-390x844.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 21,
+     "scrollH": 762,
+     "clientH": 741
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 388,
+      "vh": 844
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 430,
+      "vh": 844
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 472,
+      "vh": 844
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 777,
+      "vh": 844
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 374,
+     "t": 16,
+     "b": 828,
+     "vw": 390,
+     "vh": 844
+    }
+   },
+   "shotBottom": "dialog-bottom-390x844.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-390x844.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x852": {
+   "viewport": "393x852",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 269,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 393,
+    "vh": 852,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 393,
+     "b": 852,
+     "w": 393,
+     "h": 852
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 377,
+     "b": 836,
+     "w": 361,
+     "h": 820
+    },
+    "panel": {
+     "scrollH": 818,
+     "clientH": 818,
+     "scrollW": 359,
+     "clientW": 359,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 376,
+      "b": 835,
+      "w": 359,
+      "h": 749
+     },
+     "scrollH": 762,
+     "clientH": 749,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 337,
+       "t": 29,
+       "r": 372,
+       "b": 73,
+       "w": 35,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 285,
+       "t": 391,
+       "r": 343,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 189,
+       "t": 433,
+       "r": 343,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 174,
+       "t": 475,
+       "r": 343,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 337,
+      "t": 29,
+      "r": 372,
+      "b": 73,
+      "w": 35,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 749
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-393x852.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 13,
+     "scrollH": 762,
+     "clientH": 749
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 396,
+      "vh": 852
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 438,
+      "vh": 852
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 480,
+      "vh": 852
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 785,
+      "vh": 852
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 377,
+     "t": 16,
+     "b": 836,
+     "vw": 393,
+     "vh": 852
+    }
+   },
+   "shotBottom": "dialog-bottom-393x852.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-393x852.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "393x873": {
+   "viewport": "393x873",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 269,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 393,
+    "vh": 873,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 393,
+     "b": 873,
+     "w": 393,
+     "h": 873
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 20,
+     "r": 377,
+     "b": 853,
+     "w": 361,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 359,
+     "clientW": 359,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 90,
+      "r": 376,
+      "b": 852,
+      "w": 359,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 337,
+       "t": 33,
+       "r": 372,
+       "b": 77,
+       "w": 35,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 285,
+       "t": 395,
+       "r": 343,
+       "b": 413,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 189,
+       "t": 437,
+       "r": 343,
+       "b": 455,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 174,
+       "t": 479,
+       "r": 343,
+       "b": 497,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 785,
+       "r": 153,
+       "b": 802,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 337,
+      "t": 33,
+      "r": 372,
+      "b": 77,
+      "w": 35,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-393x873.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 413,
+      "vh": 873
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 455,
+      "vh": 873
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 497,
+      "vh": 873
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 802,
+      "vh": 873
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 377,
+     "t": 20,
+     "b": 853,
+     "vw": 393,
+     "vh": 873
+    }
+   },
+   "shotBottom": "dialog-bottom-393x873.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-393x873.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "400x800": {
+   "viewport": "400x800",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 276,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 400,
+    "vh": 800,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 400,
+     "b": 800,
+     "w": 400,
+     "h": 800
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 384,
+     "b": 784,
+     "w": 368,
+     "h": 768
+    },
+    "panel": {
+     "scrollH": 766,
+     "clientH": 766,
+     "scrollW": 366,
+     "clientW": 366,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 383,
+      "b": 783,
+      "w": 366,
+      "h": 697
+     },
+     "scrollH": 762,
+     "clientH": 697,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 343,
+       "t": 29,
+       "r": 379,
+       "b": 73,
+       "w": 36,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 292,
+       "t": 391,
+       "r": 350,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 196,
+       "t": 433,
+       "r": 350,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 181,
+       "t": 475,
+       "r": 350,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 343,
+      "t": 29,
+      "r": 379,
+      "b": 73,
+      "w": 36,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 697
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-400x800.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 65,
+     "scrollH": 762,
+     "clientH": 697
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 344,
+      "vh": 800
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 386,
+      "vh": 800
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 428,
+      "vh": 800
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 733,
+      "vh": 800
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 384,
+     "t": 16,
+     "b": 784,
+     "vw": 400,
+     "vh": 800
+    }
+   },
+   "shotBottom": "dialog-bottom-400x800.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-400x800.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x869": {
+   "viewport": "412x869",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 288,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 412,
+    "vh": 869,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 412,
+     "b": 869,
+     "w": 412,
+     "h": 869
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 18,
+     "r": 396,
+     "b": 851,
+     "w": 380,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 378,
+     "clientW": 378,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 88,
+      "r": 395,
+      "b": 850,
+      "w": 378,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 354,
+       "t": 31,
+       "r": 391,
+       "b": 75,
+       "w": 37,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 304,
+       "t": 393,
+       "r": 362,
+       "b": 411,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 208,
+       "t": 435,
+       "r": 362,
+       "b": 453,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 193,
+       "t": 477,
+       "r": 362,
+       "b": 495,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 783,
+       "r": 153,
+       "b": 800,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 354,
+      "t": 31,
+      "r": 391,
+      "b": 75,
+      "w": 37,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-412x869.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 411,
+      "vh": 869
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 453,
+      "vh": 869
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 495,
+      "vh": 869
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 800,
+      "vh": 869
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 396,
+     "t": 18,
+     "b": 851,
+     "vw": 412,
+     "vh": 869
+    }
+   },
+   "shotBottom": "dialog-bottom-412x869.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-412x869.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "412x915": {
+   "viewport": "412x915",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 288,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 412,
+    "vh": 915,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 412,
+     "b": 915,
+     "w": 412,
+     "h": 915
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 41,
+     "r": 396,
+     "b": 874,
+     "w": 380,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 378,
+     "clientW": 378,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 111,
+      "r": 395,
+      "b": 873,
+      "w": 378,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 354,
+       "t": 54,
+       "r": 391,
+       "b": 98,
+       "w": 37,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 304,
+       "t": 416,
+       "r": 362,
+       "b": 434,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 208,
+       "t": 458,
+       "r": 362,
+       "b": 476,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 193,
+       "t": 500,
+       "r": 362,
+       "b": 518,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 806,
+       "r": 153,
+       "b": 823,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 354,
+      "t": 54,
+      "r": 391,
+      "b": 98,
+      "w": 37,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-412x915.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 434,
+      "vh": 915
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 476,
+      "vh": 915
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 518,
+      "vh": 915
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 823,
+      "vh": 915
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 396,
+     "t": 41,
+     "b": 874,
+     "vw": 412,
+     "vh": 915
+    }
+   },
+   "shotBottom": "dialog-bottom-412x915.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-412x915.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "414x896": {
+   "viewport": "414x896",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 290,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 414,
+    "vh": 896,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 414,
+     "b": 896,
+     "w": 414,
+     "h": 896
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 31,
+     "r": 398,
+     "b": 865,
+     "w": 382,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 380,
+     "clientW": 380,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 101,
+      "r": 397,
+      "b": 864,
+      "w": 380,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 356,
+       "t": 44,
+       "r": 393,
+       "b": 88,
+       "w": 37,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 306,
+       "t": 406,
+       "r": 364,
+       "b": 424,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 210,
+       "t": 448,
+       "r": 364,
+       "b": 466,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 195,
+       "t": 490,
+       "r": 364,
+       "b": 508,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 796,
+       "r": 153,
+       "b": 813,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 356,
+      "t": 44,
+      "r": 393,
+      "b": 88,
+      "w": 37,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-414x896.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 424,
+      "vh": 896
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 466,
+      "vh": 896
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 508,
+      "vh": 896
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 813,
+      "vh": 896
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 398,
+     "t": 31,
+     "b": 865,
+     "vw": 414,
+     "vh": 896
+    }
+   },
+   "shotBottom": "dialog-bottom-414x896.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-414x896.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "428x926": {
+   "viewport": "428x926",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 304,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 428,
+    "vh": 926,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 428,
+     "b": 926,
+     "w": 428,
+     "h": 926
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 46,
+     "r": 412,
+     "b": 880,
+     "w": 396,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 394,
+     "clientW": 394,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 116,
+      "r": 411,
+      "b": 879,
+      "w": 394,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 368,
+       "t": 59,
+       "r": 407,
+       "b": 103,
+       "w": 39,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 320,
+       "t": 421,
+       "r": 378,
+       "b": 439,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 224,
+       "t": 463,
+       "r": 378,
+       "b": 481,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 209,
+       "t": 505,
+       "r": 378,
+       "b": 523,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 811,
+       "r": 153,
+       "b": 828,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 368,
+      "t": 59,
+      "r": 407,
+      "b": 103,
+      "w": 39,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-428x926.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 439,
+      "vh": 926
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 481,
+      "vh": 926
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 523,
+      "vh": 926
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 828,
+      "vh": 926
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 412,
+     "t": 46,
+     "b": 880,
+     "vw": 428,
+     "vh": 926
+    }
+   },
+   "shotBottom": "dialog-bottom-428x926.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-428x926.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "430x932": {
+   "viewport": "430x932",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 306,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 430,
+    "vh": 932,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 430,
+     "b": 932,
+     "w": 430,
+     "h": 932
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 49,
+     "r": 414,
+     "b": 883,
+     "w": 398,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 396,
+     "clientW": 396,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 119,
+      "r": 413,
+      "b": 882,
+      "w": 396,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 370,
+       "t": 62,
+       "r": 409,
+       "b": 106,
+       "w": 39,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 322,
+       "t": 424,
+       "r": 380,
+       "b": 442,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 226,
+       "t": 466,
+       "r": 380,
+       "b": 484,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 211,
+       "t": 508,
+       "r": 380,
+       "b": 526,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 814,
+       "r": 153,
+       "b": 831,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 370,
+      "t": 62,
+      "r": 409,
+      "b": 106,
+      "w": 39,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-430x932.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 442,
+      "vh": 932
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 484,
+      "vh": 932
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 526,
+      "vh": 932
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 831,
+      "vh": 932
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 414,
+     "t": 49,
+     "b": 883,
+     "vw": 430,
+     "vh": 932
+    }
+   },
+   "shotBottom": "dialog-bottom-430x932.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-430x932.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x854": {
+   "viewport": "480x854",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 356,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 480,
+    "vh": 854,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 480,
+     "b": 854,
+     "w": 480,
+     "h": 854
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 16,
+     "r": 464,
+     "b": 838,
+     "w": 448,
+     "h": 822
+    },
+    "panel": {
+     "scrollH": 820,
+     "clientH": 820,
+     "scrollW": 446,
+     "clientW": 446,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 86,
+      "r": 463,
+      "b": 837,
+      "w": 446,
+      "h": 751
+     },
+     "scrollH": 762,
+     "clientH": 751,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 415,
+       "t": 29,
+       "r": 459,
+       "b": 73,
+       "w": 44,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 372,
+       "t": 391,
+       "r": 430,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 276,
+       "t": 433,
+       "r": 430,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 261,
+       "t": 475,
+       "r": 430,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 781,
+       "r": 153,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 415,
+      "t": 29,
+      "r": 459,
+      "b": 73,
+      "w": 44,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 751
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-480x854.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 11,
+     "scrollH": 762,
+     "clientH": 751
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 398,
+      "vh": 854
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 440,
+      "vh": 854
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 482,
+      "vh": 854
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 787,
+      "vh": 854
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 464,
+     "t": 16,
+     "b": 838,
+     "vw": 480,
+     "vh": 854
+    }
+   },
+   "shotBottom": "dialog-bottom-480x854.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-480x854.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "480x960": {
+   "viewport": "480x960",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 356,
+    "y": 496,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 480,
+    "vh": 960,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 480,
+     "b": 960,
+     "w": 480,
+     "h": 960
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 63,
+     "r": 464,
+     "b": 897,
+     "w": 448,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 446,
+     "clientW": 446,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 133,
+      "r": 463,
+      "b": 896,
+      "w": 446,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 415,
+       "t": 76,
+       "r": 459,
+       "b": 120,
+       "w": 44,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 372,
+       "t": 438,
+       "r": 430,
+       "b": 456,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 276,
+       "t": 480,
+       "r": 430,
+       "b": 498,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 261,
+       "t": 522,
+       "r": 430,
+       "b": 540,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 828,
+       "r": 153,
+       "b": 845,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 415,
+      "t": 76,
+      "r": 459,
+      "b": 120,
+      "w": 44,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-480x960.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 456,
+      "vh": 960
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 498,
+      "vh": 960
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 540,
+      "vh": 960
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 845,
+      "vh": 960
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 464,
+     "t": 63,
+     "b": 897,
+     "vw": 480,
+     "vh": 960
+    }
+   },
+   "shotBottom": "dialog-bottom-480x960.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-480x960.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "540x960": {
+   "viewport": "540x960",
+   "orientation": "portrait",
+   "problems": [],
+   "touchBtn": {
+    "x": 416,
+    "y": 454,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 540,
+    "vh": 960,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 540,
+     "b": 960,
+     "w": 540,
+     "h": 960
+    },
+    "panelRect": {
+     "l": 16,
+     "t": 63,
+     "r": 524,
+     "b": 897,
+     "w": 508,
+     "h": 833
+    },
+    "panel": {
+     "scrollH": 831,
+     "clientH": 831,
+     "scrollW": 506,
+     "clientW": 506,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 17,
+      "t": 133,
+      "r": 523,
+      "b": 896,
+      "w": 506,
+      "h": 762
+     },
+     "scrollH": 762,
+     "clientH": 762,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 475,
+       "t": 76,
+       "r": 519,
+       "b": 120,
+       "w": 44,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 432,
+       "t": 438,
+       "r": 490,
+       "b": 456,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 336,
+       "t": 480,
+       "r": 490,
+       "b": 498,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 321,
+       "t": 522,
+       "r": 490,
+       "b": 540,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 50,
+       "t": 828,
+       "r": 153,
+       "b": 845,
+       "w": 103,
+       "h": 17
+      },
+      "inView": true
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 475,
+      "t": 76,
+      "r": 519,
+      "b": 120,
+      "w": 44,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": []
+   },
+   "shotOpen": "dialog-open-540x960.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 0,
+     "scrollH": 762,
+     "clientH": 762
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": 456,
+      "vh": 960
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 498,
+      "vh": 960
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 540,
+      "vh": 960
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 845,
+      "vh": 960
+     }
+    ],
+    "panelAfter": {
+     "l": 16,
+     "r": 524,
+     "t": 63,
+     "b": 897,
+     "vw": 540,
+     "vh": 960
+    }
+   },
+   "shotBottom": "dialog-bottom-540x960.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-540x960.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:312"
+   ],
+   "touchBtn": {
+    "x": 444,
+    "y": 454,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 568,
+    "vh": 320,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 568,
+     "b": 320,
+     "w": 568,
+     "h": 320
+    },
+    "panelRect": {
+     "l": 28,
+     "t": 16,
+     "r": 540,
+     "b": 304,
+     "w": 512,
+     "h": 288
+    },
+    "panel": {
+     "scrollH": 286,
+     "clientH": 286,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 29,
+      "t": 86,
+      "r": 539,
+      "b": 303,
+      "w": 510,
+      "h": 217
+     },
+     "scrollH": 762,
+     "clientH": 217,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 491,
+       "t": 29,
+       "r": 535,
+       "b": 73,
+       "w": 44,
+       "h": 44
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 448,
+       "t": 391,
+       "r": 506,
+       "b": 409,
+       "w": 58,
+       "h": 18
+      },
+      "inView": false
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 352,
+       "t": 433,
+       "r": 506,
+       "b": 451,
+       "w": 154,
+       "h": 18
+      },
+      "inView": false
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 337,
+       "t": 475,
+       "r": 506,
+       "b": 493,
+       "w": 169,
+       "h": 18
+      },
+      "inView": false
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 62,
+       "t": 781,
+       "r": 165,
+       "b": 798,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 491,
+      "t": 29,
+      "r": 535,
+      "b": 73,
+      "w": 44,
+      "h": 44
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 762,
+      "clientH": 217
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-568x320.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 545,
+     "scrollH": 762,
+     "clientH": 217
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 312,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -136,
+      "vh": 320
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -94,
+      "vh": 320
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": -52,
+      "vh": 320
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 253,
+      "vh": 320
+     }
+    ],
+    "panelAfter": {
+     "l": 28,
+     "r": 540,
+     "t": 16,
+     "b": 304,
+     "vw": 568,
+     "vh": 320
+    }
+   },
+   "shotBottom": "dialog-bottom-568x320.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-568x320.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "640x360": {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:275"
+   ],
+   "touchBtn": {
+    "x": 504,
+    "y": 437,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 640,
+    "vh": 360,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 640,
+     "b": 360,
+     "w": 640,
+     "h": 360
+    },
+    "panelRect": {
+     "l": 64,
+     "t": 16,
+     "r": 576,
+     "b": 344,
+     "w": 512,
+     "h": 328
+    },
+    "panel": {
+     "scrollH": 326,
+     "clientH": 326,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 65,
+      "t": 74,
+      "r": 575,
+      "b": 343,
+      "w": 510,
+      "h": 269
+     },
+     "scrollH": 646,
+     "clientH": 269,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 535,
+       "t": 29,
+       "r": 567,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 484,
+       "t": 262,
+       "r": 542,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 388,
+       "t": 304,
+       "r": 542,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 373,
+       "t": 346,
+       "r": 542,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": false
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 98,
+       "t": 652,
+       "r": 201,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 535,
+      "t": 29,
+      "r": 567,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 269
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-640x360.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 377,
+     "scrollH": 646,
+     "clientH": 269
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 275,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -97,
+      "vh": 360
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -55,
+      "vh": 360
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": -13,
+      "vh": 360
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 292,
+      "vh": 360
+     }
+    ],
+    "panelAfter": {
+     "l": 64,
+     "r": 576,
+     "t": 16,
+     "b": 344,
+     "vw": 640,
+     "vh": 360
+    }
+   },
+   "shotBottom": "dialog-bottom-640x360.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-640x360.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "667x375": {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:267"
+   ],
+   "touchBtn": {
+    "x": 531,
+    "y": 437,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 667,
+    "vh": 375,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 667,
+     "b": 375,
+     "w": 667,
+     "h": 375
+    },
+    "panelRect": {
+     "l": 78,
+     "t": 16,
+     "r": 590,
+     "b": 359,
+     "w": 512,
+     "h": 343
+    },
+    "panel": {
+     "scrollH": 341,
+     "clientH": 341,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 79,
+      "t": 74,
+      "r": 589,
+      "b": 358,
+      "w": 510,
+      "h": 284
+     },
+     "scrollH": 646,
+     "clientH": 284,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 549,
+       "t": 29,
+       "r": 581,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 497,
+       "t": 262,
+       "r": 556,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 402,
+       "t": 304,
+       "r": 556,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 387,
+       "t": 346,
+       "r": 556,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 112,
+       "t": 652,
+       "r": 215,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 549,
+      "t": 29,
+      "r": 581,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 284
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-667x375.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 362,
+     "scrollH": 646,
+     "clientH": 284
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 267,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -82,
+      "vh": 375
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -40,
+      "vh": 375
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 2,
+      "vh": 375
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 307,
+      "vh": 375
+     }
+    ],
+    "panelAfter": {
+     "l": 78,
+     "r": 590,
+     "t": 16,
+     "b": 359,
+     "vw": 667,
+     "vh": 375
+    }
+   },
+   "shotBottom": "dialog-bottom-667x375.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-667x375.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "812x375": {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:248"
+   ],
+   "touchBtn": {
+    "x": 676,
+    "y": 418,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 812,
+    "vh": 375,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 812,
+     "b": 375,
+     "w": 812,
+     "h": 375
+    },
+    "panelRect": {
+     "l": 150,
+     "t": 16,
+     "r": 662,
+     "b": 359,
+     "w": 512,
+     "h": 343
+    },
+    "panel": {
+     "scrollH": 341,
+     "clientH": 341,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 151,
+      "t": 74,
+      "r": 661,
+      "b": 358,
+      "w": 510,
+      "h": 284
+     },
+     "scrollH": 646,
+     "clientH": 284,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 621,
+       "t": 29,
+       "r": 653,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 570,
+       "t": 262,
+       "r": 628,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 474,
+       "t": 304,
+       "r": 628,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 459,
+       "t": 346,
+       "r": 628,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 184,
+       "t": 652,
+       "r": 287,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 621,
+      "t": 29,
+      "r": 653,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 284
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-812x375.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 362,
+     "scrollH": 646,
+     "clientH": 284
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 248,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -82,
+      "vh": 375
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -40,
+      "vh": 375
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 2,
+      "vh": 375
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 307,
+      "vh": 375
+     }
+    ],
+    "panelAfter": {
+     "l": 150,
+     "r": 662,
+     "t": 16,
+     "b": 359,
+     "vw": 812,
+     "vh": 375
+    }
+   },
+   "shotBottom": "dialog-bottom-812x375.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-812x375.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "844x390": {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:22"
+   ],
+   "touchBtn": {
+    "x": 708,
+    "y": 376,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 844,
+    "vh": 390,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 844,
+     "b": 390,
+     "w": 844,
+     "h": 390
+    },
+    "panelRect": {
+     "l": 166,
+     "t": 16,
+     "r": 678,
+     "b": 374,
+     "w": 512,
+     "h": 358
+    },
+    "panel": {
+     "scrollH": 356,
+     "clientH": 356,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 167,
+      "t": 74,
+      "r": 677,
+      "b": 373,
+      "w": 510,
+      "h": 299
+     },
+     "scrollH": 646,
+     "clientH": 299,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 637,
+       "t": 29,
+       "r": 669,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 586,
+       "t": 262,
+       "r": 644,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 490,
+       "t": 304,
+       "r": 644,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 475,
+       "t": 346,
+       "r": 644,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 200,
+       "t": 652,
+       "r": 303,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 637,
+      "t": 29,
+      "r": 669,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 299
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-844x390.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 347,
+     "scrollH": 646,
+     "clientH": 299
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 22,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -67,
+      "vh": 390
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -25,
+      "vh": 390
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 17,
+      "vh": 390
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 322,
+      "vh": 390
+     }
+    ],
+    "panelAfter": {
+     "l": 166,
+     "r": 678,
+     "t": 16,
+     "b": 374,
+     "vw": 844,
+     "vh": 390
+    }
+   },
+   "shotBottom": "dialog-bottom-844x390.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-844x390.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "852x393": {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:19"
+   ],
+   "touchBtn": {
+    "x": 716,
+    "y": 376,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 852,
+    "vh": 393,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 852,
+     "b": 393,
+     "w": 852,
+     "h": 393
+    },
+    "panelRect": {
+     "l": 170,
+     "t": 16,
+     "r": 682,
+     "b": 377,
+     "w": 512,
+     "h": 361
+    },
+    "panel": {
+     "scrollH": 359,
+     "clientH": 359,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 171,
+      "t": 74,
+      "r": 681,
+      "b": 376,
+      "w": 510,
+      "h": 302
+     },
+     "scrollH": 646,
+     "clientH": 302,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 641,
+       "t": 29,
+       "r": 673,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 590,
+       "t": 262,
+       "r": 648,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 494,
+       "t": 304,
+       "r": 648,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 479,
+       "t": 346,
+       "r": 648,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 204,
+       "t": 652,
+       "r": 307,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 641,
+      "t": 29,
+      "r": 673,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 302
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-852x393.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 344,
+     "scrollH": 646,
+     "clientH": 302
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 19,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -64,
+      "vh": 393
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -22,
+      "vh": 393
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 20,
+      "vh": 393
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 325,
+      "vh": 393
+     }
+    ],
+    "panelAfter": {
+     "l": 170,
+     "r": 682,
+     "t": 16,
+     "b": 377,
+     "vw": 852,
+     "vh": 393
+    }
+   },
+   "shotBottom": "dialog-bottom-852x393.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-852x393.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "915x412": {
+   "viewport": "915x412",
+   "orientation": "landscape",
+   "problems": [],
+   "touchBtn": {
+    "x": 779,
+    "y": 376,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 915,
+    "vh": 412,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 915,
+     "b": 412,
+     "w": 915,
+     "h": 412
+    },
+    "panelRect": {
+     "l": 202,
+     "t": 16,
+     "r": 714,
+     "b": 396,
+     "w": 512,
+     "h": 380
+    },
+    "panel": {
+     "scrollH": 378,
+     "clientH": 378,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 203,
+      "t": 74,
+      "r": 713,
+      "b": 395,
+      "w": 510,
+      "h": 321
+     },
+     "scrollH": 646,
+     "clientH": 321,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 673,
+       "t": 29,
+       "r": 705,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 621,
+       "t": 262,
+       "r": 680,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 526,
+       "t": 304,
+       "r": 680,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 511,
+       "t": 346,
+       "r": 680,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 236,
+       "t": 652,
+       "r": 339,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 673,
+      "t": 29,
+      "r": 705,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 321
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-915x412.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 325,
+     "scrollH": 646,
+     "clientH": 321
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -45,
+      "vh": 412
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": -3,
+      "vh": 412
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 39,
+      "vh": 412
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 344,
+      "vh": 412
+     }
+    ],
+    "panelAfter": {
+     "l": 202,
+     "r": 714,
+     "t": 16,
+     "b": 396,
+     "vw": 915,
+     "vh": 412
+    }
+   },
+   "shotBottom": "dialog-bottom-915x412.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-915x412.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "932x430": {
+   "viewport": "932x430",
+   "orientation": "landscape",
+   "problems": [],
+   "touchBtn": {
+    "x": 796,
+    "y": 376,
+    "w": 91,
+    "h": 36,
+    "inViewH": true
+   },
+   "open": {
+    "vw": 932,
+    "vh": 430,
+    "open": true,
+    "count": 3,
+    "allDialogs": [
+     {
+      "state": null,
+      "inert": true,
+      "title": ""
+     },
+     {
+      "state": null,
+      "inert": false,
+      "title": ""
+     },
+     {
+      "state": "open",
+      "inert": false,
+      "title": "Development Charge DetailsRoad Development · BMR 313"
+     }
+    ],
+    "state": "open",
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "overlayRect": {
+     "l": 0,
+     "t": 0,
+     "r": 932,
+     "b": 430,
+     "w": 932,
+     "h": 430
+    },
+    "panelRect": {
+     "l": 210,
+     "t": 16,
+     "r": 722,
+     "b": 414,
+     "w": 512,
+     "h": 398
+    },
+    "panel": {
+     "scrollH": 396,
+     "clientH": 396,
+     "scrollW": 510,
+     "clientW": 510,
+     "overflowX": "hidden",
+     "overflowY": "hidden",
+     "maxWidth": "512px"
+    },
+    "bodyBox": {
+     "rect": {
+      "l": 211,
+      "t": 74,
+      "r": 721,
+      "b": 413,
+      "w": 510,
+      "h": 339
+     },
+     "scrollH": 646,
+     "clientH": 339,
+     "scrollTop": 0,
+     "overflowY": "auto"
+    },
+    "pills": [
+     "Active",
+     "Paid"
+    ],
+    "summaryLabels": [
+     "Amount",
+     "Paid",
+     "Outstanding"
+    ],
+    "kvRows": [
+     "Development Charge DetailsRoad Development · BMR 313",
+     "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+     "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+     "BMRBMR 313",
+     "CustomerMizanur Rahman Mollah",
+     "ProjectDEMO Riverside Extension",
+     "Property / plot—",
+     "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+     "ChargeRoad Development",
+     "RecordedSep 24, 2026, 06:02 PM"
+    ],
+    "paymentHistory": {
+     "empty": false,
+     "items": 1,
+     "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+    },
+    "buttons": [
+     {
+      "text": "",
+      "rect": {
+       "l": 681,
+       "t": 29,
+       "r": 713,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inView": true
+     }
+    ],
+    "links": [
+     {
+      "text": "BMR 313",
+      "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+      "rect": {
+       "l": 630,
+       "t": 262,
+       "r": 688,
+       "b": 280,
+       "w": 58,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "href": "/customers/00000000-0000-4000-8000-de0000000224",
+      "rect": {
+       "l": 534,
+       "t": 304,
+       "r": 688,
+       "b": 322,
+       "w": 154,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "href": "/projects/00000000-0000-4000-8000-de0000000003",
+      "rect": {
+       "l": 519,
+       "t": 346,
+       "r": 688,
+       "b": 364,
+       "w": 169,
+       "h": 18
+      },
+      "inView": true
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+      "rect": {
+       "l": 244,
+       "t": 652,
+       "r": 347,
+       "b": 669,
+       "w": 103,
+       "h": 17
+      },
+      "inView": false
+     }
+    ],
+    "closeBtn": {
+     "rect": {
+      "l": 681,
+      "t": 29,
+      "r": 713,
+      "b": 61,
+      "w": 32,
+      "h": 32
+     },
+     "inViewH": true,
+     "inViewV": true
+    },
+    "footer": null,
+    "overflowX": 0,
+    "inViewportH": true,
+    "panelOutsideV": false,
+    "bodyOverflow": "hidden",
+    "loading": false,
+    "error": false,
+    "focusTag": "BUTTON:",
+    "scrollers": [
+     {
+      "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+      "scrollH": 646,
+      "clientH": 339
+     }
+    ]
+   },
+   "shotOpen": "dialog-open-932x430.png",
+   "swipe": {
+    "scrolled": true,
+    "bottom": {
+     "scrollTop": 307,
+     "scrollH": 646,
+     "clientH": 339
+    },
+    "top": {
+     "scrollTop": 0
+    },
+    "bgScrollY": 0,
+    "linksAtBottom": [
+     {
+      "text": "BMR 313",
+      "b": -27,
+      "vh": 430
+     },
+     {
+      "text": "Mizanur Rahman Mollah",
+      "b": 15,
+      "vh": 430
+     },
+     {
+      "text": "DEMO Riverside Extension",
+      "b": 57,
+      "vh": 430
+     },
+     {
+      "text": "DEMO-RCP-0139",
+      "b": 362,
+      "vh": 430
+     }
+    ],
+    "panelAfter": {
+     "l": 210,
+     "r": 722,
+     "t": 16,
+     "b": 414,
+     "vw": 932,
+     "vh": 430
+    }
+   },
+   "shotBottom": "dialog-bottom-932x430.png",
+   "afterClose": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "reopen": {
+    "open": true,
+    "title": "Development Charge DetailsRoad Development · BMR 313",
+    "loading": false,
+    "error": false
+   },
+   "shotReopen": "dialog-reopen-932x430.png",
+   "afterEsc": {
+    "open": 0,
+    "bodyOverflow": ""
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  }
+ },
+ "problems": [
+  {
+   "viewport": "568x320",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:312"
+   ]
+  },
+  {
+   "viewport": "640x360",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:275"
+   ]
+  },
+  {
+   "viewport": "667x375",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:267"
+   ]
+  },
+  {
+   "viewport": "812x375",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:248"
+   ]
+  },
+  {
+   "viewport": "844x390",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:22"
+   ]
+  },
+  {
+   "viewport": "852x393",
+   "orientation": "landscape",
+   "problems": [
+    "dialog:bg-scroll-behind:19"
+   ]
+  }
+ ],
+ "ledgers": [
+  {
+   "viewport": "320x568",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "320x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x640",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x720",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x780",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "360x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x667",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "375x812",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "390x844",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x852",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "393x873",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "400x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x869",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "412x915",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "414x896",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "428x926",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "430x932",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x854",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "480x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "540x960",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "568x320",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "640x360",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "667x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "812x375",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "844x390",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "852x393",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "915x412",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "932x430",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  }
+ ],
+ "generatedAt": "2026-09-29T05:55:31.599Z"
+}

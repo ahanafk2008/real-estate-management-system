@@ -1,0 +1,1 @@
+http://127.0.0.1:54999/auth/v1/verify?token=pkce_bc5ddbe1fe01100daf2279b4a5c18f4380c8745b13228da127e7e2d8&type=signup&redirect_to=http://localhost:3000/auth/confirm

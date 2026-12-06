@@ -1,0 +1,62 @@
+1.53.0: Pulling from supabase/logflare
+v1.77.4: Pulling from supabase/edge-runtime
+v0.100.0: Pulling from supabase/postgres-meta
+2026.10.12-sha-3699278: Pulling from supabase/studio
+7fd1ebe418b5: Pulling fs layer
+a8de9fa05220: Pulling fs layer
+86db7dae1346: Pulling fs layer
+c8706a120d79: Pulling fs layer
+ae5d6c6b373f: Pulling fs layer
+3d7229f68518: Pulling fs layer
+6de2243f7511: Pulling fs layer
+f0400f4b55b0: Pulling fs layer
+d22c69a95cf4: Pulling fs layer
+2cfab517365c: Pulling fs layer
+a9ac7aa23d56: Pulling fs layer
+8a4221b43423: Pulling fs layer
+774043ccc8cc: Pulling fs layer
+6b96467f84f7: Pulling fs layer
+11f138902885: Pulling fs layer
+298a48d0e2b6: Pulling fs layer
+0a5cbc505071: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+c24bd21aa3de: Pulling fs layer
+cc4159e5a4f8: Pulling fs layer
+11cb06d6239f: Pulling fs layer
+b929505412f3: Pulling fs layer
+237c3da62b35: Pulling fs layer
+053e99c0c4dc: Pulling fs layer
+939b8a7b4a2d: Pulling fs layer
+7fd1ebe418b5: Pulling fs layer
+8e5c9597c72f: Pulling fs layer
+64d955bbedda: Pulling fs layer
+4fa31b6b4986: Pulling fs layer
+2cfab517365c: Pulling fs layer
+a8de9fa05220: Pulling fs layer
+f0400f4b55b0: Pulling fs layer
+69f18b263ee6: Pulling fs layer
+d22c69a95cf4: Pulling fs layer
+Digest: sha256:145325b7e39f8ef4931d6e8cfd3f6f4d655de09d72a2ccc96d9513542c2202bd
+Status: Downloaded newer image for public.ecr.aws/supabase/postgres-meta:v0.100.0
+public.ecr.aws/supabase/postgres-meta:v0.100.0
+Digest: sha256:9d9c8f8c462650b5a99789e1adc6906df85cfb15e2515a8a3b44953893434470
+Status: Downloaded newer image for public.ecr.aws/supabase/logflare:1.53.0
+public.ecr.aws/supabase/logflare:1.53.0
+Digest: sha256:948770ec467f00e6ae34c35018ef7cb23d7b30eb806b42c2cc0d7bcfdcf8a7a8
+Status: Downloaded newer image for public.ecr.aws/supabase/studio:2026.10.12-sha-3699278
+public.ecr.aws/supabase/studio:2026.10.12-sha-3699278
+Digest: sha256:ad45164b7548bf5820ed7be714789c17ac2865edce79a09cfb4c3756c3d365a8
+Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.77.4
+public.ecr.aws/supabase/edge-runtime:v1.77.4
+Starting database from backup...
+Starting containers...
+WARNING: Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375.
+See https://supabase.com/docs/guides/local-development/cli/getting-started?queryGroups=platform&platform=windows#running-supabase-locally for more details.
+Waiting for health checks...
+Started supabase local development setup.
+
+Local dev security notice
+All services bind to 0.0.0.0 (network-accessible, not just localhost)
+API keys and JWT secrets are shared defaults. Do not use in production
+Studio, pgMeta (/pg/*), and analytics have no authentication
+

@@ -1,0 +1,77 @@
+{
+ "page2": {
+  "main": "Settlements 16 active settlements · completed BMRs New Settlement Active settlements No settlements yet Completed BMRs appear here once a settlement is recorded.",
+  "rowCount": 0,
+  "cardCount": 0,
+  "nav": false,
+  "links": []
+ },
+ "cancelledPage4": {
+  "main": "Settlements 5 cancelled settlements Cancelled settlements No cancelled settlements Cancelled settlements appear here when a settlement is reversed.",
+  "rowCount": 0,
+  "nav": false
+ },
+ "regression": {
+  "regression": [
+   {
+    "url": "/financial/settlements",
+    "status": 200,
+    "h1": "Settlements",
+    "rows": 16,
+    "cards": 16,
+    "docOverflow": 0,
+    "tableScroll": {
+     "cw": 1120,
+     "sw": 1120
+    }
+   },
+   {
+    "url": "/financial/settlements?q=227",
+    "status": 200,
+    "h1": "Settlements",
+    "rows": 1,
+    "cards": 1,
+    "docOverflow": 0,
+    "tableScroll": {
+     "cw": 1120,
+     "sw": 1120
+    }
+   },
+   {
+    "url": "/financial/settlements?status=cancelled",
+    "status": 200,
+    "h1": "Settlements",
+    "rows": 5,
+    "cards": 5,
+    "docOverflow": 0,
+    "tableScroll": {
+     "cw": 1120,
+     "sw": 1120
+    }
+   },
+   {
+    "url": "/financial/settlements/new",
+    "status": 200,
+    "h1": "Early Settlement",
+    "rows": 0,
+    "cards": 0,
+    "docOverflow": 0,
+    "tableScroll": null
+   },
+   {
+    "url": "/financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3",
+    "status": 200,
+    "h1": "Settlement",
+    "rows": 50,
+    "cards": 0,
+    "docOverflow": 0,
+    "tableScroll": {
+     "cw": 739,
+     "sw": 739
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "badResponses": []
+ }
+}

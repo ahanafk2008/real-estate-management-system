@@ -1,0 +1,1961 @@
+{
+ "_bmr": {
+  "bmrId": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+  "globalRows": 60
+ },
+ "w320": {
+  "vw": 320,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 1170,
+     "r": 139,
+     "b": 1189,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 122,
+     "t": 1335,
+     "r": 177,
+     "b": 1361,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 185,
+     "t": 1335,
+     "r": 240,
+     "b": 1361,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 248,
+     "t": 1335,
+     "r": 286,
+     "b": 1361,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 1170,
+     "r": 139,
+     "b": 1189,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 122,
+     "t": 1335,
+     "r": 177,
+     "b": 1361,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 185,
+     "t": 1335,
+     "r": 240,
+     "b": 1361,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 248,
+     "t": 1335,
+     "r": 286,
+     "b": 1361,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 191,
+    "t": 1044,
+    "r": 287,
+    "b": 1076,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 967,
+    "r": 304,
+    "b": 1011,
+    "w": 288,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w360": {
+  "vw": 360,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 964,
+     "r": 139,
+     "b": 984,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 162,
+     "t": 1129,
+     "r": 217,
+     "b": 1155,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 225,
+     "t": 1129,
+     "r": 280,
+     "b": 1155,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 288,
+     "t": 1129,
+     "r": 326,
+     "b": 1155,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 964,
+     "r": 139,
+     "b": 984,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 162,
+     "t": 1129,
+     "r": 217,
+     "b": 1155,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 225,
+     "t": 1129,
+     "r": 280,
+     "b": 1155,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 288,
+     "t": 1129,
+     "r": 326,
+     "b": 1155,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 231,
+    "t": 859,
+    "r": 327,
+    "b": 891,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 782,
+    "r": 344,
+    "b": 826,
+    "w": 328,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w375": {
+  "vw": 375,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 177,
+     "t": 1114,
+     "r": 232,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 240,
+     "t": 1114,
+     "r": 295,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 303,
+     "t": 1114,
+     "r": 341,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 177,
+     "t": 1114,
+     "r": 232,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 240,
+     "t": 1114,
+     "r": 295,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 303,
+     "t": 1114,
+     "r": 341,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 246,
+    "t": 844,
+    "r": 342,
+    "b": 876,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 767,
+    "r": 359,
+    "b": 811,
+    "w": 343,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w390": {
+  "vw": 390,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 192,
+     "t": 1114,
+     "r": 247,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 255,
+     "t": 1114,
+     "r": 310,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 318,
+     "t": 1114,
+     "r": 356,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 192,
+     "t": 1114,
+     "r": 247,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 255,
+     "t": 1114,
+     "r": 310,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 318,
+     "t": 1114,
+     "r": 356,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 261,
+    "t": 844,
+    "r": 357,
+    "b": 876,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 767,
+    "r": 374,
+    "b": 811,
+    "w": 358,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w393": {
+  "vw": 393,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 195,
+     "t": 1114,
+     "r": 250,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 258,
+     "t": 1114,
+     "r": 313,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 321,
+     "t": 1114,
+     "r": 359,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 949,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 195,
+     "t": 1114,
+     "r": 250,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 258,
+     "t": 1114,
+     "r": 313,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 321,
+     "t": 1114,
+     "r": 359,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 264,
+    "t": 844,
+    "r": 360,
+    "b": 876,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 767,
+    "r": 377,
+    "b": 811,
+    "w": 361,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w402": {
+  "vw": 402,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 950,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 204,
+     "t": 1114,
+     "r": 259,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 267,
+     "t": 1114,
+     "r": 322,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 330,
+     "t": 1114,
+     "r": 368,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 950,
+     "r": 139,
+     "b": 969,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 204,
+     "t": 1114,
+     "r": 259,
+     "b": 1140,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 267,
+     "t": 1114,
+     "r": 322,
+     "b": 1140,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 330,
+     "t": 1114,
+     "r": 368,
+     "b": 1140,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 273,
+    "t": 844,
+    "r": 369,
+    "b": 876,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 767,
+    "r": 386,
+    "b": 811,
+    "w": 370,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w428": {
+  "vw": 428,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 916,
+     "r": 139,
+     "b": 936,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 230,
+     "t": 1081,
+     "r": 285,
+     "b": 1107,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 293,
+     "t": 1081,
+     "r": 348,
+     "b": 1107,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 356,
+     "t": 1081,
+     "r": 394,
+     "b": 1107,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 916,
+     "r": 139,
+     "b": 936,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 230,
+     "t": 1081,
+     "r": 285,
+     "b": 1107,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 293,
+     "t": 1081,
+     "r": 348,
+     "b": 1107,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 356,
+     "t": 1081,
+     "r": 394,
+     "b": 1107,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 299,
+    "t": 811,
+    "r": 395,
+    "b": 843,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 734,
+    "r": 412,
+    "b": 778,
+    "w": 396,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w430": {
+  "vw": 430,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 916,
+     "r": 139,
+     "b": 936,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 232,
+     "t": 1081,
+     "r": 287,
+     "b": 1107,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 295,
+     "t": 1081,
+     "r": 350,
+     "b": 1107,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 358,
+     "t": 1081,
+     "r": 396,
+     "b": 1107,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 916,
+     "r": 139,
+     "b": 936,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 232,
+     "t": 1081,
+     "r": 287,
+     "b": 1107,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 295,
+     "t": 1081,
+     "r": 350,
+     "b": 1107,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 358,
+     "t": 1081,
+     "r": 396,
+     "b": 1107,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 301,
+    "t": 811,
+    "r": 397,
+    "b": 843,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 734,
+    "r": 414,
+    "b": 778,
+    "w": 398,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w440": {
+  "vw": 440,
+  "vh": 844,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 898,
+     "r": 139,
+     "b": 917,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 242,
+     "t": 1062,
+     "r": 297,
+     "b": 1088,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 305,
+     "t": 1062,
+     "r": 360,
+     "b": 1088,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 368,
+     "t": 1062,
+     "r": 406,
+     "b": 1088,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 34,
+     "t": 898,
+     "r": 139,
+     "b": 917,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 242,
+     "t": 1062,
+     "r": 297,
+     "b": 1088,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 305,
+     "t": 1062,
+     "r": 360,
+     "b": 1088,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 368,
+     "t": 1062,
+     "r": 406,
+     "b": 1088,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 311,
+    "t": 811,
+    "r": 407,
+    "b": 843,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 16,
+    "t": 734,
+    "r": 424,
+    "b": 778,
+    "w": 408,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w768": {
+  "vw": 768,
+  "vh": 1024,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": false,
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": true,
+   "count": 1
+  },
+  "cardBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 46,
+     "t": 758,
+     "r": 151,
+     "b": 777,
+     "w": 105,
+     "h": 19
+    }
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 558,
+     "t": 877,
+     "r": 613,
+     "b": 903,
+     "w": 54,
+     "h": 26
+    }
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 621,
+     "t": 877,
+     "r": 676,
+     "b": 903,
+     "w": 56,
+     "h": 26
+    }
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 684,
+     "t": 877,
+     "r": 722,
+     "b": 903,
+     "w": 38,
+     "h": 26
+    }
+   }
+  ],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 46,
+     "t": 758,
+     "r": 151,
+     "b": 777,
+     "w": 105,
+     "h": 19
+    },
+    "visible": true
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 558,
+     "t": 877,
+     "r": 613,
+     "b": 903,
+     "w": 54,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 621,
+     "t": 877,
+     "r": 676,
+     "b": 903,
+     "w": 56,
+     "h": 26
+    },
+    "visible": true
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 684,
+     "t": 877,
+     "r": 722,
+     "b": 903,
+     "w": 38,
+     "h": 26
+    },
+    "visible": true
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 627,
+    "t": 669,
+    "r": 723,
+    "b": 701,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 24,
+    "t": 590,
+    "r": 744,
+    "b": 634,
+    "w": 720,
+    "h": 44
+   },
+   "visible": true
+  },
+  "offscreen": [],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "w1280": {
+  "vw": 1280,
+  "vh": 800,
+  "url": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d?tab=registration-charges",
+  "docOverflow": 0,
+  "table": {
+   "visible": true,
+   "rect": {
+    "l": 288,
+    "t": 734,
+    "r": 1062,
+    "b": 867,
+    "w": 774,
+    "h": 133
+   },
+   "head": "Charge typeAmountPaidOutstandingDue dateStatusActions",
+   "rows": 1
+  },
+  "cards": {
+   "present": true,
+   "visible": false,
+   "count": 1
+  },
+  "cardBtns": [],
+  "cardAllBtns": [
+   {
+    "text": "Registration Fee",
+    "rect": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false
+   },
+   {
+    "text": "Details",
+    "rect": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false
+   },
+   {
+    "text": "History",
+    "rect": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false
+   },
+   {
+    "text": "Edit",
+    "rect": {
+     "l": 0,
+     "t": 0,
+     "r": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    },
+    "visible": false
+   }
+  ],
+  "addBtn": {
+   "text": "Add charge",
+   "rect": {
+    "l": 811,
+    "t": 657,
+    "r": 907,
+    "b": 689,
+    "w": 96,
+    "h": 32
+   },
+   "visible": true
+  },
+  "headerText": "ChargesRegistration Charges1 active charge · ৳9,500 payable · ৳9,500 paid",
+  "innerOverflows": [
+   {
+    "tag": "DIV",
+    "cls": "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[6px] border",
+    "sw": 59,
+    "cw": 50
+   }
+  ],
+  "sectionTrigger": {
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false
+  },
+  "offscreen": [
+   {
+    "text": "Documents/bmrs/34cb76b8-a669-4",
+    "rect": {
+     "l": 1263,
+     "t": 583,
+     "r": 1357,
+     "b": 622,
+     "w": 94,
+     "h": 39
+    }
+   },
+   {
+    "text": "Activity/bmrs/34cb76b8-a669-4f",
+    "rect": {
+     "l": 1357,
+     "t": 583,
+     "r": 1427,
+     "b": 622,
+     "w": 71,
+     "h": 39
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "dialog320": {
+  "add": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "addListbox": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 352,
+     "r": 287,
+     "b": 672,
+     "w": 254,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "listboxClosedByEsc": true,
+  "addClosedByEsc": false,
+  "addClosedByOutside": false,
+  "details": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "detailsClosedByEsc": false,
+  "editBtn": {
+   "w": 38,
+   "h": 26
+  },
+  "edit": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "editListbox": {
+   "vw": 320,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 320,
+    "b": 844,
+    "w": 320,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 439,
+     "r": 287,
+     "b": 759,
+     "w": 254,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "editClosedByEsc": false,
+  "section": {
+   "l": 16,
+   "r": 304,
+   "w": 288,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "dialog390": {
+  "add": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "addListbox": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 352,
+     "r": 357,
+     "b": 672,
+     "w": 324,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "listboxClosedByEsc": true,
+  "addClosedByEsc": false,
+  "addClosedByOutside": false,
+  "details": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "detailsClosedByEsc": false,
+  "editBtn": {
+   "w": 38,
+   "h": 26
+  },
+  "edit": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": null
+  },
+  "editListbox": {
+   "vw": 390,
+   "vh": 844,
+   "found": true,
+   "panel": {
+    "l": 0,
+    "t": 0,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 844
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "footerBtns": [],
+   "bodyOverflow": "hidden",
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 415,
+     "r": 357,
+     "b": 735,
+     "w": 324,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "editClosedByEsc": false,
+  "section": {
+   "l": 16,
+   "r": 374,
+   "w": 358,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ }
+}

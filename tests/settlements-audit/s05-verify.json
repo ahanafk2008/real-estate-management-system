@@ -1,0 +1,204 @@
+{
+ "fixtures": {
+  "b307": {
+   "bmr_number": 307,
+   "status": "COMPLETED"
+  },
+  "act": {
+   "bmr_id": "0dedbafb-1a51-46bf-8de1-a3ef4af90ff2",
+   "bmr_number": 100,
+   "bmr_status": "ACTIVE",
+   "remaining": "165600.00",
+   "full_name": "Asif Rahman (fake)"
+  },
+  "can": {
+   "bmr_id": "75ce5feb-7d2b-4460-acca-cee25867bed6",
+   "bmr_number": 315,
+   "bmr_status": "CANCELLED",
+   "full_name": "Abdul Malek"
+  }
+ },
+ "desktop": {
+  "active": {
+   "url": "http://localhost:3000/financial/settlements/new?bmr=0dedbafb-1a51-46bf-8de1-a3ef4af90ff2",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR Back Early Settlement Pay the entire remaining balance in one go BMR #100 selected — you can switch below. SELECT ACTIVE BMR Search by BMR number or customer name Find BMR 100 · Asif Rahman (fake) Fake Alpha Residential Booking money ৳60,000 Installments ৳75,600 Dev charges ৳30,000 Total due ৳1,65,600 PAYMENT DATE * METHOD * Cash Settlement is Cash or Bank only NOTES Review settlement",
+   "errorBoundary": false,
+   "reviewBtn": true,
+   "reviewDisabled": false,
+   "unavailable": false,
+   "currentActive": false,
+   "hasForm": true,
+   "totalDue": "1,65,600",
+   "bmrChip": "100",
+   "dialogOpen": false,
+   "consoleErrors": [],
+   "badResponses": [],
+   "totalDueMatches": true,
+   "bmrChipMatches": true,
+   "customerShown": true
+  },
+  "completed307": {
+   "url": "http://localhost:3000/financial/settlements/new?bmr=bef203ed-190c-46f3-a98c-752b4498d91f",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR Back Early Settlement Pay the entire remaining balance in one go BMR #307 selected — you can switch below. SELECT ACTIVE BMR Search by BMR number or customer name Find Settlement unavailable BMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above.",
+   "errorBoundary": false,
+   "reviewBtn": false,
+   "reviewDisabled": null,
+   "unavailable": true,
+   "currentActive": false,
+   "hasForm": false,
+   "totalDue": null,
+   "bmrChip": "307",
+   "dialogOpen": false,
+   "consoleErrors": [],
+   "badResponses": [],
+   "expectedStatus": "COMPLETED",
+   "showsTrueStatus": true,
+   "unavailableLine": "Settlement unavailable\n\nBMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above."
+  },
+  "cancelled": {
+   "url": "http://localhost:3000/financial/settlements/new?bmr=75ce5feb-7d2b-4460-acca-cee25867bed6",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin FINANCIAL Settlements Ctrl K 78 DA Dev Admin ADMINISTRATOR Back Early Settlement Pay the entire remaining balance in one go BMR #315 selected — you can switch below. SELECT ACTIVE BMR Search by BMR number or customer name Find Settlement unavailable BMR 315 is Cancelled — early settlement is only available while the BMR is active. Choose an active BMR above.",
+   "errorBoundary": false,
+   "reviewBtn": false,
+   "reviewDisabled": null,
+   "unavailable": true,
+   "currentActive": false,
+   "hasForm": false,
+   "totalDue": null,
+   "bmrChip": "315",
+   "dialogOpen": false,
+   "consoleErrors": [],
+   "badResponses": [],
+   "expectedStatus": "CANCELLED",
+   "showsTrueStatus": true
+  }
+ },
+ "dialog": {
+  "active": {
+   "open": true,
+   "text": "Settle this BMR? A single payment of ৳1,65,600 will cover every remaining obligation. The linked plots are marked COMPLETED. BMR 100 Current ACTIVE After COMPLETED This creates a payment record and cannot be undone. Cancel Confirm settlement",
+   "currentActive": true,
+   "confirmBtn": true,
+   "panelFits": true
+  }
+ },
+ "mobile": [
+  {
+   "w": 320,
+   "h": 568,
+   "active": {
+    "status": 200,
+    "overflowX": 0,
+    "reviewVisible": true,
+    "dateField": true,
+    "methodTrigger": true,
+    "notesField": true,
+    "consoleErrors": [],
+    "bad": []
+   },
+   "dialog320": {
+    "open": true,
+    "fits": true,
+    "confirmBtn": true
+   },
+   "ineligible390": null
+  },
+  {
+   "w": 360,
+   "h": 640,
+   "active": {
+    "status": 200,
+    "overflowX": 0,
+    "reviewVisible": true,
+    "dateField": true,
+    "methodTrigger": true,
+    "notesField": true,
+    "consoleErrors": [],
+    "bad": []
+   },
+   "dialog320": null,
+   "ineligible390": null
+  },
+  {
+   "w": 375,
+   "h": 667,
+   "active": {
+    "status": 200,
+    "overflowX": 0,
+    "reviewVisible": true,
+    "dateField": true,
+    "methodTrigger": true,
+    "notesField": true,
+    "consoleErrors": [],
+    "bad": []
+   },
+   "dialog320": null,
+   "ineligible390": null
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "active": {
+    "status": 200,
+    "overflowX": 0,
+    "reviewVisible": true,
+    "dateField": true,
+    "methodTrigger": true,
+    "notesField": true,
+    "consoleErrors": [],
+    "bad": []
+   },
+   "dialog320": null,
+   "ineligible390": {
+    "url": "http://localhost:3000/financial/settlements/new?bmr=bef203ed-190c-46f3-a98c-752b4498d91f",
+    "status": 200,
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings Signed in as Dev Admin Sign out FINANCIAL Settlements 78 Back Early Settlement Pay the entire remaining balance in one go BMR #307 selected — you can switch below. SELECT ACTIVE BMR Search by BMR number or customer name Find Settlement unavailable BMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above.",
+    "errorBoundary": false,
+    "reviewBtn": false,
+    "reviewDisabled": null,
+    "unavailable": true,
+    "currentActive": false,
+    "hasForm": false,
+    "totalDue": null,
+    "bmrChip": "307",
+    "dialogOpen": false,
+    "consoleErrors": [],
+    "badResponses": [],
+    "overflowX": 0,
+    "unavailableLine": "Settlement unavailable\n\nBMR 307 is Completed — early settlement is only available while the BMR is active. Choose an active BMR above."
+   }
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "active": {
+    "status": 200,
+    "overflowX": 0,
+    "reviewVisible": true,
+    "dateField": true,
+    "methodTrigger": true,
+    "notesField": true,
+    "consoleErrors": [],
+    "bad": []
+   },
+   "dialog320": null,
+   "ineligible390": null
+  }
+ ],
+ "counts": {
+  "before": {
+   "payments": 183,
+   "allocs": 1280,
+   "audits": 2110
+  },
+  "after": {
+   "payments": 183,
+   "allocs": 1280,
+   "audits": 2110
+  },
+  "mutated": false
+ }
+}

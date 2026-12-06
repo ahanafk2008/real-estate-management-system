@@ -1,0 +1,872 @@
+{
+ "auditTsCollisions": [
+  {
+   "entity_id": "e68849ea-4edc-41b6-8657-3e53da4c2eef",
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "167dc3c0-96eb-4475-92cb-b4c03a38feab",
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "bef203ed-190c-46f3-a98c-752b4498d91f",
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "678ea398-0823-4e77-8f0d-377504240998",
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "aa7a1510-9566-4dcf-ade5-c8b25dd2a801",
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payments_at_ts": 5
+  },
+  {
+   "entity_id": "29e5aedf-a3df-422c-aeef-49aa60c287b1",
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payments_at_ts": 4
+  },
+  {
+   "entity_id": "e5100af4-aae5-46fb-9d97-1c910d2c7d24",
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payments_at_ts": 4
+  },
+  {
+   "entity_id": "7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payments_at_ts": 3
+  },
+  {
+   "entity_id": "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+   "created_at": "2026-09-23T08:09:35.076Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+   "created_at": "2026-09-21T16:55:39.475Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+   "created_at": "2026-09-21T16:53:33.772Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+   "created_at": "2026-09-21T16:49:24.914Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "461f8253-6780-483b-8b92-77ebb5f98b72",
+   "created_at": "2026-09-11T16:30:50.732Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "3f2515f5-0362-4a2a-af9d-539699992df4",
+   "created_at": "2026-09-11T12:26:19.609Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+   "created_at": "2026-09-11T12:25:20.928Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "10c11513-1066-40e6-88a4-0e5c2472c4d7",
+   "created_at": "2026-09-11T12:24:55.725Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "813373a7-cada-4bb1-9273-becc9efc1447",
+   "created_at": "2026-09-11T12:24:22.651Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "8959ab03-82f5-4bae-ba40-ea4a7386257b",
+   "created_at": "2026-09-11T12:20:26.700Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "a2f8b8ba-c56b-41ff-9967-1c0fdd2b84fe",
+   "created_at": "2026-09-11T12:18:27.295Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "b655f0ff-2e32-4827-aae3-db68feacd430",
+   "created_at": "2026-09-11T07:08:01.946Z",
+   "payments_at_ts": 1
+  },
+  {
+   "entity_id": "12cfdf44-eac3-43e0-948b-3c2eac6cb52c",
+   "created_at": "2026-09-08T06:26:18.679Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "e3862014-e337-491b-a4e9-f120b5ff922e",
+   "created_at": "2026-09-08T06:26:18.679Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "c0fedb3b-725d-4ef7-a92c-5a639c1c1ed7",
+   "created_at": "2026-09-08T06:26:18.679Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "b28001a8-58d6-43f3-871d-e7fda49c0906",
+   "created_at": "2026-09-08T06:26:18.679Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "bef6dd71-21f3-4d13-899c-6925aa31b545",
+   "created_at": "2026-09-07T18:02:17.622Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "b510d023-2129-438b-891e-5972337c3cb9",
+   "created_at": "2026-09-07T18:02:17.622Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "46dc55d0-7afb-468d-b0a9-1c2a503f632f",
+   "created_at": "2026-09-07T18:02:17.622Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "4416941d-2514-42a7-b43c-39434b437425",
+   "created_at": "2026-09-07T18:02:17.622Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "a75594df-5faf-4d05-8965-4f1f337d7340",
+   "created_at": "2026-09-07T17:56:44.204Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "b2bf0774-9786-4431-933b-990c0ad2be02",
+   "created_at": "2026-09-07T17:56:44.204Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "a928fc6e-fa83-4fb4-9c73-462bf6428da8",
+   "created_at": "2026-09-07T17:56:44.204Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "cd30520d-662a-4904-b3eb-7e5565a7a142",
+   "created_at": "2026-09-07T17:56:44.204Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "c5f629b2-8db3-4e6b-bcfb-80222f1213f0",
+   "created_at": "2026-09-07T17:17:25.489Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "c4d24331-21ea-4263-9e92-8612a7893137",
+   "created_at": "2026-09-07T17:17:25.489Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "f4925ef9-6257-4fc9-ac21-2f6ea949e6a1",
+   "created_at": "2026-09-07T17:17:25.489Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "2e6f464c-cefc-4850-aa7d-4272b0972d17",
+   "created_at": "2026-09-07T17:17:25.489Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "fef6c525-9d23-4c37-bb2a-399647fa8e93",
+   "created_at": "2026-09-06T16:21:08.602Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "e165f1f8-40f3-4a23-9714-d0e9eb270561",
+   "created_at": "2026-09-06T16:21:08.602Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "7a589da4-a6fa-40f7-86d6-a9b353ccf849",
+   "created_at": "2026-09-06T08:13:42.529Z",
+   "payments_at_ts": 0
+  },
+  {
+   "entity_id": "94de90bd-e602-44f6-a487-01a0e1d506b4",
+   "created_at": "2026-09-06T08:13:42.529Z",
+   "payments_at_ts": 0
+  }
+ ],
+ "collisionPayments": [
+  {
+   "bmr_number": 216,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+   "amount": "291000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-08-28T18:00:00.000Z",
+   "allocs": 53,
+   "active_allocs": 53,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 216,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "4f610b3c-e331-481b-80d0-a501aa0be882",
+   "amount": "45000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money for plots DEMO-301/302/303",
+   "method": "CASH",
+   "payment_date": "2026-05-10T18:00:00.000Z",
+   "allocs": 3,
+   "active_allocs": 3,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 216,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "d91645fe-dc01-4062-8712-72e45e8d4212",
+   "amount": "8000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-2 by bank transfer",
+   "method": "BANK",
+   "payment_date": "2026-06-14T18:00:00.000Z",
+   "allocs": 2,
+   "active_allocs": 2,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 216,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "8e3258b8-e7d6-40e9-a646-517c84482895",
+   "amount": "4000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee partial payment",
+   "method": "MOBILE_BANKING",
+   "payment_date": "2026-08-23T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 217,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "2b72c13a-9358-403b-8f12-79960d4675bd",
+   "amount": "100000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-20",
+   "method": "BANK",
+   "payment_date": "2026-03-11T18:00:00.000Z",
+   "allocs": 20,
+   "active_allocs": 20,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 217,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "6e2a40c3-bad5-4d41-b5fb-f0b1983c6f80",
+   "amount": "100000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 21-40",
+   "method": "BANK",
+   "payment_date": "2026-04-10T18:00:00.000Z",
+   "allocs": 20,
+   "active_allocs": 20,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 217,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "ca3bf684-3242-48c9-bef5-a7f1537c1095",
+   "amount": "58000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: early settlement of remaining balance",
+   "method": "BANK",
+   "payment_date": "2026-08-28T18:00:00.000Z",
+   "allocs": 11,
+   "active_allocs": 11,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 217,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "2ac5f1f4-f831-4432-9532-9a05983fec9f",
+   "amount": "40000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "BANK",
+   "payment_date": "2026-02-19T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 217,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "9bc11dd3-be50-48af-b2ab-4712e91a881e",
+   "amount": "20000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO utility connection in full",
+   "method": "CASH",
+   "payment_date": "2026-04-20T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 218,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+   "amount": "138000.00",
+   "status": "CANCELLED",
+   "notes": "DEMO: settlement for the reversal test",
+   "method": "CASH",
+   "payment_date": "2026-09-02T18:00:00.000Z",
+   "allocs": 46,
+   "active_allocs": 0,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 218,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "amount": "45000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "CASH",
+   "payment_date": "2026-04-10T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 218,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "81ea631e-b6ed-4e94-bfb8-b322eabcbac3",
+   "amount": "15000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-5",
+   "method": "CASH",
+   "payment_date": "2026-05-10T18:00:00.000Z",
+   "allocs": 5,
+   "active_allocs": 5,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 220,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "3f27e316-cb1b-4197-a849-bfd8666df7d9",
+   "amount": "192600.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-08-28T18:00:00.000Z",
+   "allocs": 51,
+   "active_allocs": 51,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 220,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "4478bc00-77f7-43a9-9dfc-9e45230d22ae",
+   "amount": "25000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money partial",
+   "method": "CASH",
+   "payment_date": "2026-06-29T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 220,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "7c1f293c-05da-49e3-b694-90303ff00b73",
+   "amount": "18000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee in full + stamp duty partial (mixed)",
+   "method": "CHEQUE",
+   "payment_date": "2026-08-18T18:00:00.000Z",
+   "allocs": 2,
+   "active_allocs": 2,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 220,
+   "created_at": "2026-09-08T16:38:18.002Z",
+   "payment_id": "3728d6d1-015e-434c-808e-1c530efc480c",
+   "amount": "6400.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-2",
+   "method": "BANK",
+   "payment_date": "2026-07-24T18:00:00.000Z",
+   "allocs": 2,
+   "active_allocs": 2,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 301,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+   "amount": "150000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-08-29T18:00:00.000Z",
+   "allocs": 30,
+   "active_allocs": 30,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 301,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "c39dcd68-8200-4915-903e-3a0fb3694964",
+   "amount": "100000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-20",
+   "method": "BANK",
+   "payment_date": "2026-01-16T18:00:00.000Z",
+   "allocs": 20,
+   "active_allocs": 20,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 301,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "646bb729-75f5-4cc4-83ca-7a7aa7651007",
+   "amount": "55000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "BANK",
+   "payment_date": "2025-11-29T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 301,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "8532d5dd-5466-44d9-853a-14b2d200ce0d",
+   "amount": "18000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO utility connection in full",
+   "method": "BANK",
+   "payment_date": "2026-03-07T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 301,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "b784c130-f460-401c-bd80-66f185b2bceb",
+   "amount": "10000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee in full",
+   "method": "BANK",
+   "payment_date": "2026-08-24T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 305,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "d1c6bbe0-f834-4b3c-9bb3-616238cae9c7",
+   "amount": "135000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-30",
+   "method": "BANK",
+   "payment_date": "2026-04-26T18:00:00.000Z",
+   "allocs": 30,
+   "active_allocs": 30,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 305,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "7479ada5-336b-47f2-b8f0-69c95ec6a893",
+   "amount": "90000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-09-11T18:00:00.000Z",
+   "allocs": 20,
+   "active_allocs": 20,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 305,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "149339ab-1e75-42d6-b679-a11f7339aed1",
+   "amount": "55000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "BANK",
+   "payment_date": "2026-01-08T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 305,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "663d0f60-9ef3-4367-aa7c-45325ab9163d",
+   "amount": "20000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO utility connection in full",
+   "method": "BANK",
+   "payment_date": "2026-06-25T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 305,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "f3ce9df7-9b87-4e14-9c03-dab49157c549",
+   "amount": "9000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee in full",
+   "method": "BANK",
+   "payment_date": "2026-08-29T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 307,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "amount": "128000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-40",
+   "method": "BANK",
+   "payment_date": "2026-02-15T18:00:00.000Z",
+   "allocs": 40,
+   "active_allocs": 40,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 307,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "5b5b9465-c4a8-439d-9ff6-cdf8cfd1e2fb",
+   "amount": "50000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "BANK",
+   "payment_date": "2025-12-19T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 307,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "amount": "32000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-08-24T18:00:00.000Z",
+   "allocs": 10,
+   "active_allocs": 10,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 307,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "0b76f2c5-608a-4e68-a6fd-27cfbab2bf2b",
+   "amount": "22000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO road development in full",
+   "method": "BANK",
+   "payment_date": "2026-06-15T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 307,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "a5f3dfb9-c610-495c-8b75-6aaf7a7eccd0",
+   "amount": "14500.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee + mutation in full",
+   "method": "BANK",
+   "payment_date": "2026-08-14T18:00:00.000Z",
+   "allocs": 2,
+   "active_allocs": 2,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 311,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "d5c4b563-bcaf-4637-bf7c-5f330cc317cd",
+   "amount": "160000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-32",
+   "method": "BANK",
+   "payment_date": "2026-03-17T18:00:00.000Z",
+   "allocs": 32,
+   "active_allocs": 32,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 311,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "c8a383f9-b305-4bb2-be84-de8a9fc41835",
+   "amount": "90000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-09-08T18:00:00.000Z",
+   "allocs": 18,
+   "active_allocs": 18,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 311,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "fea826ea-07a2-416b-9bc3-b2f95cf95e88",
+   "amount": "57000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "CHEQUE",
+   "payment_date": "2025-11-09T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 311,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "016331e9-b3ab-4a1b-b5c2-fd7f7c08edf9",
+   "amount": "20000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO utility connection in full",
+   "method": "BANK",
+   "payment_date": "2026-05-26T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 311,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "37cd730c-475c-4a2d-8ae1-dad5414edcb0",
+   "amount": "8000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee in full",
+   "method": "BANK",
+   "payment_date": "2026-09-03T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 313,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "2cb659f9-3465-4c51-afc5-ddaca43c9257",
+   "amount": "75000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO: full settlement required before land registration",
+   "method": "BANK",
+   "payment_date": "2026-09-15T18:00:00.000Z",
+   "allocs": 25,
+   "active_allocs": 25,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 313,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "8220c79e-f7c3-481f-988f-cf514abe6f72",
+   "amount": "75000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO installments 1-25",
+   "method": "BANK",
+   "payment_date": "2026-04-06T18:00:00.000Z",
+   "allocs": 25,
+   "active_allocs": 25,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 313,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "64420bbe-91d2-471b-9840-d1f0d2883327",
+   "amount": "48000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO booking money in full",
+   "method": "BANK",
+   "payment_date": "2026-01-28T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 313,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "cb678b37-2a88-4665-823e-23769ed1b5af",
+   "amount": "24000.00",
+   "status": "ACTIVE",
+   "notes": "DEMO road development in full",
+   "method": "BANK",
+   "payment_date": "2026-06-05T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  },
+  {
+   "bmr_number": 313,
+   "created_at": "2026-09-24T18:02:29.816Z",
+   "payment_id": "3e6f5ebf-ac22-46fd-8655-e6599c4043b8",
+   "amount": "9500.00",
+   "status": "ACTIVE",
+   "notes": "DEMO registration fee in full",
+   "method": "BANK",
+   "payment_date": "2026-09-11T18:00:00.000Z",
+   "allocs": 1,
+   "active_allocs": 1,
+   "refunds": 0
+  }
+ ],
+ "collisionBmrs": [
+  {
+   "bmr_number": 216,
+   "bmr_id": "29e5aedf-a3df-422c-aeef-49aa60c287b1",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 4
+  },
+  {
+   "bmr_number": 217,
+   "bmr_id": "aa7a1510-9566-4dcf-ade5-c8b25dd2a801",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  },
+  {
+   "bmr_number": 218,
+   "bmr_id": "7a8ec0e3-730e-49c0-bc7a-8b5ed85a48ce",
+   "bmr_status": "ACTIVE",
+   "distinct_ts": 12,
+   "payments": 14
+  },
+  {
+   "bmr_number": 220,
+   "bmr_id": "e5100af4-aae5-46fb-9d97-1c910d2c7d24",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 4
+  },
+  {
+   "bmr_number": 223,
+   "bmr_id": "461f8253-6780-483b-8b92-77ebb5f98b72",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 3,
+   "payments": 3
+  },
+  {
+   "bmr_number": 225,
+   "bmr_id": "a2f8b8ba-c56b-41ff-9967-1c0fdd2b84fe",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 1
+  },
+  {
+   "bmr_number": 226,
+   "bmr_id": "8959ab03-82f5-4bae-ba40-ea4a7386257b",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 1
+  },
+  {
+   "bmr_number": 227,
+   "bmr_id": "813373a7-cada-4bb1-9273-becc9efc1447",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 1
+  },
+  {
+   "bmr_number": 228,
+   "bmr_id": "71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 1
+  },
+  {
+   "bmr_number": 229,
+   "bmr_id": "3f2515f5-0362-4a2a-af9d-539699992df4",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 1
+  },
+  {
+   "bmr_number": 230,
+   "bmr_id": "29761d06-78b7-4fb7-99f3-7b7ee35d5074",
+   "bmr_status": "ACTIVE",
+   "distinct_ts": 6,
+   "payments": 6
+  },
+  {
+   "bmr_number": 243,
+   "bmr_id": "10c11513-1066-40e6-88a4-0e5c2472c4d7",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 5,
+   "payments": 5
+  },
+  {
+   "bmr_number": 244,
+   "bmr_id": "b655f0ff-2e32-4827-aae3-db68feacd430",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 2,
+   "payments": 2
+  },
+  {
+   "bmr_number": 301,
+   "bmr_id": "e68849ea-4edc-41b6-8657-3e53da4c2eef",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  },
+  {
+   "bmr_number": 305,
+   "bmr_id": "167dc3c0-96eb-4475-92cb-b4c03a38feab",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  },
+  {
+   "bmr_number": 307,
+   "bmr_id": "bef203ed-190c-46f3-a98c-752b4498d91f",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  },
+  {
+   "bmr_number": 311,
+   "bmr_id": "678ea398-0823-4e77-8f0d-377504240998",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  },
+  {
+   "bmr_number": 313,
+   "bmr_id": "34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+   "bmr_status": "COMPLETED",
+   "distinct_ts": 1,
+   "payments": 5
+  }
+ ]
+}

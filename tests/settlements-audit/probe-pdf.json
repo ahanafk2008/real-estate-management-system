@@ -1,0 +1,44 @@
+[
+ {
+  "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+  "pageStatus": 200,
+  "title": "Settlement",
+  "dialogButtons": [
+   "",
+   "Cancel",
+   "Share PDF",
+   "Generate (5)"
+  ],
+  "state": {
+   "open": false
+  },
+  "consoleErrors": [],
+  "actionResponses": [
+   {
+    "status": 200,
+    "url": "http://localhost:3000/financial/settlements/25737291-9771-41ae-a1ec-86bddcbbade3"
+   }
+  ]
+ },
+ {
+  "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+  "pageStatus": 200,
+  "title": "Settlement",
+  "dialogButtons": [
+   "",
+   "Cancel",
+   "Share PDF",
+   "Generate (5)"
+  ],
+  "state": {
+   "open": false
+  },
+  "consoleErrors": [],
+  "actionResponses": [
+   {
+    "status": 200,
+    "url": "http://localhost:3000/financial/settlements/e1642ada-5236-4b78-bd14-1358a6212e5a"
+   }
+  ]
+ }
+]

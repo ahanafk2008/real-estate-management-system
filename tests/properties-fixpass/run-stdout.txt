@@ -1,0 +1,262 @@
+  PASS login (UI + TOTP) reached /dashboard
+A. Properties list
+  PASS list: renders
+  PASS list: h1 = Properties
+  NOTE list: 50 property links on page 1
+  PASS list: search q=DEMO-112 returns 1 card
+  PASS list: status filter chip → ?status=AVAILABLE
+  PASS list: list-view toggle renders rows
+  PASS list: grid-view toggle back
+  PASS list: pagination next → page 2
+  PASS list: pagination prev → page 1
+  PASS list: empty search shows EmptyState
+B. Property detail — unlinked (DEMO-112)
+  PASS detail: renders Plot DEMO-112
+  PASS detail: Property / Current BMR / activity sections
+  PASS detail: Remove offered (AVAILABLE + unlinked + ADMIN)
+  PASS detail: Back → /properties
+  PASS detail: PDF sheet opens
+  PASS detail: PDF sheet shows picker + Share PDF action
+  PASS detail: PDF sheet has Generate (n)
+  PASS detail: Generate → .pdf download emitted + sheet closed
+  PASS detail: Edit dialog opens with form
+  PASS detail: dialog closed after Save
+  PASS detail: saved notes visible after refresh
+  PASS detail: reopen shows persisted notes
+  PASS detail: original notes restored
+  PASS detail: Edit reopens for the cancel check
+  PASS detail: Cancel discards edits
+  PASS detail: Remove sheet opens (no confirm performed)
+  PASS detail: Remove sheet dismissed without removal
+B2. Property detail — BMR-linked (plot 104)
+  PASS detail-linked: renders Plot 104
+  PASS detail-linked: active BMR block shown
+  PASS detail-linked: Remove hidden (has BMR history)
+  PASS detail-linked: BMR link opens a real page (no 404)
+  PASS detail-linked: Edit dialog opens
+  PASS detail-linked: Edit dialog cancelled
+C. Properties create form
+  PASS create: renders
+  PASS create: native required blocks empty submit (no navigation)
+  PASS create: missing project shows client validation message
+  PASS create: Project dropdown opens inside viewport (1440x900)
+  PASS create: Project dropdown has options
+  PASS create: dropdown lists the owning project
+  PASS create: selecting a project closes the list
+  PASS create: hidden projectId input set
+  PASS create: Status dropdown opens via keyboard inside viewport
+  PASS create: keyboard select closes + sets hidden status
+  PASS create: typed values held
+  PASS create: duplicate submit surfaces server conflict (no row created)
+  PASS create: project selection preserved after failed submit
+  PASS create: plot total unchanged (no row created)
+  PASS create: Cancel → /properties
+D. Dropdown viewport sweep (both Meridian dropdowns)
+  PASS sweep landscape 568x320: both dropdowns usable + in-viewport
+  PASS sweep landscape 640x360: both dropdowns usable + in-viewport
+  PASS sweep landscape 667x375: both dropdowns usable + in-viewport
+  PASS sweep landscape 812x375: both dropdowns usable + in-viewport
+  PASS sweep landscape 844x390: both dropdowns usable + in-viewport
+  PASS sweep landscape 852x393: both dropdowns usable + in-viewport
+  PASS sweep landscape 915x412: both dropdowns usable + in-viewport
+  PASS sweep landscape 932x430: both dropdowns usable + in-viewport
+  PASS sweep portrait 320x568: both dropdowns usable + in-viewport
+  PASS sweep portrait 390x844: both dropdowns usable + in-viewport
+  PASS sweep portrait 430x932: both dropdowns usable + in-viewport
+  PASS sweep desktop 1280x720: both dropdowns usable + in-viewport
+  PASS sweep desktop 1280x800: both dropdowns usable + in-viewport
+  PASS sweep desktop 1536x864: both dropdowns usable + in-viewport
+  PASS sweep desktop 1920x1080: both dropdowns usable + in-viewport
+D2. Rotation / scroll re-measure with the list open
+  PASS rotation: open list stays inside viewport after 568x320 → 320x568
+  PASS rotation: open list stays inside viewport after rotating back
+  PASS scroll: list stays glued + inside viewport (or dismisses when trigger leaves)
+
+-- console / HTTP ledger --
+  [A.list] console=16 http=0 failed=8
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client bran
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [B.detail-unlinked] console=26 http=0 failed=10
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client bran
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [B2.detail-linked] console=6 http=0 failed=4
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client bran
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [C.create] console=12 http=0 failed=12
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 568x320 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 640x360 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 667x375 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 812x375 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 844x390 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 852x393 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 915x412 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 932x430 (landscape)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 320x568 (portrait)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 390x844 (portrait)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 430x932 (portrait)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 1280x720 (desktop)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 1280x800 (desktop)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 1536x864 (desktop)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D.sweep 1920x1080 (desktop)] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+  [D2.rotation-scroll] console=4 http=0 failed=2
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     warning: %c%s%c Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usu
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+     FAILED: http://127.0.0.1:54999/rest/v1/notifications?select=id&recipient_id=eq.00000000-0000-0000-0000-000000000001&read_at=is.null net::ERR_ABORTED
+
+-- dropdown sweep summary --
+  568x320: project[above t=12 b=219 (vh=320) scroll=true maxH=206.953px] status[above t=12 b=134 (vh=320) scroll=true maxH=122.453px] problems=0
+  640x360: project[above t=12 b=229 (vh=360) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=360) scroll=false maxH=142px] problems=0
+  667x375: project[above t=12 b=229 (vh=375) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=375) scroll=false maxH=142px] problems=0
+  812x375: project[above t=12 b=229 (vh=375) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=375) scroll=false maxH=142px] problems=0
+  844x390: project[above t=12 b=229 (vh=390) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=390) scroll=false maxH=142px] problems=0
+  852x393: project[above t=12 b=229 (vh=393) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=393) scroll=false maxH=142px] problems=0
+  915x412: project[above t=12 b=229 (vh=412) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=412) scroll=false maxH=142px] problems=0
+  932x430: project[above t=12 b=229 (vh=430) scroll=true maxH=216.828px] status[above t=167 b=309 (vh=430) scroll=false maxH=142px] problems=0
+  320x568: project[below t=271 b=535 (vh=568) scroll=true maxH=264px] status[above t=232 b=374 (vh=568) scroll=false maxH=142px] problems=0
+  390x844: project[below t=271 b=535 (vh=844) scroll=true maxH=264px] status[below t=426 b=568 (vh=844) scroll=false maxH=142px] problems=0
+  430x932: project[below t=271 b=535 (vh=932) scroll=true maxH=264px] status[below t=426 b=568 (vh=932) scroll=false maxH=142px] problems=0
+  1280x720: project[below t=287 b=551 (vh=720) scroll=true maxH=264px] status[below t=367 b=509 (vh=720) scroll=false maxH=142px] problems=0
+  1280x800: project[below t=287 b=551 (vh=800) scroll=true maxH=264px] status[below t=367 b=509 (vh=800) scroll=false maxH=142px] problems=0
+  1536x864: project[below t=287 b=551 (vh=864) scroll=true maxH=264px] status[below t=367 b=509 (vh=864) scroll=false maxH=142px] problems=0
+  1920x1080: project[below t=287 b=551 (vh=1080) scroll=true maxH=264px] status[below t=367 b=509 (vh=1080) scroll=false maxH=142px] problems=0
+
+TOTAL: 66 passed, 0 failed

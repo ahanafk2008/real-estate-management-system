@@ -1,0 +1,13 @@
+320x568 picker | 320px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+320x568 form | 320px | pageOverflow=0 | offenders=2 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+    OFF span rightOver=-193 selfOver=22 ovx=visible "BMR 218ActiveMahmud Hasan · DEMO Riverside Extension"
+    OFF span rightOver=-193 selfOver=22 ovx=visible "BMR 218Active"
+360x640 picker | 360px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+360x640 form | 360px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+375x667 picker | 375px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+375x667 form | 375px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+390x844 picker | 390px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+390x844 form | 390px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+414x896 picker | 414px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+414x896 form | 414px | pageOverflow=0 | offenders=0 | h1=Early Settlement | sub="Pay the entire remaining balance in one go" | create=false | details=0 | pager=false | locked=""
+create-flow sweep complete

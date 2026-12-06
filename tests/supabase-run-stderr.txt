@@ -1,0 +1,87 @@
+psql:/tmp/00001_extensions.sql:6: NOTICE:  extension "pgcrypto" already exists, skipping
+psql:/tmp/00020_owner_id_columns.sql:114: NOTICE:  owner_id backfill: dev admin profile not present (likely fresh production); rows will be checked individually
+psql:/tmp/00022_rls_per_user.sql:45: NOTICE:  policy "deleted_records_select" for relation "public.deleted_records" does not exist, skipping
+psql:/tmp/00026_profile_autocreate.sql:40: NOTICE:  trigger "on_auth_user_created" for relation "auth.users" does not exist, skipping
+psql:/tmp/00043_profiles_role_is_active_guard.sql:90: NOTICE:  trigger "trg_profiles_role_is_active_guard" for relation "public.profiles" does not exist, skipping
+psql:/tmp/00052_profiles_privacy.sql:65: NOTICE:  view "v_profile_directory" does not exist, skipping
+psql:/tmp/00066_company_organizations.sql:120: NOTICE:  policy "organizations_select_member" for relation "public.organizations" does not exist, skipping
+psql:/tmp/00066_company_organizations.sql:179: NOTICE:  company bootstrap: no profiles yet (fresh database); no company created
+psql:/tmp/00067_business_table_company_id.sql:123: NOTICE:  company backfill complete: 0 business row(s) bound to a company
+psql:/tmp/00067_business_table_company_id.sql:209: NOTICE:  trigger "trg_projects_company_immutable" for relation "public.projects" does not exist, skipping
+psql:/tmp/00067_business_table_company_id.sql:209: NOTICE:  trigger "trg_properties_company_immutable" for relation "public.properties" does not exist, skipping
+psql:/tmp/00067_business_table_company_id.sql:209: NOTICE:  trigger "trg_customers_company_immutable" for relation "public.customers" does not exist, skipping
+psql:/tmp/00067_business_table_company_id.sql:209: NOTICE:  trigger "trg_bmr_accounts_company_immutable" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00067_business_table_company_id.sql:209: NOTICE:  trigger "trg_land_registrations_company_immutable" for relation "public.land_registrations" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_projects_company_default" for relation "public.projects" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_projects_owner_immutable" for relation "public.projects" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_properties_company_default" for relation "public.properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_properties_owner_immutable" for relation "public.properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_customers_company_default" for relation "public.customers" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_customers_owner_immutable" for relation "public.customers" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_bmr_accounts_company_default" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_bmr_accounts_owner_immutable" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_land_registrations_company_default" for relation "public.land_registrations" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_land_registrations_owner_immutable" for relation "public.land_registrations" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_customers_deleted_at_state" for relation "public.customers" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_properties_deleted_at_state" for relation "public.properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_projects_deleted_at_state" for relation "public.projects" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_nominees_deleted_at_state" for relation "public.nominees" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_customer_documents_deleted_at_state" for relation "public.customer_documents" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_bmr_documents_deleted_at_state" for relation "public.bmr_documents" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_bmr_accounts_lifecycle" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_properties_lifecycle" for relation "public.properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:403: NOTICE:  trigger "trg_bmr_properties_lifecycle" for relation "public.bmr_properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:437: NOTICE:  policy "projects_delete_admin" for relation "public.projects" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:437: NOTICE:  policy "properties_delete_admin" for relation "public.properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:437: NOTICE:  policy "customers_delete_admin" for relation "public.customers" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:437: NOTICE:  policy "bmr_accounts_delete_admin" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:437: NOTICE:  policy "land_registrations_delete_admin" for relation "public.land_registrations" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "customer_phone_numbers_delete_admin" for relation "public.customer_phone_numbers" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "customer_documents_delete_admin" for relation "public.customer_documents" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "bmr_documents_delete_admin" for relation "public.bmr_documents" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "bmr_properties_delete_admin" for relation "public.bmr_properties" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "land_registration_plots_delete_admin" for relation "public.land_registration_plots" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "ownership_history_delete_admin" for relation "public.ownership_history" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "refunds_delete_admin" for relation "public.refunds" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "nominees_delete_admin" for relation "public.nominees" does not exist, skipping
+psql:/tmp/00070_company_staff_normal_operations.sql:567: NOTICE:  policy "deleted_records_delete_admin" for relation "public.deleted_records" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:142: NOTICE:  policy "audit_logs_select_admin" for relation "public.audit_logs" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:152: NOTICE:  policy "audit_logs_insert_staff" for relation "public.audit_logs" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_customers_audit_change" for relation "public.customers" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_projects_audit_change" for relation "public.projects" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_properties_audit_change" for relation "public.properties" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_bmr_accounts_audit_change" for relation "public.bmr_accounts" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_land_registrations_audit_change" for relation "public.land_registrations" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_nominees_audit_change" for relation "public.nominees" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_customer_phone_numbers_audit_change" for relation "public.customer_phone_numbers" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_customer_documents_audit_change" for relation "public.customer_documents" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:354: NOTICE:  trigger "trg_bmr_documents_audit_change" for relation "public.bmr_documents" does not exist, skipping
+psql:/tmp/00071_activity_history.sql:579: NOTICE:  activity: audit trail scoped, sealed and readable (Batch 4U)
+psql:/tmp/00072_fix_record_activity_scope.sql:256: NOTICE:  activity-scope: record_activity timelines are strictly record-scoped (Batch 4W fix)
+psql:/tmp/00075_staff_invitations.sql:113: NOTICE:  policy "company_invitations_select_admin" for relation "public.company_invitations" does not exist, skipping
+psql:/tmp/seed.sql:172: NOTICE:  seed: deployment company created (b7ee2902-07e9-4b03-829b-cb01134a4692)
+pgbench: error: client 0 script 0 aborted in command 2 query 0: ERROR:  apply_allocation_plan: installment f78c8d6a-bc77-41d1-8ce6-70f9a38f14e9 is already fully paid (2800.00)
+CONTEXT:  PL/pgSQL function apply_allocation_plan(uuid,uuid,jsonb,numeric,uuid) line 55 at RAISE
+SQL statement "SELECT public.apply_allocation_plan(p_bmr_id, v_payment_id, p_plan, p_amount, v_actor)"
+PL/pgSQL function record_payment(uuid,numeric,date,payment_method,jsonb,uuid,text,text,date,text,text,text,text) line 48 at PERFORM
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 0 script 0 aborted in command 3 query 0: ERROR:  apply_allocation_plan: installment 9063436a-ff61-4ad3-9300-c7e99ab9188a is already fully paid (2800.00)
+CONTEXT:  PL/pgSQL function apply_allocation_plan(uuid,uuid,jsonb,numeric,uuid) line 55 at RAISE
+SQL statement "SELECT public.apply_allocation_plan(v_bmr_id, p_payment_id, p_new_plan, p_new_amount, v_actor)"
+PL/pgSQL function edit_payment(uuid,numeric,date,payment_method,jsonb,uuid,text,text,date,text,text,text,text) line 79 at PERFORM
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 1 script 0 aborted in command 5 query 0: ERROR:  refund_payment: amount (2800.00) exceeds net refundable (0.00) for payment b1c9dd23-1a9f-472b-8450-6e3a71aa6aef
+CONTEXT:  PL/pgSQL function refund_payment(uuid,uuid,numeric,date,payment_method,text,uuid,uuid[],uuid,text,date,text,text,text) line 55 at RAISE
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 0 script 0 aborted in command 3 query 0: ERROR:  link_plot_to_bmr: property 00000000-0000-0000-0000-000000000303 is not AVAILABLE (status BOOKED)
+CONTEXT:  PL/pgSQL function link_plot_to_bmr(uuid,uuid,date,numeric,uuid) line 27 at RAISE
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 1 script 0 aborted in command 2 query 0: ERROR:  cancel_bmr: BMR fbe81ffb-d966-4791-baa0-7525f6b70194 is not active
+CONTEXT:  PL/pgSQL function cancel_bmr(uuid,text,uuid) line 19 at RAISE
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 1 script 0 aborted in command 5 query 0: ERROR:  early_settlement: BMR 8be02dfe-b10b-4367-a153-c05305febdf0 is not active
+CONTEXT:  PL/pgSQL function early_settlement(uuid,numeric,date,payment_method,uuid,text) line 23 at RAISE
+pgbench: error: Run was aborted; the above results are incomplete.
+pgbench: error: client 0 script 0 aborted in command 2 query 0: ERROR:  promote_staff_to_admin: target user is already an ADMIN
+CONTEXT:  PL/pgSQL function promote_staff_to_admin(uuid) line 47 at RAISE
+pgbench: error: Run was aborted; the above results are incomplete.

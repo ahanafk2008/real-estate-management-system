@@ -1,0 +1,56 @@
+{
+  "compared_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "canonicalization_methods": {
+    "database_import_batch_payload_hash": {
+      "description": "PostgreSQL function import_batch_payload_hash (migration 00086)",
+      "flag_sorting": "array_agg(distinct f order by f) using database collation (en_US.UTF-8)",
+      "record_sorting": "order by import_ref, entity_type",
+      "fields_included": [
+        "import_ref",
+        "entity_type",
+        "parent_ref",
+        "source_pages",
+        "source_row_ref",
+        "flags (sorted)",
+        "uncertain",
+        "payload",
+        "raw_payload"
+      ],
+      "authoritative": true
+    },
+    "offline_builder_pg_flag_order": {
+      "description": "Original offline builder (g2_clarified_build.py) using PG_FLAG_ORDER",
+      "flag_sorting": "PG_FLAG_RANK lookup table (predefined rank order)",
+      "record_sorting": "sorted by (import_ref, entity_type)",
+      "authoritative": false,
+      "note": "Used for disposable clone three-way match; coincidental match with database collation"
+    },
+    "offline_builder_alphabetical": {
+      "description": "Fixed offline builder using Python sorted()",
+      "flag_sorting": "Python Unicode codepoint sort (sorted())",
+      "record_sorting": "sorted by (import_ref, entity_type)",
+      "authoritative": false,
+      "note": "Matches PostgreSQL en_US.UTF-8 collation for this batch's flags, but not guaranteed"
+    },
+    "independent_python_from_db_canonical": {
+      "description": "Python hash computed from database canonical text export",
+      "method": "Export canonical text from DB via import_batch_payload_hash logic, hash in Python",
+      "authoritative": false,
+      "note": "Verification only; database function is authoritative"
+    }
+  },
+  "hash_comparison": {
+    "disposable_clone_offline_builder": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "disposable_clone_db_rpc": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "disposable_clone_independent_python": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "main_local_direct_insert": "7e462b12932e5e277353a4ef8d0f1b2729d491613f3b26808c04ee4ea32df5e2",
+    "main_local_rpc_staging": "5c4888c439aee8cfb9aea71ebfa9ffdf28de8bd4e3fbd5c65a34b6986de8687e",
+    "rpc_clone_db_rpc": "5c4888c439aee8cfb9aea71ebfa9ffdf28de8bd4e3fbd5c65a34b6986de8687e"
+  },
+  "analysis": {
+    "disposable_clone_three_way_match": "Coincidental: PG_FLAG_ORDER happened to match en_US.UTF-8 collation for this batch's flag combinations",
+    "main_local_direct_insert_vs_rpc": "Different source data (300 vs 296 records) and staging method",
+    "authoritative_hash": "Database import_batch_payload_hash function output",
+    "recommendation": "Use database function as authoritative; offline builder should call DB function for verification"
+  }
+}

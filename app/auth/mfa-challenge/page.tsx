@@ -59,9 +59,20 @@ export default async function MfaChallengePage({
   }
 
   // Already satisfied (aal2 or a valid recovery grant) → continue to target.
-  const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
-  if (assurance?.currentLevel === "aal2" || (await verifyRecoveryGrantValue(grant, user.id))) {
+  let assuranceLevel: string | null = null;
+  let grantValid = false;
+  try {
+    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    assuranceLevel = assurance?.currentLevel ?? null;
+    const grant = (await cookies()).get(MFA_RECOVERY_COOKIE_NAME)?.value;
+    grantValid = (await verifyRecoveryGrantValue(grant, user.id)).valid;
+  } catch (err) {
+    console.error(
+      JSON.stringify({ level: "error", action: "mfa-challenge:assurance-check-failed", message: String(err) })
+    );
+    // Fail safe: treat as not satisfied, render the challenge form
+  }
+  if (assuranceLevel === "aal2" || grantValid) {
     redirect(safeNextPath(next));
   }
 

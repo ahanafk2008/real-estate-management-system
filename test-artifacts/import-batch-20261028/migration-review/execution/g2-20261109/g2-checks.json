@@ -1,0 +1,529 @@
+{
+  "batch_id": "import-batch-20261028",
+  "generated_by": "g2_build.py",
+  "checks": [
+    {
+      "id": "C01",
+      "name": "total staged records",
+      "expected": 300,
+      "actual": 300,
+      "status": "PASS"
+    },
+    {
+      "id": "C02",
+      "name": "CUSTOMER records",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "id": "C03",
+      "name": "PROJECT records",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "C04",
+      "name": "PROPERTY records",
+      "expected": 17,
+      "actual": 17,
+      "status": "PASS"
+    },
+    {
+      "id": "C05",
+      "name": "BMR_HEADER records",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "id": "C06",
+      "name": "BOOKING records",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "id": "C07",
+      "name": "SCHEDULE_ROW records",
+      "expected": 243,
+      "actual": 243,
+      "status": "PASS"
+    },
+    {
+      "id": "C08",
+      "name": "unique import_refs",
+      "expected": 300,
+      "actual": 300,
+      "status": "PASS"
+    },
+    {
+      "id": "C09",
+      "name": "eligibility split",
+      "expected": {
+        "ELIGIBLE": 33,
+        "HELD": 95,
+        "STAGED_ONLY": 171,
+        "BLOCKED": 1
+      },
+      "actual": {
+        "BLOCKED": 1,
+        "HELD": 95,
+        "ELIGIBLE": 33,
+        "STAGED_ONLY": 171
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C10",
+      "name": "eligible business records",
+      "expected": 33,
+      "actual": 33,
+      "status": "PASS"
+    },
+    {
+      "id": "C11",
+      "name": "held business records",
+      "expected": 23,
+      "actual": 23,
+      "status": "PASS"
+    },
+    {
+      "id": "C12",
+      "name": "held schedule rows",
+      "expected": 72,
+      "actual": 72,
+      "status": "PASS"
+    },
+    {
+      "id": "C13",
+      "name": "staged-only schedule rows",
+      "expected": 171,
+      "actual": 171,
+      "status": "PASS"
+    },
+    {
+      "id": "C14",
+      "name": "excluded/dropped source records",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "C15",
+      "name": "schedule rows resolve to a staged BMR header",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C16",
+      "name": "property project_ref resolves",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C17",
+      "name": "BMR customer_ref/project_ref resolve",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C18",
+      "name": "booking bmr_ref/property_refs resolve",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C19",
+      "name": "per-account business cardinality and relationships",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C20",
+      "name": "BMR numbers unique",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "id": "C21",
+      "name": "plot numbers unique (exact)",
+      "expected": 17,
+      "actual": 17,
+      "status": "PASS"
+    },
+    {
+      "id": "C22",
+      "name": "customer identity triples unique",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "id": "C23",
+      "name": "BMR 127 and 315 share a name but not identity",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C24",
+      "name": "source pages in 1..15",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C25",
+      "name": "raw_payload present on every record",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "id": "C26",
+      "name": "manifest uncertain schedule rows preserved",
+      "expected": 120,
+      "actual": 120,
+      "status": "PASS"
+    },
+    {
+      "id": "C27",
+      "name": "eligible uncertain schedule rows",
+      "expected": 92,
+      "actual": 92,
+      "status": "PASS"
+    },
+    {
+      "id": "C28",
+      "name": "eligible certain schedule rows",
+      "expected": 79,
+      "actual": 79,
+      "status": "PASS"
+    },
+    {
+      "id": "C29",
+      "name": "all manifest duplicate-reference groups preserved as separate rows",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C30",
+      "name": "all shared IMR values remain in separate account-scoped rows",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C31",
+      "name": "booking terms total (BDT)",
+      "expected": "315000",
+      "actual": "315000",
+      "status": "PASS"
+    },
+    {
+      "id": "C32",
+      "name": "eligible booking terms (BDT)",
+      "expected": "145000",
+      "actual": "145000",
+      "status": "PASS"
+    },
+    {
+      "id": "C33",
+      "name": "held booking terms (BDT)",
+      "expected": "170000",
+      "actual": "170000",
+      "status": "PASS"
+    },
+    {
+      "id": "C34",
+      "name": "all staged row amounts (BDT)",
+      "expected": "1296730",
+      "actual": "1296730",
+      "status": "PASS"
+    },
+    {
+      "id": "C35",
+      "name": "eligible staged row amounts (BDT)",
+      "expected": "860900",
+      "actual": "860900",
+      "status": "PASS"
+    },
+    {
+      "id": "C36",
+      "name": "held staged row amounts (BDT)",
+      "expected": "435830",
+      "actual": "435830",
+      "status": "PASS"
+    },
+    {
+      "id": "C37",
+      "name": "outside-table cheque notes (BDT)",
+      "expected": "94000",
+      "actual": "94000",
+      "status": "PASS"
+    },
+    {
+      "id": "C38",
+      "name": "held forfeiture adjustment (BDT)",
+      "expected": "2350",
+      "actual": "2350",
+      "status": "PASS"
+    },
+    {
+      "id": "C39",
+      "name": "held refund (BDT)",
+      "expected": "23080",
+      "actual": "23080",
+      "status": "PASS"
+    },
+    {
+      "id": "C40",
+      "name": "booking_money_received zero on every booking",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C41",
+      "name": "no official PAYMENT/INSTALLMENT/ALLOCATION entities staged",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C42",
+      "name": "project payload name is null (decision a)",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C43",
+      "name": "BMR 101 phone payload is null and both source readings preserved",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C44",
+      "name": "BMR 101/155 katha readings preserve 8 and 4",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C45",
+      "name": "BMR 111 represented as two clear plots plus one held ambiguous unit",
+      "expected": [
+        "এ/398",
+        "এ/399",
+        "এ/398/399/এ"
+      ],
+      "actual": [
+        "এ/398",
+        "এ/399",
+        "এ/398/399/এ"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "C46",
+      "name": "all held records carry at least one HELD_* flag",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C47",
+      "name": "project record carries no HELD/BLOCKED flag (specific decision-a error)",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "C48",
+      "name": "every record has a non-empty import_ref and target table",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    }
+  ],
+  "duplicate_reference_detail": [
+    {
+      "account": "PDF-P09-BMR115",
+      "type": "IMR",
+      "value": "43",
+      "expected_rows": [
+        "02",
+        "03"
+      ],
+      "found_rows": [
+        {
+          "range": "02",
+          "imr": "43",
+          "amount": "4200"
+        },
+        {
+          "range": "03",
+          "imr": "43",
+          "amount": "4200"
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "type": "IMR",
+      "value": "1481",
+      "expected_rows": [
+        "08",
+        "09"
+      ],
+      "found_rows": [
+        {
+          "range": "08",
+          "imr": "1481",
+          "amount": "4200"
+        },
+        {
+          "range": "09",
+          "imr": "1481",
+          "amount": "4200"
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "type": "IMR",
+      "value": "906",
+      "expected_rows": [
+        "45-50",
+        "CHEQUE-NOTE-1"
+      ],
+      "found_rows": [
+        {
+          "range": "45-50",
+          "imr": "906",
+          "amount": "16800"
+        },
+        {
+          "range": "CHEQUE-NOTE-1",
+          "imr": "906",
+          "amount": "20000"
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "type": "IMR",
+      "value": "982",
+      "expected_rows": [
+        "29-30",
+        "CHEQUE-NOTE"
+      ],
+      "found_rows": [
+        {
+          "range": "29-30",
+          "imr": "982",
+          "amount": "3600"
+        },
+        {
+          "range": "CHEQUE-NOTE",
+          "imr": "982",
+          "amount": "4000"
+        }
+      ],
+      "kept_separate": true
+    }
+  ],
+  "shared_imr_detail": [
+    {
+      "imr": "1129",
+      "accounts": [
+        "PDF-P03-BMR105",
+        "PDF-P08-BMR114"
+      ],
+      "present": [
+        {
+          "account": "PDF-P03-BMR105",
+          "staged_rows": 1
+        },
+        {
+          "account": "PDF-P08-BMR114",
+          "staged_rows": 1
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "imr": "1481",
+      "accounts": [
+        "PDF-P03-BMR105",
+        "PDF-P09-BMR115"
+      ],
+      "present": [
+        {
+          "account": "PDF-P03-BMR105",
+          "staged_rows": 1
+        },
+        {
+          "account": "PDF-P09-BMR115",
+          "staged_rows": 2
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "imr": "2273",
+      "accounts": [
+        "PDF-P07-BMR113",
+        "PDF-P08-BMR114"
+      ],
+      "present": [
+        {
+          "account": "PDF-P07-BMR113",
+          "staged_rows": 1
+        },
+        {
+          "account": "PDF-P08-BMR114",
+          "staged_rows": 1
+        }
+      ],
+      "kept_separate": true
+    },
+    {
+      "imr": "2589",
+      "accounts": [
+        "PDF-P07-BMR113",
+        "PDF-P08-BMR114"
+      ],
+      "present": [
+        {
+          "account": "PDF-P07-BMR113",
+          "staged_rows": 1
+        },
+        {
+          "account": "PDF-P08-BMR114",
+          "staged_rows": 1
+        }
+      ],
+      "kept_separate": true
+    }
+  ],
+  "summary": {
+    "total": 48,
+    "passed": 48,
+    "failed": 0
+  }
+}

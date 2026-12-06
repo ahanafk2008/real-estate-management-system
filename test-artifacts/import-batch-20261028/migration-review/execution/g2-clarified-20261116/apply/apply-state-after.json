@@ -1,0 +1,608 @@
+{
+  "runs": [
+    {
+      "mode": "DRY_RUN",
+      "status": "PASSED",
+      "summary": {
+        "hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+        "record_count": 37,
+        "blocking_errors": {}
+      },
+      "started_at": "2026-11-16T08:55:39.346475+00:00",
+      "finished_at": "2026-11-16T08:55:39.346475+00:00"
+    },
+    {
+      "mode": "APPLY",
+      "status": "PASSED",
+      "summary": {
+        "hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52",
+        "imported_total": 37,
+        "applied_this_run": 37
+      },
+      "started_at": "2026-11-16T08:55:39.753468+00:00",
+      "finished_at": "2026-11-16T08:55:39.753468+00:00"
+    }
+  ],
+  "batch": {
+    "status": "IMPORTED",
+    "records": 37,
+    "batch_id": "import-batch-20261028-clarified-eligible-20261116",
+    "approved_at": "2026-11-16T08:55:39.569337+00:00",
+    "approved_by": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+    "approved_payload_hash": "3a8be066c60657d7e2c0d154f064af897523fd806fc8e4ecbdcbeb96c58eef52"
+  },
+  "project": {
+    "id": "aaf45e88-5b85-459a-ac07-a4788425deb4",
+    "name": "Mis Falah Properties Pvt. Ltd",
+    "location": null
+  },
+  "accounts": [
+    {
+      "links": [
+        {
+          "size": "3.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "105",
+          "booking_money_amount": "15000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "4d28cada-4f9f-4bdb-bc32-02f84b42c21b",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "মো: রমজান আলী",
+      "remaining": "15000.00",
+      "bmr_number": "105",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "15000.00",
+      "bmr_number_key": "105",
+      "ledger_payable": "15000.00",
+      "ledger_allocated": "15000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "3.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "107",
+          "booking_money_amount": "15000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "8d639615-d4ab-4fa9-9d65-a565310639c4",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "মো: মহসীন",
+      "remaining": "15000.00",
+      "bmr_number": "107",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "15000.00",
+      "bmr_number_key": "107",
+      "ledger_payable": "15000.00",
+      "ledger_allocated": "15000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "6.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "111",
+          "booking_money_amount": null,
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "d485ce89-8d68-404c-b9ff-59cf58df2e59",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "আবুল হাশেম আজিজ",
+      "remaining": "30000.00",
+      "bmr_number": "111",
+      "total_paid": "0",
+      "ledger_model": "ACCOUNT",
+      "total_payable": "30000.00",
+      "bmr_number_key": "111",
+      "ledger_payable": "30000.00",
+      "ledger_allocated": "0.00",
+      "ledger_unallocated": "30000.00",
+      "booking_money_account_amount": "30000.00"
+    },
+    {
+      "links": [
+        {
+          "size": "3.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "113",
+          "booking_money_amount": "15000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "1731688c-f5ce-4b2c-b668-524a9adfc89d",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "মো: আনোয়ারুল আলম চৌধুরী",
+      "remaining": "15000.00",
+      "bmr_number": "113",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "15000.00",
+      "bmr_number_key": "113",
+      "ledger_payable": "15000.00",
+      "ledger_allocated": "15000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "3.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "114",
+          "booking_money_amount": "15000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "dec93924-5614-4c65-967b-97efb04f3cba",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "মিসেস ছেনোয়ারা বেগম",
+      "remaining": "15000.00",
+      "bmr_number": "114",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "15000.00",
+      "bmr_number_key": "114",
+      "ledger_payable": "15000.00",
+      "ledger_allocated": "15000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "6.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "115",
+          "booking_money_amount": null,
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "9d6f9038-b399-46e6-9825-96686b27a6a5",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "মো: খোরশেদ আলম",
+      "remaining": "30000.00",
+      "bmr_number": "115",
+      "total_paid": "0",
+      "ledger_model": "ACCOUNT",
+      "total_payable": "30000.00",
+      "bmr_number_key": "115",
+      "ledger_payable": "30000.00",
+      "ledger_allocated": "0.00",
+      "ledger_unallocated": "30000.00",
+      "booking_money_account_amount": "30000.00"
+    },
+    {
+      "links": [
+        {
+          "size": "4.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "126",
+          "booking_money_amount": "20000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "8c261185-b7e9-42b0-87dc-6555f8eff0fc",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "আলহাজ্ব নুরুল হুদা",
+      "remaining": "20000.00",
+      "bmr_number": "126",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "20000.00",
+      "bmr_number_key": "126",
+      "ledger_payable": "20000.00",
+      "ledger_allocated": "20000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "3.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "127",
+          "booking_money_amount": "15000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "e5aa500e-0e53-49ad-83b4-08a9b39c8482",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "আব্দুল মালেক",
+      "remaining": "15000.00",
+      "bmr_number": "127",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "15000.00",
+      "bmr_number_key": "127",
+      "ledger_payable": "15000.00",
+      "ledger_allocated": "15000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    },
+    {
+      "links": [
+        {
+          "size": "4.00",
+          "status": "ACTIVE",
+          "size_unit": "কাঠা",
+          "plot_number": "147",
+          "booking_money_amount": "20000.00",
+          "booking_money_received": "0.00"
+        }
+      ],
+      "bmr_id": "cf2a4991-6e33-453b-8a72-566dd7977bc9",
+      "status": "ACTIVE",
+      "project": "Mis Falah Properties Pvt. Ltd",
+      "customer": "কুলসুমা বেগম",
+      "remaining": "20000.00",
+      "bmr_number": "147",
+      "total_paid": "0",
+      "ledger_model": "PLOT",
+      "total_payable": "20000.00",
+      "bmr_number_key": "147",
+      "ledger_payable": "20000.00",
+      "ledger_allocated": "20000.00",
+      "ledger_unallocated": "0.00",
+      "booking_money_account_amount": null
+    }
+  ],
+  "held_snapshot": {
+    "bmr_ids": {
+      "101": "ac2c6618-9ae6-4a5b-88af-6e1eae34032e"
+    },
+    "customer_name_ids": {},
+    "target_project_plot_numbers": [
+      "105",
+      "107",
+      "111",
+      "113",
+      "114",
+      "115",
+      "126",
+      "127",
+      "147"
+    ]
+  },
+  "financial_rows": {
+    "refunds": 33,
+    "payments": 183,
+    "installments": 3610,
+    "refund_allocations": 35,
+    "payment_allocations": 1280,
+    "financial_adjustments": 0
+  },
+  "imported_records": [
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "IMPORT-PROJECT-01",
+      "entity_type": "PROJECT",
+      "entity_origin": "CREATED",
+      "created_entity_id": "aaf45e88-5b85-459a-ac07-a4788425deb4"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P03-BMR105",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "4d28cada-4f9f-4bdb-bc32-02f84b42c21b"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P03-BMR105-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "596d0bb7-70ef-4642-b458-45e3328f1ba1"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P03-BMR105-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "25cb49c1-7e0a-4fa8-89cd-e44d12e87bba"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P03-BMR105-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "502ef714-5344-44db-adc6-668a48a1c5bc"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P05-BMR107",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "8d639615-d4ab-4fa9-9d65-a565310639c4"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P05-BMR107-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "bd6c6213-acba-4c53-aa2d-ff15f776bf6b"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P05-BMR107-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "cc0038cb-897b-4614-b33d-4ef1cb7a6a69"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P05-BMR107-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "a82050d9-79b6-4f7c-a67b-bff6a4410378"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P06-BMR111",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "d485ce89-8d68-404c-b9ff-59cf58df2e59"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P06-BMR111-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "1a05fb2d-f2eb-4af8-804e-1dca1ccd4073"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P06-BMR111-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "117b944c-ca5f-4e8c-bafc-22f00b5241de"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P06-BMR111-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "b56a5700-e297-4fcc-995c-05535d115186"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P07-BMR113",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "1731688c-f5ce-4b2c-b668-524a9adfc89d"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P07-BMR113-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "7191fde4-c271-48cd-a36b-161d9e89dc66"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P07-BMR113-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "6bb2c1d2-a1c8-49cb-8241-db891344c726"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P07-BMR113-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "e3522426-6d6d-4d39-8ab6-2f4e9c23064a"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P08-BMR114",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "dec93924-5614-4c65-967b-97efb04f3cba"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P08-BMR114-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "058d7f15-aef6-4c59-b9b0-d8d580623d11"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P08-BMR114-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "dd982df2-df5c-41f9-99c2-d5115e46dc30"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P08-BMR114-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "f854ddd4-0f85-44f6-9f22-d38c9ee1c8ac"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P09-BMR115",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "9d6f9038-b399-46e6-9825-96686b27a6a5"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P09-BMR115-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "3511114d-c567-4095-9844-2bcdc6cfbc64"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P09-BMR115-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "03e62168-e72a-43e1-85e5-304832e6491b"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P09-BMR115-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "22eef6b5-e339-43c9-a3d9-e56c12692f28"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P10-BMR126",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "8c261185-b7e9-42b0-87dc-6555f8eff0fc"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P10-BMR126-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "cc7fc10c-cecd-43a8-a629-cbd8bb063b90"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P10-BMR126-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "f06a0ccc-ff5e-40de-881a-4370728a2db8"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P10-BMR126-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "29b19cb8-77cf-4024-a33c-9046708b4469"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P11-BMR127",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "e5aa500e-0e53-49ad-83b4-08a9b39c8482"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P11-BMR127-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "f58763dd-87a5-4bea-bcab-322246ba63ff"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P11-BMR127-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "3ade772a-a6da-415b-994d-9f5eb2319a63"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P11-BMR127-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "38ea7bfe-8a1b-4f53-b533-00fdf21f9836"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P12-BMR147",
+      "entity_type": "BMR_HEADER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "cf2a4991-6e33-453b-8a72-566dd7977bc9"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P12-BMR147-BOOKING",
+      "entity_type": "BOOKING",
+      "entity_origin": "CREATED",
+      "created_entity_id": "3e40e1fd-50d6-4fe2-85cb-8da6473c3210"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P12-BMR147-CUST",
+      "entity_type": "CUSTOMER",
+      "entity_origin": "CREATED",
+      "created_entity_id": "6be2e89f-19c4-45ab-84be-0c3125fe6f19"
+    },
+    {
+      "error": null,
+      "status": "IMPORTED",
+      "import_ref": "PDF-P12-BMR147-PLOT-1",
+      "entity_type": "PROPERTY",
+      "entity_origin": "CREATED",
+      "created_entity_id": "a3a0ea3e-ec90-4cad-9895-eb0f13e131c7"
+    }
+  ],
+  "record_entity_counts": {
+    "BOOKING": 9,
+    "PROJECT": 1,
+    "CUSTOMER": 9,
+    "PROPERTY": 9,
+    "BMR_HEADER": 9
+  },
+  "record_status_counts": {
+    "IMPORTED": 37
+  }
+}

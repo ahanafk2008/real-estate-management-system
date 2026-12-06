@@ -1,0 +1,43 @@
+BATCH 4J — BLOCKER PROOF: public.require_admin() role gate (read-only, rolled back)
+Container: supabase_db_real-estate-management-system   (no rows written; both probes end in ROLLBACK)
+
+PROBE 1 — claim.sub = STAFF uid 00000000-0000-0000-0000-000000000002
+  begin;
+  select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',true);
+  select set_config('request.jwt.claim.role','authenticated',true);
+  select public.require_admin('00000000-0000-0000-0000-000000000002');
+  rollback;
+RESULT:
+  ERROR:  actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+  CONTEXT:  PL/pgSQL function require_admin(uuid) line 21 at RAISE
+
+PROBE 2 — claim.sub = ADMIN uid 00000000-0000-0000-0000-000000000001 (control)
+  ... select public.require_admin('00000000-0000-0000-0000-000000000001');
+RESULT:
+  admin_ok = 00000000-0000-0000-0000-000000000001     (passes)
+
+LIVE require_admin() body (pg_proc.prosrc, verbatim excerpt):
+  if v_actor is distinct from v_session then
+    raise exception 'actor % does not match the authenticated session % (auth.uid() is authoritative)', v_actor, v_session;
+  end if;
+  select role, is_active into r, act from public.profiles where id = v_actor;
+  if r is null or not act then
+    raise exception 'actor % is not an active staff member', v_actor;
+  end if;
+  if r <> 'ADMIN' then
+    raise exception 'actor % does not have ADMIN role', v_actor;
+  end if;
+
+CALLERS (live DB): 29 public functions reference require_admin, including every mutation RPC the
+Batch 4I PATH C design depends on:
+  apply_allocation_plan, bounce_cheque, cancel_bmr, cancel_payment, cancel_refund, cancel_settlement,
+  correct_bmr_financials, create_bmr, create_development_charge, create_land_registration,
+  create_registration_charge, early_settlement, edit_bmr_property_booking_money, edit_development_charge,
+  edit_installment_schedule, edit_payment, edit_registration_charge, generate_installments,
+  link_plot_to_bmr, rebuild_bmr_caches, record_payment, refund_payment, remove_bmr_document,
+  remove_customer, remove_customer_document, remove_project, remove_property, transfer_ownership,
+  void_registration_charge
+
+CONCLUSION: binding request.jwt.claim.sub to the STAFF uid makes create_bmr (the first call in the
+recommended seed) abort. The Batch 4I PATH C mechanism is therefore not implementable without
+changing the authorization rules.

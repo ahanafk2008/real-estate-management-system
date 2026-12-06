@@ -1,0 +1,262 @@
+{
+ "pass": 51,
+ "fail": 0,
+ "skip": 0,
+ "results": [
+  {
+   "name": "no-doc-overflow [detail 320x568 (was 572/252px overflow)]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "action in-viewport [Generate PDF]",
+   "pass": true,
+   "detail": "{\"left\":16,\"right\":127.25,\"top\":111.77328491210938,\"bottom\":143.77328491210938,\"w\":111.25,\"h\":32}"
+  },
+  {
+   "name": "action in-viewport [Record Payment]",
+   "pass": true,
+   "detail": "{\"left\":16,\"right\":162.25,\"top\":151.76470947265625,\"bottom\":183.76470947265625,\"w\":146.25,\"h\":32}"
+  },
+  {
+   "name": "action in-viewport [Settlement]",
+   "pass": true,
+   "detail": "{\"left\":170.25,\"right\":265.515625,\"top\":151.75564575195312,\"bottom\":183.75564575195312,\"w\":95.265625,\"h\":32}"
+  },
+  {
+   "name": "action in-viewport [Refund]",
+   "pass": true,
+   "detail": "{\"left\":16,\"right\":108.078125,\"top\":191.7520294189453,\"bottom\":223.7520294189453,\"w\":92.078125,\"h\":32}"
+  },
+  {
+   "name": "action in-viewport [More]",
+   "pass": true,
+   "detail": "{\"left\":116.078125,\"right\":195.65625,\"top\":191.75022888183594,\"bottom\":223.75022888183594,\"w\":79.578125,\"h\":32}"
+  },
+  {
+   "name": "action cluster wraps at 320 (multi-row)",
+   "pass": true,
+   "detail": "{\"rows\":72,\"w\":288}"
+  },
+  {
+   "name": "More popover fully inside 320x568",
+   "pass": true,
+   "detail": "{\"left\":8,\"right\":232,\"top\":227.75,\"bottom\":397.75,\"w\":224,\"h\":170}"
+  },
+  {
+   "name": "tab strip horizontally scrollable at 320",
+   "pass": true,
+   "detail": "{\"sw\":1140,\"cw\":288,\"sl\":0,\"mask\":\"linear-gradient(to right, rgb(0, 0, 0) calc(100% - 20px), transparent)\"}"
+  },
+  {
+   "name": "tabs mask at start (fade right only)",
+   "pass": true,
+   "detail": "linear-gradient(to right, rgb(0, 0, 0) calc(100% - 20px), transparent)"
+  },
+  {
+   "name": "tabs mask mid-scroll (fade both edges)",
+   "pass": true,
+   "detail": "linear-gradient(to right, transparent, rgb(0, 0, 0) 20px, rgb(0, 0, 0) calc(100% - 20px), transparent)"
+  },
+  {
+   "name": "tabs mask at end (fade left only)",
+   "pass": true,
+   "detail": "linear-gradient(to left, rgb(0, 0, 0) calc(100% - 20px), transparent)"
+  },
+  {
+   "name": "no-doc-overflow [record-payment sheet open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "record-wizard Back >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "record-wizard Continue >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "no-doc-overflow [wizard stepper expanded @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [edit-financials sheet open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [link-property dialog open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [dev-charge add sheet open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [dev-charge edit sheet open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [cancel page @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "cancel-form Cancel BMR >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "no-doc-overflow [cancel confirm dialog open @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "no-doc-overflow [create wizard @320]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320 clientW=320 vp=320"
+  },
+  {
+   "name": "create-wizard Find >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "create-wizard Back >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "create-wizard Continue >= 44px @320",
+   "pass": true,
+   "detail": "h=44"
+  },
+  {
+   "name": "stress long names @320 no overflow",
+   "pass": true,
+   "detail": "{\"before\":320,\"after\":320,\"mutated\":5}"
+  },
+  {
+   "name": "no-doc-overflow [sweep 320x568]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320"
+  },
+  {
+   "name": "no-doc-overflow [sweep 320x640]",
+   "pass": true,
+   "detail": "scrollW=320 bodyW=320"
+  },
+  {
+   "name": "no-doc-overflow [sweep 360x740]",
+   "pass": true,
+   "detail": "scrollW=360 bodyW=360"
+  },
+  {
+   "name": "no-doc-overflow [sweep 390x844]",
+   "pass": true,
+   "detail": "scrollW=390 bodyW=390"
+  },
+  {
+   "name": "no-doc-overflow [sweep 412x915]",
+   "pass": true,
+   "detail": "scrollW=412 bodyW=412"
+  },
+  {
+   "name": "no-doc-overflow [sweep 430x932]",
+   "pass": true,
+   "detail": "scrollW=430 bodyW=430"
+  },
+  {
+   "name": "no-doc-overflow [sweep 480x960]",
+   "pass": true,
+   "detail": "scrollW=480 bodyW=480"
+  },
+  {
+   "name": "no-doc-overflow [sweep 540x960]",
+   "pass": true,
+   "detail": "scrollW=540 bodyW=540"
+  },
+  {
+   "name": "no-doc-overflow [sweep 568x320]",
+   "pass": true,
+   "detail": "scrollW=568 bodyW=568"
+  },
+  {
+   "name": "no-doc-overflow [sweep 640x360]",
+   "pass": true,
+   "detail": "scrollW=640 bodyW=640"
+  },
+  {
+   "name": "no-doc-overflow [sweep 768x1024]",
+   "pass": true,
+   "detail": "scrollW=753 bodyW=753"
+  },
+  {
+   "name": "no-doc-overflow [sweep 1024x768]",
+   "pass": true,
+   "detail": "scrollW=1009 bodyW=1009"
+  },
+  {
+   "name": "no-doc-overflow [sweep 1280x800]",
+   "pass": true,
+   "detail": "scrollW=1265 bodyW=1265"
+  },
+  {
+   "name": "no-doc-overflow [sweep 1440x900]",
+   "pass": true,
+   "detail": "scrollW=1425 bodyW=1425"
+  },
+  {
+   "name": "no-doc-overflow [sweep 1920x1080]",
+   "pass": true,
+   "detail": "scrollW=1905 bodyW=1905"
+  },
+  {
+   "name": "no-doc-overflow [detail 1920x1080]",
+   "pass": true,
+   "detail": "scrollW=1905 bodyW=1905 clientW=1905 vp=1920"
+  },
+  {
+   "name": "desktop action cluster stays single row",
+   "pass": true,
+   "detail": "{\"h\":32}"
+  },
+  {
+   "name": "desktop tabs have no mask (row fits)",
+   "pass": true,
+   "detail": "mask=\"\""
+  },
+  {
+   "name": "desktop More popover keeps default anchoring",
+   "pass": true,
+   "detail": "{\"left\":\"\",\"right\":\"\",\"top\":\"\"}"
+  },
+  {
+   "name": "desktop More popover right-aligned to trigger",
+   "pass": true,
+   "detail": "{\"pop\":{\"left\":1649,\"right\":1873,\"top\":135,\"bottom\":305,\"w\":224,\"h\":170},\"trigger\":{\"left\":1793.421875,\"right\":1873,\"top\":99,\"bottom\":131,\"w\":79.578125,\"h\":32}}"
+  },
+  {
+   "name": "desktop wizard Back restores 36px",
+   "pass": true,
+   "detail": "h=36"
+  },
+  {
+   "name": "desktop wizard Continue restores 36px",
+   "pass": true,
+   "detail": "h=36"
+  },
+  {
+   "name": "tablet 768 action cluster single row",
+   "pass": true,
+   "detail": "h=32"
+  }
+ ]
+}

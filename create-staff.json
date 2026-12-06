@@ -1,0 +1,8 @@
+{
+  "email": "staff@example.com",
+  "password": "StaffPass123!",
+  "email_confirm": true,
+  "user_metadata": {
+    "full_name": "Staff User"
+  }
+}

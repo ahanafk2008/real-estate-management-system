@@ -1,0 +1,67 @@
+logged in
+  PASS console: clean at login
+using BMR 100 (0dedbafb-1a51-46bf-8de1-a3ef4af90ff2) installment #21 amount=2800.0
+  PASS A (regression D1/C1): Amount label points at the amount input: INPUT|number
+  PASS A (regression C2): step heading takes focus after Continue: {'tag': 'H2', 'text': 'Step 3 of 4:\nAllocation'}
+  PASS A (regression D3): allocation skip link present: True
+  PASS A: Review step heading takes focus: {'tag': 'H2', 'text': 'Step 4 of 4:\nReview'}
+  PASS A: Tab reaches Previous then Record Payment: 'Previous' -> 'Record Payment'
+  PASS A: friendly alert appears on failure: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS A: wizard stays on Review
+  PASS A: page URL unchanged (no navigation)
+  PASS A: focus moved to the alert
+  PASS A: no raw internals anywhere in the sheet: []
+  PASS A: no payment written by the failed submission
+  PASS A: Tab from the alert reaches Previous (no trap, no body focus): {'tag': 'BUTTON', 'text': 'Previous'}
+  PASS A: Record Payment reachable again by keyboard: {'tag': 'BUTTON', 'text': 'Record Payment'}
+  PASS A: repeat failure reproduces the message and refocuses the alert: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS A: still no payment after the second failure
+  PASS B: stale failure message stays truthful on Review until retry: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': False}
+  PASS B: double-click guard rejects the second rapid activation: first=True second=False
+  PASS B: redirect to payment detail: 5e61ba2b-2b2a-40ec-888b-53597592cd5a
+  PASS B: exactly ONE payment exists after retry: 31 -> 32
+  PASS B: DB stores the corrected partial payment ACTIVE: {'amount': 100.12, 'status': 'ACTIVE'}
+  PASS B (regression D2): installment holds exactly the partial payment: {'amount': 2800.0, 'paid_amount': 100.12, 'status': 'ACTIVE'}
+  PASS C: first submission recorded: 32 -> 33
+  PASS C: installment fully funded by the first payment: {'amount': 2800.0, 'paid_amount': 2800.0}
+  PASS C: canonical allocation message instead of raw RPC text: {'text': 'This payment could not be recorded because the allocation is no longer valid. Please review the allocation and try again.', 'focused': True}
+  PASS C: wizard stays on Review after the RPC rejection
+  PASS C: focus on the alert
+  PASS C: no RPC/Postgres internals in the sheet: []
+  PASS C: rolled-back wizard submission wrote no payment
+viewport fixture: BMR 100 installment #22
+  PASS D@320: canonical message: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS D@320: focus on alert
+  PASS D@320: no raw internals: []
+  PASS D@320: alert within the viewport: {'innerWidth': 320, 'docWidth': 572, 'left': 54, 'right': 266, 'bottom': 596, 'summaryTop': 612, 'clipped': 0, 'focused': True}
+  PASS D@320: no NEW horizontal overflow from the failure banner: baseline=572 after=572
+  PASS D@320: alert does not overlap the summary box: (596, 612)
+  PASS D@320: alert text not clipped: 0
+  PASS D@320: no payment written
+  PASS D@390: canonical message: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS D@390: focus on alert
+  PASS D@390: no raw internals: []
+  PASS D@390: alert within the viewport: {'innerWidth': 390, 'docWidth': 572, 'left': 54, 'right': 336, 'bottom': 573, 'summaryTop': 589, 'clipped': 0, 'focused': True}
+  PASS D@390: no NEW horizontal overflow from the failure banner: baseline=572 after=572
+  PASS D@390: alert does not overlap the summary box: (573, 589)
+  PASS D@390: alert text not clipped: 0
+  PASS D@390: no payment written
+  PASS D@412: canonical message: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS D@412: focus on alert
+  PASS D@412: no raw internals: []
+  PASS D@412: alert within the viewport: {'innerWidth': 412, 'docWidth': 572, 'left': 54, 'right': 358, 'bottom': 573, 'summaryTop': 589, 'clipped': 0, 'focused': True}
+  PASS D@412: no NEW horizontal overflow from the failure banner: baseline=572 after=572
+  PASS D@412: alert does not overlap the summary box: (573, 589)
+  PASS D@412: alert text not clipped: 0
+  PASS D@412: no payment written
+  PASS D@1280: canonical message: {'text': 'This payment could not be recorded. Check the payment amount and allocation, then try again.', 'focused': True}
+  PASS D@1280: focus on alert
+  PASS D@1280: no raw internals: []
+  PASS D@1280: alert within the viewport: {'innerWidth': 1280, 'docWidth': 1280, 'left': 294, 'right': 986, 'bottom': 489, 'summaryTop': 505, 'clipped': 0, 'focused': True}
+  PASS D@1280: no NEW horizontal overflow from the failure banner: baseline=1280 after=1280
+  PASS D@1280: alert does not overlap the summary box: (489, 505)
+  PASS D@1280: alert text not clipped: 0
+  PASS D@1280: no payment written
+  PASS console: no errors during the whole workflow
+
+62/62 checks passed

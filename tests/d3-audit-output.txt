@@ -1,0 +1,201 @@
+DB ACTIVE installments BMR218: 50
+
+===== viewport 320px =====
+checkboxes=45 selected=1 amount-inputs=1
+start focus: H2/ text='Step 3 of 4:\nAllocation' aria=''
+A. tabs heading->Previous: 49
+A. tabs heading->Continue: 50
+tabbable in main order (54):
+    1. A/:Back
+    2. INPUT/:
+    3. BUTTON/submit:Find
+    4. BUTTON/button:Step 3 of 4: Allocation. Expand step list.
+    5. BUTTON/button:Auto-distribute payment
+    6. A/:Skip installment list
+    7. INPUT/checkbox:Allocate to Installment 6
+    8. INPUT/number:Amount for Installment 6
+    9. INPUT/checkbox:Allocate to Installment 7
+   10. INPUT/checkbox:Allocate to Installment 8
+   11. INPUT/checkbox:Allocate to Installment 9
+   12. INPUT/checkbox:Allocate to Installment 10
+   13. INPUT/checkbox:Allocate to Installment 11
+   14. INPUT/checkbox:Allocate to Installment 12
+   15. INPUT/checkbox:Allocate to Installment 13
+   16. INPUT/checkbox:Allocate to Installment 14
+   17. INPUT/checkbox:Allocate to Installment 15
+   18. INPUT/checkbox:Allocate to Installment 16
+   19. INPUT/checkbox:Allocate to Installment 17
+   20. INPUT/checkbox:Allocate to Installment 18
+   21. INPUT/checkbox:Allocate to Installment 19
+   22. INPUT/checkbox:Allocate to Installment 20
+   23. INPUT/checkbox:Allocate to Installment 21
+   24. INPUT/checkbox:Allocate to Installment 22
+   25. INPUT/checkbox:Allocate to Installment 23
+   26. INPUT/checkbox:Allocate to Installment 24
+   27. INPUT/checkbox:Allocate to Installment 25
+   28. INPUT/checkbox:Allocate to Installment 26
+   29. INPUT/checkbox:Allocate to Installment 27
+   30. INPUT/checkbox:Allocate to Installment 28
+   31. INPUT/checkbox:Allocate to Installment 29
+   32. INPUT/checkbox:Allocate to Installment 30
+   33. INPUT/checkbox:Allocate to Installment 31
+   34. INPUT/checkbox:Allocate to Installment 32
+   35. INPUT/checkbox:Allocate to Installment 33
+   36. INPUT/checkbox:Allocate to Installment 34
+   37. INPUT/checkbox:Allocate to Installment 35
+   38. INPUT/checkbox:Allocate to Installment 36
+   39. INPUT/checkbox:Allocate to Installment 37
+   40. INPUT/checkbox:Allocate to Installment 38
+   41. INPUT/checkbox:Allocate to Installment 39
+   42. INPUT/checkbox:Allocate to Installment 40
+   43. INPUT/checkbox:Allocate to Installment 41
+   44. INPUT/checkbox:Allocate to Installment 42
+   45. INPUT/checkbox:Allocate to Installment 43
+   46. INPUT/checkbox:Allocate to Installment 44
+   47. INPUT/checkbox:Allocate to Installment 45
+   48. INPUT/checkbox:Allocate to Installment 46
+   49. INPUT/checkbox:Allocate to Installment 47
+   50. INPUT/checkbox:Allocate to Installment 48
+   51. INPUT/checkbox:Allocate to Installment 49
+   52. INPUT/checkbox:Allocate to Installment 50
+   53. BUTTON/button:Previous
+   54. BUTTON/button:Continue
+B. focus visibility:
+  first checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  middle checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  selected amount input: {'outline': 'none 1px', 'shadow': 'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px'} | inview=true
+  final checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  Previous: {'outline': 'solid 2px', 'shadow': 'none'} | inview=true
+  Continue: {'outline': 'solid 2px', 'shadow': 'none'} | inview=true
+C. semantics:
+  {
+ "n": 45,
+ "ul": true,
+ "ol": true,
+ "fieldset": false,
+ "roleList": false,
+ "roleGroup": false,
+ "labelled": 45,
+ "names0_1": [
+  "Allocate to Installment 6",
+  "Allocate to Installment 7"
+ ],
+ "namesLast": "Allocate to Installment 50",
+ "amtNames": [
+  "Amount for Installment 6"
+ ],
+ "row0text": "Installment 6\n\nAvailable \u09f33,000",
+ "h2": [
+  "Step 3 of 4: Allocation"
+ ]
+}
+D. bypass:
+  {"skipLinks": ["Skip installment list"], "autoTabbable": true, "autoBeforeRows": true}
+overflow: {'scrollW': 320, 'innerW': 320}
+console: none
+
+===== viewport 1280px =====
+checkboxes=45 selected=1 amount-inputs=1
+start focus: H2/ text='Step 3 of 4:\nAllocation' aria=''
+A. tabs heading->Previous: 49
+A. tabs heading->Continue: 50
+tabbable in main order (53):
+    1. A/:Back
+    2. INPUT/:
+    3. BUTTON/submit:Find
+    4. BUTTON/button:Auto-distribute payment
+    5. A/:Skip installment list
+    6. INPUT/checkbox:Allocate to Installment 6
+    7. INPUT/number:Amount for Installment 6
+    8. INPUT/checkbox:Allocate to Installment 7
+    9. INPUT/checkbox:Allocate to Installment 8
+   10. INPUT/checkbox:Allocate to Installment 9
+   11. INPUT/checkbox:Allocate to Installment 10
+   12. INPUT/checkbox:Allocate to Installment 11
+   13. INPUT/checkbox:Allocate to Installment 12
+   14. INPUT/checkbox:Allocate to Installment 13
+   15. INPUT/checkbox:Allocate to Installment 14
+   16. INPUT/checkbox:Allocate to Installment 15
+   17. INPUT/checkbox:Allocate to Installment 16
+   18. INPUT/checkbox:Allocate to Installment 17
+   19. INPUT/checkbox:Allocate to Installment 18
+   20. INPUT/checkbox:Allocate to Installment 19
+   21. INPUT/checkbox:Allocate to Installment 20
+   22. INPUT/checkbox:Allocate to Installment 21
+   23. INPUT/checkbox:Allocate to Installment 22
+   24. INPUT/checkbox:Allocate to Installment 23
+   25. INPUT/checkbox:Allocate to Installment 24
+   26. INPUT/checkbox:Allocate to Installment 25
+   27. INPUT/checkbox:Allocate to Installment 26
+   28. INPUT/checkbox:Allocate to Installment 27
+   29. INPUT/checkbox:Allocate to Installment 28
+   30. INPUT/checkbox:Allocate to Installment 29
+   31. INPUT/checkbox:Allocate to Installment 30
+   32. INPUT/checkbox:Allocate to Installment 31
+   33. INPUT/checkbox:Allocate to Installment 32
+   34. INPUT/checkbox:Allocate to Installment 33
+   35. INPUT/checkbox:Allocate to Installment 34
+   36. INPUT/checkbox:Allocate to Installment 35
+   37. INPUT/checkbox:Allocate to Installment 36
+   38. INPUT/checkbox:Allocate to Installment 37
+   39. INPUT/checkbox:Allocate to Installment 38
+   40. INPUT/checkbox:Allocate to Installment 39
+   41. INPUT/checkbox:Allocate to Installment 40
+   42. INPUT/checkbox:Allocate to Installment 41
+   43. INPUT/checkbox:Allocate to Installment 42
+   44. INPUT/checkbox:Allocate to Installment 43
+   45. INPUT/checkbox:Allocate to Installment 44
+   46. INPUT/checkbox:Allocate to Installment 45
+   47. INPUT/checkbox:Allocate to Installment 46
+   48. INPUT/checkbox:Allocate to Installment 47
+   49. INPUT/checkbox:Allocate to Installment 48
+   50. INPUT/checkbox:Allocate to Installment 49
+   51. INPUT/checkbox:Allocate to Installment 50
+   52. BUTTON/button:Previous
+   53. BUTTON/button:Continue
+B. focus visibility:
+  first checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  middle checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  selected amount input: {'outline': 'none 1px', 'shadow': 'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px'} | inview=true
+  final checkbox: {'outline': 'auto 1px', 'shadow': 'none'} | inview=true
+  Previous: {'outline': 'solid 2px', 'shadow': 'none'} | inview=true
+  Continue: {'outline': 'solid 2px', 'shadow': 'none'} | inview=true
+C. semantics:
+  {
+ "n": 45,
+ "ul": true,
+ "ol": true,
+ "fieldset": false,
+ "roleList": false,
+ "roleGroup": false,
+ "labelled": 45,
+ "names0_1": [
+  "Allocate to Installment 6",
+  "Allocate to Installment 7"
+ ],
+ "namesLast": "Allocate to Installment 50",
+ "amtNames": [
+  "Amount for Installment 6"
+ ],
+ "row0text": "Installment 6\n\nAvailable \u09f33,000",
+ "h2": [
+  "Step 3 of 4: Allocation"
+ ]
+}
+D. bypass:
+  {"skipLinks": ["Skip installment list"], "autoTabbable": true, "autoBeforeRows": true}
+overflow: {'scrollW': 1265, 'innerW': 1280}
+console: none
+
+TRAIL 1280 head:
+  0: H2/ text='Step 3 of 4:\nAllocation' aria=''
+  1: BUTTON/button text='Auto-distribute payment' aria=''
+  2: A/ text='Skip installment list' aria=''
+  3: INPUT/checkbox text='on' aria='Allocate to Installment 6'
+  4: INPUT/number text='2800' aria='Amount for Installment 6'
+  5: INPUT/checkbox text='on' aria='Allocate to Installment 7'
+TRAIL 1280 tail:
+  47: INPUT/checkbox text='on' aria='Allocate to Installment 49'
+  48: INPUT/checkbox text='on' aria='Allocate to Installment 50'
+  49: BUTTON/button text='Previous' aria=''
+  50: BUTTON/button text='Continue' aria=''

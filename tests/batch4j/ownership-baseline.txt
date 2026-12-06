@@ -1,0 +1,27 @@
+BATCH 4J — ownership baseline (read-only, live dev DB)
+
+Owner breakdown (owner_id -> rows):
+  bmr_accounts       | 8bca58dc-0b65-43f8-bde8-b6583678d3db | 20
+  bmr_accounts       | 00000000-0000-0000-0000-000000000001 | 15
+  customers          | 8bca58dc-0b65-43f8-bde8-b6583678d3db | 30
+  customers          | 00000000-0000-0000-0000-000000000001 | 12
+  land_registrations | 00000000-0000-0000-0000-000000000001 |  3
+  projects           | 00000000-0000-0000-0000-000000000001 |  6
+  projects           | 8bca58dc-0b65-43f8-bde8-b6583678d3db |  5
+  properties         | 8bca58dc-0b65-43f8-bde8-b6583678d3db | 40
+  properties         | 00000000-0000-0000-0000-000000000001 | 30
+STAFF uid 00000000-0000-0000-0000-000000000002 owns 0 rows in every business table.
+
+dev-admin (000...0001) baseline — IDENTICAL to the Batch 4I counts (no ADMIN data mutated):
+  customers 12 | bmr_accounts 15 | installments 750 | payments 44 | refunds 11
+  development_charges 10 | registration_charges 12 | audit_logs 1091 | deleted_records 2
+
+STAFF-side counters:
+  staff-owned bmr_accounts          0
+  audit_logs rows with staff actor  0
+
+Profiles (auth-linked identity state, unchanged by this batch):
+  id 000...0001 | Dev Admin  | ADMIN | is_active true | mfa_enrolled_at set
+  id 000...0002 | Dev Staff  | STAFF | is_active true | mfa_enrolled_at NULL
+  (dev credential validity for the STAFF dev account confirmed via a boolean crypt() comparison;
+   no password or hash is printed anywhere in this batch.)

@@ -76,3 +76,6 @@ supabase/.temp/
 /tmp-*.sql
 /lint-out.txt
 scripts/_mfa_secret.txt
+
+.vercel
+.env*

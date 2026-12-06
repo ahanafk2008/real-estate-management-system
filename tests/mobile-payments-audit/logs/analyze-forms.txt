@@ -1,0 +1,41 @@
+== sweep-forms-results.json: 28 viewports, 7 problem records, generated 2026-09-28T07:50:05.014Z
+ledger totals: consoleErrors=2 pageErrors=0 http>=400=0
+320x568: 
+320x640: 
+360x640: 
+360x720: 
+360x780: 
+360x800: 
+375x667: 
+375x812: 
+390x844: 
+393x852: 
+393x873: 
+400x800: 
+412x869: 
+412x915: 
+414x896: 
+428x926: 
+430x932: 
+480x854: 
+480x960: 
+540x960: 
+568x320: 
+640x360: 
+667x375: 
+812x375: 
+844x390: 
+852x393: 
+915x412: 
+932x430: 
+
+-- problems --
+320x568: w1:clipped-text:[{"tag":"SPAN","cls":"min-w-0 flex-1 truncate text-sm font-medium text-foreground","scrollW":135,"clientW":125,"text":"Payment information"}]
+320x640: w1:clipped-text:[{"tag":"SPAN","cls":"min-w-0 flex-1 truncate text-sm font-medium text-foreground","scrollW":135,"clientW":125,"text":"Payment information"}]
+480x854: ledger:console:A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof windo
+640x360: method:option-off-vp:Mobile Banking:{"l":46,"t":342,"r":311,"b":386,"w":265,"h":44} ;; edit:option-off-vp:Mobile Banking
+812x375: method:option-off-vp:Mobile Banking:{"l":46,"t":349,"r":397,"b":393,"w":351,"h":44}
+844x390: edit:option-off-vp:Mobile Banking
+852x393: method:option-off-vp:Mobile Banking:{"l":64,"t":358,"r":417,"b":402,"w":353,"h":44}

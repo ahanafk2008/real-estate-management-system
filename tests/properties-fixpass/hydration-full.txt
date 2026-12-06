@@ -1,0 +1,55 @@
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <HTTPAccessFallbackErrorBoundary pathname="/properties" notFound={{...}} forbidden={undefined} ...>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/properties" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="layout" pagePath="(app)/layo...">
+              <SegmentTrieNode>
+              <script>
+              <script>
+              <script>
+              <AppLayout>
+                <AppShell profile={{id:"000000...", ...}}>
+                  <aside>
+                  <div>
+                  <div className="flex min-h...">
+                    <header className="sticky top...">
+                      <button>
+                      <div>
+                      <div className="min-w-0 ma...">
+                        <GlobalSearch placeholder="Search pro..." autoFocus={false}>
+                          <div ref={{current:null}} className="relative w...">
+                            <form role="search" onSubmit={function handleSubmit} aria-busy={undefined}>
+                              <Icon>
+                              <input
+                                ref={{current:null}}
+                                autoFocus={false}
+                                value=""
+                                onChange={function onChange}
+                                onKeyDown={function handleKeyDown}
+                                placeholder="Search properties…"
+                                role="combobox"
+                                aria-expanded={false}
+                                aria-controls="global-search-listbox"
+                                aria-autocomplete="list"
+                                aria-activedescendant={undefined}
+                                autoComplete="off"
+                                className="h-9 w-full rounded-[7px] border border-edge bg-surface pl-8 text-[13px] tex..."
+-                               style={{caret-color:"transparent"}}
+                              >
+                              ...
+                      ...
+                    ...
+          ...

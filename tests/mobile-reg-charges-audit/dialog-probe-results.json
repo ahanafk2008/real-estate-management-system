@@ -1,0 +1,1515 @@
+{
+ "staff320": {
+  "add": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 304,
+    "b": 648,
+    "w": 288,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 255,
+      "t": 210,
+      "r": 299,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 287,
+      "b": 348,
+      "w": 254,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 111,
+      "t": 599,
+      "r": 181,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 189,
+      "t": 599,
+      "r": 287,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 303,
+     "b": 647,
+     "w": 286,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "addListbox": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 304,
+    "b": 648,
+    "w": 288,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 255,
+      "t": 210,
+      "r": 299,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 287,
+      "b": 348,
+      "w": 254,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 111,
+      "t": 599,
+      "r": 181,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 189,
+      "t": 599,
+      "r": 287,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 303,
+     "b": 647,
+     "w": 286,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 352,
+     "r": 287,
+     "b": 672,
+     "w": 254,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "listboxClosedByEsc": true,
+  "addStillOpenAfterListboxEsc": true,
+  "addClosedByEsc": true,
+  "addClosedByOutside": true,
+  "details": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 16,
+    "r": 304,
+    "b": 828,
+    "w": 288,
+    "h": 812
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 270,
+      "t": 29,
+      "r": 299,
+      "b": 73,
+      "w": 29,
+      "h": 44
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": null,
+   "listbox": null
+  },
+  "detailsClosedByEsc": true,
+  "editBtn": {
+   "w": 38,
+   "h": 26
+  },
+  "edit": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 36,
+    "r": 304,
+    "b": 808,
+    "w": 288,
+    "h": 773
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 255,
+      "t": 49,
+      "r": 299,
+      "b": 93,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 391,
+      "r": 287,
+      "b": 435,
+      "w": 254,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 98,
+      "t": 759,
+      "r": 168,
+      "b": 795,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 176,
+      "t": 759,
+      "r": 287,
+      "b": 795,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 746,
+     "r": 303,
+     "b": 807,
+     "w": 286,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "editListbox": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 36,
+    "r": 304,
+    "b": 808,
+    "w": 288,
+    "h": 773
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 255,
+      "t": 49,
+      "r": 299,
+      "b": 93,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 391,
+      "r": 287,
+      "b": 435,
+      "w": 254,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 98,
+      "t": 759,
+      "r": 168,
+      "b": 795,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 176,
+      "t": 759,
+      "r": 287,
+      "b": 795,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 746,
+     "r": 303,
+     "b": 807,
+     "w": 286,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 439,
+     "r": 287,
+     "b": 759,
+     "w": 254,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "editClosedByEsc": true,
+  "section": {
+   "l": 16,
+   "r": 304,
+   "w": 288,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff390": {
+  "add": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 374,
+    "b": 648,
+    "w": 358,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 325,
+      "t": 210,
+      "r": 369,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 357,
+      "b": 348,
+      "w": 324,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 181,
+      "t": 599,
+      "r": 251,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 259,
+      "t": 599,
+      "r": 357,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 373,
+     "b": 647,
+     "w": 356,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "addListbox": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 374,
+    "b": 648,
+    "w": 358,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 325,
+      "t": 210,
+      "r": 369,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 357,
+      "b": 348,
+      "w": 324,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 181,
+      "t": 599,
+      "r": 251,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 259,
+      "t": 599,
+      "r": 357,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 373,
+     "b": 647,
+     "w": 356,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 352,
+     "r": 357,
+     "b": 672,
+     "w": 324,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "listboxClosedByEsc": true,
+  "addStillOpenAfterListboxEsc": true,
+  "addClosedByEsc": true,
+  "addClosedByOutside": true,
+  "details": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 16,
+    "r": 374,
+    "b": 828,
+    "w": 358,
+    "h": 812
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 332,
+      "t": 29,
+      "r": 369,
+      "b": 73,
+      "w": 37,
+      "h": 44
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": null,
+   "listbox": null
+  },
+  "detailsClosedByEsc": true,
+  "editBtn": {
+   "w": 38,
+   "h": 26
+  },
+  "edit": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 60,
+    "r": 374,
+    "b": 784,
+    "w": 358,
+    "h": 725
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 325,
+      "t": 73,
+      "r": 369,
+      "b": 117,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 367,
+      "r": 357,
+      "b": 411,
+      "w": 324,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 168,
+      "t": 735,
+      "r": 238,
+      "b": 771,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 246,
+      "t": 735,
+      "r": 357,
+      "b": 771,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 722,
+     "r": 373,
+     "b": 783,
+     "w": 356,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "editListbox": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 60,
+    "r": 374,
+    "b": 784,
+    "w": 358,
+    "h": 725
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 325,
+      "t": 73,
+      "r": 369,
+      "b": 117,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 367,
+      "r": 357,
+      "b": 411,
+      "w": 324,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 168,
+      "t": 735,
+      "r": 238,
+      "b": 771,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 246,
+      "t": 735,
+      "r": 357,
+      "b": 771,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 722,
+     "r": 373,
+     "b": 783,
+     "w": 356,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 415,
+     "r": 357,
+     "b": 735,
+     "w": 324,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "editClosedByEsc": true,
+  "section": {
+   "l": 16,
+   "r": 374,
+   "w": 358,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "staff440": {
+  "add": {
+   "vw": 440,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 424,
+    "b": 648,
+    "w": 408,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 375,
+      "t": 210,
+      "r": 419,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 407,
+      "b": 348,
+      "w": 374,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 231,
+      "t": 599,
+      "r": 301,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 309,
+      "t": 599,
+      "r": 407,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 423,
+     "b": 647,
+     "w": 406,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "addListbox": {
+   "vw": 440,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 197,
+    "r": 424,
+    "b": 648,
+    "w": 408,
+    "h": 451
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 375,
+      "t": 210,
+      "r": 419,
+      "b": 254,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Select a charge type…",
+     "rect": {
+      "l": 33,
+      "t": 304,
+      "r": 407,
+      "b": 348,
+      "w": 374,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 231,
+      "t": 599,
+      "r": 301,
+      "b": 635,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Add Charge",
+     "rect": {
+      "l": 309,
+      "t": 599,
+      "r": 407,
+      "b": 635,
+      "w": 98,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 586,
+     "r": 423,
+     "b": 647,
+     "w": 406,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 352,
+     "r": 407,
+     "b": 672,
+     "w": 374,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "listboxClosedByEsc": true,
+  "addStillOpenAfterListboxEsc": true,
+  "addClosedByEsc": true,
+  "addClosedByOutside": true,
+  "details": {
+   "vw": 440,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 16,
+    "r": 424,
+    "b": 828,
+    "w": 408,
+    "h": 812
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 376,
+      "t": 29,
+      "r": 419,
+      "b": 73,
+      "w": 43,
+      "h": 44
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": null,
+   "listbox": null
+  },
+  "detailsClosedByEsc": true,
+  "editBtn": {
+   "w": 38,
+   "h": 26
+  },
+  "edit": {
+   "vw": 440,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 60,
+    "r": 424,
+    "b": 784,
+    "w": 408,
+    "h": 725
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 375,
+      "t": 73,
+      "r": 419,
+      "b": 117,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 367,
+      "r": 407,
+      "b": 411,
+      "w": 374,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 218,
+      "t": 735,
+      "r": 288,
+      "b": 771,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 296,
+      "t": 735,
+      "r": 407,
+      "b": 771,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 722,
+     "r": 423,
+     "b": 783,
+     "w": 406,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "editListbox": {
+   "vw": 440,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 60,
+    "r": 424,
+    "b": 784,
+    "w": 408,
+    "h": 725
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 375,
+      "t": 73,
+      "r": 419,
+      "b": 117,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Registration Fee",
+     "rect": {
+      "l": 33,
+      "t": 367,
+      "r": 407,
+      "b": 411,
+      "w": 374,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 218,
+      "t": 735,
+      "r": 288,
+      "b": 771,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Save Changes",
+     "rect": {
+      "l": 296,
+      "t": 735,
+      "r": 407,
+      "b": 771,
+      "w": 111,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 722,
+     "r": 423,
+     "b": 783,
+     "w": 406,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": {
+    "rect": {
+     "l": 33,
+     "t": 415,
+     "r": 407,
+     "b": 735,
+     "w": 374,
+     "h": 320
+    },
+    "inH": true,
+    "inV": true
+   }
+  },
+  "editClosedByEsc": true,
+  "section": {
+   "l": 16,
+   "r": 424,
+   "w": 408,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "_voidBmr": {
+  "bmrId": "a840bf3b-ee09-4728-b5f4-19184946b02b",
+  "preferred": true
+ },
+ "adminCard320": [
+  {
+   "text": "Registration Fee",
+   "w": 105,
+   "h": 19,
+   "right": 139
+  },
+  {
+   "text": "Details",
+   "w": 54,
+   "h": 26,
+   "right": 129
+  },
+  {
+   "text": "History",
+   "w": 56,
+   "h": 26,
+   "right": 192
+  },
+  {
+   "text": "Edit",
+   "w": 38,
+   "h": 26,
+   "right": 238
+  },
+  {
+   "text": "Void",
+   "w": 40,
+   "h": 26,
+   "right": 286
+  }
+ ],
+ "admin320": {
+  "details": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 16,
+    "r": 304,
+    "b": 828,
+    "w": 288,
+    "h": 812
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 270,
+      "t": 29,
+      "r": 299,
+      "b": 73,
+      "w": 29,
+      "h": 44
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": null,
+   "listbox": null
+  },
+  "detailsClosedByEsc": true,
+  "voidBtn": {
+   "w": 40,
+   "h": 26
+  },
+  "voidBtnEnabled": true,
+  "void": {
+   "vw": 320,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 214,
+    "r": 304,
+    "b": 630,
+    "w": 288,
+    "h": 417
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 255,
+      "t": 227,
+      "r": 299,
+      "b": 271,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 109,
+      "t": 581,
+      "r": 179,
+      "b": 617,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Void Charge",
+     "rect": {
+      "l": 187,
+      "t": 581,
+      "r": 287,
+      "b": 617,
+      "w": 100,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 568,
+     "r": 303,
+     "b": 629,
+     "w": 286,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "voidClosedByEsc": true,
+  "section": {
+   "l": 16,
+   "r": 304,
+   "w": 288,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ },
+ "adminCard390": [
+  {
+   "text": "Registration Fee",
+   "w": 105,
+   "h": 19,
+   "right": 139
+  },
+  {
+   "text": "Details",
+   "w": 54,
+   "h": 26,
+   "right": 199
+  },
+  {
+   "text": "History",
+   "w": 56,
+   "h": 26,
+   "right": 262
+  },
+  {
+   "text": "Edit",
+   "w": 38,
+   "h": 26,
+   "right": 308
+  },
+  {
+   "text": "Void",
+   "w": 40,
+   "h": 26,
+   "right": 356
+  }
+ ],
+ "admin390": {
+  "details": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 16,
+    "r": 374,
+    "b": 828,
+    "w": 358,
+    "h": 812
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 332,
+      "t": 29,
+      "r": 369,
+      "b": 73,
+      "w": 37,
+      "h": 44
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": null,
+   "listbox": null
+  },
+  "detailsClosedByEsc": true,
+  "voidBtn": {
+   "w": 40,
+   "h": 26
+  },
+  "voidBtnEnabled": true,
+  "void": {
+   "vw": 390,
+   "vh": 844,
+   "dialogCount": 3,
+   "found": true,
+   "inert": false,
+   "panel": {
+    "l": 16,
+    "t": 234,
+    "r": 374,
+    "b": 610,
+    "w": 358,
+    "h": 376
+   },
+   "inH": true,
+   "inV": true,
+   "overflowX": 0,
+   "btns": [
+    {
+     "text": "Close",
+     "rect": {
+      "l": 325,
+      "t": 247,
+      "r": 369,
+      "b": 291,
+      "w": 44,
+      "h": 44
+     },
+     "inView": true
+    },
+    {
+     "text": "Cancel",
+     "rect": {
+      "l": 179,
+      "t": 561,
+      "r": 249,
+      "b": 597,
+      "w": 70,
+      "h": 36
+     },
+     "inView": true
+    },
+    {
+     "text": "Void Charge",
+     "rect": {
+      "l": 257,
+      "t": 561,
+      "r": 357,
+      "b": 597,
+      "w": 100,
+      "h": 36
+     },
+     "inView": true
+    }
+   ],
+   "bodyOverflow": "hidden",
+   "footer": {
+    "rect": {
+     "l": 17,
+     "t": 548,
+     "r": 373,
+     "b": 609,
+     "w": 356,
+     "h": 61
+    },
+    "inView": true
+   },
+   "listbox": null
+  },
+  "voidClosedByEsc": true,
+  "section": {
+   "l": 16,
+   "r": 374,
+   "w": 358,
+   "inH": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+ }
+}

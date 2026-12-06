@@ -1,0 +1,36 @@
+/financial/settlements/abc -> HTTP 200
+  title="Real Estate ERP"
+  main=null
+  console=[]
+  bad=[]
+
+/financial/settlements/not-a-uuid -> HTTP 200
+  title="Real Estate ERP"
+  main=null
+  console=[]
+  bad=[]
+
+/financial/settlements/%20 -> HTTP 200
+  title="Real Estate ERP"
+  main=null
+  console=[]
+  bad=[]
+
+/financial/settlements/1 -> HTTP 200
+  title="Real Estate ERP"
+  main=null
+  console=[]
+  bad=[]
+
+/financial/settlements/00000000-0000-0000-0000-000000000000 -> HTTP 200
+  title="Real Estate ERP"
+  main="404 This page could not be found."
+  console=[]
+  bad=[]
+
+/financial/settlements/123e4567-e89b-12d3-a456-426614174000 -> HTTP 200
+  title="Real Estate ERP"
+  main="404 This page could not be found."
+  console=[]
+  bad=[]
+

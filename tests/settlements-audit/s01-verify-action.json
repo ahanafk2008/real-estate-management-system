@@ -1,0 +1,90 @@
+{
+ "actionId": "40d5006ee4138a2ec1072431119ffbe1173bc841c2",
+ "results": {
+  "77feecc7-edfb-4eb3-a39c-aec0025786ba": {
+   "label": "true settlement, active (BMR 307)",
+   "http": 200,
+   "ok": true,
+   "filename": "Settlement-BMR-307.pdf",
+   "pdfHeader": "%PDF-",
+   "notFoundMessage": false,
+   "errorMessage": null,
+   "responseBytes": 6332,
+   "savedPdfBytes": 4640,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 3:T182c,JVBERi0xLjcKJYGBgYEKCjcgMCBvYmoKPDwKL0ZpbHRlciAvR"
+  },
+  "168078c2-1911-4418-9a07-f0dd24da553f": {
+   "label": "true settlement, active (BMR 243)",
+   "http": 200,
+   "ok": true,
+   "filename": "Settlement-BMR-243.pdf",
+   "pdfHeader": "%PDF-",
+   "notFoundMessage": false,
+   "errorMessage": null,
+   "responseBytes": 11168,
+   "savedPdfBytes": 8267,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 3:T2b10,JVBERi0xLjcKJYGBgYEKCjcgMCBvYmoKPDwKL0ZpbHRlciAvR"
+  },
+  "2385e0ac-a714-4f42-b5bc-fa87895c94e5": {
+   "label": "true settlement, cancelled (BMR 218)",
+   "http": 200,
+   "ok": true,
+   "filename": "Settlement-BMR-218.pdf",
+   "pdfHeader": "%PDF-",
+   "notFoundMessage": false,
+   "errorMessage": null,
+   "responseBytes": 12056,
+   "savedPdfBytes": 8932,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 3:T2e88,JVBERi0xLjcKJYGBgYEKCjcgMCBvYmoKPDwKL0ZpbHRlciAvR"
+  },
+  "e1642ada-5236-4b78-bd14-1358a6212e5a": {
+   "label": "ordinary receipted payment (BMR 307) — pre-fix false positive",
+   "http": 200,
+   "ok": false,
+   "filename": null,
+   "pdfHeader": null,
+   "notFoundMessage": true,
+   "errorMessage": "Settlement not found.",
+   "responseBytes": 141,
+   "savedPdfBytes": 0,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 1:{\"ok\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sett"
+  },
+  "a6a62d7e-c426-40a1-b4dd-535eeefe11cd": {
+   "label": "ordinary receipted payment (BMR 218) — pre-fix false positive",
+   "http": 200,
+   "ok": false,
+   "filename": null,
+   "pdfHeader": null,
+   "notFoundMessage": true,
+   "errorMessage": "Settlement not found.",
+   "responseBytes": 141,
+   "savedPdfBytes": 0,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 1:{\"ok\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sett"
+  },
+  "8bb81a06-8982-4355-9dd8-3060f076a6d8": {
+   "label": "ordinary receipt-less payment outside the settlement tx (BMR 243)",
+   "http": 200,
+   "ok": false,
+   "filename": null,
+   "pdfHeader": null,
+   "notFoundMessage": true,
+   "errorMessage": "Settlement not found.",
+   "responseBytes": 141,
+   "savedPdfBytes": 0,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 1:{\"ok\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sett"
+  },
+  "4f610b3c-e331-481b-80d0-a501aa0be882": {
+   "label": "ordinary receipted payment (BMR 216)",
+   "http": 200,
+   "ok": false,
+   "filename": null,
+   "pdfHeader": null,
+   "notFoundMessage": true,
+   "errorMessage": "Settlement not found.",
+   "responseBytes": 141,
+   "savedPdfBytes": 0,
+   "headline": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":true,\"b\":\"development\"} 1:D\"$2\" 1:{\"ok\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sett"
+  }
+ },
+ "mismatches": []
+}

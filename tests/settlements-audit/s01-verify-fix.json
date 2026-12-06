@@ -1,0 +1,1581 @@
+{
+ "db": {
+  "counts": {
+   "total": 73,
+   "active": 16,
+   "cancelled": 5,
+   "ordinary": 52
+  }
+ },
+ "ids": {
+  "active": [
+   "168078c2-1911-4418-9a07-f0dd24da553f",
+   "25737291-9771-41ae-a1ec-86bddcbbade3",
+   "26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+   "2cb659f9-3465-4c51-afc5-ddaca43c9257",
+   "3f27e316-cb1b-4197-a849-bfd8666df7d9",
+   "7479ada5-336b-47f2-b8f0-69c95ec6a893",
+   "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "8591b9e1-2679-4641-a634-76424825adc4",
+   "c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+   "c8a383f9-b305-4bb2-be84-de8a9fc41835",
+   "ca3bf684-3242-48c9-bef5-a7f1537c1095",
+   "ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+   "d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+   "e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+   "f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+   "f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4"
+  ],
+  "cancelled": [
+   "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+   "72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+   "aa132c2d-2d8f-4223-b454-832ccd22e034",
+   "ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "b5a1e74a-c0bc-43a0-9d15-2ab03b514d95"
+  ],
+  "ordinary": [
+   "016331e9-b3ab-4a1b-b5c2-fd7f7c08edf9",
+   "0b76f2c5-608a-4e68-a6fd-27cfbab2bf2b",
+   "149339ab-1e75-42d6-b679-a11f7339aed1",
+   "1f2c5e9a-b558-4e8a-833c-f7c3862bad86",
+   "24f3b80d-3902-460e-97e5-050a0284e4b6",
+   "2ac5f1f4-f831-4432-9532-9a05983fec9f",
+   "2b72c13a-9358-403b-8f12-79960d4675bd",
+   "2efb5651-1b12-4041-8625-2a08f4fae87a",
+   "3728d6d1-015e-434c-808e-1c530efc480c",
+   "37cd730c-475c-4a2d-8ae1-dad5414edcb0",
+   "3e6f5ebf-ac22-46fd-8655-e6599c4043b8",
+   "4478bc00-77f7-43a9-9dfc-9e45230d22ae",
+   "4c786ecc-4426-4522-aad8-cead47191e5a",
+   "4de636ea-bd1e-48e3-8f5b-b94e3427420e",
+   "4f610b3c-e331-481b-80d0-a501aa0be882",
+   "589575a3-df73-45b6-b12b-0a29741bd2ab",
+   "5b5b9465-c4a8-439d-9ff6-cdf8cfd1e2fb",
+   "64420bbe-91d2-471b-9840-d1f0d2883327",
+   "646bb729-75f5-4cc4-83ca-7a7aa7651007",
+   "65bfcde2-305f-4bb8-ab7e-865c1ed4241d",
+   "663d0f60-9ef3-4367-aa7c-45325ab9163d",
+   "6e2a40c3-bad5-4d41-b5fb-f0b1983c6f80",
+   "71f6bba6-3b28-4eb7-9cd3-aab49045540e",
+   "7c1f293c-05da-49e3-b694-90303ff00b73",
+   "7cdcc090-492d-40e7-80a6-a8e3658a3600",
+   "81ea631e-b6ed-4e94-bfb8-b322eabcbac3",
+   "8220c79e-f7c3-481f-988f-cf514abe6f72",
+   "8532d5dd-5466-44d9-853a-14b2d200ce0d",
+   "8bb81a06-8982-4355-9dd8-3060f076a6d8",
+   "8e3258b8-e7d6-40e9-a646-517c84482895",
+   "8fc942ad-2079-4a56-a08e-5bc71ace27a6",
+   "90b5181d-e79e-4b0c-b099-eb3bab7de0dd",
+   "9bc11dd3-be50-48af-b2ab-4712e91a881e",
+   "a5f3dfb9-c610-495c-8b75-6aaf7a7eccd0",
+   "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "ac35f3ad-9273-4fcf-a81a-d5619683cd8d",
+   "b784c130-f460-401c-bd80-66f185b2bceb",
+   "b82ad035-68fd-4afa-bd44-e0d23df9341f",
+   "c3150c85-0fb5-47e2-b6dd-d3a84037ca2a",
+   "c39dcd68-8200-4915-903e-3a0fb3694964",
+   "cb678b37-2a88-4665-823e-23769ed1b5af",
+   "d1c6bbe0-f834-4b3c-9bb3-616238cae9c7",
+   "d3908df5-a9d5-4f1f-a1a8-4c010ddddeb8",
+   "d5c4b563-bcaf-4637-bf7c-5f330cc317cd",
+   "d91645fe-dc01-4062-8712-72e45e8d4212",
+   "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "e22693b0-fbb8-4dac-82e2-2a329b8a94b5",
+   "ea4181e2-74d5-4388-9c46-1a9dab9b1aa8",
+   "f3ce9df7-9b87-4e14-9c03-dab49157c549",
+   "f8261f7a-f138-45b5-84ad-66cd9109abff",
+   "fea826ea-07a2-416b-9bc3-b2f95cf95e88",
+   "feb1be2f-ee9f-4f8c-b3f0-2ebb1d53fad2"
+  ]
+ },
+ "lists": {
+  "active": {
+   "status": 200,
+   "hrefs": [
+    "168078c2-1911-4418-9a07-f0dd24da553f",
+    "25737291-9771-41ae-a1ec-86bddcbbade3",
+    "26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+    "2cb659f9-3465-4c51-afc5-ddaca43c9257",
+    "3f27e316-cb1b-4197-a849-bfd8666df7d9",
+    "7479ada5-336b-47f2-b8f0-69c95ec6a893",
+    "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+    "8591b9e1-2679-4641-a634-76424825adc4",
+    "c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+    "c8a383f9-b305-4bb2-be84-de8a9fc41835",
+    "ca3bf684-3242-48c9-bef5-a7f1537c1095",
+    "ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+    "d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+    "e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+    "f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+    "f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4"
+   ],
+   "bmrNumbers": [
+    216,
+    217,
+    220,
+    223,
+    225,
+    226,
+    227,
+    228,
+    229,
+    243,
+    244,
+    301,
+    305,
+    307,
+    311,
+    313
+   ],
+   "subtitle": "16 active settlements · completed"
+  },
+  "cancelled": {
+   "status": 200,
+   "hrefs": [
+    "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+    "72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+    "aa132c2d-2d8f-4223-b454-832ccd22e034",
+    "ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+    "b5a1e74a-c0bc-43a0-9d15-2ab03b514d95"
+   ],
+   "bmrNumbers": [
+    218,
+    230
+   ],
+   "subtitle": "5 cancelled settlements"
+  }
+ },
+ "routes": [
+  {
+   "id": "c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+   "bmr": 216,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "4f610b3c-e331-481b-80d0-a501aa0be882",
+   "bmr": 216,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "d91645fe-dc01-4062-8712-72e45e8d4212",
+   "bmr": 216,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "8e3258b8-e7d6-40e9-a646-517c84482895",
+   "bmr": 216,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "9bc11dd3-be50-48af-b2ab-4712e91a881e",
+   "bmr": 217,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "2ac5f1f4-f831-4432-9532-9a05983fec9f",
+   "bmr": 217,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "2b72c13a-9358-403b-8f12-79960d4675bd",
+   "bmr": 217,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "ca3bf684-3242-48c9-bef5-a7f1537c1095",
+   "bmr": 217,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "6e2a40c3-bad5-4d41-b5fb-f0b1983c6f80",
+   "bmr": 217,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+   "bmr": 218,
+   "expected": "settlement",
+   "status": "CANCELLED",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "81ea631e-b6ed-4e94-bfb8-b322eabcbac3",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "65bfcde2-305f-4bb8-ab7e-865c1ed4241d",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "1f2c5e9a-b558-4e8a-833c-f7c3862bad86",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "d3908df5-a9d5-4f1f-a1a8-4c010ddddeb8",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "f8261f7a-f138-45b5-84ad-66cd9109abff",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "71f6bba6-3b28-4eb7-9cd3-aab49045540e",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "24f3b80d-3902-460e-97e5-050a0284e4b6",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "90b5181d-e79e-4b0c-b099-eb3bab7de0dd",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "c3150c85-0fb5-47e2-b6dd-d3a84037ca2a",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "feb1be2f-ee9f-4f8c-b3f0-2ebb1d53fad2",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "589575a3-df73-45b6-b12b-0a29741bd2ab",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "ea4181e2-74d5-4388-9c46-1a9dab9b1aa8",
+   "bmr": 218,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "4478bc00-77f7-43a9-9dfc-9e45230d22ae",
+   "bmr": 220,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "3728d6d1-015e-434c-808e-1c530efc480c",
+   "bmr": 220,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "7c1f293c-05da-49e3-b694-90303ff00b73",
+   "bmr": 220,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "3f27e316-cb1b-4197-a849-bfd8666df7d9",
+   "bmr": 220,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "b82ad035-68fd-4afa-bd44-e0d23df9341f",
+   "bmr": 223,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "4c786ecc-4426-4522-aad8-cead47191e5a",
+   "bmr": 223,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+   "bmr": 223,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+   "bmr": 225,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "8591b9e1-2679-4641-a634-76424825adc4",
+   "bmr": 226,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+   "bmr": 227,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+   "bmr": 228,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+   "bmr": 229,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "b5a1e74a-c0bc-43a0-9d15-2ab03b514d95",
+   "bmr": 230,
+   "expected": "settlement",
+   "status": "CANCELLED",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "aa132c2d-2d8f-4223-b454-832ccd22e034",
+   "bmr": 230,
+   "expected": "settlement",
+   "status": "CANCELLED",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+   "bmr": 230,
+   "expected": "settlement",
+   "status": "CANCELLED",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "bmr": 230,
+   "expected": "settlement",
+   "status": "CANCELLED",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "4de636ea-bd1e-48e3-8f5b-b94e3427420e",
+   "bmr": 230,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "2efb5651-1b12-4041-8625-2a08f4fae87a",
+   "bmr": 230,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "e22693b0-fbb8-4dac-82e2-2a329b8a94b5",
+   "bmr": 243,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "ac35f3ad-9273-4fcf-a81a-d5619683cd8d",
+   "bmr": 243,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "8fc942ad-2079-4a56-a08e-5bc71ace27a6",
+   "bmr": 243,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "8bb81a06-8982-4355-9dd8-3060f076a6d8",
+   "bmr": 243,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "168078c2-1911-4418-9a07-f0dd24da553f",
+   "bmr": 243,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "7cdcc090-492d-40e7-80a6-a8e3658a3600",
+   "bmr": 244,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+   "bmr": 244,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "c39dcd68-8200-4915-903e-3a0fb3694964",
+   "bmr": 301,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "646bb729-75f5-4cc4-83ca-7a7aa7651007",
+   "bmr": 301,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+   "bmr": 301,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "b784c130-f460-401c-bd80-66f185b2bceb",
+   "bmr": 301,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "8532d5dd-5466-44d9-853a-14b2d200ce0d",
+   "bmr": 301,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "149339ab-1e75-42d6-b679-a11f7339aed1",
+   "bmr": 305,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "7479ada5-336b-47f2-b8f0-69c95ec6a893",
+   "bmr": 305,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "f3ce9df7-9b87-4e14-9c03-dab49157c549",
+   "bmr": 305,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "663d0f60-9ef3-4367-aa7c-45325ab9163d",
+   "bmr": 305,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "d1c6bbe0-f834-4b3c-9bb3-616238cae9c7",
+   "bmr": 305,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "5b5b9465-c4a8-439d-9ff6-cdf8cfd1e2fb",
+   "bmr": 307,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "bmr": 307,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "a5f3dfb9-c610-495c-8b75-6aaf7a7eccd0",
+   "bmr": 307,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "0b76f2c5-608a-4e68-a6fd-27cfbab2bf2b",
+   "bmr": 307,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "bmr": 307,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "d5c4b563-bcaf-4637-bf7c-5f330cc317cd",
+   "bmr": 311,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "c8a383f9-b305-4bb2-be84-de8a9fc41835",
+   "bmr": 311,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "37cd730c-475c-4a2d-8ae1-dad5414edcb0",
+   "bmr": 311,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "016331e9-b3ab-4a1b-b5c2-fd7f7c08edf9",
+   "bmr": 311,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "fea826ea-07a2-416b-9bc3-b2f95cf95e88",
+   "bmr": 311,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "8220c79e-f7c3-481f-988f-cf514abe6f72",
+   "bmr": 313,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "2cb659f9-3465-4c51-afc5-ddaca43c9257",
+   "bmr": 313,
+   "expected": "settlement",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": true,
+   "notFound": false,
+   "signedOut": false
+  },
+  {
+   "id": "3e6f5ebf-ac22-46fd-8655-e6599c4043b8",
+   "bmr": 313,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "cb678b37-2a88-4665-823e-23769ed1b5af",
+   "bmr": 313,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  },
+  {
+   "id": "64420bbe-91d2-471b-9840-d1f0d2883327",
+   "bmr": 313,
+   "expected": "ordinary",
+   "status": "ACTIVE",
+   "http": 200,
+   "settlementH1": false,
+   "notFound": true,
+   "signedOut": false
+  }
+ ],
+ "paymentPages": [
+  {
+   "id": "c2420d2a-5fde-44f9-a5f6-05faaba966ec",
+   "bmr": 216,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "4f610b3c-e331-481b-80d0-a501aa0be882",
+   "bmr": 216,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "d91645fe-dc01-4062-8712-72e45e8d4212",
+   "bmr": 216,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "8e3258b8-e7d6-40e9-a646-517c84482895",
+   "bmr": 216,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "9bc11dd3-be50-48af-b2ab-4712e91a881e",
+   "bmr": 217,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "2ac5f1f4-f831-4432-9532-9a05983fec9f",
+   "bmr": 217,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "2b72c13a-9358-403b-8f12-79960d4675bd",
+   "bmr": 217,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "ca3bf684-3242-48c9-bef5-a7f1537c1095",
+   "bmr": 217,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "6e2a40c3-bad5-4d41-b5fb-f0b1983c6f80",
+   "bmr": 217,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+   "bmr": 218,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "81ea631e-b6ed-4e94-bfb8-b322eabcbac3",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "65bfcde2-305f-4bb8-ab7e-865c1ed4241d",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "1f2c5e9a-b558-4e8a-833c-f7c3862bad86",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "d3908df5-a9d5-4f1f-a1a8-4c010ddddeb8",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "f8261f7a-f138-45b5-84ad-66cd9109abff",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "71f6bba6-3b28-4eb7-9cd3-aab49045540e",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "24f3b80d-3902-460e-97e5-050a0284e4b6",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "90b5181d-e79e-4b0c-b099-eb3bab7de0dd",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "c3150c85-0fb5-47e2-b6dd-d3a84037ca2a",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "feb1be2f-ee9f-4f8c-b3f0-2ebb1d53fad2",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "589575a3-df73-45b6-b12b-0a29741bd2ab",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "ea4181e2-74d5-4388-9c46-1a9dab9b1aa8",
+   "bmr": 218,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "4478bc00-77f7-43a9-9dfc-9e45230d22ae",
+   "bmr": 220,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "3728d6d1-015e-434c-808e-1c530efc480c",
+   "bmr": 220,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "7c1f293c-05da-49e3-b694-90303ff00b73",
+   "bmr": 220,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "3f27e316-cb1b-4197-a849-bfd8666df7d9",
+   "bmr": 220,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "b82ad035-68fd-4afa-bd44-e0d23df9341f",
+   "bmr": 223,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "4c786ecc-4426-4522-aad8-cead47191e5a",
+   "bmr": 223,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "e0b02310-1ddb-494a-bafc-83fd0bf62f2e",
+   "bmr": 223,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "d4ef3c25-47f5-410b-8a33-2b7e972b963e",
+   "bmr": 225,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "8591b9e1-2679-4641-a634-76424825adc4",
+   "bmr": 226,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "25737291-9771-41ae-a1ec-86bddcbbade3",
+   "bmr": 227,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+   "bmr": 228,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "f2f19123-9d8f-4ca9-8d70-e360eea57b2c",
+   "bmr": 229,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "b5a1e74a-c0bc-43a0-9d15-2ab03b514d95",
+   "bmr": 230,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "aa132c2d-2d8f-4223-b454-832ccd22e034",
+   "bmr": 230,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+   "bmr": 230,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "bmr": 230,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "4de636ea-bd1e-48e3-8f5b-b94e3427420e",
+   "bmr": 230,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "2efb5651-1b12-4041-8625-2a08f4fae87a",
+   "bmr": 230,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "e22693b0-fbb8-4dac-82e2-2a329b8a94b5",
+   "bmr": 243,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "ac35f3ad-9273-4fcf-a81a-d5619683cd8d",
+   "bmr": 243,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "8fc942ad-2079-4a56-a08e-5bc71ace27a6",
+   "bmr": 243,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "8bb81a06-8982-4355-9dd8-3060f076a6d8",
+   "bmr": 243,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "168078c2-1911-4418-9a07-f0dd24da553f",
+   "bmr": 243,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "7cdcc090-492d-40e7-80a6-a8e3658a3600",
+   "bmr": 244,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "26425c69-b497-4c29-8bc8-0cab7bb0eca4",
+   "bmr": 244,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "c39dcd68-8200-4915-903e-3a0fb3694964",
+   "bmr": 301,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "646bb729-75f5-4cc4-83ca-7a7aa7651007",
+   "bmr": 301,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+   "bmr": 301,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "b784c130-f460-401c-bd80-66f185b2bceb",
+   "bmr": 301,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "8532d5dd-5466-44d9-853a-14b2d200ce0d",
+   "bmr": 301,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "149339ab-1e75-42d6-b679-a11f7339aed1",
+   "bmr": 305,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "7479ada5-336b-47f2-b8f0-69c95ec6a893",
+   "bmr": 305,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "f3ce9df7-9b87-4e14-9c03-dab49157c549",
+   "bmr": 305,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "663d0f60-9ef3-4367-aa7c-45325ab9163d",
+   "bmr": 305,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "d1c6bbe0-f834-4b3c-9bb3-616238cae9c7",
+   "bmr": 305,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "5b5b9465-c4a8-439d-9ff6-cdf8cfd1e2fb",
+   "bmr": 307,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "bmr": 307,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "a5f3dfb9-c610-495c-8b75-6aaf7a7eccd0",
+   "bmr": 307,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "0b76f2c5-608a-4e68-a6fd-27cfbab2bf2b",
+   "bmr": 307,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "bmr": 307,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "d5c4b563-bcaf-4637-bf7c-5f330cc317cd",
+   "bmr": 311,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "c8a383f9-b305-4bb2-be84-de8a9fc41835",
+   "bmr": 311,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "37cd730c-475c-4a2d-8ae1-dad5414edcb0",
+   "bmr": 311,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "016331e9-b3ab-4a1b-b5c2-fd7f7c08edf9",
+   "bmr": 311,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "fea826ea-07a2-416b-9bc3-b2f95cf95e88",
+   "bmr": 311,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "8220c79e-f7c3-481f-988f-cf514abe6f72",
+   "bmr": 313,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "2cb659f9-3465-4c51-afc5-ddaca43c9257",
+   "bmr": 313,
+   "expected": "settlement",
+   "http": 200,
+   "hasLink": true,
+   "settlementRow": true
+  },
+  {
+   "id": "3e6f5ebf-ac22-46fd-8655-e6599c4043b8",
+   "bmr": 313,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "cb678b37-2a88-4665-823e-23769ed1b5af",
+   "bmr": 313,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  },
+  {
+   "id": "64420bbe-91d2-471b-9840-d1f0d2883327",
+   "bmr": 313,
+   "expected": "ordinary",
+   "http": 200,
+   "hasLink": false,
+   "settlementRow": false
+  }
+ ],
+ "pdf": {
+  "active": {
+   "id": "77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "h1": "Settlement",
+   "subtitle": "BMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "dl": {
+    "BMR": "BMR 307",
+    "Customer": "Mahmuda Khatun",
+    "Project": "DEMO Riverside Extension",
+    "Settlement payment": "৳32,000",
+    "Net received": "৳32,000",
+    "Settlement date": "Aug 25, 2026",
+    "Method": "Bank",
+    "Payment status": "Active",
+    "Recorded by": "Dev Admin",
+    "Notes": "DEMO: full settlement required before land registration"
+   },
+   "generatePdf": true,
+   "cancelledBadge": false
+  },
+  "cancelled": {
+   "id": "2385e0ac-a714-4f42-b5bc-fa87895c94e5",
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+   "dl": {
+    "BMR": "BMR 218",
+    "Customer": "Mahmud Hasan",
+    "Project": "DEMO Riverside Extension",
+    "Settlement payment": "৳1,38,000",
+    "Net received": "৳1,38,000",
+    "Settlement date": "Sep 03, 2026",
+    "Method": "Cash",
+    "Payment status": "Cancelled",
+    "Recorded by": "Dev Admin",
+    "Notes": "DEMO: settlement for the reversal test",
+    "Settlement state": "Cancelled"
+   },
+   "generatePdf": true,
+   "cancelledBadge": true
+  },
+  "generate": {
+   "generated": true,
+   "suggestedFilename": "Settlement-BMR-307.pdf",
+   "bytes": 4640,
+   "pdfHeader": "%PDF-",
+   "saved": "after-fix-statement-77feecc7.pdf"
+  },
+  "fpButtons": {
+   "e1642ada": {
+    "hasGeneratePdf": false,
+    "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects "
+   },
+   "a6a62d7e": {
+    "hasGeneratePdf": false,
+    "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects "
+   },
+   "8bb81a06": {
+    "hasGeneratePdf": false,
+    "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects "
+   }
+  }
+ },
+ "problems": [],
+ "falsePositiveProbes": [
+  {
+   "id": "e1642ada-5236-4b78-bd14-1358a6212e5a",
+   "note": "BMR 307 — receipted installment payment (was the confirmed false positive)",
+   "http": 200,
+   "notFound": true,
+   "settlementData": false,
+   "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charge",
+   "notFoundText": true,
+   "paymentPage": {
+    "viewSettlement": false,
+    "settlementRow": false,
+    "amount": "৳1,28,000"
+   }
+  },
+  {
+   "id": "a6a62d7e-c426-40a1-b4dd-535eeefe11cd",
+   "note": "BMR 218 — receipted booking payment of a reopened BMR",
+   "http": 200,
+   "notFound": true,
+   "settlementData": false,
+   "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charge",
+   "notFoundText": true,
+   "paymentPage": {
+    "viewSettlement": false,
+    "settlementRow": false,
+    "amount": "৳45,000"
+   }
+  },
+  {
+   "id": "8bb81a06-8982-4355-9dd8-3060f076a6d8",
+   "note": "BMR 243 — receipt-less ordinary payment created outside the settlement transaction",
+   "http": 200,
+   "notFound": true,
+   "settlementData": false,
+   "headline": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charge",
+   "notFoundText": true,
+   "paymentPage": {
+    "viewSettlement": false,
+    "settlementRow": false,
+    "amount": "৳1,36,000"
+   }
+  }
+ ],
+ "checks": {
+  "activeListMatchesDb": true,
+  "cancelledListMatchesDb": true,
+  "allRoutesCorrect": true,
+  "allPaymentPagesCorrect": true,
+  "falsePositivesRejected": true,
+  "trueSettlementPdfGenerated": true
+ }
+}

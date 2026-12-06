@@ -1,0 +1,9 @@
+bmr_accounts|0
+bmr_properties|0
+customer_phone_numbers|0
+customers|0
+installments|0
+payment_allocations|0
+payments|0
+projects|0
+properties|0

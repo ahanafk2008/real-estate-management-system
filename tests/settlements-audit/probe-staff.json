@@ -1,0 +1,30 @@
+{
+ "nonMatchedDetail": {
+  "main": "404 This page could not be found.",
+  "notFound": true
+ },
+ "staffSignin": {
+  "url": "http://localhost:3000/dashboard",
+  "mfa": false
+ },
+ "staff": {
+  "list": {
+   "h1": "Settlements",
+   "subtitle": "16 active settlements · completed BMRs",
+   "rows": 16,
+   "newSettlementBtn": true,
+   "signedInAs": "Dev Staff"
+  },
+  "detailHref": "/financial/settlements/new",
+  "detail": {
+   "h1": "Early Settlement",
+   "historyCard": false,
+   "auditEvents": false,
+   "pdfButton": false
+  },
+  "create": {
+   "h1": "Early Settlement",
+   "picker": true
+  }
+ }
+}

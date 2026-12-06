@@ -1,0 +1,17 @@
+{
+ "errors": [],
+ "marks": [
+  "new-picker-only",
+  "picker-find",
+  "new",
+  "amount",
+  "method-open",
+  "cheque-selected",
+  "step2",
+  "back",
+  "edit",
+  "edit-method-open",
+  "locked-edit"
+ ],
+ "amountFill": "ok"
+}

@@ -1,0 +1,7670 @@
+{
+ "320x568": {
+  "viewport": "320x568",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2845,
+     "st": 1829,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-overview-320x568.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1964,
+     "st": 948,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-properties-320x568.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3239,
+     "st": 2223,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-financial-320x568.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4200,
+     "st": 3184,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-installments-320x568.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2201,
+     "st": 1185,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-payments-320x568.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1929,
+     "st": 913,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-dev-charges-320x568.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2070,
+     "st": 1054,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-registration-charges-320x568.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1976,
+     "st": 960,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-land-registration-320x568.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2014,
+     "st": 998,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-refunds-320x568.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1911,
+     "st": 895,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-ownership-320x568.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1976,
+     "st": 960,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-documents-320x568.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1016,
+      "h": 1016,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4894,
+     "st": 3878,
+     "ih": 1016
+    },
+    "screenshot": "s3-active-audit-320x568.png"
+   }
+  }
+ },
+ "320x640": {
+  "viewport": "320x640",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2845,
+     "st": 1701,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-overview-320x640.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1964,
+     "st": 820,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-properties-320x640.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3239,
+     "st": 2095,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-financial-320x640.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4200,
+     "st": 3056,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-installments-320x640.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2201,
+     "st": 1057,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-payments-320x640.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1929,
+     "st": 785,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-dev-charges-320x640.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2070,
+     "st": 926,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-registration-charges-320x640.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1976,
+     "st": 832,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-land-registration-320x640.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 286
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2014,
+     "st": 870,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-refunds-320x640.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1911,
+     "st": 767,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-ownership-320x640.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1976,
+     "st": 832,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-documents-320x640.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:252",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 252,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 288
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 320,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4894,
+     "st": 3750,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-audit-320x640.png"
+   }
+  }
+ },
+ "360x640": {
+  "viewport": "360x640",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2681,
+     "st": 1664,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-overview-360x640.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1856,
+     "st": 839,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-properties-360x640.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3040,
+     "st": 2023,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-financial-360x640.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4096,
+     "st": 3079,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-installments-360x640.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2093,
+     "st": 1076,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-payments-360x640.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1820,
+     "st": 803,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-dev-charges-360x640.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1960,
+     "st": 943,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-registration-charges-360x640.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 851,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-land-registration-360x640.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1925,
+     "st": 908,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-refunds-360x640.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1822,
+     "st": 805,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-ownership-360x640.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 851,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-documents-360x640.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1017,
+      "h": 1017,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4569,
+     "st": 3552,
+     "ih": 1017
+    },
+    "screenshot": "s3-active-audit-360x640.png"
+   }
+  }
+ },
+ "360x720": {
+  "viewport": "360x720",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2681,
+     "st": 1537,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-overview-360x720.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1856,
+     "st": 712,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-properties-360x720.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3040,
+     "st": 1896,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-financial-360x720.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4096,
+     "st": 2952,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-installments-360x720.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2093,
+     "st": 949,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-payments-360x720.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1820,
+     "st": 676,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-dev-charges-360x720.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1960,
+     "st": 816,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-registration-charges-360x720.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 724,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-land-registration-360x720.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1925,
+     "st": 781,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-refunds-360x720.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1822,
+     "st": 678,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-ownership-360x720.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 724,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-documents-360x720.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1144,
+      "h": 1144,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4569,
+     "st": 3425,
+     "ih": 1144
+    },
+    "screenshot": "s3-active-audit-360x720.png"
+   }
+  }
+ },
+ "360x780": {
+  "viewport": "360x780",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2681,
+     "st": 1441,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-overview-360x780.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1856,
+     "st": 616,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-properties-360x780.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3040,
+     "st": 1800,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-financial-360x780.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4096,
+     "st": 2856,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-installments-360x780.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2093,
+     "st": 853,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-payments-360x780.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1820,
+     "st": 580,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-dev-charges-360x780.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1960,
+     "st": 720,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-registration-charges-360x780.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 628,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-land-registration-360x780.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1925,
+     "st": 685,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-refunds-360x780.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1822,
+     "st": 582,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-ownership-360x780.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 628,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-documents-360x780.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1240,
+      "h": 1240,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4569,
+     "st": 3329,
+     "ih": 1240
+    },
+    "screenshot": "s3-active-audit-360x780.png"
+   }
+  }
+ },
+ "360x800": {
+  "viewport": "360x800",
+  "orientation": "portrait",
+  "tabs": {
+   "overview": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2681,
+     "st": 1409,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-overview-360x800.png"
+   },
+   "properties": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 479,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1856,
+     "st": 584,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-properties-360x800.png"
+   },
+   "financial": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 460,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 3040,
+     "st": 1768,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-financial-360x800.png"
+   },
+   "installments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 357,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4096,
+     "st": 2824,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-installments-360x800.png"
+   },
+   "payments": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 490,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 2093,
+     "st": 821,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-payments-360x800.png"
+   },
+   "dev-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 487,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1820,
+     "st": 548,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-dev-charges-360x800.png"
+   },
+   "registration-charges": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1960,
+     "st": 688,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-registration-charges-360x800.png"
+   },
+   "land-registration": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1141,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 596,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-land-registration-360x800.png"
+   },
+   "refunds": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     },
+     {
+      "tag": "DIV",
+      "cls": "overflow-x-auto",
+      "scrollW": 608,
+      "clientW": 326
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1925,
+     "st": 653,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-refunds-360x800.png"
+   },
+   "ownership": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1822,
+     "st": 550,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-ownership-360x800.png"
+   },
+   "documents": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 1868,
+     "st": 596,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-documents-360x800.png"
+   },
+   "audit": {
+    "rendered": true,
+    "probs": [
+     "doc-overflow:212",
+     "site-overflow:DIV:16>501|DIV:135>572|A:290>385|BUTTON:290>385|BUTTON:393>485|svg:408>422",
+     "offscreen:Settlement|Settlement|Refund|More|Installments/bmrs/a445b298-fa85-4e1b-8e1|Payments/bmrs/a445b298-fa85-4e1b-8e1a-8c|Dev "
+    ],
+    "docOverflow": 212,
+    "site": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-2",
+      "left": 16,
+      "right": 501,
+      "text": "Generate PDFRecord PaymentSettlementRefundMoreView propertie"
+     },
+     {
+      "tag": "DIV",
+      "cls": "flex shrink-0 items-center gap-2",
+      "left": 135,
+      "right": 572,
+      "text": "Record PaymentSettlementRefundMoreView propertiesView paymen"
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "left": 290,
+      "right": 385,
+      "text": "Settlement"
+     }
+    ],
+    "off": [
+     {
+      "tag": "A",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Settlement",
+      "left": 290,
+      "right": 385,
+      "clippedByAncestor": false
+     },
+     {
+      "tag": "BUTTON",
+      "label": "Refund",
+      "left": 393,
+      "right": 485,
+      "clippedByAncestor": false
+     }
+    ],
+    "clippedC": [],
+    "scrolled": [
+     {
+      "tag": "DIV",
+      "cls": "flex items-center gap-0 overflow-x-auto border-b border-edge",
+      "scrollW": 1140,
+      "clientW": 328
+     }
+    ],
+    "fixed": [
+     {
+      "tag": "DIV",
+      "pos": "fixed",
+      "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 572,
+      "z": "40"
+     },
+     {
+      "tag": "ASIDE",
+      "pos": "fixed",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+      "top": 0,
+      "bottom": 1272,
+      "h": 1272,
+      "w": 260,
+      "z": "10"
+     },
+     {
+      "tag": "HEADER",
+      "pos": "sticky",
+      "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+      "top": 0,
+      "bottom": 61,
+      "h": 61,
+      "w": 360,
+      "z": "20"
+     }
+    ],
+    "bottom": {
+     "atBottom": true,
+     "sh": 4569,
+     "st": 3297,
+     "ih": 1272
+    },
+    "screenshot": "s3-active-audit-360x800.png"
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "/properties": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/properties/00000000-0000-4000-8000-de0000000112": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/properties/00000000-0000-0000-0000-000000000303": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/projects": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/dashboard": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/bmrs": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ },
+ "/properties/new": {
+  "errors": 0,
+  "hydration": 0,
+  "samples": []
+ }
+}

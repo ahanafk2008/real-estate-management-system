@@ -1,0 +1,18 @@
+{
+ "s01_ordinary": {
+  "h1": "404",
+  "subtitle": null,
+  "bmrNumbers": [],
+  "emptyTitle": "This page could not be found.",
+  "bodyHead": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings I"
+ },
+ "s02_cancelled": {
+  "h1": "Settlement (Cancelled)",
+  "subtitle": "BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+  "bmrNumbers": [
+   "BMR 230"
+  ],
+  "emptyTitle": "Settlement balance (at cancellation)",
+  "bodyHead": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings I"
+ }
+}

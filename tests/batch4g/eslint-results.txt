@@ -1,0 +1,11 @@
+BATCH 4G — ESLINT RESULTS
+Command: npx eslint app/auth/mfa-challenge/MfaChallengeForm.tsx app/auth/mfa-challenge/page.tsx app/login/LoginForm.tsx app/login/page.tsx
+ESLint version: v9.39.5 (project config: eslint.config.mjs)
+Date: 2026-09-17
+
+STDOUT / STDERR: (empty)
+EXIT CODE: 0
+
+RESULT: 0 errors, 0 warnings on all four production files modified by this batch.
+No lint rule was disabled, ignored, or configured for this batch.
+

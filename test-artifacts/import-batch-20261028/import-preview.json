@@ -1,0 +1,336 @@
+{
+  "batch_id": "import-batch-20261028",
+  "status": "DRAFT_PENDING_APPROVAL",
+  "counts": {
+    "pages_processed": 15,
+    "distinct_customers": 13,
+    "distinct_bmr_accounts": 13,
+    "standard_first_package_accounts": 10,
+    "transferred_or_cancelled_accounts": 3,
+    "property_references": 17,
+    "unambiguous_plots": 16,
+    "ambiguous_plot_references": 1,
+    "bookings": 13,
+    "payment_table_rows": 243,
+    "installment_rows_excluding_adjustments": 236,
+    "covered_installment_units": "419.0",
+    "uncertainty_flags": 226,
+    "uncertain_rows": 120,
+    "same_name_not_merged_pairs": 1,
+    "potential_duplicate_references": 4,
+    "shared_imr_values_across_accounts": 4
+  },
+  "financial_summary": {
+    "booking_amount_total_bdt": "315000",
+    "installment_amount_total_bdt": "1177355",
+    "outside_table_cheque_notes_total_bdt": "94000",
+    "forfeiture_total_bdt": "2350",
+    "refund_total_bdt": "23080",
+    "all_extracted_amount_rows_total_bdt": "1296785",
+    "note": "These are sums of amounts written on the pages, not confirmed cash received. Grouped rows, uncertain handwritten amounts, forfeiture and refund entries are included only as indicated. Source-printed totals are kept separately per account."
+  },
+  "accounts": [
+    {
+      "import_ref": "PDF-P01-BMR101",
+      "pages": [
+        1,
+        2
+      ],
+      "customer_name_bn": "মিসেস ইসমত আরা হাসনাত",
+      "bmr": "101",
+      "tmr": null,
+      "booking_bdt": "20000",
+      "plots": [
+        "৪৬/এ"
+      ],
+      "katha_raw": "8 (চার)",
+      "payment_rows": 42,
+      "installments_covered": "50",
+      "extracted_amount_bdt": "136000",
+      "uncertain_rows": 17,
+      "notes": {
+        "booking_date_interpretation": "01/12/2004 (4-digit year not printed)",
+        "katha_conflict": "Printed Western digit looks like 8, but the Bengali word reads চার (four).",
+        "source_total_note": "Handwritten total ২৮০,৮০০ does not equal the extracted installment sum ১৩৬,০০০; it is likely the total contract price, not money received."
+      }
+    },
+    {
+      "import_ref": "PDF-P03-BMR105",
+      "pages": [
+        3,
+        4
+      ],
+      "customer_name_bn": "মো: রমজান আলী",
+      "bmr": "105",
+      "tmr": null,
+      "booking_bdt": "15000",
+      "plots": [
+        "৩২৯/এ"
+      ],
+      "katha_raw": "৩ (তিন)",
+      "payment_rows": 48,
+      "installments_covered": "49",
+      "extracted_amount_bdt": "92455",
+      "uncertain_rows": 14,
+      "notes": {
+        "missing_installments": "Rows 1-49 are present; installment 50 is absent.",
+        "booking_amount_note": "Header reads ১৫,০০০ (15,000); an earlier working note said 12,000 and is corrected here."
+      }
+    },
+    {
+      "import_ref": "PDF-P05-BMR107",
+      "pages": [
+        5
+      ],
+      "customer_name_bn": "মো: মহসীন",
+      "bmr": "107",
+      "tmr": null,
+      "booking_bdt": "15000",
+      "plots": [
+        "৩৮৮/এ"
+      ],
+      "katha_raw": "৩ (তিন)",
+      "payment_rows": 4,
+      "installments_covered": "26",
+      "extracted_amount_bdt": "55000",
+      "uncertain_rows": 3,
+      "notes": {
+        "missing_installments": "Only rows 1-26 appear; installments 27-50 are absent.",
+        "amount_note": "Installment amounts are variable (6000/3000/27000/19000), incompatible with REMS's one fixed installment_amount per BMR."
+      }
+    },
+    {
+      "import_ref": "PDF-P06-BMR111",
+      "pages": [
+        6
+      ],
+      "customer_name_bn": "আবুল হাশেম আজিজ",
+      "bmr": "111",
+      "tmr": null,
+      "booking_bdt": "30000",
+      "plots": [
+        "এ/৩৯৮/৩৯৯/এ"
+      ],
+      "katha_raw": "০৬ (ছয়)",
+      "payment_rows": 11,
+      "installments_covered": "50",
+      "extracted_amount_bdt": "121800",
+      "uncertain_rows": 6,
+      "notes": {
+        "property_note": "Plot field 'এ/৩৯৮/৩৯৯/এ' contains two clear plot numbers and a trailing ambiguous 'এ'.",
+        "range_note": "17-50 is 34 installments but 54,600 equals only 13 x 4,200; the range is inconsistent."
+      }
+    },
+    {
+      "import_ref": "PDF-P07-BMR113",
+      "pages": [
+        7
+      ],
+      "customer_name_bn": "মো: আনোয়ারুল আলম চৌধুরী",
+      "bmr": "113",
+      "tmr": null,
+      "booking_bdt": "15000",
+      "plots": [
+        "এ/৪১২"
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": 26,
+      "installments_covered": "42",
+      "extracted_amount_bdt": "140300",
+      "uncertain_rows": 15,
+      "notes": {
+        "missing_installments": "Rows stop at 42; installments 43-50 are absent.",
+        "cheque_note": "Two separate UCBL cheques of 25,000 each are written below the table; their relationship to installment rows is not stated."
+      }
+    },
+    {
+      "import_ref": "PDF-P08-BMR114",
+      "pages": [
+        8
+      ],
+      "customer_name_bn": "মিসেস ছেনোয়ারা বেগম",
+      "bmr": "114",
+      "tmr": null,
+      "booking_bdt": "15000",
+      "plots": [
+        "এ/৪১১"
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": 24,
+      "installments_covered": "45",
+      "extracted_amount_bdt": "105400",
+      "uncertain_rows": 13,
+      "notes": {
+        "missing_installments": "Rows 1-45 are present; installments 46-50 are absent.",
+        "range_note": "35-36 with 8,400 is internally inconsistent; the range may actually be 35-38."
+      }
+    },
+    {
+      "import_ref": "PDF-P09-BMR115",
+      "pages": [
+        9
+      ],
+      "customer_name_bn": "মো: খোরশেদ আলম",
+      "bmr": "115",
+      "tmr": null,
+      "booking_bdt": "30000",
+      "plots": [
+        "এ/৪০২,৪০৩"
+      ],
+      "katha_raw": "০৬ (ছয়)",
+      "payment_rows": 14,
+      "installments_covered": "30",
+      "extracted_amount_bdt": "166000",
+      "uncertain_rows": 9,
+      "notes": {
+        "missing_installments": "Rows 1-30 are present; installments 31-50 are absent.",
+        "range_note": "21-30 totals 82,000, which is not a multiple of the 4,200 installment amount."
+      }
+    },
+    {
+      "import_ref": "PDF-P10-BMR126",
+      "pages": [
+        10
+      ],
+      "customer_name_bn": "আলহাজ্ব নুরুল হুদা",
+      "bmr": "126",
+      "tmr": null,
+      "booking_bdt": "20000",
+      "plots": [
+        "এ/৮৫"
+      ],
+      "katha_raw": "০৪ (চার)",
+      "payment_rows": 24,
+      "installments_covered": "50",
+      "extracted_amount_bdt": "182800",
+      "uncertain_rows": 21,
+      "notes": {
+        "dense_handwriting": "Rows 21-50 and the two 20,000 cheques are handwritten and contain several ambiguous dates.",
+        "duplicate_note": "Installment 35 appears twice (printed 2,800 cash plus a later handwritten 2,800). The two cheque notes share IMR 906 with row 45-50."
+      }
+    },
+    {
+      "import_ref": "PDF-P11-BMR127",
+      "pages": [
+        11
+      ],
+      "customer_name_bn": "আব্দুল মালেক",
+      "bmr": "127",
+      "tmr": null,
+      "booking_bdt": "15000",
+      "plots": [
+        "এ/৩৮৪"
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": 13,
+      "installments_covered": "25",
+      "extracted_amount_bdt": "52500",
+      "uncertain_rows": 8,
+      "notes": {
+        "missing_installments": "Rows 1-25 are present; installments 26-50 are absent.",
+        "range_note": "22-25 is four installments but the amount 6,300 equals only three."
+      }
+    },
+    {
+      "import_ref": "PDF-P12-BMR147",
+      "pages": [
+        12
+      ],
+      "customer_name_bn": "কুলসুমা বেগম",
+      "bmr": "147",
+      "tmr": null,
+      "booking_bdt": "20000",
+      "plots": [
+        "এ/১৭৮"
+      ],
+      "katha_raw": "০৪ (চার)",
+      "payment_rows": 18,
+      "installments_covered": "23",
+      "extracted_amount_bdt": "66500",
+      "uncertain_rows": 9,
+      "notes": {
+        "missing_installments": "Rows 1-18 and handwritten rows 26-30 are present; installments 19-25 are absent.",
+        "duplicate_note": "The 3,600 row and the 4,000 cheque note both use IMR 982."
+      }
+    },
+    {
+      "import_ref": "PDF-P13-BMR315-TMR1908",
+      "pages": [
+        13
+      ],
+      "customer_name_bn": "আব্দুল মালেক",
+      "bmr": "315",
+      "tmr": "1908",
+      "booking_bdt": "80000",
+      "plots": [
+        "৩৫৯,৩৬০/এ"
+      ],
+      "katha_raw": "০৮ (আট)",
+      "payment_rows": 3,
+      "installments_covered": "15.0",
+      "extracted_amount_bdt": "108600",
+      "uncertain_rows": 3,
+      "notes": {
+        "document_title": "টোলফার কৃত প্লটের হিসাব দাখিলা",
+        "range_note": "Rows use fractional installment ranges (1-4.5, 5-6.5); the table itself notes that 12-20 is 400 short.",
+        "do_not_merge": "Same name as BMR 127 but different father, address, phone, plot and account; must remain a separate customer."
+      }
+    },
+    {
+      "import_ref": "PDF-P14-BMR155-TMR1912",
+      "pages": [
+        14
+      ],
+      "customer_name_bn": "মোঃ আফজুর রহমান",
+      "bmr": "155",
+      "tmr": "1912",
+      "booking_bdt": "20000",
+      "plots": [
+        "২১৩/এ"
+      ],
+      "katha_raw": "8 (চার)",
+      "payment_rows": 4,
+      "installments_covered": "2",
+      "extracted_amount_bdt": "31030",
+      "uncertain_rows": 2,
+      "notes": {
+        "cancelled": true,
+        "cancellation_note": "Page carries a বাতিল stamp and handwritten date 29/3/??; 20% forfeiture 2,350 and refund 23,080 are written in the table.",
+        "arithmetic_note": "Extracted inflows 5,600 + booking 20,000 = 25,600. A 20% forfeiture would be 5,120, not 2,350; refund 23,080 also does not reconcile to a single obvious base. Needs manual review.",
+        "katha_conflict": "Printed Western 8 with Bengali চার (four), same ambiguity as BMR 101."
+      }
+    },
+    {
+      "import_ref": "PDF-P15-BMR1929",
+      "pages": [
+        15
+      ],
+      "customer_name_bn": "মোহাম্মদ আবদুল করিম",
+      "bmr": "1929",
+      "tmr": null,
+      "booking_bdt": "20000",
+      "plots": [
+        "৮২/বি"
+      ],
+      "katha_raw": "০৪ কাঠা",
+      "payment_rows": 12,
+      "installments_covered": "12",
+      "extracted_amount_bdt": "38400",
+      "uncertain_rows": 0,
+      "notes": {
+        "document_title": "ট্রান্সফারকৃত প্লটের হিসাব দাখিলা",
+        "missing_installments": "Only 12 installment rows are present; no booking-money row or total is printed."
+      }
+    }
+  ],
+  "approval_gate": {
+    "business_records_written": 0,
+    "required_decisions": [
+      "Approve the extraction manifest and row-level uncertainty list.",
+      "Decide legacy BMR policy: preserve printed BMR/TMR in a new legacy reference field while keeping generated bmr_number internal (recommended), or allow manual bmr_number (not recommended).",
+      "Approve creation of one project to hold all plots, and a documented block-in-plot_number convention.",
+      "Approve an import mechanism for variable/grouped installments or restrict import to booking + customer + property + account header first.",
+      "Approve bilingual architecture and translation scope before UI changes."
+    ]
+  }
+}

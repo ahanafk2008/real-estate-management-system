@@ -1,0 +1,217 @@
+diff --git a/components/payment/record-wizard.tsx b/components/payment/record-wizard.tsx
+index 70ddda2..1cf1222 100644
+--- a/components/payment/record-wizard.tsx
++++ b/components/payment/record-wizard.tsx
+@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
+ import { paymentRecordAction } from "@/app/actions/payment";
+ import type { Target } from "@/app/(app)/financial/payments/types";
+ import type { PaymentMethod } from "@/lib/supabase/types";
+-import type { ActionResult } from "@/lib/server/errors";
++import { PAYMENT_RECORD_FAILURE } from "@/lib/services/payment-failure";
+ import { Stepper } from "@/components/ui/stepper";
+ import { Button } from "@/components/ui/button";
+ import { Field, Input, ActionError } from "@/components/ui/input";
+@@ -364,6 +364,54 @@ export function RecordPaymentWizard({
+   const [busy, setBusy] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+   const methodSelectId = useId();
++  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
++  const wizardActionsRef = useRef<HTMLDivElement>(null);
++  const previousButtonRef = useRef<HTMLButtonElement>(null);
++  /** D-1: target of the post-failure focus move (top of the Review step). */
++  const reviewErrorRef = useRef<HTMLParagraphElement>(null);
++  /* D3 keyboard bypass: the allocation step renders one checkbox per target
++     (≈45 rows), so keyboard users would otherwise Tab through every row to
++     reach Previous / Continue. The skip link below jumps straight to the
++     wizard actions. The container keeps id="wizard-actions" + tabIndex={-1}
++     as the semantic anchor target (outside the Tab order); activation moves
++     focus to the first action button so the next Tab lands on Continue. */
++  const handleSkipInstallments = useCallback(
++    (event: React.MouseEvent<HTMLAnchorElement>) => {
++      event.preventDefault();
++      if (previousButtonRef.current) {
++        previousButtonRef.current.focus();
++      } else {
++        wizardActionsRef.current?.focus();
++      }
++    },
++    []
++  );
++  /* Keyboard focus follows the step. Continue/Previous/stepper clicks can
++     unmount or disable the control that held focus (a newly disabled Continue
++     is blurred by the browser), which would drop the user onto <body>. The
++     step heading is tabIndex={-1} — programmatically focusable but outside the
++     Tab order — so focus lands at the new step's entry point and screen-reader
++     users hear which step is now showing. The mount render is skipped
++     (previousStepRef starts at the mount step), so page load never steals
++     focus, and a failed submit never changes the step (see submit), so it
++     leaves focus to the error effect below instead. */
++  const previousStepRef = useRef(step);
++  useEffect(() => {
++    if (previousStepRef.current === step) return;
++    previousStepRef.current = step;
++    stepHeadingRef.current?.focus();
++  }, [step]);
++
++  /* D-1: a failed submission stays on Review and moves focus to the
++     role="alert" banner at the top of the step, so the rejection is both
++     announced and reachable. submit() clears the message before every
++     attempt, which runs this effect once per failure — even when a retry
++     reproduces the identical text — and never fires on ordinary step
++     navigation, leaving focus where the user put it. */
++  useEffect(() => {
++    if (!error) return;
++    reviewErrorRef.current?.focus();
++  }, [error]);
+ 
+   const steps = ["Payment information", "Method details", "Allocation", "Review"];
+   const paymentAmount = Number(amount) || 0;
+@@ -475,7 +523,12 @@ export function RecordPaymentWizard({
+     const plan = initial.targets
+       .filter((t) => selection[t.key] !== undefined)
+       .map((t) => ({ type: t.type, targetId: t.targetId, amount: String(selection[t.key]), bmrPropertyId: t.bmrPropertyId }));
+-    const result: ActionResult<{ paymentId: string }> = await paymentRecordAction({
++    /* D-1 + D-3: the action resolves failures with sanitized, user-facing
++     copy (raw diagnostics stay in the server log), and a rejected promise —
++     network drop, server restart — is folded into the same generic message
++     so no failure path is silent. Either way the wizard stays on Review and
++     focus lands on the alert; only success navigates away. */
++    const result = await paymentRecordAction({
+       bmrId: initial.bmrId,
+       amount: String(paymentAmount),
+       paymentDate,
+@@ -489,10 +542,16 @@ export function RecordPaymentWizard({
+       mobileBankingProvider: methodFields.mobileBankingProvider || null,
+       transactionReference: methodFields.transactionReference || null,
+     });
++    if (!result) {
++      setBusy(false);
++      setError(PAYMENT_RECORD_FAILURE.unexpected);
++      return;
++    }
+     if (!result.ok) {
++      // Stay on Review (step 3): the alert below the heading announces the
++      // failure instead of dumping the user onto Allocation with no feedback.
+       setBusy(false);
+       setError(result.error.message);
+-      setStep(2);
+       return;
+     }
+     router.push(`/financial/payments/${result.data.paymentId}`);
+@@ -516,9 +575,22 @@ export function RecordPaymentWizard({
+         />
+       </div>
+ 
+-      <Stepper steps={steps} current={step} />
++      <Stepper steps={steps} current={step} onStepClick={setStep} isStepClickable={(i) => i <= step} />
+ 
+       <div className="mt-6">
++        {/* Step landmark: tabIndex={-1} keeps it out of the Tab order while
++            letting the step-transition effect focus it; the sr-only prefix
++            gives screen readers the step number as well as the name. */}
++        <h2
++          ref={stepHeadingRef}
++          tabIndex={-1}
++          className="mb-4 text-sm font-semibold text-foreground focus:outline-none"
++        >
++          <span className="sr-only">
++            Step {step + 1} of {steps.length}:{" "}
++          </span>
++          {steps[step]}
++        </h2>
+         {step === 0 ? (
+           <div className="grid gap-4 sm:grid-cols-2">
+             <Field label="Amount (৳) *">
+@@ -613,7 +685,7 @@ export function RecordPaymentWizard({
+         ) : null}
+ 
+         {step === 2 ? (
+-          <div className="space-y-4">
++          <div className="relative space-y-4">
+             <div className="grid grid-cols-3 gap-2 rounded-md border border-edge bg-surface-muted p-3 text-sm">
+               <div>
+                 <p className="text-xs text-muted">Current Payment</p>
+@@ -665,7 +737,18 @@ export function RecordPaymentWizard({
+               </Button>
+             </div>
+ 
+-            <div className="divide-y divide-edge overflow-hidden rounded-md border border-edge">
++            <a
++              href="#wizard-actions"
++              onClick={handleSkipInstallments}
++              className="sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-10 focus:rounded-[4px] focus:bg-accent-strong focus:px-3.5 focus:py-2 focus:text-[12.8px] focus:font-medium focus:text-accent-foreground focus:outline-2 focus:outline-offset-2 focus:outline-accent"
++            >
++              Skip installment list
++            </a>
++
++            <ul
++              aria-label="Allocation targets"
++              className="divide-y divide-edge overflow-hidden rounded-md border border-edge list-none m-0 p-0"
++            >
+               {initial.targets.map((t) => {
+                 const selected = selection[t.key] !== undefined;
+                 const value = selection[t.key] ?? 0;
+@@ -675,7 +758,7 @@ export function RecordPaymentWizard({
+                   t.type === "INSTALLMENT" &&
+                   t.targetId === originatingInstallmentId;
+                 return (
+-                  <div
++                  <li
+                     key={t.key}
+                     className={
+                       "flex items-start gap-3 px-3 py-2.5 " +
+@@ -724,20 +807,24 @@ export function RecordPaymentWizard({
+                         <p className="mt-1 text-xs text-danger">Exceeds available</p>
+                       ) : null}
+                     </div>
+-                  </div>
++                  </li>
+                 );
+               })}
+               {initial.targets.length === 0 ? (
+-                <p className="px-3 py-4 text-sm text-muted">
++                <li className="px-3 py-4 text-sm text-muted list-none">
+                   Nothing left to allocate — this BMR has no unpaid obligations.
+-                </p>
++                </li>
+               ) : null}
+-            </div>
++            </ul>
+           </div>
+         ) : null}
+ 
+         {step === 3 ? (
+           <div className="space-y-4">
++            {/* D-1: the failure banner leads the Review panel — above the
++                summary it describes — so a rejected submission is announced
++                (role="alert") and focused before anything else. */}
++            <ActionError error={error} ref={reviewErrorRef} />
+             <div className="rounded-md border border-edge">
+               <div className="border-b border-edge px-4 py-2.5 text-sm">
+                 <span className="text-muted">Current Payment </span>
+@@ -758,13 +845,22 @@ export function RecordPaymentWizard({
+               </div>
+             </div>
+             {notes ? <p className="text-sm text-muted">Notes: {notes}</p> : null}
+-            <ActionError error={error} />
+           </div>
+         ) : null}
+       </div>
+ 
+-      <div className="mt-6 flex items-center justify-between border-t border-edge pt-4">
+-        <Button type="button" variant="secondary" onClick={() => (step === 0 ? router.back() : setStep(step - 1))}>
++      <div
++        ref={wizardActionsRef}
++        id="wizard-actions"
++        tabIndex={-1}
++        className="mt-6 flex items-center justify-between border-t border-edge pt-4 focus:outline-none"
++      >
++        <Button
++          ref={previousButtonRef}
++          type="button"
++          variant="secondary"
++          onClick={() => (step === 0 ? router.back() : setStep(step - 1))}
++        >
+           {step === 0 ? "Back" : "Previous"}
+         </Button>
+         {step < 3 ? (

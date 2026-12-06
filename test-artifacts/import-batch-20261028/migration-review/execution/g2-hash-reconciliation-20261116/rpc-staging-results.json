@@ -1,0 +1,76 @@
+{
+  "staged_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "database": "g2_hash_recon_20261116 (disposable clone of main local post-migrations)",
+  "batch_id": "import-batch-20261028-clarified-20261116-rpc",
+  "staging_method": "stage_import_batch() RPC",
+  "records_staged": 296,
+  "dry_run_results": {
+    "function": "preview_import_batch()",
+    "hash": "5c4888c439aee8cfb9aea71ebfa9ffdf28de8bd4e3fbd5c65a34b6986de8687e",
+    "record_count": 296,
+    "blocking_errors_count": 77,
+    "status": "FAILED (expected - 77 held records)",
+    "blocking_errors_match_held_records": true
+  },
+  "staged_record_counts": {
+    "by_status": {
+      "VALIDATED": 219,
+      "ERROR": 77
+    },
+    "by_entity_type": {
+      "PROJECT": 1,
+      "CUSTOMER": 13,
+      "PROPERTY": 13,
+      "BMR_HEADER": 13,
+      "BOOKING": 13,
+      "SCHEDULE_ROW": 243
+    },
+    "held_flag_records": 77
+  },
+  "eligible_bmrs": ["105", "107", "111", "113", "114", "115", "126", "127", "147"],
+  "held_bmrs": ["101", "315/1908", "155/1912", "1929"],
+  "booking_scopes": {
+    "101": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+    "105": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "107": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "111": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+    "113": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "114": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "115": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+    "126": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+    "127": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+    "147": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+    "315/1908": { "scope": "ACCOUNT", "amount": "80000", "status": "ERROR" },
+    "155/1912": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+    "1929": { "scope": "PLOT", "amount": "20000", "status": "ERROR" }
+  },
+  "financial_reconciliation": {
+    "booking_terms": {
+      "eligible_bdt": 175000,
+      "held_bdt": 140000,
+      "total_bdt": 315000
+    },
+    "schedule_rows": {
+      "eligible_rows": 182,
+      "eligible_amount_bdt": 982700,
+      "held_rows": 61,
+      "held_amount_bdt": 314030,
+      "total_rows": 243,
+      "total_amount_bdt": 1296730
+    },
+    "payable_eligible": {
+      "account_level_bdt": 60000,
+      "plot_level_bdt": 115000,
+      "total_bdt": 175000,
+      "eligible_bmrs": 9
+    },
+    "checks_passed": 3
+  },
+  "verification": {
+    "record_counts_match_disposable_clone": true,
+    "booking_scopes_match": true,
+    "financial_reconciliation_passed": true,
+    "held_records_remain_held": true,
+    "no_business_import_performed": true
+  }
+}

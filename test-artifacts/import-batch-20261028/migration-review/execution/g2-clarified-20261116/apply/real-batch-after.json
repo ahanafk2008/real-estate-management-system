@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT",
+  "records": 296,
+  "held_count": 77,
+  "approved_at": null,
+  "approved_by": null,
+  "status_counts": {
+    "ERROR": 77,
+    "VALIDATED": 219
+  },
+  "imported_count": 0,
+  "approved_payload_hash": null
+}

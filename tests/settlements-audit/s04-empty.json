@@ -1,0 +1,23 @@
+[
+ {
+  "url": "/financial/settlements?q=zzz-no-match",
+  "subtitle": "0 active settlements · completed BMRs",
+  "emptyText": "No matching settlements",
+  "rows": 0,
+  "clearSearch": true
+ },
+ {
+  "url": "/financial/settlements?q=zzz-no-match&page=999999",
+  "subtitle": "0 active settlements · completed BMRs",
+  "emptyText": "No matching settlements",
+  "rows": 0,
+  "clearSearch": true
+ },
+ {
+  "url": "/financial/settlements?status=cancelled&q=zzz-no-match&page=999999",
+  "subtitle": "0 cancelled settlements",
+  "emptyText": "No matching settlements",
+  "rows": 0,
+  "clearSearch": true
+ }
+]

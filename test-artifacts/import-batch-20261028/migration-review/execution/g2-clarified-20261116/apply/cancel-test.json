@@ -1,0 +1,19 @@
+{
+  "bmr_id": "4d28cada-4f9f-4bdb-bc32-02f84b42c21b",
+  "inside_transaction": {
+    "status": "CANCELLED",
+    "remaining": "0.00",
+    "total_paid": "0",
+    "active_links": 0,
+    "total_payable": "0.00",
+    "booking_money_payable": "0.00"
+  },
+  "rollback_marker_seen": true,
+  "after_rollback": {
+    "status": "ACTIVE",
+    "remaining": "15000.00",
+    "active_links": 1,
+    "total_payable": "15000.00",
+    "account_amount": null
+  }
+}

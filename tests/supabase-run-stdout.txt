@@ -1,0 +1,2581 @@
+== Checking Docker daemon ==
+== Starting throwaway postgres:15 container ==
+== Copying schema + tests into container ==
+== Applying schema (harness + all migrations) + seed ==
+Schema + seed applied OK.
+== Running integrity tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                        name                                        | result |                                                                 detail                                                                 
+---------+------------------------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------
+       1 | BMR sequence starts at 100 and increments                                          | PASS   | min=100 max=101
+       1 | BMR sequence has no max value (REQ 2)                                              | PASS   | start=100 max=9223372036854775807 inc=1
+       1 | Sequence yields consecutive numbers                                                | PASS   | first=102 second=103
+       1 | Duplicate BMR number rejected                                                      | PASS   | 
+       2 | Duplicate plot number rejected                                                     | PASS   | duplicate key value violates unique constraint "idx_prop_project_plot"
+       3 | Only one ACTIVE BMR-plot link per property                                         | PASS   | duplicate key value violates unique constraint "uq_active_bp_property"
+       4 | Exactly 50 installments (REQ 1)                                                    | PASS   | count=50 min=1 max=50 distinct=50
+       5 | Duplicate installment number rejected                                              | PASS   | duplicate key value violates unique constraint "uq_installments_active_slot"
+       6 | Payment funds installment + caches                                                 | PASS   | paid=2800.00 active_allocations=1
+       7 | Multi-purpose payment allocates correctly                                          | PASS   | inst6=2800.00 devcharge=7200.00
+       8 | One payment may fund two plots (REQ 9)                                             | PASS   | plot101 received=50000.00 plot102 received=50000.00
+       9 | Over-allocation rejected                                                           | PASS   | apply_allocation_plan: booking money over-allocated for plot link 49e2daf6-f763-41d3-8cc7-9bff4105c46f (received 50000.00 of 50000.00)
+       9 | Failed payment wrote no rows                                                       | PASS   | 
+      10 | Double-funding an active installment rejected                                      | PASS   | apply_allocation_plan: installment f78c8d6a-bc77-41d1-8ce6-70f9a38f14e9 is already fully paid (2800.00)
+      11 | Cheque bounce reverses allocation                                                  | PASS   | status=BOUNCED inst4 paid=0.00 active_allocs=0
+      12 | Payment edit reverses + re-targets correctly                                       | PASS   | amount=5600.00 i1=2800.00 i2=2800.00 i3=0.00 reversed=3 active=2 audit=1
+      13 | Refund reverses allocation + records line                                          | PASS   | refund=2800.00 alloc_sum=2800.00 alloc=REVERSED inst7=0.00
+      14 | Over-refund rejected                                                               | PASS   | refund_payment: amount (100.00) exceeds net refundable (0.00) for payment 0a72345d-0fc4-4fe7-a0f1-6a06aeb3fb2d
+      15 | Ownership transfer keeps history + one current                                     | PASS   | from=00000000-0000-0000-0000-000000000201 acct=00000000-0000-0000-0000-000000000202 open=1 closed=1
+      16 | Cancel BMR transitions states + keeps history + leaves plot                        | PASS   | status=CANCELLED non-cancelled insts=0 plot=BOOKED bp=CANCELLED owners=2 reactivation_blocked=t
+      17 | Audit rows are written and immutable                                               | PASS   | audit_rows=31 distinct_actions=8 immutable=t
+      18 | Partial unique indexes present (all-or-nothing installment index dropped by 00078) | PASS   | indexes=2
+      18 | Direct double-ACTIVE allocation blocked (cache guards + paid_amount CHECK)         | PASS   | blocked=t paid=2800.00
+      19 | Storage buckets present                                                            | PASS   | buckets=2
+      20 | create_bmr is atomic (BMR + 50 installments + owner + audit)                       | PASS   | installments=50 owners=1 audits=1
+      21 | Partial refund reverses whole allocations, caches exact                            | PASS   | refund=5600.00 line=2800.00 i10=0.00 i11=0.00 i12=2800.00
+      22 | Refund covers whole allocations only                                               | PASS   | split_rejected=t full_ok=t d1_paid=0.00
+      23 | Multiple refunds stay correct; over-refund blocked                                 | PASS   | second_refund=3a972be1-53b2-4b22-b0fa-fdf891e5fa18 third_blocked=t
+      24 | edit_payment blocked while ACTIVE refund exists                                    | PASS   | 
+      25 | cancel_refund blocked for a bounced payment                                        | PASS   | 
+      26 | cancel_refund restores allocations on an ACTIVE payment                            | PASS   | alloc=ACTIVE i15=2800.00
+      27 | Allocation BMR must match payment BMR                                              | PASS   | 
+      28 | Refund BMR must match payment BMR                                                  | PASS   | 
+      29 | Property project must equal BMR project                                            | PASS   | function_blocked=t direct_blocked=t
+      30 | Allocations cannot exceed the payment amount                                       | PASS   | first_ok=t second_blocked=t
+      31 | Ledger view total_paid matches active allocations + payable                        | PASS   | view_paid=124600.00 direct_paid=124600.00 payable=270000.00
+      32 | Cancelled BMR reconstructs to zero balance                                         | PASS   | payable=0 paid=0 remaining=0
+      33 | auth.uid() is authoritative; actor spoofing rejected                               | PASS   | 
+      34 | write_audit binds the actor to auth.uid()                                          | PASS   | 
+      35 | Every refund's allocations sum equals its amount (deferred)                        | PASS   | 
+(40 rows)
+
+DO
+psql:/tmp/integrity_test.sql:991: NOTICE:  ALL 40 INTEGRITY TESTS PASSED
+ROLLBACK
+
+INTEGRITY TESTS: PASS
+== Running payment recording tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                             name                                              | result |                                                                detail                                                                 
+---------+-----------------------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------------------------------
+       1 | Valid payment records ACTIVE payment + allocation + cache                                     | PASS   | status=ACTIVE allocs=1 paid=2800.00
+       2 | Non-positive amount rejected                                                                  | PASS   | 
+       3 | No authenticated session rejected                                                             | PASS   | 
+       4 | STAFF same-company payment succeeds (post-00070 company-member wall; installment 6 preserved) | PASS   | pay=t status=ACTIVE allocs=1 inst8=2800.00 inst6=0.00
+       5 | Nonexistent BMR rejected                                                                      | PASS   | 
+       6 | Partial installment allocation accepted: paid 1000, remaining 1800                            | PASS   | status=ACTIVE allocs=1 paid=1000.00 remaining=1800.00
+       7 | Plan total exceeding payment amount rejected                                                  | PASS   | 
+       8 | Cross-BMR allocation rejected                                                                 | PASS   | 
+       9 | Multi-purpose payment allocates correctly                                                     | PASS   | inst6=2800.00 devcharge=7200.00 allocs=2
+      10 | One payment may fund two plots (REQ 9)                                                        | PASS   | plot101=35000.00 plot102=35000.00
+      11 | Double-funding an installment rejected                                                        | PASS   | 
+      12 | Failed payment rolls back fully (no partial rows)                                             | PASS   | blocked=t payments 9->9 allocations 14->14
+      13 | Ledger total_paid matches active allocations after payments                                   | PASS   | view=100600.00 direct=100600.00
+      14 | Audit entry written for recorded payment                                                      | PASS   | audits=1
+      15 | Over-allocation beyond the remaining balance rejected (no partial rows)                       | PASS   | blocked=t paid=1000.00 active_allocs=1
+      16 | Follow-up payment completes the partial installment; further allocation rejected              | PASS   | status=ACTIVE paid=2800.00 remaining=0.00 allocs=2 blocked=t
+      17 | Partial installment: cache = ACTIVE allocations, UNPAID state, ledger counts it as paid       | PASS   | paid=1000.00 inst_allocs=1000.00 outstanding=1800.00 state=UNPAID ledger_paid=103400.00/103400.00 installments_paid=26200.00/26200.00
+(17 rows)
+
+DO
+psql:/tmp/payment_test.sql:512: NOTICE:  ALL 17 PAYMENT TESTS PASSED
+ROLLBACK
+
+PAYMENT TESTS: PASS
+== Running payment editing tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                                               name                                                               | result |                                         detail                                         
+---------+----------------------------------------------------------------------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------
+       1 | Valid edit updates payment, allocation and caches                                                                                | PASS   | amount=5600.00 allocs=2 i5=2800.00 i6=2800.00
+       2 | No authenticated session rejected                                                                                                | PASS   | 
+       3 | STAFF same-company edit succeeds and changes the payment (post-00070 company-member wall)                                        | PASS   | method=BANK notes=edit-test: staff edit
+       4 | Amount change reverses old allocations and updates caches                                                                        | PASS   | amount=2800.00 allocs=1 i9=2800.00 i10=0.00
+       5 | Allocation change moves the ACTIVE allocation                                                                                    | PASS   | amount=2800.00 allocs=1 i12=0.00 i13=2800.00
+       6 | Edit to a partial installment allocation accepted (paid 1000 / remaining 1800); over-allocation edit rejected with full rollback | PASS   | amount=1000.00 paid=1000.00 allocs=1 over_alloc_blocked=t i22=2800.00 pay2_allocs=1
+       7 | Cross-BMR allocation rejected                                                                                                    | PASS   | 
+       8 | Edit blocked while ACTIVE refunds exist                                                                                          | PASS   | refund=d78aac8d-42c5-40f0-bb64-169da0168c01
+       9 | Audit keeps original values and records the new values                                                                           | PASS   | audits=2 old=2800.00/R-900 new=5600.00
+      10 | Ledger stays correct after the edit                                                                                              | PASS   | before=83000.00 after=85800.00 allocs=85800.00
+      11 | Failed edit rolls back fully (no partial rows)                                                                                   | PASS   | blocked=t payments 15->15 allocations 30->30 audits 45->45 amount=2800.00 paid=2800.00
+(11 rows)
+
+DO
+psql:/tmp/payment_edit_test.sql:431: NOTICE:  ALL 11 PAYMENT EDIT TESTS PASSED
+ROLLBACK
+
+PAYMENT EDIT TESTS: PASS
+== Running payment cancellation tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                             name                              | result |                     detail                     
+---------+---------------------------------------------------------------+--------+------------------------------------------------
+       1 | Valid cancel marks CANCELLED, reverses allocations and caches | PASS   | status=CANCELLED allocs=0 paid=0.00 audits=1
+       2 | No authenticated session rejected                             | PASS   | 
+       3 | STAFF cancellation rejected (ADMIN required)                  | PASS   | 
+       4 | Nonexistent payment rejected                                  | PASS   | 
+       5 | Cancelling an already-cancelled payment rejected              | PASS   | 
+       6 | BOUNCED payment cannot be cancelled                           | PASS   | 
+       7 | Ledger stays correct after cancellation                       | PASS   | before=59600.00 after=56800.00 allocs=56800.00
+(7 rows)
+
+DO
+psql:/tmp/payment_cancel_test.sql:220: NOTICE:  ALL 7 PAYMENT CANCEL TESTS PASSED
+ROLLBACK
+
+PAYMENT CANCEL TESTS: PASS
+== Running cheque bounce tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                             name                              | result |                                      detail                                       
+---------+---------------------------------------------------------------+--------+-----------------------------------------------------------------------------------
+       1 | Valid bounce marks BOUNCED, reverses allocations and caches   | PASS   | status=BOUNCED reason=bounce-test: insufficient funds allocs=0 paid=0.00 audits=1
+       2 | No authenticated session rejected                             | PASS   | 
+       3 | STAFF bounce rejected (ADMIN required)                        | PASS   | 
+       4 | Non-cheque payment cannot be bounced                          | PASS   | 
+       5 | Bouncing a non-ACTIVE payment rejected                        | PASS   | 
+       6 | Original payment and allocation rows are preserved (REVERSED) | PASS   | alloc_status=REVERSED amount=2800.00 reversed_at=2026-09-26 16:26:38.940357+00
+       7 | Ledger stays correct after bounce                             | PASS   | before=62400.00 after=59600.00 allocs=59600.00
+(7 rows)
+
+DO
+psql:/tmp/payment_bounce_test.sql:228: NOTICE:  ALL 7 PAYMENT BOUNCE TESTS PASSED
+ROLLBACK
+
+PAYMENT BOUNCE TESTS: PASS
+== Running refund tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                             name                             | result |                              detail                               
+---------+--------------------------------------------------------------+--------+-------------------------------------------------------------------
+       1 | Valid refund reverses allocation, records line + audit       | PASS   | status=ACTIVE paid=0.00 lines=1 audits=1
+       2 | Two refunds work; remaining allocation stays funded          | PASS   | refunds=2 i6=0.00 i8=2800.00 active_allocs=1
+       3 | Full refund leaves no ACTIVE allocations                     | PASS   | allocs=0
+       4 | Over-refund rejected                                         | PASS   | 
+       5 | Already-refunded and foreign allocation ids rejected         | PASS   | again=t bogus=t
+       6 | Cross-BMR refund rejected                                    | PASS   | 
+       7 | Refund cancellation restores the allocation and caches       | PASS   | refund=CANCELLED alloc=ACTIVE line=REVERSED paid=2800.00 audits=1
+       8 | Refund cancellation blocked for a non-ACTIVE payment         | PASS   | 
+       9 | Refund on CANCELLED payment and double cancellation rejected | PASS   | cancelled=t double=t
+      10 | Ledger stays correct after a refund                          | PASS   | before=68000.00 after=65200.00 allocs=65200.00
+      11 | Refund and cancellation are fully audited                    | PASS   | refund=1 reverse=1 cancel=1
+(11 rows)
+
+DO
+psql:/tmp/refund_test.sql:374: NOTICE:  ALL 11 REFUND TESTS PASSED
+ROLLBACK
+
+REFUND TESTS: PASS
+== Running registration charge refund tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                           name                                           | result |                                                                 detail                                                                  
+---------+------------------------------------------------------------------------------------------+--------+-----------------------------------------------------------------------------------------------------------------------------------------
+       1 | Setup: REG_CHARGE payment allocates and raises paid_amount to 15000                      | PASS   | alloc=0e08f12f-b6e3-4879-95bd-72064eb716cf paid=15000.00
+       2 | REG_CHARGE refund succeeds; allocation REVERSED; paid_amount = sum of ACTIVE allocations | PASS   | refund=c6d200bb-4e18-46bd-8cfc-df3a51333808 alloc_status=REVERSED paid=0.00 active_sum=0 line=ACTIVE charge=ACTIVE
+       3 | Partial REG_CHARGE refund keeps remaining allocation; cache consistent                   | PASS   | keep_allocs=1 paid=6000.00 active_sum=6000.00
+       4 | Setup: an unpaid installment exists for the mixed-payment case                           | PASS   | installment=f78c8d6a-bc77-41d1-8ce6-70f9a38f14e9 rem=2800.00
+       5 | Mixed payment: REG_CHARGE refund leaves the installment allocation and cache untouched   | PASS   | reg_paid=0.00 inst_paid=2800.00 inst_alloc=ACTIVE
+       6 | cancel_payment on a REG_CHARGE allocation keeps paid_amount ledger-consistent            | PASS   | charge_status=ACTIVE paid=0.00
+       7 | cancel_refund restores the REG_CHARGE allocation and paid_amount                         | PASS   | alloc=ACTIVE paid=2000.00
+       8 | Direct decrease of paid_amount is still blocked by the guard                             | PASS   | registration_charges: paid_amount can only be maintained by the allocation ledger
+       9 | Direct paid_amount hand edit is still rejected (guard or cache verification)             | PASS   | registration_charges: amount (1000.00) cannot go below the already-paid amount (1001.00); use the controlled correction/refund workflow
+(9 rows)
+
+psql:/tmp/reg_charge_refund_test.sql:278: NOTICE:  ALL 9 REG CHARGE REFUND TESTS PASSED
+DO
+ROLLBACK
+
+REG CHARGE REFUND TESTS: PASS
+== Running settlement tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                               name                                | result |                                                                                                                                                               detail                                                                                                                                                               
+---------+-------------------------------------------------------------------+--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | Valid settlement completes plots, schedule, ledger and BMR status | PASS   | open_bp=0 sold=2 unpaid_i=0 unpaid_d=0 open_booking=0 ledger=270000.00 remaining=0.00 bmr_status=COMPLETED
+       2 | Already-settled BMR rejected                                      | PASS   | 
+       3 | Zero amount rejected                                              | PASS   | blocked=t status=ACTIVE
+       4 | Insufficient and excess amounts rejected                          | PASS   | short=t excess=t
+       5 | Cancelled BMR rejected                                            | PASS   | 
+       6 | STAFF, anonymous and nonexistent-BMR settlement rejected          | PASS   | staff=t anon=t missing=t
+       7 | Ledger matches settled charges and active allocations             | PASS   | ledger=190000.00 charges=190000.00 allocs=190000.00
+       8 | Settlement writes STATUS_CHANGE and payment audits                | PASS   | status=1 pay=1
+       9 | Failed settlement rolls back fully                                | PASS   | payments=0 status=ACTIVE audits=0
+      10 | ADJUSTMENT_DISCOUNT consumed by the settlement plan               | PASS   | ledger_remaining=0.00 rc_paid=9500.00 disc_paid=0.00 alloc=149500.00 status=COMPLETED
+      11 | Discount equal to a charge remainder drops the zero entry         | PASS   | ledger_remaining=0.00 rc_paid=0.00 rc_status=ACTIVE alloc=140000.00 status=COMPLETED
+      12 | Discount larger than charge remainders cascades into dev charges  | PASS   | ledger_remaining=0.00 rc_paid=0.00 dc_paid=3500.00 inst50=2800.00 status=COMPLETED
+      13 | Discount exceeding the partially-payable remainders rejected      | PASS   | blocked=t payments=0 status=ACTIVE err=early_settlement: the active ADJUSTMENT_DISCOUNT (50000.00) exceeds the remaining registration charges, development charges and booking money; the plan cannot be balanced because a settlement discount is never applied to installments (they are funded at their full remaining balance)
+      14 | Discount rejection message states the real rule (00079)           | PASS   | err=early_settlement: the active ADJUSTMENT_DISCOUNT (50000.00) exceeds the remaining registration charges, development charges and booking money; the plan cannot be balanced because a settlement discount is never applied to installments (they are funded at their full remaining balance)
+(14 rows)
+
+psql:/tmp/settlement_test.sql:480: NOTICE:  ALL 14 SETTLEMENT TESTS PASSED
+DO
+ROLLBACK
+
+SETTLEMENT TESTS: PASS
+== Running completed-BMR mutation guard tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                   name                                   | result |                                                                                                                                detail                                                                                                                                
+---------+--------------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | ACTIVE BMR: edit_payment still works                                     | PASS   | amount=5600.00 allocs=2 i10=2800.00 i11=2800.00
+       2 | ACTIVE BMR: cancel_payment still works                                   | PASS   | status=CANCELLED allocs=0 i12=0.00 audits=1
+       3 | ACTIVE BMR: bounce_cheque still works                                    | PASS   | status=BOUNCED allocs=0 i13=0.00 audits=1
+       4 | ACTIVE BMR: refund_payment still works                                   | PASS   | r=ACTIVE lines=1 alloc=REVERSED i14=0.00 audits=1
+       5 | Disposable BMR settles to COMPLETED with a zero ledger                   | PASS   | status=COMPLETED bp_completed=1 sold=1 remaining=0.00
+       6 | COMPLETED BMR: edit_payment rejected before any mutation                 | PASS   | err=edit_payment: BMR eb2da86d-5ffb-42d4-90ca-be2e24c7a081 is not ACTIVE (COMPLETED) amt=2800.00/2800.00 st=ACTIVE/ACTIVE alloc=1/1 i20=2800.00/2800.00 book=50000.00/50000.00 dev=10000.00/10000.00 audits=37/37 led=0.00/0.00 bmr=COMPLETED bp=COMPLETED prop=SOLD
+       7 | COMPLETED BMR: cancel_payment rejected before any mutation               | PASS   | err=cancel_payment: BMR eb2da86d-5ffb-42d4-90ca-be2e24c7a081 is not ACTIVE (COMPLETED) st=ACTIVE/ACTIVE alloc=1/1 i21=2800.00/2800.00 audits=37/37 led=0.00/0.00 bmr=COMPLETED bp=COMPLETED prop=SOLD
+       8 | COMPLETED BMR: bounce_cheque rejected before any mutation                | PASS   | err=bounce_cheque: BMR eb2da86d-5ffb-42d4-90ca-be2e24c7a081 is not ACTIVE (COMPLETED) st=ACTIVE/ACTIVE alloc=1/1 i22=2800.00/2800.00 book=50000.00/50000.00 dev=10000.00/10000.00 audits=37/37 led=0.00/0.00 bmr=COMPLETED bp=COMPLETED prop=SOLD
+       9 | COMPLETED BMR: refund_payment rejected before any mutation               | PASS   | err=refund_payment: BMR eb2da86d-5ffb-42d4-90ca-be2e24c7a081 is not ACTIVE (COMPLETED) alloc=ACTIVE/ACTIVE i23=2800.00/2800.00 book=50000.00/50000.00 dev=10000.00/10000.00 refunds=1/1 rlines=1/1 audits=37/37 led=0.00/0.00 bmr=COMPLETED bp=COMPLETED prop=SOLD
+      10 | COMPLETED BMR: existing ACTIVE refund still cancellable; ledger restored | PASS   | led_free=0.00 led_after_refund=2800.00 led_after_cancel=0.00 refund=CANCELLED line=REVERSED alloc=ACTIVE i30=2800.00 pay=ACTIVE
+(10 rows)
+
+DO
+psql:/tmp/completed_bmr_guard_test.sql:604: NOTICE:  ALL 10 COMPLETED BMR GUARD TESTS PASSED
+ROLLBACK
+
+COMPLETED BMR GUARD TESTS: PASS
+== Running profile self-escalation tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ ps_setup_fixtures 
+-------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444444
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ ps_scenario_staff_self 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ ps_scenario_admin_self 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+ ps_scenario_privileged_admin 
+------------------------------
+ 
+(1 row)
+
+RESET
+ ps_scenario_onboarding 
+------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                                       name                                                       | result |                             detail                              
+---------+------------------------------------------------------------------------------------------------------------------+--------+-----------------------------------------------------------------
+       1 | STAFF: harmless self-edit (full_name, phone) succeeds                                                            | PASS   | ok:1
+       2 | STAFF: cannot self-promote to ADMIN                                                                              | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       3 | STAFF: cannot deactivate self                                                                                    | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       4 | STAFF: cannot change another user role (RLS-scoped)                                                              | PASS   | ok:0
+       5 | STAFF: cannot change another user status (RLS-scoped)                                                            | PASS   | ok:0
+       6 | STAFF: row unchanged after blocked attempts                                                                      | PASS   | 
+       7 | STAFF: harmless self-edit still works after escalation attempt                                                   | PASS   | ok:1
+       8 | ADMIN: harmless self-edit succeeds                                                                               | PASS   | ok:1
+       9 | ADMIN: can change role (ADMIN -> STAFF)                                                                          | PASS   | ok:1
+      10 | ADMIN: demoted self cannot re-promote                                                                            | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+      11 | PRIVILEGED: admin tooling can promote STAFF -> ADMIN                                                             | PASS   | ok:1
+      12 | PRIVILEGED: admin tooling can deactivate a staff profile                                                         | PASS   | ok:1
+      13 | ONBOARDING: signup provisions a NEW private company; profile is an active ADMIN, forged metadata ignored (00075) | PASS   | 
+      14 | ONBOARDING: direct SECURITY DEFINER/service profile insert works                                                 | PASS   | 
+(14 rows)
+
+DO
+psql:/tmp/profile_self_escalation_test.sql:321: NOTICE:  ALL 14 PROFILE SELF-ESCALATION TESTS PASSED
+ROLLBACK
+
+PROFILE SELF-ESCALATION TESTS: PASS
+== Running MFA enrolled-at guard tests (00063) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ meg_setup_fixtures 
+--------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444444
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ meg_scenario_staff_mfa 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ meg_scenario_admin_mfa 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+ meg_scenario_privileged_mfa 
+-----------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                             name                              | result |                                                detail                                                
+---------+---------------------------------------------------------------+--------+------------------------------------------------------------------------------------------------------
+       1 | STAFF+MFA: direct update mfa_enrolled_at = NULL rejected      | PASS   | ERR profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+       2 | STAFF+MFA: direct update mfa_enrolled_at = now() rejected     | PASS   | ERR profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+       3 | STAFF+MFA: marker clear + self-promotion combined rejected    | PASS   | ERR profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+       4 | STAFF+MFA: another user's marker change rejected/RLS-scoped   | PASS   | ok:0
+       5 | STAFF+MFA: no-op marker write allowed                         | PASS   | ok:1
+       6 | STAFF+MFA: harmless self-edit succeeds                        | PASS   | ok:1
+       7 | STAFF+MFA: role self-escalation still rejected (00043 intact) | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       8 | STAFF+MFA: self-deactivation still rejected (00043 intact)    | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       9 | STAFF+MFA: marker/role unchanged after blocked attempts       | PASS   | 
+      10 | ADMIN: authenticated ADMIN may not clear own marker           | PASS   | ERR profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+      11 | ADMIN: authenticated ADMIN may not set own marker             | PASS   | ERR profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+      12 | ADMIN: harmless self-edit still succeeds                      | PASS   | ok:1
+      13 | PRIVILEGED: trusted channel can set the marker (enrollment)   | PASS   | ok:1
+      14 | PRIVILEGED: trusted channel can clear the marker (disable)    | PASS   | ok:1
+(14 rows)
+
+DO
+psql:/tmp/mfa_enrolled_at_guard_test.sql:287: NOTICE:  ALL 14 MFA ENROLLED-AT GUARD TESTS PASSED
+ROLLBACK
+
+MFA ENROLLED-AT GUARD TESTS: PASS
+== Running STAFF -> ADMIN promotion tests (00065) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+DO
+INSERT 0 9
+INSERT 0 1
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+RESET
+                                                                                                                                                                   set_config                                                                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "51000000-0000-0000-0000-000000000003", "phone": null, "full_name": "Promo Staff Target", "is_active": true, "company_id": "f904ddab-76fd-416b-ab93-c35ace61f158", "created_at": "2026-09-26T16:26:40.034338+00:00", "recovery_email": null, "mfa_enrolled_at": "2026-09-26T16:26:40.034338+00:00", "recovery_email_verified_at": null}
+(1 row)
+
+          set_config           
+-------------------------------
+ 2026-09-26 16:26:40.034338+00
+(1 row)
+
+                                                                                                                                                                                                                                                set_config                                                                                                                                                                                                                                                
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "c0000000-0000-0000-0000-000000000010", "nid": null, "email": null, "phone": null, "status": "ACTIVE", "address": null, "owner_id": "72000000-0000-0000-0000-000000000008", "full_name": "Promo Sentinel Customer", "company_id": null, "created_at": "2026-09-26T16:26:40.034338+00:00", "deleted_at": null, "deleted_by": null, "profession": null, "updated_at": "2026-09-26T16:26:40.034338+00:00", "father_name": null, "mother_name": null, "date_of_birth": null, "alternate_phone": null}
+(1 row)
+
+              set_config              
+--------------------------------------
+ a1000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+DO
+DO
+DO
+DO
+              set_config              
+--------------------------------------
+ 71000000-0000-0000-0000-000000000007
+(1 row)
+
+DO
+DO
+              set_config              
+--------------------------------------
+ a2000000-0000-0000-0000-000000000002
+(1 row)
+
+DO
+              set_config              
+--------------------------------------
+ a3000000-0000-0000-0000-000000000009
+(1 row)
+
+DO
+              set_config              
+--------------------------------------
+ a1000000-0000-0000-0000-000000000001
+(1 row)
+
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+              set_config              
+--------------------------------------
+ 71000000-0000-0000-0000-000000000007
+(1 row)
+
+DO
+              set_config              
+--------------------------------------
+ 72000000-0000-0000-0000-000000000008
+(1 row)
+
+DO
+DO
+RESET
+ test_no |                                       name                                        | result |                                  detail                                  
+---------+-----------------------------------------------------------------------------------+--------+--------------------------------------------------------------------------
+       1 | POSITIVE: MFA-enrolled active ADMIN promotes active STAFF                         | PASS   | 
+       2 | POSITIVE: ROLE_PROMOTE audit row recorded with actor + role transition            | PASS   | 
+       3 | POSITIVE: only the target role changed (name/active/mfa/created untouched)        | PASS   | 
+       4 | POSITIVE: target ownership unchanged; business tables untouched                   | PASS   | 
+       5 | NEGATIVE: STAFF cannot promote STAFF                                              | PASS   | actor 71000000-0000-0000-0000-000000000007 does not have ADMIN role
+       6 | NEGATIVE: STAFF cannot promote themselves                                         | PASS   | actor 71000000-0000-0000-0000-000000000007 does not have ADMIN role
+       7 | NEGATIVE: ADMIN without MFA enrollment cannot promote                             | PASS   | promote_staff_to_admin: caller MFA is not enrolled
+       8 | NEGATIVE: inactive ADMIN cannot promote                                           | PASS   | actor a3000000-0000-0000-0000-000000000009 is not an active staff member
+       9 | NEGATIVE: nonexistent target rejected                                             | PASS   | promote_staff_to_admin: target user not found
+      10 | NEGATIVE: inactive target rejected                                                | PASS   | promote_staff_to_admin: target user is not active
+      11 | NEGATIVE: target already ADMIN rejected (no second transition)                    | PASS   | promote_staff_to_admin: target user is already an ADMIN
+      12 | NEGATIVE: target without MFA enrollment rejected                                  | PASS   | promote_staff_to_admin: target user MFA is not enrolled
+      13 | NEGATIVE: rejected attempts produce no audit row                                  | PASS   | 
+      14 | NEGATIVE: ADMIN self-promotion rejected                                           | PASS   | promote_staff_to_admin: self-promotion is not allowed
+      15 | NEGATIVE: caller cannot modify another user's ownership (0 rows, owner_id intact) | PASS   | ok:0
+      16 | NEGATIVE: direct cross-user profile role write rejected (RLS/guard intact)        | PASS   | ok:0
+      17 | NEGATIVE: STAFF direct self role-write rejected by 00043/00063 guard              | PASS   | profiles: only an active ADMIN may change role or is_active
+      18 | RLS: STAFF sees only its own profile row and its own business rows                | PASS   | 
+      19 | FINAL: isolation target remains STAFF after every negative attempt                | PASS   | 
+(19 rows)
+
+DO
+psql:/tmp/promote_staff_to_admin_test.sql:430: NOTICE:  ALL 19 PROMOTION TESTS PASSED
+ROLLBACK
+
+PROMOTION TESTS: PASS
+== Running payment direct-write guard tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ pw_setup_fixtures 
+-------------------
+ 
+(1 row)
+
+DO
+DO
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ pw_scenario_admin_rpc 
+-----------------------
+ 
+(1 row)
+
+ pw_scenario_admin_attacks 
+---------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 55555555-5555-5555-5555-555555555555
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ pw_scenario_staff_attacks 
+---------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                            name                                             | result |                                                                                     detail                                                                                     
+---------+---------------------------------------------------------------------------------------------+--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | ACL: authenticated keeps SELECT on payments                                                 | PASS   | true
+       2 | ACL: authenticated has NO INSERT on payments                                                | PASS   | 
+       3 | ACL: authenticated has NO UPDATE on payments                                                | PASS   | 
+       4 | ACL: authenticated has NO DELETE on payments                                                | PASS   | 
+       5 | ACL: table owner (postgres) keeps INSERT/UPDATE/DELETE on payments                          | PASS   | 
+       6 | ACL: service_role keeps INSERT/UPDATE/DELETE on payments                                    | PASS   | 
+       7 | RPC: all 7 payment RPCs remain SECURITY DEFINER with search_path=public                     | PASS   | count=7
+       8 | RPC: EXECUTE on all 7 payment RPCs still granted to authenticated                           | PASS   | count=7
+       9 | Triggers: trg_payments_guard (BEFORE UPDATE) still on payments                              | PASS   | 
+      10 | Triggers: trg_payments_no_delete (BEFORE DELETE) still on payments                          | PASS   | 
+      11 | Phase 2B-1: trg_profiles_role_is_active_guard still on profiles                             | PASS   | 
+      12 | RLS: enabled and NOT FORCE on payments (owner / SECURITY DEFINER path intact)               | PASS   | 
+      13 | RLS: payments write policies dropped (00048 — direct writes closed at policy layer)         | PASS   | 
+      14 | RLS: payments_select_own policy unchanged                                                   | PASS   | 
+      20 | PRIVILEGED: direct INSERT as owner/superuser still works                                    | PASS   | 
+      21 | PRIVILEGED: direct UPDATE as owner/superuser still works                                    | PASS   | 
+      22 | PRIVILEGED: physical DELETE still blocked by trigger (defense-in-depth)                     | PASS   | DELETE is not allowed on payments. Financial history must never be physically deleted
+      30 | RPC: record_payment still records + allocates (auth.uid() bound)                            | PASS   | pay=t amount=2800.00 status=ACTIVE recorded_by_ok=t i1=2800.00
+      31 | RPC: edit_payment still re-plans allocations (old target released)                          | PASS   | amount=5600.00 i1=0.00
+      32 | RPC: edit_payment funded the new plan targets                                               | PASS   | i2=2800.00
+      33 | RPC: refund_payment still reverses the covered allocation                                   | PASS   | refund=t status=ACTIVE line=ACTIVE i2=0.00
+      34 | RPC: cancel_refund still restores the allocation + caches                                   | PASS   | refund=CANCELLED line=REVERSED alloc=ACTIVE i2=2800.00
+      35 | RPC: open ACTIVE refund exists for the direct-write states                                  | PASS   | refund2=t status=ACTIVE
+      36 | RPC: bounce_cheque still bounces + reverses                                                 | PASS   | status=BOUNCED bounced_at=t i4=0.00
+      37 | RPC: cancel_payment still reverses everything it touched                                    | PASS   | status=CANCELLED reversed_allocs=1 i5=0.00
+      38 | RPC: early_settlement still completes the BMR exactly                                       | PASS   | settle=t bmr=COMPLETED completed_props=1 remaining=0.00
+      39 | RPC: settlement payment ACTIVE, plots SOLD                                                  | PASS   | plot=SOLD pay=ACTIVE amount=190000.00 (remaining=190000.00)
+      40 | SELECT: authenticated ADMIN still reads own payments (3 on BMR_A)                           | PASS   | count=3
+      50 | ATTACK A: ADMIN direct INSERT (fabricated payment) rejected                                 | PASS   | ERR [42501] permission denied for table payments
+      51 | ATTACK B: ADMIN direct UPDATE amount rejected                                               | PASS   | ERR [42501] permission denied for table payments
+      52 | ATTACK C: ADMIN direct UPDATE status rejected                                               | PASS   | ERR [42501] permission denied for table payments
+      53 | ATTACK D: ADMIN direct UPDATE bmr_id rejected                                               | PASS   | ERR [42501] permission denied for table payments
+      54 | ATTACK E: ADMIN direct UPDATE method rejected                                               | PASS   | ERR [42501] permission denied for table payments
+      55 | ATTACK F: ADMIN direct UPDATE payment_date rejected                                         | PASS   | ERR [42501] permission denied for table payments
+      56 | ATTACK G: ADMIN direct UPDATE notes rejected                                                | PASS   | ERR [42501] permission denied for table payments
+      57 | ATTACK H: ADMIN direct UPDATE recorded_by rejected                                          | PASS   | ERR [42501] permission denied for table payments
+      58 | ATTACK I: ADMIN direct DELETE rejected (privilege layer)                                    | PASS   | ERR [42501] permission denied for table payments
+      59 | ATTACKS: payment row identical after every rejected attempt                                 | PASS   | 
+      60 | ATTACKS: no fabricated payment landed; payment count unchanged                              | PASS   | 4 vs 4
+      61 | COMPLETED BMR: direct amount UPDATE on settlement payment rejected                          | PASS   | ERR [42501] permission denied for table payments
+      62 | COMPLETED BMR: direct status UPDATE on settlement payment rejected                          | PASS   | ERR [42501] permission denied for table payments
+      63 | STATE: payment 1 carries an ACTIVE refund                                                   | PASS   | 
+      64 | ACTIVE REFUND: direct status UPDATE rejected                                                | PASS   | ERR [42501] permission denied for table payments
+      65 | ACTIVE REFUND: direct amount UPDATE rejected                                                | PASS   | ERR [42501] permission denied for table payments
+      66 | MECHANISM: authenticated lacks INSERT/UPDATE/DELETE, keeps SELECT (SQLSTATE 42501 boundary) | PASS   | 
+      70 | STAFF: direct INSERT on own BMR rejected                                                    | PASS   | ERR [42501] permission denied for table payments
+      71 | STAFF: direct UPDATE on OWN payment rejected (privilege, not RLS)                           | PASS   | ERR [42501] permission denied for table payments
+      72 | STAFF: direct DELETE rejected                                                               | PASS   | ERR [42501] permission denied for table payments
+      73 | STAFF: self-escalation still rejected (00043 guard intact)                                  | PASS   | ERR [P0001] profiles: only an active ADMIN may change role or is_active
+      74 | STAFF: financial RPC refuses a forged actor id (00070 actor binding intact)                 | PASS   | actor 00000000-0000-0000-0000-000000000001 does not match the authenticated session 55555555-5555-5555-5555-555555555555 (auth.uid() is authoritative) | fabricated_payments=0
+      75 | STAFF: RLS SELECT still shows own payments                                                  | PASS   | count=1
+      76 | STAFF: RLS SELECT still hides other users' payments                                         | PASS   | count=0
+(52 rows)
+
+DO
+psql:/tmp/payments_direct_write_guard_test.sql:629: NOTICE:  ALL 52 PAYMENT DIRECT-WRITE GUARD TESTS PASSED
+ROLLBACK
+
+PAYMENT DIRECT-WRITE GUARD TESTS: PASS
+== Running completed-BMR financial freeze tests (Phase 3) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                              name                                              | result |                                                                              detail                                                                              
+---------+------------------------------------------------------------------------------------------------+--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | ACTIVE: correct_bmr_financials succeeds (adjustment row + ledger delta)                        | PASS   | adj_before=0 adj_after=1 led_before=206600.00 led_after=211600.00
+       2 | ACTIVE: edit_development_charge works (00070 removed the phantom updated_by reference)         | PASS   | old=10000.00 new=15000.00 label=P3 dev charge (revised)
+       3 | ACTIVE: edit_installment_schedule regenerates unpaid rows at 3000.00 (00070 repaired)          | PASS   | amt=2800.00->3000.00 inst=50 paid=3 regenerated=47 paid_amt=2800.00
+       4 | ACTIVE: edit_bmr_property_booking_money works (00070 removed the phantom updated_by reference) | PASS   | old=50000.00 new=60000.00 ret_ok=t
+       5 | ACTIVE: edit_registration_charge works                                                         | PASS   | old=15000.00 new=20000.00
+       6 | COMPLETED: correct_bmr_financials rejected                                                     | PASS   | blocked=t err=correct_bmr_financials: BMR 119 is not ACTIVE (COMPLETED)
+       7 | COMPLETED: correct_bmr_financials zero mutation                                                | PASS   | adj=0->0 led=0.00->0.00 inst=50->50 aud=2->2
+       8 | COMPLETED: edit_development_charge rejected                                                    | PASS   | blocked=t err=edit_development_charge: BMR 43a72a8e-5e92-4ef8-8109-ff2ab2082725 is not ACTIVE (COMPLETED)
+       9 | COMPLETED: edit_development_charge zero mutation                                               | PASS   | old=10000.00 new=10000.00
+      10 | COMPLETED: edit_installment_schedule rejected                                                  | PASS   | blocked=t err=edit_installment_schedule: BMR 43a72a8e-5e92-4ef8-8109-ff2ab2082725 is not ACTIVE (COMPLETED)
+      11 | COMPLETED: edit_installment_schedule zero mutation                                             | PASS   | amt=2800.00->2800.00 inst=50->50
+      12 | COMPLETED: edit_bmr_property_booking_money rejected                                            | PASS   | blocked=t err=edit_bmr_property_booking_money: BMR 43a72a8e-5e92-4ef8-8109-ff2ab2082725 is not ACTIVE (COMPLETED)
+      13 | COMPLETED: edit_bmr_property_booking_money zero mutation                                       | PASS   | amt=50000.00->50000.00 bp=1->1 bmr=COMPLETED prop=SOLD
+      14 | COMPLETED: edit_registration_charge rejected                                                   | PASS   | blocked=t err=edit_registration_charge: BMR 43a72a8e-5e92-4ef8-8109-ff2ab2082725 is not ACTIVE (COMPLETED)
+      15 | COMPLETED: edit_registration_charge zero mutation                                              | PASS   | old=15000.00 new=15000.00
+      16 | ACTIVE regression: correct_bmr_financials succeeds on seeded BMR 100                           | PASS   | blocked=f err=
+      17 | cancel_refund still works on settled BMR (Phase 2A repair path)                                | PASS   | led_bf=190000.00 led_ar=2800.00 led_ac=0.00 r=CANCELLED rl=REVERSED alloc=ACTIVE i30=2800.00 pay=ACTIVE
+      18 | ACTIVE: create_registration_charge succeeds (row + audit + ledger +5000)                       | PASS   | rows=0->1 aud=1 rem=190000.00->195000.00
+      19 | COMPLETED: create_registration_charge rejected (ACTIVE required)                               | PASS   | blocked=t err=create_registration_charge: BMR 8d883aa9-0aa6-45b4-857b-5a467d105dcb is not ACTIVE (COMPLETED)
+      20 | COMPLETED: create_registration_charge zero side effects                                        | PASS   | rows=0->0 aud=49->49 rem=0.00->0.00 status=COMPLETED
+      21 | CANCELLED: create_registration_charge rejected + zero side effects                             | PASS   | blocked=t err=create_registration_charge: BMR 227b48a5-1113-4936-bc8d-16076521daf2 is not ACTIVE (CANCELLED) rows=0->0 rem=0 status=CANCELLED
+      22 | ACTIVE: void_registration_charge still works (CANCELLED + audit + ledger -5000)                | PASS   | st=CANCELLED aud=1 rem=195000.00->190000.00
+      23 | COMPLETED: void_registration_charge rejected + zero mutation                                   | PASS   | blocked=t err=void_registration_charge: BMR 773c8e16-9f74-49d9-82db-e9156393474e is not ACTIVE (COMPLETED) st=ACTIVE->ACTIVE aud=50->50 rem=500.00->500.00
+      24 | ACTIVE: create_development_charge succeeds + audit exists (atomic)                             | PASS   | rows=0->1 st=ACTIVE aud=1 rem=190000.00->192500.00
+      25 | COMPLETED: create_development_charge rejected; no financial row + no audit row                 | PASS   | blocked=t err=create_development_charge: BMR 8d883aa9-0aa6-45b4-857b-5a467d105dcb is not ACTIVE (COMPLETED) rows=0->0 aud=51->51 rem=0.00->0.00 status=COMPLETED
+      26 | CANCELLED: create_development_charge rejected + zero side effects                              | PASS   | blocked=t err=create_development_charge: BMR 227b48a5-1113-4936-bc8d-16076521daf2 is not ACTIVE (CANCELLED) rows=0->0 rem=0 status=CANCELLED
+      27 | COMPLETED ledger invariant: status COMPLETED / remaining 0 / no charge / no audit              | PASS   | st=COMPLETED rem=0.00 dev=0 reg=0 aud=0
+(27 rows)
+
+DO
+psql:/tmp/completed_bmr_financial_freeze_test.sql:756: NOTICE:  ALL 27 COMPLETED BMR FINANCIAL FREEZE TESTS PASSED
+ROLLBACK
+
+COMPLETED BMR FINANCIAL FREEZE TESTS: PASS
+== Running refund direct-write guard tests (Phase 4A) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ rdw_setup_fixtures 
+--------------------
+ 
+(1 row)
+
+DO
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ rdw_scenario_admin_rpc 
+------------------------
+ 
+(1 row)
+
+ rdw_scenario_admin_attacks 
+----------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 66666666-6666-6666-6666-666666666666
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ rdw_scenario_staff_attacks 
+----------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                                       name                                                       | result |                                       detail                                       
+---------+------------------------------------------------------------------------------------------------------------------+--------+------------------------------------------------------------------------------------
+       1 | ACL: authenticated keeps SELECT on refunds                                                                       | PASS   | 
+       2 | ACL: authenticated keeps SELECT on refund_allocations                                                            | PASS   | 
+       3 | ACL: authenticated lost INSERT/UPDATE/DELETE on refunds                                                          | PASS   | 
+       4 | ACL: authenticated lost INSERT/UPDATE/DELETE on refund_allocations                                               | PASS   | 
+       5 | ACL: postgres/owner keeps full DML on refunds + refund_allocations                                               | PASS   | 
+       6 | RLS: enabled and NOT forced on refunds + refund_allocations (owner path intact)                                  | PASS   | 
+       7 | RLS: post-00070 refunds inventory — select/insert/update own + refunds_delete_admin (refunds_delete_own removed) | PASS   | count=4
+       8 | RLS: post-00070 refund_allocations inventory — SELECT-only (direct allocation DML policies removed)              | PASS   | count=1
+       9 | TRIGGERS: refunds no-delete / consistency / guard / updated_at intact                                            | PASS   | count=4
+      10 | TRIGGERS: refund_allocations no-delete / consistency / guard / sum / reversal intact                             | PASS   | count=7
+      11 | RPC: refund_payment SECURITY DEFINER, owner postgres, search_path=public                                         | PASS   | 
+      12 | RPC: cancel_refund SECURITY DEFINER, owner postgres, search_path=public                                          | PASS   | 
+      13 | RPC: EXECUTE on refund_payment + cancel_refund still granted to authenticated                                    | PASS   | 
+      20 | FIXTURE: BMR_A is ACTIVE                                                                                         | PASS   | 
+      21 | RPC: refund_payment still creates refund + line and reverses the allocation                                      | PASS   | refund=t status=ACTIVE line=ACTIVE alloc=REVERSED i2=0.00
+      22 | RPC: refund_payment keeps the ledger synchronized                                                                | PASS   | before=184400.00 after=187200.00
+      23 | RPC: refund_payment writes the REFUND audit row                                                                  | PASS   | 
+      24 | RPC: cancel_refund still cancels refund + reverses the line + restores the cache                                 | PASS   | refund=CANCELLED cancelled_by_ok=t line=REVERSED i2=2800.00
+      25 | RPC: cancel_refund restores the payment allocation                                                               | PASS   | 
+      26 | RPC: cancel_refund restores the ledger                                                                           | PASS   | restored=184400.00 expected=184400.00
+      27 | RPC: cancel_refund writes CANCEL + REVERSE audit rows                                                            | PASS   | 
+      28 | RPC: open ACTIVE refund exists as the direct-write target                                                        | PASS   | 
+      30 | SETTLEMENT: BMR_B is COMPLETED, settlement payment ACTIVE                                                        | PASS   | 
+      31 | SETTLEMENT: refund_payment rejected after COMPLETED (Phase 2A guard unchanged)                                   | PASS   | refund_payment: BMR afd7892c-2787-45ca-8b0d-7d62be244051 is not ACTIVE (COMPLETED)
+      32 | SETTLEMENT: stale refund seeded ACTIVE against the settlement payment                                            | PASS   | refund=t remaining=2800.00
+      33 | SETTLEMENT: stale-refund cancellation still works after COMPLETED                                                | PASS   | refund=CANCELLED line=REVERSED alloc=ACTIVE i1=2800.00 ledger=0.00
+      34 | SELECT: authenticated ADMIN still reads own refunds                                                              | PASS   | count=3
+      35 | SELECT: authenticated ADMIN still reads own refund_allocations                                                   | PASS   | count=3
+      40 | ATTACK A: ADMIN direct INSERT (fabricated refund) rejected                                                       | PASS   | ERR [42501] permission denied for table refunds
+      41 | ATTACK B: ADMIN direct UPDATE amount rejected                                                                    | PASS   | ERR [42501] permission denied for table refunds
+      42 | ATTACK C: ADMIN direct UPDATE status rejected                                                                    | PASS   | ERR [42501] permission denied for table refunds
+      43 | ATTACK D: ADMIN direct UPDATE bmr_id rejected                                                                    | PASS   | ERR [42501] permission denied for table refunds
+      44 | ATTACK E: ADMIN direct UPDATE payment_id rejected                                                                | PASS   | ERR [42501] permission denied for table refunds
+      45 | ATTACK F: ADMIN direct UPDATE reason rejected                                                                    | PASS   | ERR [42501] permission denied for table refunds
+      46 | ATTACK G: ADMIN direct UPDATE approved_by rejected                                                               | PASS   | ERR [42501] permission denied for table refunds
+      47 | ATTACK H: ADMIN direct DELETE rejected (privilege layer)                                                         | PASS   | ERR [42501] permission denied for table refunds
+      48 | ATTACK I: ADMIN direct INSERT (fabricated refund line) rejected                                                  | PASS   | ERR [42501] permission denied for table refund_allocations
+      49 | ATTACK J: ADMIN direct UPDATE amount rejected                                                                    | PASS   | ERR [42501] permission denied for table refund_allocations
+      50 | ATTACK K: ADMIN direct UPDATE refund_id rejected                                                                 | PASS   | ERR [42501] permission denied for table refund_allocations
+      51 | ATTACK L: ADMIN direct UPDATE payment_allocation_id rejected                                                     | PASS   | ERR [42501] permission denied for table refund_allocations
+      52 | ATTACK M: ADMIN direct UPDATE status rejected                                                                    | PASS   | ERR [42501] permission denied for table refund_allocations
+      53 | ATTACK N: ADMIN direct DELETE rejected (privilege layer)                                                         | PASS   | ERR [42501] permission denied for table refund_allocations
+      54 | ATTACKS: refund row identical after every rejected attempt                                                       | PASS   | 
+      55 | ATTACKS: refund allocation rows identical after every rejected attempt                                           | PASS   | 
+      56 | ATTACKS: no fabricated refund landed; refund count unchanged                                                     | PASS   | 2 rows
+      57 | ATTACKS: no fabricated refund line landed; line count unchanged                                                  | PASS   | 2 lines
+      58 | COMPLETED BMR: direct refund INSERT on settlement payment rejected                                               | PASS   | ERR [42501] permission denied for table refunds
+      59 | COMPLETED BMR: direct refund_allocation INSERT on settlement allocation rejected                                 | PASS   | ERR [42501] permission denied for table refund_allocations
+      60 | MECHANISM: authenticated lacks INSERT/UPDATE/DELETE, keeps SELECT on both tables (SQLSTATE 42501 boundary)       | PASS   | 
+      70 | STAFF: direct refund INSERT on OWN BMR rejected (privilege, not RLS)                                             | PASS   | ERR [42501] permission denied for table refunds
+      71 | STAFF: direct refund UPDATE rejected                                                                             | PASS   | ERR [42501] permission denied for table refunds
+      72 | STAFF: direct refund_allocation INSERT rejected                                                                  | PASS   | ERR [42501] permission denied for table refund_allocations
+      73 | STAFF: direct refund_allocation UPDATE rejected                                                                  | PASS   | ERR [42501] permission denied for table refund_allocations
+      74 | STAFF: direct refund DELETE rejected                                                                             | PASS   | ERR [42501] permission denied for table refunds
+      75 | STAFF: refund_payment still ADMIN-only (unchanged)                                                               | PASS   | actor 66666666-6666-6666-6666-666666666666 does not have ADMIN role
+      76 | STAFF: RLS SELECT still hides other users' refunds                                                               | PASS   | count=0
+(56 rows)
+
+DO
+psql:/tmp/refund_direct_write_guard_test.sql:657: NOTICE:  ALL 56 REFUND DIRECT-WRITE GUARD TESTS PASSED
+ROLLBACK
+
+REFUND DIRECT-WRITE GUARD TESTS: PASS
+== Running financial children direct-write guard tests (F-C) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ fc_setup_fixtures 
+-------------------
+ 
+(1 row)
+
+CREATE FUNCTION
+DO
+DO
+DO
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ fc_scenario_admin_rpc 
+-----------------------
+ 
+(1 row)
+
+ fc_scenario_admin_attacks 
+---------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 77777777-7777-7777-7777-777777777777
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ fc_scenario_staff_attacks 
+---------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                                      name                                                       | result |                                              detail                                               
+---------+-----------------------------------------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------
+       1 | ACL: authenticated keeps SELECT on installments                                                                 | PASS   | 
+       2 | ACL: authenticated has NO INSERT/UPDATE/DELETE on installments                                                  | PASS   | 
+       3 | ACL: authenticated keeps SELECT on development_charges                                                          | PASS   | 
+       4 | ACL: authenticated has NO INSERT/UPDATE/DELETE on development_charges                                           | PASS   | 
+       5 | ACL: authenticated keeps SELECT on registration_charges                                                         | PASS   | 
+       6 | ACL: authenticated has NO INSERT/UPDATE/DELETE on registration_charges                                          | PASS   | 
+       7 | ACL: table owner (postgres) keeps INSERT/UPDATE/DELETE on all three tables                                      | PASS   | 
+       8 | ACL: service_role keeps INSERT/UPDATE/DELETE on all three tables                                                | PASS   | 
+       9 | RPC: all 16 financial-child writer RPCs remain SECURITY DEFINER with search_path=public                         | PASS   | count=16
+      10 | RPC: EXECUTE on all 16 financial-child writer RPCs still granted to authenticated                               | PASS   | count=16
+      11 | Triggers: 00011/00036 guard + no-delete triggers remain on all three tables                                     | PASS   | count=6
+      12 | RLS: enabled and NOT FORCE on all three tables (owner / SECURITY DEFINER path intact)                           | PASS   | 
+      13 | RLS: the nine dead write policies are dropped (00059 — direct writes closed at policy layer)                    | PASS   | count=0
+      14 | RLS: the three select_own policies remain unchanged                                                             | PASS   | count=3
+      20 | PRIVILEGED: direct installments INSERT as owner/superuser still works                                           | PASS   | 
+      21 | PRIVILEGED: direct installments UPDATE as owner/superuser still works                                           | PASS   | 
+      22 | PRIVILEGED: physical DELETE still blocked by trg_installments_no_delete (defense-in-depth)                      | PASS   | DELETE is not allowed on installments. Financial history must never be physically deleted
+      23 | PRIVILEGED: direct development_charges INSERT+UPDATE as owner/superuser still works                             | PASS   | 
+      24 | PRIVILEGED: physical DELETE still blocked by trg_development_charges_no_delete (defense-in-depth)               | PASS   | DELETE is not allowed on development_charges. Financial history must never be physically deleted
+      25 | PRIVILEGED: direct registration_charges INSERT+UPDATE as owner/superuser still works                            | PASS   | 
+      26 | PRIVILEGED: physical DELETE still blocked by trg_registration_charges_no_delete (defense-in-depth)              | PASS   | DELETE is not allowed on registration_charges. Financial history must never be physically deleted
+      30 | RPC: record_payment still funds the installment (paid_amount cache maintained)                                  | PASS   | pay=t i1_paid=2800.00
+      31 | RPC: edit_installment_schedule regenerates the unpaid schedule (00070 repaired)                                 | PASS   | amount=3000.00 active_rows_at_3000=49
+      32 | RPC: create_development_charge succeeds + audit row exists                                                      | PASS   | charge=t audit=1
+      33 | RPC: edit_development_charge edits the charge definition (00070 repaired)                                       | PASS   | label=fcg-rpc dev charge v2 amount=6000.00
+      34 | RPC: create_registration_charge succeeds + audit row exists                                                     | PASS   | charge=t audit=1
+      35 | RPC: edit_registration_charge edits the charge definition                                                       | PASS   | desc_ok=t amount=2500.00
+      36 | RPC: void_registration_charge voids an unpaid charge                                                            | PASS   | status=CANCELLED
+      37 | RPC: early_settlement settles BMR_B; v_bmr_ledger.remaining = 0                                                 | PASS   | status=COMPLETED remaining=0.00
+      50 | ATTACK: ADMIN direct installments INSERT rejected (privilege layer)                                             | PASS   | ERR [42501] permission denied for table installments
+      51 | ATTACK: ADMIN direct development_charges INSERT rejected (privilege layer)                                      | PASS   | ERR [42501] permission denied for table development_charges
+      52 | ATTACK: ADMIN direct registration_charges INSERT rejected (privilege layer)                                     | PASS   | ERR [42501] permission denied for table registration_charges
+      53 | ATTACK: ADMIN direct installments status UPDATE rejected                                                        | PASS   | ERR [42501] permission denied for table installments
+      54 | ATTACK: ADMIN direct installments paid_amount UPDATE rejected                                                   | PASS   | ERR [42501] permission denied for table installments
+      55 | ATTACK: ADMIN direct development_charges label UPDATE rejected                                                  | PASS   | ERR [42501] permission denied for table development_charges
+      56 | ATTACK: ADMIN direct development_charges paid_amount UPDATE rejected                                            | PASS   | ERR [42501] permission denied for table development_charges
+      57 | ATTACK: ADMIN direct registration_charges amount UPDATE rejected                                                | PASS   | ERR [42501] permission denied for table registration_charges
+      58 | ATTACK: ADMIN direct registration_charges paid_amount UPDATE rejected                                           | PASS   | ERR [42501] permission denied for table registration_charges
+      59 | ATTACK: ADMIN direct installments DELETE rejected (privilege layer)                                             | PASS   | ERR [42501] permission denied for table installments
+      60 | ATTACK: ADMIN direct development_charges DELETE rejected (privilege layer)                                      | PASS   | ERR [42501] permission denied for table development_charges
+      61 | ATTACK: ADMIN direct registration_charges DELETE rejected (privilege layer)                                     | PASS   | ERR [42501] permission denied for table registration_charges
+      62 | ATTACKS: installment row identical after every rejected attempt                                                 | PASS   | 
+      63 | ATTACKS: development_charge row identical after every rejected attempt                                          | PASS   | 
+      64 | ATTACKS: registration_charge row identical after every rejected attempt                                         | PASS   | 
+      65 | ATTACKS: no fabricated installment landed; count unchanged                                                      | PASS   | 99 vs 99
+      66 | AUDIT: blocked direct DML fabricated no audit rows                                                              | PASS   | 4 vs 4
+      67 | COMPLETED BMR: direct installments INSERT rejected                                                              | PASS   | ERR [42501] permission denied for table installments
+      68 | COMPLETED BMR: direct installments UPDATE rejected                                                              | PASS   | ERR [42501] permission denied for table installments
+      69 | COMPLETED BMR: direct installments DELETE rejected                                                              | PASS   | ERR [42501] permission denied for table installments
+      70 | COMPLETED BMR: direct development_charges INSERT rejected                                                       | PASS   | ERR [42501] permission denied for table development_charges
+      71 | COMPLETED BMR: direct registration_charges INSERT rejected                                                      | PASS   | ERR [42501] permission denied for table registration_charges
+      72 | COMPLETED BMR: create_registration_charge still rejected (F-B guard)                                            | PASS   | create_registration_charge: BMR 104c6fe5-afbd-4273-a4d0-a5b9622c8ddb is not ACTIVE (COMPLETED)
+      73 | COMPLETED BMR: create_development_charge still rejected (F-B guard)                                             | PASS   | create_development_charge: BMR 104c6fe5-afbd-4273-a4d0-a5b9622c8ddb is not ACTIVE (COMPLETED)
+      74 | COMPLETED BMR: edit_installment_schedule still rejected (F-B guard)                                             | PASS   | edit_installment_schedule: BMR 104c6fe5-afbd-4273-a4d0-a5b9622c8ddb is not ACTIVE (COMPLETED)
+      75 | COMPLETED BMR: correct_bmr_financials still rejected (F-B guard)                                                | PASS   | correct_bmr_financials: BMR 129 is not ACTIVE (COMPLETED)
+      76 | COMPLETED BMR: v_bmr_ledger.remaining still 0 — no financial mutation occurred                                  | PASS   | remaining=0.00
+      77 | ACTIVE BMR: v_bmr_ledger snapshot identical after every attack                                                  | PASS   | 
+      78 | MECHANISM: authenticated lacks INSERT/UPDATE/DELETE, keeps SELECT on all three tables (SQLSTATE 42501 boundary) | PASS   | 
+      80 | STAFF: direct installments INSERT on OWN BMR rejected (privilege, not RLS)                                      | PASS   | ERR [42501] permission denied for table installments
+      81 | STAFF: direct installments UPDATE on OWN row rejected (privilege, not RLS)                                      | PASS   | ERR [42501] permission denied for table installments
+      82 | STAFF: direct installments DELETE on OWN row rejected                                                           | PASS   | ERR [42501] permission denied for table installments
+      83 | STAFF: direct development_charges INSERT on OWN BMR rejected                                                    | PASS   | ERR [42501] permission denied for table development_charges
+      84 | STAFF: direct development_charges UPDATE on OWN row rejected                                                    | PASS   | ERR [42501] permission denied for table development_charges
+      85 | STAFF: direct registration_charges INSERT on OWN BMR rejected                                                   | PASS   | ERR [42501] permission denied for table registration_charges
+      86 | STAFF: direct registration_charges UPDATE on OWN row rejected                                                   | PASS   | ERR [42501] permission denied for table registration_charges
+      87 | STAFF: direct registration_charges DELETE on OWN row rejected                                                   | PASS   | ERR [42501] permission denied for table registration_charges
+      88 | CROSS-OWNER: STAFF direct installments INSERT on ADMIN's BMR rejected                                           | PASS   | ERR [42501] permission denied for table installments
+      89 | CROSS-OWNER: STAFF direct development_charges UPDATE on ADMIN's row rejected                                    | PASS   | ERR [42501] permission denied for table development_charges
+      90 | CROSS-OWNER: STAFF direct registration_charges DELETE on ADMIN's row rejected                                   | PASS   | ERR [42501] permission denied for table registration_charges
+      91 | STAFF: sanctioned financial RPC succeeds for a same-company member (00070 company-member wall)                  | PASS   | charge=t audit=1
+      92 | STAFF: RLS SELECT still shows only OWN installments                                                             | PASS   | count=4
+      93 | STAFF: RLS SELECT still shows only OWN development_charges                                                      | PASS   | count=3
+      94 | STAFF: RLS SELECT still shows only OWN registration_charges                                                     | PASS   | count=2
+(73 rows)
+
+DO
+psql:/tmp/financial_children_direct_write_guard_test.sql:818: NOTICE:  ALL 73 FINANCIAL CHILDREN DIRECT-WRITE GUARD TESTS PASSED
+ROLLBACK
+
+FINANCIAL CHILDREN DIRECT-WRITE GUARD TESTS: PASS
+== Running BMR creation / property linking tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                      name                                      | result |                                                                                                   detail                                                                                                    
+---------+--------------------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | Valid BMR creation: account, sequence number, installments, owner, audit, link | PASS   | status=ACTIVE number=130 max_before=101 inst=50 amt=2800.00 nos=1-50 owners=1 owner=00000000-0000-0000-0000-000000000200 valid_to= audits=1 link=9e451982-d09e-40f9-ad4a-fd89e301ee27 prop=BOOKED bp=ACTIVE
+       2 | BMR numbers generated from the database sequence                               | PASS   | n1=131 n2=132
+       3 | Nonexistent and null customer rejected, no rows written                        | PASS   | missing=t null=t
+       4 | Nonexistent property rejected, no link written                                 | PASS   | blocked=t
+       5 | Property already actively linked rejected                                      | PASS   | blocked=t
+       6 | Project mismatch between BMR and property rejected                             | PASS   | blocked=t
+       7 | Failed link rolls back fully                                                   | PASS   | blocked=t prop=AVAILABLE
+       8 | Historical link preserved and re-link prevented while BOOKED                   | PASS   | bp=CANCELLED prop=BOOKED re-link-blocked=t
+(8 rows)
+
+DO
+psql:/tmp/bmr_test.sql:260: NOTICE:  ALL 8 BMR TESTS PASSED
+ROLLBACK
+
+BMR TESTS: PASS
+== Running BMR cancellation tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+CREATE FUNCTION
+DO
+DO
+DO
+DO
+DO
+ test_no |                                                                   name                                                                   | result |                                                                                                                                                       detail                                                                                                                                                        
+---------+------------------------------------------------------------------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | Case 2: partially paid BMR cancellation rejected; nothing mutated                                                                        | PASS   | blocked=t msg=cancel_bmr: BMR 3c9ddaea-f42e-4eb8-bce0-e552aca30742 cannot be cancelled while r status=ACTIVE pays=1/ACTIVE/30000.00 alloc=1 inst=50/50/0/0.00 dev=1 rf=0/0 audits=0
+       2 | Case 3: refund first reconciles the ledger, then cancellation succeeds                                                                   | PASS   | refund=ACTIVE allocs=0/1 ledger=0/200000.00/200000.00 status=CANCELLED by=00000000-0000-0000-0000-000000000001 inst=50/0 bp=CANCELLED prop=BOOKED
+       3 | Case 1: zero-payment BMR cancels successfully                                                                                            | PASS   | status=CANCELLED inst=50/0 alloc=0
+       4 | Case 4: already-cancelled BMR rejected                                                                                                   | PASS   | blocked=t
+       5 | Nonexistent BMR rejected                                                                                                                 | PASS   | blocked=t
+       6 | STAFF cancellation rejected (ADMIN required)                                                                                             | PASS   | blocked=t status=ACTIVE
+       7 | Cancellation writes a CANCEL audit entry                                                                                                 | PASS   | audits=1 actor=00000000-0000-0000-0000-000000000001
+       8 | Property stays BOOKED after cancellation (not AVAILABLE)                                                                                 | PASS   | prop=BOOKED
+       9 | History preserved: link, ownership, payment, refunds                                                                                     | PASS   | links=1 owners=1 pays=1 allocs=1 refunds=1 lines=1
+      10 | Ledger consistent after refund-then-cancel (no stranded money)                                                                           | PASS   | paid=0 payable=0 rem=0 allocs=0 inst_paid=0 booking_paid=0 inst1=CANCELLED
+      11 | Failed cancellation rolls back fully (no new state or audit)                                                                             | PASS   | blocked=t audits=1/1
+      12 | Case 5: COMPLETED BMR cancellation rejected (lifecycle intact)                                                                           | PASS   | blocked=t msg=cancel_bmr: BMR d6c5f80f-de8c-4c44-b5bd-0cb9bdb5641e is not active status=COMPLETED bp_completed=1 sold=1
+      13 | Case 6 (00076): cancel succeeds with a voided charge present; ACTIVE charge voided, voided row untouched                                 | PASS   | ok=t msg= bmr=CANCELLED/00000000-0000-0000-0000-000000000001 open=CANCELLED/00000000-0000-0000-0000-000000000001/0.00 voided=CANCELLED by=00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000001 at=2026-09-26 16:26:41.180553+00/2026-09-26 16:26:41.180553+00
+      14 | Case 7 (00076): all ACTIVE zero-paid charges voided; every pre-existing CANCELLED row untouched                                          | PASS   | ok=t msg= bmr=CANCELLED charges=0/6 detectors_untouched=2
+      15 | Case 8 (00076): ACTIVE BMR with only terminal reg charges cancels; terminal rows untouched                                               | PASS   | ok=t msg= bmr=CANCELLED charges=0/3 sanctioned_untouched=2 detector_untouched=1
+      16 | Guard preserved (00076): direct UPDATE of a CANCELLED charge still rejected; row unchanged                                               | PASS   | blocked=t msg=registration_charges: a voided charge cannot be edited status=CANCELLED desc_unchanged=t by=00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000001 at=2026-09-26 16:26:41.180553+00/2026-09-26 16:26:41.180553+00
+      17 | Guard preserved (00076): double void still rejected; sanctioned void of an ACTIVE zero-paid charge still works                           | PASS   | double_blocked=t msg=registration_charges: a voided charge cannot be edited status=CANCELLED control=t/CANCELLED at=2026-09-26 16:26:41.180553+00/2026-09-26 16:26:41.180553+00
+      18 | Case 9 (00076): paid charge protected - F-A rejects cancellation; charge ACTIVE, paid_amount intact, ledger excludes voided              | PASS   | blocked=t msg=cancel_bmr: BMR 5b3b304e-d5e7-46ec-a8ce-b6e8bcd26108 cannot be cancelled while r bmr=ACTIVE audits=0 allocs=1 charge=ACTIVE/15000.00 ledger_payable=15000.00
+      19 | Case 9b (00076): after the refund, cancellation voids only the zero-paid charge; voided row untouched; ledger excludes CANCELLED charges | PASS   | ok=t msg=cancel_bmr: BMR 5b3b304e-d5e7-46ec-a8ce-b6e8bcd26108 cannot be cancelled while r refund=t alloc=REVERSED paid=0.00 bmr=CANCELLED audits=1 charge=CANCELLED/00000000-0000-0000-0000-000000000001 voided=CANCELLED by=00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000001 ledger=0/0/0
+(19 rows)
+
+DO
+psql:/tmp/bmr_cancel_test.sql:809: NOTICE:  ALL 19 BMR CANCEL TESTS PASSED
+ROLLBACK
+
+BMR CANCEL TESTS: PASS
+== Running land registration tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_no |                                 name                                  | result |                                      detail                                      
+---------+-----------------------------------------------------------------------+--------+----------------------------------------------------------------------------------
+       1 | Valid registration stored with all legal fields                       | PASS   | id=455a72b5-f278-4947-99ec-343e6a22661b bmr=5b803214-db90-4473-b982-565f99cac542
+       2 | Duplicate deed number rejected                                        | PASS   | blocked=t
+       3 | Non-positive plot size rejected                                       | PASS   | blocked=t
+       4 | Nonexistent BMR rejected (FK)                                         | PASS   | blocked=t
+       5 | Legal facts (parties) immutable                                       | PASS   | blocked=t
+       6 | Document metadata and notes editable                                  | PASS   | ok=t
+       7 | DELETE forbidden                                                      | PASS   | blocked=t
+       8 | land-registration-documents bucket private with 5 MB limit            | PASS   | buckets=1 limit=5242880
+       9 | Unpaid BMR rejected (ledger remaining > 0)                            | PASS   | blocked=t remaining=190000.00
+      10 | Partially paid BMR rejected                                           | PASS   | blocked=t remaining=218800.00
+      11 | Fully paid BMR accepted (remaining = 0)                               | PASS   | rows=1 remaining=0.00
+      12 | Cancelled BMR rejected                                                | PASS   | blocked=t status=CANCELLED remaining=0
+      13 | Combined registration stores per-plot identifiers + audit             | PASS   | id=356faf18-19c9-4b69-9d9b-3b4337715068 plots=2 deed_size=4.80 prop_size=5.00
+      14 | Foreign-BMR plot rejected and RPC rolled back                         | PASS   | blocked=t foreign_bp=49e2daf6-f763-41d3-8cc7-9bff4105c46f
+      15 | Child plot must belong to the registration's BMR                      | PASS   | blocked=t foreign_bp=88dd08d9-00ac-41ad-bd94-8ea48a1705c4
+      16 | Duplicate plot row per registration rejected                          | PASS   | blocked=t
+      17 | Land identifiers immutable                                            | PASS   | blocked=t
+      18 | DELETE forbidden on land_registration_plots                           | PASS   | blocked=t
+      19 | RPC requires a non-empty plot list                                    | PASS   | blocked=t
+      20 | Outstanding development charge blocks registration (price fully paid) | PASS   | remaining_before=0.00 remaining_after=12000.00 blocked=t
+(20 rows)
+
+DO
+psql:/tmp/land_registration_test.sql:660: NOTICE:  ALL 20 LAND REGISTRATION TESTS PASSED
+ROLLBACK
+
+LAND REGISTRATION TESTS: PASS
+== Running notification tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+DO
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+DO
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+DO
+RESET
+CREATE FUNCTION
+CREATE FUNCTION
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ notif_scenario_staff 
+----------------------
+ 
+(1 row)
+
+ notif_scenario_counts 
+-----------------------
+ 
+(1 row)
+
+RESET
+DO
+DO
+ test_no |                                name                                 | result |                                                           detail                                                           
+---------+---------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------------------------------------------
+       1 | schema: RLS enabled + exact policies + unread index + checks        | PASS   | rls=t policies={notifications_insert_own,notifications_select_own,notifications_update_own} idx=t bad_link=1 empty_title=1
+       2 | seed state: no pre-existing notifications                           | PASS   | rows=0
+       2 | staff appends notifications to their OWN inbox                      | PASS   | 
+       2 | admin cannot append into ANOTHER user's inbox                       | PASS   | new row violates row-level security policy for table "notifications"
+       2 | admin appends notifications to their OWN inbox only                 | PASS   | 
+       3 | staff sees only OWN notifications (2 of 3 actual rows)              | PASS   | visible=2 total_rows_exist=t
+       3 | staff can insert OWN notifications (per-user policy)                | PASS   | insert_result=1
+       3 | staff cannot insert into ANOTHER user's inbox                       | PASS   | insert_result=-1
+       3 | staff marks OWN notification read (persisted)                       | PASS   | read_set=1
+       3 | staff cannot update ANOTHER user's notification                     | PASS   | update_result=0
+       3 | staff cannot delete notifications (no delete policy)                | PASS   | delete_result=-1
+       4 | unread count reflects earlier mark-read plus self-insert (2 unread) | PASS   | unread=2
+       4 | mark-all-as-read leaves 0 unread                                    | PASS   | unread=0
+       4 | persistence: all inbox rows remain after being read                 | PASS   | total=3
+       5 | anon / profile-less sessions see no notifications                   | PASS   | anon=-1 noprofile=0
+       6 | admin reads only OWN inbox (1 of 3 rows)                            | PASS   | visible=1
+(16 rows)
+
+DO
+psql:/tmp/notification_test.sql:348: NOTICE:  ALL 16 NOTIFICATION TESTS PASSED
+ROLLBACK
+
+NOTIFICATION TESTS: PASS
+== Running notification preference tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+DO
+DO
+CREATE FUNCTION
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ pref_scenario_staff 
+---------------------
+ 
+(1 row)
+
+RESET
+DO
+DO
+ test_no |                                  name                                  | result |                                                                       detail                                                                        
+---------+------------------------------------------------------------------------+--------+-----------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | schema: RLS enabled + exact per-user policies + PK (user_id,type) + FK | PASS   | rls=t policies={notification_preferences_insert_own,notification_preferences_select_own,notification_preferences_update_own} pk={user_id,type} fk=t
+       2 | seed state: no stored overrides (default-on)                           | PASS   | rows=0
+       3 | admin inserts OWN preference override                                  | PASS   | 
+       4 | staff inserts OWN preference (PAYMENT_RECEIVED=false)                  | PASS   | insert_result=1
+       4 | staff reads OWN preference back (persisted=false)                      | PASS   | enabled=f
+       4 | staff changes OWN preference (persisted=true)                          | PASS   | update_result=1 enabled=t
+       4 | duplicate insert for same (user_id,type) rejected by PK                | PASS   | 
+       4 | staff cannot insert ANOTHER user's preference                          | PASS   | 
+       4 | staff cannot modify ANOTHER user's preference                          | PASS   | update_result=0
+       4 | staff cannot delete preferences (no delete policy)                     | PASS   | delete_result=-1
+       4 | staff sees only OWN preference rows                                    | PASS   | 
+       5 | admin reads only OWN row and its value survived staff attempts         | PASS   | visible=1 enabled=f
+       6 | anon / profile-less sessions see no preferences                        | PASS   | anon=-1 noprofile=0
+(13 rows)
+
+DO
+psql:/tmp/notification_preferences_test.sql:257: NOTICE:  ALL 13 NOTIFICATION PREFERENCE TESTS PASSED
+ROLLBACK
+
+NOTIFICATION PREFERENCE TESTS: PASS
+== Running RLS / role authorization tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+ rls_scenario_anon 
+-------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 11111111-1111-1111-1111-111111111111
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ rls_scenario_no_profile 
+-------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ rls_scenario_staff 
+--------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ rls_scenario_admin 
+--------------------
+ 
+(1 row)
+
+RESET
+DO
+ test_no |                                     name                                      | result |                                                                          detail                                                                          
+---------+-------------------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------------
+       1 | anon cannot read payments/bmrs/audit                                          | PASS   | payments=-1 bmrs=-1 audit=-1
+       2 | anon cannot execute financial functions                                       | PASS   | permission denied for function current_company_id
+       2 | anon cannot create land registrations                                         | PASS   | permission denied for function create_land_registration
+       3 | authenticated without profile reads nothing                                   | PASS   | payments=0 bmrs=0
+       3 | authenticated without profile cannot run functions                            | PASS   | actor 11111111-1111-1111-1111-111111111111 is not an active staff member
+       4 | staff sees shared company business data and its company's audit activity (4U) | PASS   | payments=3 customers=3 audit=17 land_registrations=0 land_registration_plots=0
+       4 | staff cannot delete another member's customer                                 | PASS   | rows_deleted=0
+       4 | staff can create and read OWN operational data                                | PASS   | 
+       4 | staff can update a same-company customer (4T shared operations)               | PASS   | rows_updated=1
+       4 | staff cannot directly INSERT payments                                         | PASS   | new row violates row-level security policy for table "payments"
+       4 | staff reaches record_payment business validation (4T: no role wall)           | PASS   | record_payment: a non-empty allocation plan is required
+       4 | the refused planless call wrote nothing (fail-closed)                         | PASS   | payments_with_amount=1234.56
+       4 | staff cannot cancel a BMR (destructive RPC stays ADMIN-only)                  | PASS   | actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+       5 | admin reads operational data AND audit_logs                                   | PASS   | payments=3 customers=4 audit=17
+       5 | admin can write directly                                                      | PASS   | 
+       5 | admin executes record_payment (auth.uid() bound)                              | PASS   | 
+       5 | unpaid BMR cannot be registered                                               | PASS   | land_registrations: BMR #100 has an outstanding balance of 216000.00; the full price and all applicable company charges must be paid before registration
+       5 | admin can write land_registrations (fully paid BMR)                           | PASS   | 
+       6 | RLS enabled on all sensitive tables                                           | PASS   | tables_with_rls=19
+(19 rows)
+
+DO
+psql:/tmp/security_rls_test.sql:412: NOTICE:  ALL 19 SECURITY RLS TESTS PASSED
+ROLLBACK
+
+SECURITY RLS TESTS: PASS
+== Running company isolation tests (Batch 4S: 00066-00069) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+CREATE FUNCTION
+INSERT 0 2
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+DO
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_admin_a 
+---------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_staff_a 
+---------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_staff_a_escalation 
+--------------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 33333333-3333-3333-3333-333333333301
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_company_b_admin 
+-----------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 33333333-3333-3333-3333-333333333301
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_company_b_admin_writes 
+------------------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 33333333-3333-3333-3333-333333333301
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_company_b_admin_rpc 
+---------------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 33333333-3333-3333-3333-333333333303
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_company_b_staff 
+-----------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 33333333-3333-3333-3333-333333333302
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_companyless 
+-------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ co_scenario_org_registry 
+--------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                                                               name                                                                                | result |                                                      detail                                                       
+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------
+       1 | current_company_id() = Company A for the seeded ADMIN                                                                                                             | PASS   | 
+       2 | is_company_member: A yes, B no                                                                                                                                    | PASS   | 
+       3 | is_company_admin: true for the active ADMIN member                                                                                                                | PASS   | 
+       4 | existing seed data intact and readable by ADMIN (BMR 100 + 50 installments)                                                                                       | PASS   | customer=1 installments_bmr100=50
+       5 | same-company STAFF sees shared company business data                                                                                                              | PASS   | payments=3 customers=3 installments=100 bmrs=2
+       6 | STAFF sees its company ACTIVITY (Batch 4U company scope, 00071) and is not company ADMIN                                                                          | PASS   | audit=17
+       7 | STAFF cannot DELETE another member's customer                                                                                                                     | PASS   | rows_deleted=0
+       8 | STAFF can record a payment on a same-company BMR (normal financial RPC allowed in 4T)                                                                             | PASS   | payment=3c56f5f6-8bfd-445c-abc0-0c3f7892542a active_rows=1
+       9 | Company B sees ZERO Company A rows across all business tables                                                                                                     | PASS   | customers=0 bmrs=0 payments=0 installments=0
+      10 | Company B sees only its own organization row                                                                                                                      | PASS   | 
+      11 | Company B cannot update a Company A project (0 rows)                                                                                                              | PASS   | rows_updated=0
+      12 | organizations INSERT denied to authenticated (no company forgery)                                                                                                 | PASS   | permission denied for table organizations
+      13 | forged owner_id (another user) rejected                                                                                                                           | PASS   | new row violates row-level security policy for table "customers"
+      14 | forged company_id (another company) rejected                                                                                                                      | PASS   | new row violates row-level security policy for table "customers"
+      15 | Company B member CAN create an own-company customer, stamped with Company B                                                                                       | PASS   | company_id=1bfe1208-d883-4cf3-87ce-d6e6b5d9c5c1 (B=1bfe1208-d883-4cf3-87ce-d6e6b5d9c5c1)
+      16 | RPC refuses a Company A BMR for a Company B ADMIN                                                                                                                 | PASS   | record_payment: BMR bd5cb769-8da6-43ae-a0e2-8e70831dd51a is not owned by the authenticated user
+      17 | RPC works on own-company data; new BMR stamped with Company B                                                                                                     | PASS   | bmr=ed53473f-9f9f-4b11-aa36-ca09d79988b9 company=1bfe1208-d883-4cf3-87ce-d6e6b5d9c5c1
+      18 | Company B cannot update a Company A customer (0 rows)                                                                                                             | PASS   | rows_updated=0
+      19 | cross-company land registration denied                                                                                                                            | PASS   | land_registrations: BMR bd5cb769-8da6-43ae-a0e2-8e70831dd51a does not belong to the authenticated owner
+      20 | company_id is immutable on an owned row (UPDATE refused)                                                                                                          | PASS   | customers: company_id is immutable; a record cannot be transferred between companies
+      21 | Company B STAFF sees its company ADMIN's new rows (shared visibility)                                                                                             | PASS   | shared_rows_seen=2
+      22 | Company B STAFF sees ZERO Company A rows                                                                                                                          | PASS   | seed_customers=0 seed_bmrs=0 seed_props=0
+      23 | STAFF sees only its own organization; its new row is stamped with it                                                                                              | PASS   | row_company=1bfe1208-d883-4cf3-87ce-d6e6b5d9c5c1
+      24 | STAFF cannot DELETE a company row it does not own                                                                                                                 | PASS   | rows_deleted=0
+      25 | Company B STAFF cannot run financial RPCs against a Company A BMR (company boundary in 4T)                                                                        | PASS   | record_payment: BMR bd5cb769-8da6-43ae-a0e2-8e70831dd51a is not owned by the authenticated user
+      26 | audit is company-scoped: Company B STAFF sees its company activity but ZERO Company A activity                                                                    | PASS   | audit=2 companyA_audit=0 bmr100_events=0
+      27 | STAFF cannot self-assign another company (membership is not self-serve)                                                                                           | PASS   | profiles: company membership is provisioned by trusted infrastructure and cannot be changed from a client session
+      28 | STAFF company membership unchanged after the blocked escalation                                                                                                   | PASS   | company=b7ee2902-07e9-4b03-829b-cb01134a4692 expected=b7ee2902-07e9-4b03-829b-cb01134a4692
+      29 | STAFF role self-escalation still rejected (00043 intact)                                                                                                          | PASS   | profiles: only an active ADMIN may change role or is_active
+      30 | STAFF forged company_id rejected on INSERT                                                                                                                        | PASS   | new row violates row-level security policy for table "customers"
+      31 | STAFF cannot DELETE another member's BMR (destructive wall intact)                                                                                                | PASS   | rows_deleted=0
+      32 | STAFF can still create own-company operational rows (scope unchanged)                                                                                             | PASS   | rows_created=1
+      33 | new signup provisions its OWN private workspace company and the ADMIN role                                                                                        | PASS   | company=d63dbb6d-19dc-4fcd-bf59-3f305ea2f4eb role=ADMIN
+      34 | new signup sees ZERO rows of any pre-existing company's business data (workspace isolation)                                                                       | PASS   | business_rows_visible=0
+      35 | new signup sees exactly its own private workspace organization and no other company                                                                               | PASS   | orgs=1
+      36 | current_company_id() is the private workspace; is_company_member() denies both pre-existing companies                                                             | PASS   | 
+      37 | new signup cannot self-join an existing company                                                                                                                   | PASS   | profiles: company membership is provisioned by trusted infrastructure and cannot be changed from a client session
+      38 | authenticated member cannot INSERT an organization                                                                                                                | PASS   | permission denied for table organizations
+      39 | authenticated member cannot UPDATE an organization                                                                                                                | PASS   | permission denied for table organizations
+      40 | authenticated member cannot DELETE an organization                                                                                                                | PASS   | permission denied for table organizations
+      41 | every existing root business row has a company (no NULL company_id)                                                                                               | PASS   | null_company_rows=0
+      42 | every company reference resolves to an existing organization (FK integrity)                                                                                       | PASS   | dangling_company_refs=0
+      43 | backfill rule holds: company_id = owner's profile company on every root row                                                                                       | PASS   | mismatched_rows=0
+      44 | no records lost in public.projects (baseline preserved)                                                                                                           | PASS   | before=1 after=1
+      44 | no records lost in public.bmr_accounts (baseline preserved)                                                                                                       | PASS   | before=2 after=2
+      44 | no records lost in public.ownership_history (baseline preserved)                                                                                                  | PASS   | before=2 after=2
+      44 | no records lost in public.development_charges (baseline preserved)                                                                                                | PASS   | before=2 after=2
+      44 | no records lost in public.payments (baseline preserved)                                                                                                           | PASS   | before=3 after=3
+      44 | no records lost in public.payment_allocations (baseline preserved)                                                                                                | PASS   | before=6 after=6
+      44 | no records lost in public.installments (baseline preserved)                                                                                                       | PASS   | before=100 after=100
+      44 | no records lost in public.bmr_properties (baseline preserved)                                                                                                     | PASS   | before=3 after=3
+      44 | no records lost in public.land_registrations (baseline preserved)                                                                                                 | PASS   | before=0 after=0
+      44 | no records lost in public.customers (baseline preserved)                                                                                                          | PASS   | before=3 after=3
+      44 | no records lost in public.properties (baseline preserved)                                                                                                         | PASS   | before=4 after=4
+      45 | financial invariant: BMR 100 still has its 50-installment schedule                                                                                                | PASS   | installments=50
+      46 | financial invariant: active payments are still fully allocated                                                                                                    | PASS   | payments=51200 allocations=51200
+      47 | no ACTIVE profile is left without a company (00075 provisions every signup)                                                                                       | PASS   | active_companyless_profiles=0
+      48 | pre-existing data is ADMIN-owned; STAFF owned no BMR before this batch                                                                                            | PASS   | distinct_owners=1 staff_owned_bmrs=0
+      49 | the new-signup profile is an active ADMIN of its OWN private workspace (00075), not a member of any pre-existing company, with its COMPANY_BOOTSTRAP audit anchor | PASS   | workspace=d63dbb6d-19dc-4fcd-bf59-3f305ea2f4eb workspace_org_rows=1 bootstrap_audit_rows=1
+      50 | STAFF destructive operations stay ADMIN-only (cancel_bmr rejected in 4T)                                                                                          | PASS   | actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+(60 rows)
+
+DO
+psql:/tmp/company_isolation_test.sql:937: NOTICE:  ALL 60 COMPANY ISOLATION TESTS PASSED
+ROLLBACK
+
+COMPANY ISOLATION TESTS: PASS
+== Running Batch 4X signup / company provisioning tests (00073–00075) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 3
+INSERT 0 0
+UPDATE 2
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+INSERT 0 2
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+              set_config              
+--------------------------------------
+ 7e110000-0000-0000-0000-0000000000f1
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ x4_scenario_fresh_user 
+------------------------
+ 
+(1 row)
+
+ x4_scenario_bootstrap 
+-----------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000002
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ x4_scenario_staff_a 
+---------------------
+ 
+(1 row)
+
+ x4_scenario_inactive 
+----------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ x4_scenario_admin_a 
+---------------------
+ 
+(1 row)
+
+RESET
+ set_config 
+------------
+ anon
+(1 row)
+
+SET
+ x4_scenario_anon 
+------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                        name                                         | result |                                                                detail                                                                 
+---------+-------------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------------------------------
+       1 | SIGNUP: profile exists, active ADMIN with OWN new company (forged metadata ignored) | PASS   | role=ADMIN active=t company=34f07e75-08fa-4cf3-aaf4-7e8a77a7ad92
+       2 | FRESH USER: zero business rows visible across all root tables                       | PASS   | business_rows=0
+       3 | FRESH USER: sees exactly ONE organization (own new company, no registry leak)       | PASS   | orgs=1
+       4 | FRESH USER: current_company_id() is own new company (not null)                      | PASS   | cid=34f07e75-08fa-4cf3-aaf4-7e8a77a7ad92
+       5 | FRESH USER: forged company_id rejected (00073: membership is infrastructure-only)   | PASS   | profiles: company membership is provisioned by trusted infrastructure and cannot be changed from a client session
+       6 | FRESH USER: company_id unchanged after the rejected forgery (still own company)     | PASS   | company=34f07e75-08fa-4cf3-aaf4-7e8a77a7ad92
+       7 | FRESH USER: mfa_enrolled_at self-write rejected (00063 intact, even for ADMIN)      | PASS   | profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+       8 | BOOTSTRAP: rejected for user who already has a company                              | PASS   | bootstrap_company: the caller already belongs to a company; membership in an existing company is an operator action, not self-service
+       9 | BOOTSTRAP: null name also rejected (already-has-company fires first)                | PASS   | bootstrap_company: the caller already belongs to a company; membership in an existing company is an operator action, not self-service
+      10 | BOOTSTRAP: blank name also rejected (already-has-company fires first)               | PASS   | bootstrap_company: the caller already belongs to a company; membership in an existing company is an operator action, not self-service
+      11 | SIGNUP-PROVISIONING: company was auto-created (handle_new_user)                     | PASS   | 34f07e75-08fa-4cf3-aaf4-7e8a77a7ad92
+      12 | SIGNUP-PROVISIONING: creator is ADMIN of the auto-provisioned company               | PASS   | role=ADMIN company=34f07e75-08fa-4cf3-aaf4-7e8a77a7ad92
+      13 | SIGNUP-PROVISIONING: provenance recorded in the audit trail                         | PASS   | audit_rows=1
+      14 | BOOTSTRAP: re-bootstrap refused (already has company)                               | PASS   | bootstrap_company: the caller already belongs to a company; membership in an existing company is an operator action, not self-service
+      15 | FRESH ADMIN: sees exactly ONE organization row (its own)                            | PASS   | orgs=1
+      16 | FRESH ADMIN: sees zero business rows of other companies                             | PASS   | customers=0 projects=0
+      17 | STAFF: self-promotion to ADMIN rejected (00043/00063 intact)                        | PASS   | profiles: only an active ADMIN may change role or is_active
+      18 | STAFF: cannot join another company (membership is infrastructure-only)              | PASS   | profiles: company membership is provisioned by trusted infrastructure and cannot be changed from a client session
+      19 | STAFF: mfa_enrolled_at self-write rejected (00063 intact)                           | PASS   | profiles: mfa_enrolled_at is server-maintained and may only be written by trusted infrastructure
+      20 | STAFF: promotion RPC unreachable for STAFF (role wall intact)                       | PASS   | actor 00000000-0000-0000-0000-000000000002 does not have ADMIN role
+      21 | STAFF: same-company data still visible (existing membership intact)                 | PASS   | company=b7ee2902-07e9-4b03-829b-cb01134a4692 customers=4
+      22 | ISOLATION: Company A STAFF sees ZERO Company B customer rows                        | PASS   | rows=0
+      23 | ISOLATION: cross-company RPC mutation rejected by the owns_* boundary               | PASS   | create_bmr: customer 7e330000-0000-0000-0000-0000000000c1 is not owned by the authenticated user
+      24 | REGISTRY: direct INSERT denied (00066/00073)                                        | PASS   | permission denied for table organizations
+      25 | REGISTRY: direct UPDATE denied                                                      | PASS   | permission denied for table organizations
+      26 | ADMIN: cannot self-join/self-move to another company (00073 infrastructure-only)    | PASS   | profiles: company membership is provisioned by trusted infrastructure and cannot be changed from a client session
+      27 | ADMIN: cannot promote a member of ANOTHER company (RLS self-scope intact)           | PASS   | msg=NULL role=STAFF
+      28 | ADMIN: harmless self-edit still works                                               | PASS   | self-edit allowed (no error)
+      29 | EXISTING USER: dev admin is still ADMIN of Main Company                             | PASS   | role=ADMIN company=b7ee2902-07e9-4b03-829b-cb01134a4692
+      30 | EXISTING USER: seeded business data still reachable by the ADMIN                    | PASS   | customers=4
+      31 | INACTIVE: current_company_id() is NULL for an inactive member                       | PASS   | company=
+      32 | INACTIVE: zero company business rows visible                                        | PASS   | customers=0
+      33 | INACTIVE: every company RPC refuses an inactive member                              | PASS   | actor 00000000-0000-0000-0000-000000000002 is not an active staff member
+      34 | INACTIVE: reactivation restores visibility with the SAME membership                 | PASS   | company=b7ee2902-07e9-4b03-829b-cb01134a4692 customers=4
+      35 | ANON: zero business rows and zero registry rows (or fully blocked)                  | PASS   | customers=-1 orgs=-1
+      36 | ANON: bootstrap_company unreachable                                                 | PASS   | result=-1
+      37 | DIRECTORY 00074: fresh user resolves its own directory row                          | PASS   | own_rows=1
+      38 | DIRECTORY 00074: fresh user cannot enumerate another company's profile              | PASS   | other_rows=0
+      39 | DIRECTORY 00074: view still exposes only its safe columns                           | PASS   | phone_probe=-1
+      40 | DIRECTORY 00074: inactive member sees only its own directory row                    | PASS   | rows=1 own=1
+      41 | DIRECTORY 00074: inactive member cannot enumerate company members                   | PASS   | peers=0
+(41 rows)
+
+DO
+psql:/tmp/batch4x_signup_company_test.sql:569: NOTICE:  ALL 41 BATCH 4X SIGNUP COMPANY TESTS PASSED
+ROLLBACK
+
+BATCH 4X SIGNUP COMPANY TESTS: PASS
+== Running profiles privacy tests (00052/00053 + 00074 directory scoping) ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ pp_setup_fixtures 
+-------------------
+ 
+(1 row)
+
+RESET
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ anon
+(1 row)
+
+SET
+ pp_scenario_anon 
+------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444444
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ pp_scenario_staff 
+-------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ pp_scenario_admin 
+-------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                    name                                     | result |                             detail                              
+---------+-----------------------------------------------------------------------------+--------+-----------------------------------------------------------------
+       1 | ANON: base-table profiles SELECT yields no rows                             | PASS   | val:0
+       2 | ANON: directory view access denied                                          | PASS   | ERR permission denied for view v_profile_directory
+       3 | STAFF: own profile row readable                                             | PASS   | val:1
+       4 | STAFF: own phone readable                                                   | PASS   | val:1
+       5 | STAFF: own recovery email + verification state readable                     | PASS   | val:1
+       6 | STAFF: other user's profile row not readable                                | PASS   | val:0
+       7 | STAFF: no other user's phone reachable                                      | PASS   | val:0
+       8 | STAFF: no other user's recovery email reachable                             | PASS   | val:0
+       9 | STAFF: directory view returns own-company directory                         | PASS   | val:3
+      10 | STAFF: directory resolves an own-company user's id/full_name/role/is_active | PASS   | val:1
+      11 | STAFF: directory view has no phone column                                   | PASS   | ERR column "phone" does not exist
+      12 | STAFF: directory view has no recovery_email column                          | PASS   | ERR column "recovery_email" does not exist
+      13 | STAFF: directory view has no recovery_email_verified_at column              | PASS   | ERR column "recovery_email_verified_at" does not exist
+      14 | STAFF: directory view SELECT still allowed                                  | PASS   | val:3
+      15 | STAFF: directory view INSERT denied                                         | PASS   | ERR permission denied for view v_profile_directory
+      16 | STAFF: directory view UPDATE denied (PATCH write path closed)               | PASS   | ERR permission denied for view v_profile_directory
+      17 | STAFF: directory view DELETE denied                                         | PASS   | ERR permission denied for view v_profile_directory
+      18 | STAFF: directory view TRUNCATE denied                                       | PASS   | ERR "v_profile_directory" is not a table
+      19 | STAFF: self-update still works                                              | PASS   | ok:1
+      20 | STAFF: cannot update another user's profile (RLS-scoped)                    | PASS   | ok:0
+      21 | STAFF: role self-escalation still rejected (00043 guard intact)             | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+      22 | STAFF: self-deactivation still rejected (00043 guard intact)                | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+      23 | ADMIN: own profile row (incl. phone) readable                               | PASS   | val:1
+      24 | ADMIN: no other user's phone reachable via base table                       | PASS   | val:0
+      25 | ADMIN: no other user's recovery email reachable                             | PASS   | val:0
+      26 | ADMIN: active-admin directory still resolvable                              | PASS   | val:1
+      27 | ADMIN: directory view exposes no sensitive columns                          | PASS   | ERR column "phone" does not exist
+      28 | STAFF: directory cannot enumerate another company's users (00074)           | PASS   | val:0
+(28 rows)
+
+DO
+psql:/tmp/profiles_privacy_test.sql:345: NOTICE:  ALL 28 PROFILES PRIVACY TESTS PASSED
+ROLLBACK
+
+PROFILES PRIVACY TESTS: PASS
+== Running personal-ERP BMR numbering tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+INSERT 0 2
+DO
+psql:/tmp/personal_erp_bmr_numbering_test.sql:118: NOTICE:  OK: duplicate BMR number rejected for the same owner (unique per owner_id, bmr_number)
+psql:/tmp/personal_erp_bmr_numbering_test.sql:118: NOTICE:  Numbering verified relative to 152: User A #152, User B #153
+DO
+psql:/tmp/personal_erp_bmr_numbering_test.sql:126: NOTICE:  ALL BMR NUMBERING TESTS PASSED
+ROLLBACK
+
+PER-USER BMR NUMBERING TESTS: PASS
+== Running personal-ERP RLS isolation tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+INSERT 0 2
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+              set_config              
+--------------------------------------
+ 11111111-1111-1111-1111-111111111111
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ iso_scenario_a_create 
+-----------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 22222222-2222-2222-2222-222222222222
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ iso_scenario_b_attempt 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 11111111-1111-1111-1111-111111111111
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ iso_scenario_a_readback 
+-------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                    name                                     | result |                                                           detail                                                            
+---------+-----------------------------------------------------------------------------+--------+-----------------------------------------------------------------------------------------------------------------------------
+       1 | B sees 0 rows of A's data across all tables (audit matrix ownership-scoped) | PASS   | projects=0 customers=0 bmrs=0 properties=0 bmr_properties=0 audit_foreign=0 audit_a_owned=0 audit_own_bootstrap=1 deleted=0
+       2 | B cannot update A's project (RLS: 0 rows)                                   | PASS   | rows_updated=0
+       3 | B cannot cancel A's BMR (owns_bmr boundary)                                 | PASS   | cancel_bmr: BMR 003372b3-ff37-4da3-a1da-270492b562bc is not owned by the authenticated user
+       4 | B can create and read their own project                                     | PASS   | 
+       5 | A still reads own BMR, installments and audit                               | PASS   | bmrs=1 installments=50 audit_create=1
+(5 rows)
+
+psql:/tmp/personal_erp_isolation_test.sql:276: NOTICE:  ALL 5 PERSONAL ERP ISOLATION TESTS PASSED
+DO
+ROLLBACK
+
+PER-USER RLS ISOLATION TESTS: PASS
+== Running profile self-escalation regression tests ==
+Pager usage is off.
+You are now connected to database "postgres" as user "postgres".
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+RESET
+ ps_setup_fixtures 
+-------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444444
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ ps_scenario_staff_self 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+SET
+ ps_scenario_admin_self 
+------------------------
+ 
+(1 row)
+
+RESET
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-000000000001
+(1 row)
+
+  set_config   
+---------------
+ authenticated
+(1 row)
+
+ ps_scenario_privileged_admin 
+------------------------------
+ 
+(1 row)
+
+RESET
+ ps_scenario_onboarding 
+------------------------
+ 
+(1 row)
+
+RESET
+ test_no |                                                       name                                                       | result |                             detail                              
+---------+------------------------------------------------------------------------------------------------------------------+--------+-----------------------------------------------------------------
+       1 | STAFF: harmless self-edit (full_name, phone) succeeds                                                            | PASS   | ok:1
+       2 | STAFF: cannot self-promote to ADMIN                                                                              | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       3 | STAFF: cannot deactivate self                                                                                    | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+       4 | STAFF: cannot change another user role (RLS-scoped)                                                              | PASS   | ok:0
+       5 | STAFF: cannot change another user status (RLS-scoped)                                                            | PASS   | ok:0
+       6 | STAFF: row unchanged after blocked attempts                                                                      | PASS   | 
+       7 | STAFF: harmless self-edit still works after escalation attempt                                                   | PASS   | ok:1
+       8 | ADMIN: harmless self-edit succeeds                                                                               | PASS   | ok:1
+       9 | ADMIN: can change role (ADMIN -> STAFF)                                                                          | PASS   | ok:1
+      10 | ADMIN: demoted self cannot re-promote                                                                            | PASS   | ERR profiles: only an active ADMIN may change role or is_active
+      11 | PRIVILEGED: admin tooling can promote STAFF -> ADMIN                                                             | PASS   | ok:1
+      12 | PRIVILEGED: admin tooling can deactivate a staff profile                                                         | PASS   | ok:1
+      13 | ONBOARDING: signup provisions a NEW private company; profile is an active ADMIN, forged metadata ignored (00075) | PASS   | 
+      14 | ONBOARDING: direct SECURITY DEFINER/service profile insert works                                                 | PASS   | 
+(14 rows)
+
+DO
+psql:/tmp/profile_self_escalation_test.sql:321: NOTICE:  ALL 14 PROFILE SELF-ESCALATION TESTS PASSED
+ROLLBACK
+
+PROFILE SELF-ESCALATION TESTS: PASS
+== Running concurrency test (2 sessions racing on installment 5) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 18.866 ms
+initial connection time = 1.934 ms
+tps = 106.010813 (without initial connection time)
+Active allocations for installment 5: 1 ; concurrency-test payments: 1
+CONCURRENCY TEST: PASS
+== Running edit/allocation concurrency test (edit vs record racing installment 6) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_edit_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 23.414 ms
+initial connection time = 1.863 ms
+tps = 85.418980 (without initial connection time)
+Active allocations for installment 6: 1
+EDIT/ALLOCATION CONCURRENCY TEST: PASS
+== Running refund concurrency test (2 sessions racing the same allocation) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_refund_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 18.352 ms
+initial connection time = 1.943 ms
+tps = 108.979948 (without initial connection time)
+Active refunds: 1 ; active refund-allocation lines: 1
+REFUND CONCURRENCY TEST: PASS
+== Running BMR link concurrency test (2 sessions racing to link the same plot) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_bmr_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 26.652 ms
+initial connection time = 2.472 ms
+tps = 75.041273 (without initial connection time)
+Active links for plot 104: 1 ; plot status: BOOKED
+BMR LINK CONCURRENCY TEST: PASS
+== Creating the zero-payment fixture BMR for the BMR cancellation concurrency test (F-A: money-holding BMRs must not cancel) ==
+BMR cancellation concurrency fixture number: 157
+== Running BMR cancellation concurrency test (2 sessions cancelling the same BMR) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_bmr_cancel_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 14.758 ms
+initial connection time = 2.308 ms
+tps = 135.519718 (without initial connection time)
+Cancel audits for BMR 157: 1 ; BMR status: CANCELLED
+BMR CANCEL CONCURRENCY TEST: PASS
+== Running settlement concurrency test (2 sessions settling the same BMR) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_settlement_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 42.682 ms
+initial connection time = 1.941 ms
+tps = 46.858160 (without initial connection time)
+Settlement payments: 1 ; plot status: SOLD
+SETTLEMENT CONCURRENCY TEST: PASS
+== Creating fixtures for the promotion concurrency test (MFA-enrolled ADMIN + STAFF) ==
+== Running promotion concurrency test (2 ADMIN sessions promoting the same STAFF) ==
+pgbench (15.19 (Debian 15.19-1.pgdg13+2))
+transaction type: /tmp/concurrency_promote_test.sql
+scaling factor: 1
+query mode: simple
+number of clients: 2
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 1
+number of transactions actually processed: 1/2
+number of failed transactions: 0 (0.000%)
+latency average = 9.660 ms
+initial connection time = 2.057 ms
+tps = 207.039337 (without initial connection time)
+ROLE_PROMOTE audits for target: 1 ; target role: ADMIN
+PROMOTION CONCURRENCY TEST: PASS
+== Cleaning up ==
+ALL DATABASE TESTS PASSED.

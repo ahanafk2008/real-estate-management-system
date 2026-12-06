@@ -1,0 +1,47 @@
+{
+ "nonMatched": {
+  "status": 200,
+  "body": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charg"
+ },
+ "cancelledHrefs": [
+  "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+  "/financial/settlements/72e09f1a-c8bb-4843-8d34-6ba0e3a696d8",
+  "/financial/settlements/aa132c2d-2d8f-4223-b454-832ccd22e034",
+  "/financial/settlements/b5a1e74a-c0bc-43a0-9d15-2ab03b514d95",
+  "/financial/settlements/2385e0ac-a714-4f42-b5bc-fa87895c94e5"
+ ],
+ "newest": {
+  "h1": "Settlement (Cancelled)",
+  "subtitle": "BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+  "dl": {
+   "BMR": "BMR 230",
+   "Customer": "Nusrat Jahan",
+   "Project": "Green Valley Residency",
+   "Settlement payment": "৳48,25,000",
+   "Net received": "৳48,25,000",
+   "Settlement date": "Sep 23, 2026",
+   "Method": "Cash",
+   "Payment status": "Cancelled",
+   "Recorded by": "Dev Admin",
+   "Notes": "—",
+   "Settlement state": "Cancelled"
+  }
+ },
+ "oldest": {
+  "h1": "Settlement (Cancelled)",
+  "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+  "dl": {
+   "BMR": "BMR 218",
+   "Customer": "Mahmud Hasan",
+   "Project": "DEMO Riverside Extension",
+   "Settlement payment": "৳1,38,000",
+   "Net received": "৳1,38,000",
+   "Settlement date": "Sep 03, 2026",
+   "Method": "Cash",
+   "Payment status": "Cancelled",
+   "Recorded by": "Dev Admin",
+   "Notes": "DEMO: settlement for the reversal test",
+   "Settlement state": "Cancelled"
+  }
+ }
+}

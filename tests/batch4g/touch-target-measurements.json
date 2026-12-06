@@ -1,0 +1,102 @@
+{
+  "batch": "4G",
+  "date": "2026-09-17",
+  "issue": "MFA secondary text controls ~16px tall (below 24x24 minimum touch target)",
+  "method": {
+    "liveAfter": "Bounding-box measurement (getBoundingClientRect) of the real rendered controls on the running app (next dev, localhost:3000) at each viewport.",
+    "beforeReconstruction": "The pre-fix class strings are an exact subset of the post-fix class strings (the fix added only 'inline-flex min-h-[28px] items-center'). Probe elements carrying the EXACT production class strings were rendered in the live app and measured, so the 'before' values are the deterministic Tailwind-rendered geometry of the pre-fix markup. No production file was modified to obtain these numbers.",
+    "beforeScreenshots": "tests/batch4g/before-*.png were captured at 12:40:11-12:43:10 local time; the production edits landed at 12:43:47-12:43:49, so the before captures genuinely predate the fix."
+  },
+  "controls": [
+    {
+      "file": "app/auth/mfa-challenge/MfaChallengeForm.tsx",
+      "line": 109,
+      "semanticElement": "button[type=button]",
+      "accessibleName": "Lost your device? Use a recovery code / Use an authenticator code instead",
+      "classesBefore": "text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "classesAfter": "inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "before": { "heightPx": 16, "widthPx": 207.3, "display": "inline-block", "minHeight": "0px" },
+      "after": { "heightPx": 28, "widthPx": 207.3, "display": "inline-flex", "minHeight": "28px", "alignItems": "center" },
+      "deltaHeightPx": 12,
+      "fontSizeBeforePx": 12,
+      "fontSizeAfterPx": 12,
+      "measuredLiveOnChallengePagePx": { "widthPx": 207.3, "heightPx": 28 },
+      "recoveryModeLabel": { "name": "Use an authenticator code instead", "widthPx": 187.3, "heightPx": 28 }
+    },
+    {
+      "file": "app/auth/mfa-challenge/page.tsx",
+      "line": 79,
+      "semanticElement": "button[type=submit]",
+      "accessibleName": "Use a different account — sign out",
+      "classesBefore": "text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "classesAfter": "inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "before": { "heightPx": 16, "widthPx": 185.7, "display": "inline-block", "minHeight": "0px" },
+      "after": { "heightPx": 28, "widthPx": 185.7, "display": "inline-flex", "minHeight": "28px", "alignItems": "center" },
+      "deltaHeightPx": 12,
+      "fontSizeBeforePx": 12,
+      "fontSizeAfterPx": 12,
+      "measuredLiveOnChallengePagePx": { "widthPx": 185.7, "heightPx": 28 }
+    },
+    {
+      "file": "app/login/LoginForm.tsx",
+      "line": 86,
+      "semanticElement": "a[href=/forgot-password]",
+      "accessibleName": "Forgot password?",
+      "classesBefore": "text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "classesAfter": "inline-flex min-h-[28px] items-center text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "before": { "heightPx": 15, "widthPx": 97, "display": "inline", "minHeight": "0px" },
+      "after": { "heightPx": 28, "widthPx": 97, "display": "inline-flex", "minHeight": "28px", "alignItems": "center" },
+      "deltaHeightPx": 13,
+      "fontSizeBeforePx": 12,
+      "fontSizeAfterPx": 12,
+      "measuredLiveOnLoginPagePx": { "widthPx": 97, "heightPx": 28 }
+    },
+    {
+      "file": "app/login/page.tsx",
+      "line": 81,
+      "semanticElement": "a[href=/signup]",
+      "accessibleName": "Create an account",
+      "classesBefore": "font-medium text-foreground hover:underline",
+      "classesAfter": "inline-flex min-h-[28px] items-center font-medium text-foreground hover:underline",
+      "before": { "heightPx": 18, "widthPx": 115.8, "display": "inline", "minHeight": "0px" },
+      "after": { "heightPx": 28, "widthPx": 115.8, "display": "inline-flex", "minHeight": "28px", "alignItems": "center" },
+      "deltaHeightPx": 10,
+      "fontSizeBeforePx": 14,
+      "fontSizeAfterPx": 14,
+      "measuredLiveOnLoginPagePx": { "widthPx": 115.8, "heightPx": 28 }
+    }
+  ],
+  "viewportMatrixResult": {
+    "note": "After-values identical at every tested viewport (no wrapping, no responsive change): 1280x800, 1024x768, 390x844, 320x690, 1280x430, 1024x500.",
+    "challengePageLiveMeasurements": [
+      { "viewport": "390x844", "toggle": { "x": 16, "y": 503, "w": 207.3, "h": 28 }, "signOut": { "x": 102.2, "y": 555, "w": 185.7, "h": 28 }, "verify": { "w": 358, "h": 36 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false, "computedDisplay": "inline-flex", "computedMinHeight": "28px", "computedFontSize": "12px" },
+      { "viewport": "320x690", "toggle": { "x": 16, "y": 426, "w": 207.3, "h": 28 }, "signOut": { "x": 67.2, "y": 478, "w": 185.7, "h": 28 }, "verify": { "w": 288, "h": 36 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false, "computedDisplay": "inline-flex", "computedMinHeight": "28px", "computedFontSize": "12px" },
+      { "viewport": "1024x768", "toggle": { "w": 207.3, "h": 28 }, "signOut": { "w": 185.7, "h": 28 }, "hOverflow": false },
+      { "viewport": "1280x430", "toggle": { "w": 207.3, "h": 28 }, "signOut": { "w": 185.7, "h": 28 }, "hOverflow": false, "vScroll": false },
+      { "viewport": "1024x500", "toggle": { "w": 207.3, "h": 28 }, "signOut": { "w": 185.7, "h": 28 }, "hOverflow": false, "vScroll": false }
+    ],
+    "loginPageLiveMeasurements": [
+      { "viewport": "1280x800", "forgot": { "w": 97, "h": 28 }, "create": { "w": 115.8, "h": 28 }, "hOverflow": false },
+      { "viewport": "390x844", "forgot": { "w": 97, "h": 28 }, "create": { "w": 115.8, "h": 28 }, "hOverflow": false, "vScroll": false },
+      { "viewport": "320x690", "forgot": { "w": 97, "h": 28 }, "create": { "w": 115.8, "h": 28 }, "hOverflow": false, "vScroll": false }
+    ]
+  },
+  "minimumTarget": "24x24 CSS px",
+  "achieved": "28px height on all four controls (>=24px, at the preferred ~28px)",
+  "outOfScopeSiblings": [
+    {
+      "file": "app/auth/mfa-enroll/MfaEnrollForm.tsx",
+      "line": 152,
+      "semanticElement": "Link -> /account?section=security",
+      "accessibleName": "Cancel \u2014 I'll do this later",
+      "classes": "block text-center text-xs font-medium text-muted hover:text-foreground hover:underline",
+      "measuredHeightPx": 16,
+      "computedDisplay": "block",
+      "classification": "Suspected \u2014 documented, NOT fixed",
+      "reason": "Same 16px-tall text-control pattern on the MFA ENROLL page (/auth/mfa-enroll). It is NOT one of the controls named in Batch 4C finding C1 (which named 'Lost your device? Use a recovery code' 207x16, 'Use a different account \u2014 sign out' 186x16, and 'Forgot password?' / 'Create an account' ~16px) and /auth/mfa-enroll is outside the Batch 4G section 4 minimum inspection scope (/auth/mfa-challenge, /login). Left untouched per the strict-scope instruction. Also note it is display:block, so its horizontal target already spans the container width \u2014 only its height is below 24px."
+    }
+  ],
+  "horizontalOverflowAnyViewport": false,
+  "overlapDetected": false,
+  "clippingDetected": false
+}

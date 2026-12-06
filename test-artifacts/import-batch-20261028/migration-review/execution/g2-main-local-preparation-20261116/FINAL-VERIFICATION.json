@@ -1,0 +1,171 @@
+{
+  "generated_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "database": "postgres (main local)",
+  "container": "supabase_db_real-estate-management-system",
+  "database_kind": "MAIN LOCAL database; remote database never touched",
+  "actor_id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+  "clarification": "CLIENT-CLARIFICATION-20261116",
+  "project_name": "Mis Falah Properties Pvt. Ltd",
+  "property_model": "A_ONE_OPERATIONAL_PROPERTY_PER_BMR",
+  "migrations": {
+    "00088": {
+      "file": "00088_import_account_level_booking_amount.sql",
+      "sha256": "8D53B531D761B696CB1129528AD55B16A717D00A089B52A1D4E0A6AC2D99302A",
+      "applied": true,
+      "recorded_in_schema_migrations": true,
+      "adds": [
+        "bmr_accounts.booking_money_amount",
+        "bmr_properties.booking_money_amount (nullable)",
+        "bmr_booking_money_payable()",
+        "bmr_booking_money_allocated()",
+        "bmr_booking_money_unallocated()",
+        "guards for model separation and double-count prevention",
+        "updated link_plot_to_bmr, apply_import_batch, apply_allocation_plan, early_settlement",
+        "v_bmr_ledger new columns"
+      ]
+    },
+    "00089": {
+      "file": "00089_import_explicit_booking_scope.sql",
+      "sha256": "3B9349702E772C7AD7B70EE02F8D5155C2D14118C370C0824B0142372A1EE986",
+      "applied": true,
+      "recorded_in_schema_migrations": true,
+      "depends_on": "00088",
+      "changes": "apply_import_batch with explicit booking_money_scope (ACCOUNT/PLOT/omitted)"
+    },
+    "main_db_migration_max_before": "00087",
+    "main_db_migration_max_after": "00089",
+    "migrations_00080_00088_unmodified": true
+  },
+  "original_batch": {
+    "batch_id": "import-batch-20261028",
+    "status": "DRAFT",
+    "record_count": 300,
+    "approved_at": null,
+    "approved_by": null,
+    "approved_payload_hash": null,
+    "unchanged": true
+  },
+  "clarified_batch": {
+    "batch_id": "import-batch-20261028-clarified-20261116",
+    "status": "DRAFT",
+    "record_count": 296,
+    "validated": 219,
+    "error": 77,
+    "held_flag_records": 77,
+    "approval_fields_null": true,
+    "project_record": {
+      "name": "Mis Falah Properties Pvt. Ltd",
+      "status": "VALIDATED"
+    },
+    "entity_breakdown": {
+      "PROJECT": 1,
+      "CUSTOMER": 13,
+      "PROPERTY": 13,
+      "BMR_HEADER": 13,
+      "BOOKING": 13,
+      "SCHEDULE_ROW": 243
+    },
+    "status_by_entity": {
+      "PROJECT": { "VALIDATED": 1 },
+      "CUSTOMER": { "VALIDATED": 9, "ERROR": 4 },
+      "PROPERTY": { "VALIDATED": 9, "ERROR": 4 },
+      "BMR_HEADER": { "VALIDATED": 9, "ERROR": 4 },
+      "BOOKING": { "VALIDATED": 9, "ERROR": 4 },
+      "SCHEDULE_ROW": { "VALIDATED": 182, "ERROR": 61 }
+    },
+    "eligible_bmrs": ["105", "107", "111", "113", "114", "115", "126", "127", "147"],
+    "held_bmrs": ["101", "315/1908", "155/1912", "1929"],
+    "booking_scopes": {
+      "101": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+      "105": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+      "107": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+      "111": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+      "113": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+      "114": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+      "115": { "scope": "ACCOUNT", "amount": "30000", "status": "VALIDATED" },
+      "126": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+      "127": { "scope": "PLOT", "amount": "15000", "status": "VALIDATED" },
+      "147": { "scope": "PLOT", "amount": "20000", "status": "VALIDATED" },
+      "315/1908": { "scope": "ACCOUNT", "amount": "80000", "status": "ERROR" },
+      "155/1912": { "scope": "PLOT", "amount": "20000", "status": "ERROR" },
+      "1929": { "scope": "PLOT", "amount": "20000", "status": "ERROR" }
+    }
+  },
+  "dry_run": {
+    "function": "preview_import_batch",
+    "hash": "7e462b12932e5e277353a4ef8d0f1b2729d491613f3b26808c04ee4ea32df5e2",
+    "record_count": 296,
+    "blocking_errors_count": 77,
+    "blocking_errors_match_held_records": true,
+    "disposable_clone_reference_hash": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+    "hash_difference_note": "Staging method difference (direct INSERT vs stage_import_batch function). All counts and error patterns match exactly."
+  },
+  "financial_reconciliation": {
+    "booking_terms": {
+      "eligible_bdt": 175000,
+      "held_bdt": 140000,
+      "total_bdt": 315000
+    },
+    "schedule_rows": {
+      "eligible_rows": 182,
+      "eligible_amount_bdt": 982700,
+      "held_rows": 61,
+      "held_amount_bdt": 314030,
+      "total_rows": 243,
+      "total_amount_bdt": 1296730
+    },
+    "payable_eligible": {
+      "account_level_bdt": 60000,
+      "plot_level_bdt": 115000,
+      "total_bdt": 175000,
+      "eligible_bmrs": 9
+    },
+    "checks_passed": 3
+  },
+  "business_table_counts": {
+    "before": {
+      "customers": 62,
+      "projects": 13,
+      "properties": 91,
+      "bmr_accounts": 56,
+      "bmr_properties": 38,
+      "installments": 3610,
+      "payments": 183,
+      "payment_allocations": 1280,
+      "ownership_history": 58,
+      "customer_phone_numbers": 17
+    },
+    "after": {
+      "customers": 62,
+      "projects": 13,
+      "properties": 91,
+      "bmr_accounts": 56,
+      "bmr_properties": 38,
+      "installments": 3610,
+      "payments": 183,
+      "payment_allocations": 1280,
+      "ownership_history": 58,
+      "customer_phone_numbers": 17
+    },
+    "delta_all_zero": true
+  },
+  "safety": {
+    "approve_import_batch_called": false,
+    "apply_import_batch_called_on_business_batch": false,
+    "apply_import_batch_customers_only_called": false,
+    "supabase_db_push_run": false,
+    "remote_database_accessed": false,
+    "main_database_reset": false,
+    "docker_volumes_deleted": false,
+    "previous_evidence_overwritten": false,
+    "git_destructive_commands_run": false,
+    "original_batch_unchanged": true,
+    "business_import_performed": false
+  },
+  "backup": {
+    "file": "main-db-backup-20261116.sql",
+    "sha256": "87fb529a9384f3e50845659845a2978e90075c331e3178cc40a142d27efb8108",
+    "size_bytes": 22682450,
+    "verified_readable": true
+  }
+}

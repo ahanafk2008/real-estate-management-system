@@ -1,0 +1,7041 @@
+{
+ "list": [
+  {
+   "w": 320,
+   "h": 844,
+   "active": {
+    "vw": 320,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -320
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -321
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -530
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -337
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -343
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -347
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 288,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 288,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 320,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -320
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -321
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -530
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -337
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -343
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -347
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 288,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 474,
+    "vh": 1248,
+    "docOverflow": 154,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -501
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -587
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -705
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 288,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 360,
+   "h": 844,
+   "active": {
+    "vw": 360,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -360
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -361
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -570
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -462
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -377
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -383
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -387
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 328,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 328,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 360,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -360
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -361
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -570
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -462
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -462
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -377
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -383
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -387
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 328,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 494,
+    "vh": 1156,
+    "docOverflow": 134,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -521
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -607
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -725
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 328,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 375,
+   "h": 844,
+   "active": {
+    "vw": 375,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -375
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -376
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -585
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -477
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -392
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -398
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -402
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 343,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 343,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 375,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -375
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -376
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -585
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -477
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -477
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -392
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -398
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -402
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 343,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 500,
+    "vh": 1126,
+    "docOverflow": 125,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -527
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -613
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -731
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 343,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "active": {
+    "vw": 390,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -390
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -391
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -600
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -407
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -413
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -417
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 358,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 358,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 390,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -390
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -391
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -600
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -407
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -413
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -417
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 358,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 509,
+    "vh": 1100,
+    "docOverflow": 119,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -536
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -622
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -740
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 358,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 393,
+   "h": 844,
+   "active": {
+    "vw": 393,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -393
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -394
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -603
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -495
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -410
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -416
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -420
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 361,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 361,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 393,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -393
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -394
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -603
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -495
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -495
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -410
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -416
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -420
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 361,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 509,
+    "vh": 1094,
+    "docOverflow": 116,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -536
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -622
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -740
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 361,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 402,
+   "h": 844,
+   "active": {
+    "vw": 402,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -402
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -403
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -612
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -504
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -419
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -425
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -429
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 370,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 291,
+     "w": 370,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 402,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -402
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -403
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -612
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -504
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -504
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -419
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -425
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -429
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 370,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 514,
+    "vh": 1080,
+    "docOverflow": 112,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -541
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -627
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -745
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 370,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 428,
+   "h": 844,
+   "active": {
+    "vw": 428,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -428
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -429
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -638
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -530
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -445
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -451
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -455
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 396,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 247,
+     "w": 396,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 428,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -428
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -429
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -638
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -530
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -530
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -445
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -451
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -455
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 396,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 527,
+    "vh": 1040,
+    "docOverflow": 99,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -554
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -640
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -758
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 396,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 430,
+   "h": 844,
+   "active": {
+    "vw": 430,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -430
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -431
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -640
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -532
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -447
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -453
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -457
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 398,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 247,
+     "w": 398,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 430,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -430
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -431
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -640
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -532
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -532
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -447
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -453
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -457
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 398,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 528,
+    "vh": 1037,
+    "docOverflow": 98,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -555
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -641
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -759
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 398,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 440,
+   "h": 844,
+   "active": {
+    "vw": 440,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -440
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -441
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -650
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -457
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -463
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -467
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 408,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 16,
+     "y": 247,
+     "w": 408,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 440,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -440
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -441
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -650
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -457
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -463
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -467
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 408,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 533,
+    "vh": 1023,
+    "docOverflow": 93,
+    "escapedCount": 3,
+    "escaped": [
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -560
+     },
+     {
+      "tag": "span",
+      "cls": "text-foreground",
+      "text": "Dev Admin",
+      "rightOver": -646
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -764
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 408,
+      "h": 44
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "active": {
+    "vw": 768,
+    "vh": 1024,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -768
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -769
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -978
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -785
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -791
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -795
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 16
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+    ],
+    "tableHeaders": []
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 352,
+     "y": 211,
+     "w": 190,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 768,
+    "vh": 1024,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -768
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -769
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -978
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -785
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -791
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -795
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": true,
+     "items": 5
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [
+      {
+       "w": 71,
+       "h": 36
+      },
+      {
+       "w": 71,
+       "h": 36
+      }
+     ],
+     "cardTitle": [
+      {
+       "w": 59,
+       "h": 19
+      },
+      {
+       "w": 59,
+       "h": 19
+      }
+     ],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 23, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "tableHeaders": []
+   },
+   "longQuery": {
+    "vw": 768,
+    "vh": 1024,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -768
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -769
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -978
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -870
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -870
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -785
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -791
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -795
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "active": {
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0,
+    "escapedCount": 0,
+    "escaped": [],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": true,
+    "h1": "Settlements",
+    "subtitle": "Settlements16 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 307CustomerMahmuda KhatunTotal paid (net)৳2,46,500Total payable৳2,46,500Details",
+     "BMR 301CustomerAyesha SiddiquaTotal paid (net)৳3,33,000Total payable৳3,33,000Details"
+    ],
+    "tableHeaders": [
+     "BMR",
+     "Customer",
+     "Total paid (net)",
+     "Total payable"
+    ]
+   },
+   "dropdown": {
+    "open": true,
+    "box": {
+     "x": 614,
+     "y": 219,
+     "w": 190,
+     "h": 98
+    },
+    "inside": true,
+    "options": [
+     {
+      "t": "Active settlements",
+      "h": 44
+     },
+     {
+      "t": "Cancelled settlements",
+      "h": 44
+     }
+    ],
+    "expanded": "true",
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "cancelled": {
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0,
+    "escapedCount": 0,
+    "escaped": [],
+    "scrollables": [],
+    "cards": {
+     "present": true,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": true,
+    "h1": "Settlements",
+    "subtitle": "Settlements5 cancelled settlements",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [
+     "BMR 230CustomerNusrat JahanSettlement dateSep 23, 2026CancelledSep 23, 2026Details",
+     "BMR 230CustomerNusrat JahanSettlement dateSep 21, 2026CancelledSep 21, 2026Details"
+    ],
+    "tableHeaders": [
+     "BMR",
+     "Customer",
+     "Settlement date",
+     "Cancelled"
+    ]
+   },
+   "longQuery": {
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0,
+    "escapedCount": 0,
+    "escaped": [],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Settlements",
+    "subtitle": "Settlements0 active settlements · completed BMRs",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": {
+      "w": 125,
+      "h": 32
+     },
+     "statusTrigger": {
+      "w": 190,
+      "h": 42
+     },
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": [],
+    "emptyText": "No active settlements found for “XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”. Try a BMR number or customer name."
+   },
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  }
+ ],
+ "ids": {
+  "active": [
+   "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "/financial/settlements/f9cc0cf9-2234-40a6-9ac1-71370e5bd4b4",
+   "/financial/settlements/7479ada5-336b-47f2-b8f0-69c95ec6a893"
+  ],
+  "activeRows": [
+   "BMR 307 View settlement details for BMR 307 Mahmuda Khatun ৳2,46,500 ৳2,46,500",
+   "BMR 301 View settlement details for BMR 301 Ayesha Siddiqua ৳3,33,000 ৳3,33,000",
+   "BMR 305 View settlement details for BMR 305 Tania Akther ৳3,09,000 ৳3,09,000",
+   "BMR 311 View settlement details for BMR 311 Jashim Uddin Talukder ৳3,35,000 ৳3,35,000",
+   "BMR 313 View settlement details for BMR 313 Mizanur Rahman Mollah ৳2,31,500 ৳2,31,500"
+  ],
+  "cancelled": [
+   "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "/financial/settlements/72e09f1a-c8bb-4843-8d34-6ba0e3a696d8"
+  ]
+ },
+ "detail": [
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 320,
+   "status": 200,
+   "vw": 320,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -320
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -321
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -530
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -422
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -337
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -343
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -347
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 72
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 286,
+     "scroll": 358,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 360,
+   "status": 200,
+   "vw": 360,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -360
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -361
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -570
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -462
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -377
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -383
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -387
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 32
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 326,
+     "scroll": 358,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 375,
+   "status": 200,
+   "vw": 375,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -375
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -376
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -585
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -477
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -392
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -398
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -402
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 17
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 341,
+     "scroll": 358,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 390,
+   "status": 200,
+   "vw": 390,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -390
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -391
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -600
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -407
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -413
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -417
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 2
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 356,
+     "scroll": 358,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 393,
+   "status": 200,
+   "vw": 393,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -393
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -394
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -603
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -495
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -410
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -416
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -420
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 359,
+     "scroll": 359,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 402,
+   "status": 200,
+   "vw": 402,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -402
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -403
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -612
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -504
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -419
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -425
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -429
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 368,
+     "scroll": 368,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 428,
+   "status": 200,
+   "vw": 428,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -428
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -429
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -638
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -530
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -445
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -451
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -455
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 394,
+     "scroll": 394,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 430,
+   "status": 200,
+   "vw": 430,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -430
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -431
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -640
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -532
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -447
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -453
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -457
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 396,
+     "scroll": 396,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 440,
+   "status": 200,
+   "vw": 440,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -440
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -441
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -650
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -542
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -457
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -463
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -467
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 406,
+     "scroll": 406,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 768,
+   "status": 200,
+   "vw": 768,
+   "vh": 1024,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -768
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -769
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -978
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -870
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -785
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -791
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -795
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 718,
+     "scroll": 718,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "active",
+   "url": "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba",
+   "w": 1280,
+   "status": 200,
+   "vw": 1280,
+   "vh": 800,
+   "docOverflow": 0,
+   "escapedCount": 0,
+   "escaped": [],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 633,
+     "scroll": 633,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 10,
+   "longTexts": [
+    "DEMO: full settlement required before land registration"
+   ],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 320,
+   "status": 200,
+   "vw": 320,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -320
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -321
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -530
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -422
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -422
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -337
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -343
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -347
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 115
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 286,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 360,
+   "status": 200,
+   "vw": 360,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -360
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -361
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -570
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -462
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -462
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -377
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -383
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -387
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 75
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 326,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 375,
+   "status": 200,
+   "vw": 375,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -375
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -376
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -585
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -477
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -477
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -392
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -398
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -402
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 60
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 341,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 390,
+   "status": 200,
+   "vw": 390,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -390
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -391
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -600
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -407
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -413
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -417
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 45
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 356,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 393,
+   "status": 200,
+   "vw": 393,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -393
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -394
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -603
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -495
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -495
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -410
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -416
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -420
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 42
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 359,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 402,
+   "status": 200,
+   "vw": 402,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -402
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -403
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -612
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -504
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -504
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -419
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -425
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -429
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 33
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 368,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 428,
+   "status": 200,
+   "vw": 428,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -428
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -429
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -638
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -530
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -530
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -445
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -451
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -455
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 7
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 394,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 430,
+   "status": 200,
+   "vw": 430,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -430
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -431
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -640
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -532
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -532
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -447
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -453
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -457
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 5
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 396,
+     "scroll": 401,
+     "scrollable": true,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 440,
+   "status": 200,
+   "vw": 440,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -440
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -441
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -650
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -542
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -542
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -457
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -463
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -467
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 406,
+     "scroll": 406,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 768,
+   "status": 200,
+   "vw": 768,
+   "vh": 1024,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -768
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -769
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -978
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -870
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -870
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -785
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -791
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -795
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 718,
+     "scroll": 718,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  },
+  {
+   "kind": "cancelled",
+   "url": "/financial/settlements/ad73ae24-b6c9-461d-8880-30b2cb576c4f",
+   "w": 1280,
+   "status": 200,
+   "vw": 1280,
+   "vh": 800,
+   "docOverflow": 0,
+   "escapedCount": 0,
+   "escaped": [],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement (Cancelled)",
+   "subtitle": "BackSettlement (Cancelled)BMR 230 · Nusrat Jahan · Green Valley ResidencySettlement cancelled — BMR reopened",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ],
+   "ddEscapes": [],
+   "wrappers": [
+    {
+     "client": 633,
+     "scroll": 633,
+     "scrollable": false,
+     "ovx": "auto"
+    }
+   ],
+   "refundTablePresent": false,
+   "allocRows": 51,
+   "longTexts": [],
+   "errors": {
+    "console": [],
+    "page": []
+   }
+  }
+ ],
+ "create": [
+  {
+   "w": 320,
+   "errors": {
+    "console": [],
+    "page": []
+   },
+   "picker": {
+    "vw": 320,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -320
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -321
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -530
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -337
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -343
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -347
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "results": [
+    {
+     "t": "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88",
+     "h": 76,
+     "w": 244
+    }
+   ],
+   "form": {
+    "vw": 320,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -320
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -321
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -530
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -422
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -422
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -337
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -343
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -347
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "methodDd": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 37,
+     "y": 698,
+     "w": 246,
+     "h": 98
+    },
+    "options": [
+     {
+      "t": "Cash",
+      "h": 44
+     },
+     {
+      "t": "Bank",
+      "h": 44
+     }
+    ],
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "methodAfterSelect": {
+    "lbClosed": true,
+    "triggerText": "Bank"
+   },
+   "validation": {
+    "reviewDisabledWhenNoDate": true,
+    "reviewEnabledWithDate": true
+   },
+   "dialog": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 16,
+     "y": 248,
+     "w": 288,
+     "h": 348
+    },
+    "panelHOverflow": 0,
+    "bodyScrollable": false,
+    "buttons": [
+     {
+      "t": "Cancel",
+      "h": 36,
+      "inVP": true
+     },
+     {
+      "t": "Confirm settlement",
+      "h": 36,
+      "inVP": true
+     }
+    ],
+    "hasConfirm": true,
+    "lock": "hidden",
+    "escClosed": true,
+    "lockReleased": true,
+    "cancelClosed": true,
+    "overlayClickClosed": true
+   }
+  },
+  {
+   "w": 390,
+   "errors": {
+    "console": [],
+    "page": []
+   },
+   "picker": {
+    "vw": 390,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -390
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -391
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -600
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -407
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -413
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -417
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "results": [
+    {
+     "t": "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88",
+     "h": 60,
+     "w": 314
+    }
+   ],
+   "form": {
+    "vw": 390,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -390
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -391
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -600
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -492
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -492
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -407
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -413
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -417
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "methodDd": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 37,
+     "y": 646,
+     "w": 316,
+     "h": 98
+    },
+    "options": [
+     {
+      "t": "Cash",
+      "h": 44
+     },
+     {
+      "t": "Bank",
+      "h": 44
+     }
+    ],
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "methodAfterSelect": {
+    "lbClosed": true,
+    "triggerText": "Bank"
+   },
+   "validation": {
+    "reviewDisabledWhenNoDate": true,
+    "reviewEnabledWithDate": true
+   },
+   "dialog": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 16,
+     "y": 256,
+     "w": 358,
+     "h": 332
+    },
+    "panelHOverflow": 0,
+    "bodyScrollable": false,
+    "buttons": [
+     {
+      "t": "Cancel",
+      "h": 36,
+      "inVP": true
+     },
+     {
+      "t": "Confirm settlement",
+      "h": 36,
+      "inVP": true
+     }
+    ],
+    "hasConfirm": true,
+    "lock": "hidden",
+    "escClosed": true,
+    "lockReleased": true,
+    "cancelClosed": true,
+    "overlayClickClosed": true
+   }
+  },
+  {
+   "w": 440,
+   "errors": {
+    "console": [],
+    "page": []
+   },
+   "picker": {
+    "vw": 440,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -440
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -441
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -650
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -457
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -463
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -467
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "results": [
+    {
+     "t": "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88",
+     "h": 60,
+     "w": 364
+    }
+   ],
+   "form": {
+    "vw": 440,
+    "vh": 844,
+    "docOverflow": 0,
+    "escapedCount": 17,
+    "escaped": [
+     {
+      "tag": "aside",
+      "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+      "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+      "rightOver": -440
+     },
+     {
+      "tag": "div",
+      "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -441
+     },
+     {
+      "tag": "div",
+      "cls": "flex items-center gap-2.5",
+      "text": "REMeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+      "text": "RE",
+      "rightOver": -650
+     },
+     {
+      "tag": "div",
+      "cls": "leading-tight",
+      "text": "MeridianReal Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-serif text-[15px] font-semibold text-foreground",
+      "text": "Meridian",
+      "rightOver": -542
+     },
+     {
+      "tag": "p",
+      "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+      "text": "Real Estate OS",
+      "rightOver": -542
+     },
+     {
+      "tag": "button",
+      "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+      "text": "",
+      "rightOver": -457
+     },
+     {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -463
+     },
+     {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "rightOver": -467
+     }
+    ],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "methodDd": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 37,
+     "y": 646,
+     "w": 366,
+     "h": 98
+    },
+    "options": [
+     {
+      "t": "Cash",
+      "h": 44
+     },
+     {
+      "t": "Bank",
+      "h": 44
+     }
+    ],
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "methodAfterSelect": {
+    "lbClosed": true,
+    "triggerText": "Bank"
+   },
+   "validation": {
+    "reviewDisabledWhenNoDate": true,
+    "reviewEnabledWithDate": true
+   },
+   "dialog": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 16,
+     "y": 256,
+     "w": 408,
+     "h": 332
+    },
+    "panelHOverflow": 0,
+    "bodyScrollable": false,
+    "buttons": [
+     {
+      "t": "Cancel",
+      "h": 36,
+      "inVP": true
+     },
+     {
+      "t": "Confirm settlement",
+      "h": 36,
+      "inVP": true
+     }
+    ],
+    "hasConfirm": true,
+    "lock": "hidden",
+    "escClosed": true,
+    "lockReleased": true,
+    "cancelClosed": true,
+    "overlayClickClosed": true
+   }
+  },
+  {
+   "w": 1280,
+   "errors": {
+    "console": [],
+    "page": []
+   },
+   "picker": {
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0,
+    "escapedCount": 0,
+    "escaped": [],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "results": [
+    {
+     "t": "BMR 218 Active Mahmud Hasan · DEMO Riverside Extension Remaining ৳1,22,899.88",
+     "h": 60,
+     "w": 724
+    }
+   ],
+   "form": {
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0,
+    "escapedCount": 0,
+    "escaped": [],
+    "scrollables": [],
+    "cards": {
+     "present": false,
+     "visible": false,
+     "items": 0
+    },
+    "tableVisible": false,
+    "h1": "Early Settlement",
+    "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+    "touch": {
+     "details": [],
+     "cardTitle": [],
+     "newSettlement": null,
+     "statusTrigger": null,
+     "viewBmr": null,
+     "pdf": null
+    },
+    "rowText": [],
+    "tableHeaders": []
+   },
+   "methodDd": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 775,
+     "y": 591,
+     "w": 355,
+     "h": 98
+    },
+    "options": [
+     {
+      "t": "Cash",
+      "h": 44
+     },
+     {
+      "t": "Bank",
+      "h": 44
+     }
+    ],
+    "escClosed": true,
+    "outsideClosed": true
+   },
+   "methodAfterSelect": {
+    "lbClosed": true,
+    "triggerText": "Bank"
+   },
+   "validation": {
+    "reviewDisabledWhenNoDate": true,
+    "reviewEnabledWithDate": true
+   },
+   "dialog": {
+    "open": true,
+    "inside": true,
+    "box": {
+     "x": 304,
+     "y": 244,
+     "w": 672,
+     "h": 312
+    },
+    "panelHOverflow": 0,
+    "bodyScrollable": false,
+    "buttons": [
+     {
+      "t": "Cancel",
+      "h": 36,
+      "inVP": true
+     },
+     {
+      "t": "Confirm settlement",
+      "h": 36,
+      "inVP": true
+     }
+    ],
+    "hasConfirm": true,
+    "lock": "hidden",
+    "escClosed": true,
+    "lockReleased": true,
+    "cancelClosed": true,
+    "overlayClickClosed": true
+   }
+  }
+ ],
+ "staff": {
+  "w": 390,
+  "list": {
+   "vw": 390,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -390
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -391
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -600
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -407
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -413
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -417
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": true,
+    "visible": true,
+    "items": 16
+   },
+   "tableVisible": false,
+   "h1": "Settlements",
+   "subtitle": "Settlements16 active settlements · completed BMRs",
+   "touch": {
+    "details": [
+     {
+      "w": 71,
+      "h": 36
+     },
+     {
+      "w": 71,
+      "h": 36
+     }
+    ],
+    "cardTitle": [
+     {
+      "w": 59,
+      "h": 19
+     },
+     {
+      "w": 59,
+      "h": 19
+     }
+    ],
+    "newSettlement": {
+     "w": 125,
+     "h": 32
+    },
+    "statusTrigger": {
+     "w": 358,
+     "h": 44
+    },
+    "viewBmr": null,
+    "pdf": null
+   },
+   "rowText": [
+    "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+    "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details"
+   ],
+   "tableHeaders": []
+  },
+  "seesNewSettlement": true,
+  "detail": {
+   "vw": 390,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -390
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -391
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -600
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -407
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -413
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -417
+    }
+   ],
+   "scrollables": [
+    {
+     "tag": "div",
+     "cls": "overflow-x-auto",
+     "over": 2
+    }
+   ],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": true,
+   "h1": "Settlement",
+   "subtitle": "BackSettlementBMR 307 · Mahmuda Khatun · DEMO Riverside Extension",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": {
+     "w": 64,
+     "h": 20
+    },
+    "pdf": {
+     "w": 111,
+     "h": 32
+    }
+   },
+   "rowText": [],
+   "tableHeaders": [
+    "Target",
+    "Type",
+    "Amount",
+    "Status"
+   ]
+  },
+  "detailHasAdminHistory": false,
+  "create": {
+   "vw": 390,
+   "vh": 844,
+   "docOverflow": 0,
+   "escapedCount": 17,
+   "escaped": [
+    {
+     "tag": "aside",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex-col borde",
+     "text": "REMeridianReal Estate OSWorkspaceDashboardCustomer",
+     "rightOver": -390
+    },
+    {
+     "tag": "div",
+     "cls": "flex h-[64px] shrink-0 items-center justify-between border-b border-ed",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -391
+    },
+    {
+     "tag": "div",
+     "cls": "flex items-center gap-2.5",
+     "text": "REMeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "flex shrink-0 items-center justify-center rounded-[4px] border border-",
+     "text": "RE",
+     "rightOver": -600
+    },
+    {
+     "tag": "div",
+     "cls": "leading-tight",
+     "text": "MeridianReal Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-serif text-[15px] font-semibold text-foreground",
+     "text": "Meridian",
+     "rightOver": -492
+    },
+    {
+     "tag": "p",
+     "cls": "font-mono text-[9.5px] uppercase tracking-[1.3px] text-subtle",
+     "text": "Real Estate OS",
+     "rightOver": -492
+    },
+    {
+     "tag": "button",
+     "cls": "rounded-[4px] p-1.5 text-muted hover:bg-surface-muted hover:text-foreg",
+     "text": "",
+     "rightOver": -407
+    },
+    {
+     "tag": "svg",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -413
+    },
+    {
+     "tag": "path",
+     "cls": "[object SVGAnimatedString]",
+     "text": "",
+     "rightOver": -417
+    }
+   ],
+   "scrollables": [],
+   "cards": {
+    "present": false,
+    "visible": false,
+    "items": 0
+   },
+   "tableVisible": false,
+   "h1": "Early Settlement",
+   "subtitle": "BackEarly SettlementPay the entire remaining balance in one go",
+   "touch": {
+    "details": [],
+    "cardTitle": [],
+    "newSettlement": null,
+    "statusTrigger": null,
+    "viewBmr": null,
+    "pdf": null
+   },
+   "rowText": [],
+   "tableHeaders": []
+  },
+  "errors": {
+   "console": [],
+   "page": []
+  }
+ }
+}

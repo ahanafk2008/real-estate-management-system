@@ -1,0 +1,190 @@
+{
+  "total_differing_records": 93,
+  "differences": [
+    {
+      "index": 0,
+      "import_ref": "IMPORT-PROJECT-01",
+      "entity_type": "PROJECT",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.company_name_bn DIFF",
+        "      main: ????????? ??????????????? ?????????????????????????????? (????????????.) ??????:",
+        "      off:  মিস ফালাহ প্রপার্টিজ (প্রা.) লি:"
+      ]
+    },
+    {
+      "index": 1,
+      "import_ref": "PDF-P01-BMR101",
+      "entity_type": "BMR_HEADER",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.extra_notes DIFF",
+        "      main: {'katha_conflict': 'Printed Western digit looks like 8, but the Bengali word reads ????????? (four).', 'source_total_note': 'Handwritten total ?????????,????????? does not equal the extracted installm",
+        "      off:  {'katha_conflict': 'Printed Western digit looks like 8, but the Bengali word reads চার (four).', 'source_total_note': 'Handwritten total ২৮০,৮০০ does not equal the extracted installment sum ১৩৬,০০০; i",
+        "    raw_payload.katha_raw DIFF",
+        "      main: 8 (?????????)",
+        "      off:  8 (চার)",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '??????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '46/???', 'interpretation': None, 'plot_number_raw': '46'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৪৬/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '46/এ', 'interpretation': None, 'plot_number_raw': '46'}]"
+      ]
+    },
+    {
+      "index": 2,
+      "import_ref": "PDF-P01-BMR101-BOOKING",
+      "entity_type": "BOOKING",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '??????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '46/???', 'interpretation': None, 'plot_number_raw': '46'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৪৬/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '46/এ', 'interpretation': None, 'plot_number_raw': '46'}]"
+      ]
+    },
+    {
+      "index": 3,
+      "import_ref": "PDF-P01-BMR101-CUST",
+      "entity_type": "CUSTOMER",
+      "prop_diffs": [
+        "  PROP DIFF: payload",
+        "    main: {\"address\":\"???????????????????????? ???????????????, ???????????????????????????\",\"alternate_phone\":null,\"father_name\":\"????????? ?????????????????? ????????????\",\"full_name\":\"??????????????? ???????????? ????????? ??????????????????\",\"phone\":null}",
+        "    off:  {\"address\":\"\\u09ab\\u09bf\\u09b0\\u09bf\\u0999\\u09cd\\u0997\\u09c0 \\u09ac\\u09be\\u099c\\u09be\\u09b0, \\u099a\\u099f\\u09cd\\u099f\\u0997\\u09cd\\u09b0\\u09be\\u09ae\",\"alternate_phone\":null,\"father_name\":\"\\u0986\\u09ac\\u09c1 \\u09b9\\u09be\\u09b8\\u09a8\\u09be\\u09a4 \\u09b6\\u09b9\\u09c0\\u09a6\",\"full_name\":\"\\u09ae\\u09bf\\u09b8\\u09c7\\u09b8 \\u0987\\u09b8\\u09ae\\u09a4 \\u0986\\u09b0\\u09be \\u09b9\\u09be\\u09b8\\u09a8\\u09be\\u09a4\",\"phone\":null}",
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.address_bn DIFF",
+        "      main: ???????????????????????? ???????????????, ???????????????????????????",
+        "      off:  ফিরিঙ্গী বাজার, চট্টগ্রাম",
+        "    raw_payload.full_name_bn DIFF",
+        "      main: ??????????????? ???????????? ????????? ??????????????????",
+        "      off:  মিসেস ইসমত আরা হাসনাত",
+        "    raw_payload.phone_handwritten_bn DIFF",
+        "      main: ????????????????????????????????????",
+        "      off:  ০১৮১৯৭৩২৭৪১৭",
+        "    raw_payload.relation_label_bn DIFF",
+        "      main: ??????????????????/????????????",
+        "      off:  স্বামী/পিতা",
+        "    raw_payload.relation_name_bn DIFF",
+        "      main: ????????? ?????????????????? ????????????",
+        "      off:  আবু হাসনাত শহীদ",
+        "    raw_payload.relation_note DIFF",
+        "      main: The printed label ??????????????????/???????????? covers spouse or father; the name is stored in father_name per the approved mapping without inventing a relation type.",
+        "      off:  The printed label স্বামী/পিতা covers spouse or father; the name is stored in father_name per the approved mapping without inventing a relation type."
+      ]
+    },
+    {
+      "index": 4,
+      "import_ref": "PDF-P01-BMR101-PLOT-1",
+      "entity_type": "PROPERTY",
+      "prop_diffs": [
+        "  PROP DIFF: payload",
+        "    main: {\"notes\":null,\"plot_number\":\"101\",\"price\":null,\"project_ref\":\"IMPORT-PROJECT-01\",\"size\":null,\"size_unit\":\"????????????\"}",
+        "    off:  {\"notes\":null,\"plot_number\":\"101\",\"price\":null,\"project_ref\":\"IMPORT-PROJECT-01\",\"size\":null,\"size_unit\":\"\\u0995\\u09be\\u09a0\\u09be\"}",
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.katha_raw DIFF",
+        "      main: 8 (?????????)",
+        "      off:  8 (চার)",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '??????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '46/???', 'interpretation': None, 'plot_number_raw': '46'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৪৬/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '46/এ', 'interpretation': None, 'plot_number_raw': '46'}]"
+      ]
+    },
+    {
+      "index": 47,
+      "import_ref": "PDF-P03-BMR105",
+      "entity_type": "BMR_HEADER",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.booking_date_interpretation DIFF",
+        "      main: ??????/??????/?????? read as 2004-12-10; two-digit year expanded to 2004",
+        "      off:  ১০/১২/০৪ read as 2004-12-10; two-digit year expanded to 2004",
+        "    raw_payload.booking_date_raw DIFF",
+        "      main: ??????/??????/??????",
+        "      off:  ১০/১২/০৪",
+        "    raw_payload.extra_notes DIFF",
+        "      main: {'booking_amount_note': 'Header reads ??????,????????? (15,000); an earlier working note said 12,000 and is corrected here.', 'missing_installments': 'Rows 1-49 are present; installment 50 is absent.'",
+        "      off:  {'booking_amount_note': 'Header reads ১৫,০০০ (15,000); an earlier working note said 12,000 and is corrected here.', 'missing_installments': 'Rows 1-49 are present; installment 50 is absent.'}",
+        "    raw_payload.katha_raw DIFF",
+        "      main: ??? (?????????)",
+        "      off:  ৩ (তিন)",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '?????????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '329/???', 'interpretation': None, 'plot_number_raw': '329'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৩২৯/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '329/এ', 'interpretation': None, 'plot_number_raw': '329'}]"
+      ]
+    },
+    {
+      "index": 48,
+      "import_ref": "PDF-P03-BMR105-BOOKING",
+      "entity_type": "BOOKING",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.booking_amount_note DIFF",
+        "      main: Header reads ??????,????????? (15,000); an earlier working note said 12,000 and is corrected here.",
+        "      off:  Header reads ১৫,০০০ (15,000); an earlier working note said 12,000 and is corrected here.",
+        "    raw_payload.booking_date_interpretation DIFF",
+        "      main: ??????/??????/?????? read as 2004-12-10; two-digit year expanded to 2004",
+        "      off:  ১০/১২/০৪ read as 2004-12-10; two-digit year expanded to 2004",
+        "    raw_payload.booking_date_raw DIFF",
+        "      main: ??????/??????/??????",
+        "      off:  ১০/১২/০৪",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '?????????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '329/???', 'interpretation': None, 'plot_number_raw': '329'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৩২৯/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '329/এ', 'interpretation': None, 'plot_number_raw': '329'}]"
+      ]
+    },
+    {
+      "index": 49,
+      "import_ref": "PDF-P03-BMR105-CUST",
+      "entity_type": "CUSTOMER",
+      "prop_diffs": [
+        "  PROP DIFF: payload",
+        "    main: {\"address\":\"??? ?????? ??????????????? ?????????, ???????????????????????????\",\"alternate_phone\":null,\"father_name\":\"???????????? ?????????????????? ????????????\",\"full_name\":\"??????: ??????????????? ?????????\",\"phone\":\"01819626778\"}",
+        "    off:  {\"address\":\"\\u0993 \\u0986\\u09b0 \\u09a8\\u09bf\\u099c\\u09be\\u09ae \\u09b0\\u09cb\\u09a1, \\u099a\\u099f\\u09cd\\u099f\\u0997\\u09cd\\u09b0\\u09be\\u09ae\",\"alternate_phone\":null,\"father_name\":\"\\u09b9\\u09be\\u099c\\u09c0 \\u09b8\\u09cb\\u09b2\\u09a4\\u09be\\u09a8 \\u0986\\u09b9\\u09ae\\u09a6\",\"full_name\":\"\\u09ae\\u09cb: \\u09b0\\u09ae\\u099c\\u09be\\u09a8 \\u0986\\u09b2\\u09c0\",\"phone\":\"01819626778\"}",
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.address_bn DIFF",
+        "      main: ??? ?????? ??????????????? ?????????, ???????????????????????????",
+        "      off:  ও আর নিজাম রোড, চট্টগ্রাম",
+        "    raw_payload.full_name_bn DIFF",
+        "      main: ??????: ??????????????? ?????????",
+        "      off:  মো: রমজান আলী",
+        "    raw_payload.relation_label_bn DIFF",
+        "      main: ??????????????????/????????????",
+        "      off:  স্বামী/পিতা",
+        "    raw_payload.relation_name_bn DIFF",
+        "      main: ???????????? ?????????????????? ????????????",
+        "      off:  হাজী সোলতান আহমদ",
+        "    raw_payload.relation_note DIFF",
+        "      main: The printed label ??????????????????/???????????? covers spouse or father; the name is stored in father_name per the approved mapping without inventing a relation type.",
+        "      off:  The printed label স্বামী/পিতা covers spouse or father; the name is stored in father_name per the approved mapping without inventing a relation type."
+      ]
+    },
+    {
+      "index": 50,
+      "import_ref": "PDF-P03-BMR105-PLOT-1",
+      "entity_type": "PROPERTY",
+      "prop_diffs": [
+        "  PROP DIFF: payload",
+        "    main: {\"notes\":null,\"plot_number\":\"105\",\"price\":null,\"project_ref\":\"IMPORT-PROJECT-01\",\"size\":\"3\",\"size_unit\":\"????????????\"}",
+        "    off:  {\"notes\":null,\"plot_number\":\"105\",\"price\":null,\"project_ref\":\"IMPORT-PROJECT-01\",\"size\":\"3\",\"size_unit\":\"\\u0995\\u09be\\u09a0\\u09be\"}",
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.katha_raw DIFF",
+        "      main: ??? (?????????)",
+        "      off:  ৩ (তিন)",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '?????????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '329/???', 'interpretation': None, 'plot_number_raw': '329'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৩২৯/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '329/এ', 'interpretation': None, 'plot_number_raw': '329'}]"
+      ]
+    },
+    {
+      "index": 99,
+      "import_ref": "PDF-P05-BMR107",
+      "entity_type": "BMR_HEADER",
+      "prop_diffs": [
+        "  PROP DIFF: raw_payload",
+        "    raw_payload.katha_raw DIFF",
+        "      main: ??? (?????????)",
+        "      off:  ৩ (তিন)",
+        "    raw_payload.source_plot_refs DIFF",
+        "      main: [{'role': 'SINGLE_PLOT', 'plot_raw': '?????????/???', 'block_raw': '???', 'status_raw': None, 'plot_display': '388/???', 'interpretation': None, 'plot_number_raw': '388'}]",
+        "      off:  [{'role': 'SINGLE_PLOT', 'plot_raw': '৩৮৮/এ', 'block_raw': 'এ', 'status_raw': None, 'plot_display': '388/এ', 'interpretation': None, 'plot_number_raw': '388'}]"
+      ]
+    }
+  ]
+}

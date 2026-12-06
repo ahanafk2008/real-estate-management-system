@@ -1,0 +1,91 @@
+{
+  "captured_at_utc": "2026-11-11T14:32:25.456338+00:00",
+  "old_evidence_dir": "E:\\real-estate-management-system\\test-artifacts\\import-batch-20261028\\migration-review\\execution\\g2-20261109",
+  "file_count": 58,
+  "total_bytes": 7941919,
+  "old_manifest": {
+    "path": "SHA256SUMS.txt",
+    "line_count": 47,
+    "matched": 37,
+    "mismatched": 10,
+    "missing": 0,
+    "mismatch_details": [
+      {
+        "path": "G2-RECORD-PREVIEW.md",
+        "manifest_sha256": "0573a96fed551c53274939a722dd19376fbb0f481eb40acca1d19483903be5a8",
+        "current_sha256": "992c2673bac094f759f0f4c31e0d9ba6c95afc974bdd2425aef4cf12120701d1",
+        "current_mtime": "2026-11-09T12:20:38.277968+06:00"
+      },
+      {
+        "path": "g2-canonical-payload.json",
+        "manifest_sha256": "e2cf804b350347a10807e439821d309f6e02f5bd5f01a92c285c76ade7e646a6",
+        "current_sha256": "4bbc2fb395a41d76f7f1724d2046255bd508437fafd2b7ab551ac84dd53d7f63",
+        "current_mtime": "2026-11-09T12:20:38.277968+06:00"
+      },
+      {
+        "path": "g2-checks.json",
+        "manifest_sha256": "922969bff10d8e7af295830ce412c99428b9040b6dbf50a938011feb52437f57",
+        "current_sha256": "8ae5b27359323d5c9d12cdd6b1792c38d0a21d71a4321a388a06876ee510a849",
+        "current_mtime": "2026-11-09T12:20:38.266234+06:00"
+      },
+      {
+        "path": "g2-offline-hash.txt",
+        "manifest_sha256": "be18f814947912a8f75f68a0f731619f376081e654d144712054f08b3da4d605",
+        "current_sha256": "b795ea864023d24e762faa817a47d8a0547c00fb74959cb37495675f5c3d8951",
+        "current_mtime": "2026-11-09T12:20:38.279480+06:00"
+      },
+      {
+        "path": "g2-preview.json",
+        "manifest_sha256": "3dc1a1b65e2fe06e8476b59539c2162fcfbff49d78432b4716e800d1307f0c55",
+        "current_sha256": "ec026814144292046fa14b498030a53965b55ecde8c64a48b677b5a39a05e5cb",
+        "current_mtime": "2026-11-09T12:20:38.254668+06:00"
+      },
+      {
+        "path": "g2-reconciliation.json",
+        "manifest_sha256": "7a6c41fb67da77cf81b6221b0ff0f7d6bbc19206e5e8da71ffe86508a2e41550",
+        "current_sha256": "c16a4e8c8267c972610a5659d417a979dbc26546b503433d60c56eee2337a2e9",
+        "current_mtime": "2026-11-09T12:20:38.266234+06:00"
+      },
+      {
+        "path": "g2-records.csv",
+        "manifest_sha256": "2bfd5eabc249b446a4f94a575321105f6ec61d645b85c5374a4133867173c313",
+        "current_sha256": "40f526efd133917c955275bbca9126181fde0585e62d8a4fb9fc2f38fe406032",
+        "current_mtime": "2026-11-09T12:20:38.276461+06:00"
+      },
+      {
+        "path": "g2-records.json",
+        "manifest_sha256": "90246bd51053c3c9854935e032ac6556c936999bf1e7d3369806941baa3da62f",
+        "current_sha256": "4f705cab06504094f658ee87eee5b83674bdca2f684df3879721edab77e47af8",
+        "current_mtime": "2026-11-09T12:20:38.266234+06:00"
+      },
+      {
+        "path": "g2-stage.sql",
+        "manifest_sha256": "dda16f63e5f8d98bdc860facfb6a03ac190b0b5d06d8ff1168ab383e0192f253",
+        "current_sha256": "6f22f1ff9829a8abbf7decef94e14622100ee3d3650e69a3eb41ee63d355ac67",
+        "current_mtime": "2026-11-09T12:20:38.295648+06:00"
+      },
+      {
+        "path": "g2_build.py",
+        "manifest_sha256": "91d7dec6dd03ca1c3308ab8ba787c79da45f98203ee9d6a9f15d99fb8e9fdba7",
+        "current_sha256": "63d3a24f23cac045faa8e30061a81d2cfc0032f0abfbd8f7af09ac0ff73ea249",
+        "current_mtime": "2026-11-09T12:15:48.449854+06:00"
+      }
+    ],
+    "note": "The old manifest was written at 2026-11-09T11:30:27+06:00. The previous session then updated ten offline/report files at 12:15-12:27 the same day, after the manifest. This predates all corrected work."
+  },
+  "newest_file": {
+    "path": "g2_verify.py",
+    "bytes": 39086,
+    "sha256": "0cb18fafe9906f207c634f554f2cfcfbd7b26b4228f5e65dc4aaedaf1f54b058",
+    "mtime": "2026-11-09T12:27:11.715982+06:00",
+    "mtime_utc": "2026-11-09T06:27:11.715982+00:00"
+  },
+  "all_files_older_than_corrected_work": true,
+  "old_db_evidence_hash": {
+    "db-hash.txt": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+    "db-preview.json": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+    "db-checks.json": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa"
+  },
+  "old_offline_hash": "BATCH|import-batch-20261028\nOFFLINE_CANDIDATE_SHA256|fab5007a2a77b9d245d0580f63cd8086c9b31de35bfd59dd6779353a0252d20a\nCANONICAL_BYTES|369534",
+  "conclusion": "No file in g2-20261109 has an mtime on or after 2026-11-10. The old DB evidence still reports 02584f53..., while the old offline candidate already reports fab5007a...; the corrected directory supplies the missing corrected DB evidence separately."
+}

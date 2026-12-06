@@ -1,0 +1,5609 @@
+{
+ "tool": "final-gate-verify",
+ "headed": true,
+ "realTouch": "CDP touchStart/Move/End",
+ "started": "2026-09-28T16:34:50.053Z",
+ "viewports": [
+  {
+   "viewport": "320x568",
+   "deep": true,
+   "problems": [],
+   "swipes": [
+    "320x568:cancel:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:cancel:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:bounce:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "320x568:receipt:c2:back-up-2:scrollX=0:drift=0:bgY=0->0"
+   ],
+   "dialogs": {
+    "cancel": {
+     "cycles": [
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 39,
+        "r": 304,
+        "b": 529,
+        "w": 288,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 39,
+      "r": 304,
+      "b": 529,
+      "w": 288,
+      "h": 490
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 39,
+      "r": 304,
+      "b": 529,
+      "w": 288,
+      "h": 490
+     }
+    },
+    "bounce": {
+     "cycles": [
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 29,
+        "r": 304,
+        "b": 539,
+        "w": 288,
+        "h": 510
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 29,
+      "r": 304,
+      "b": 539,
+      "w": 288,
+      "h": 510
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 29,
+      "r": 304,
+      "b": 539,
+      "w": 288,
+      "h": 510
+     }
+    },
+    "receipt": {
+     "cycles": [
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 304,
+        "b": 552,
+        "w": 288,
+        "h": 536
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 304,
+      "b": 552,
+      "w": 288,
+      "h": 536
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 304,
+      "b": 552,
+      "w": 288,
+      "h": 536
+     }
+    }
+   },
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 136,
+      "t": 212,
+      "b": 244,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 144,
+      "r": 216,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 144,
+      "r": 216,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 140,
+      "t": 252,
+      "b": 284,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-320x568.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "390x844",
+   "deep": true,
+   "problems": [],
+   "swipes": [
+    "390x844:cancel:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:cancel:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:bounce:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "390x844:receipt:c2:back-up-2:scrollX=0:drift=0:bgY=0->0"
+   ],
+   "dialogs": {
+    "cancel": {
+     "cycles": [
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 185,
+        "r": 374,
+        "b": 659,
+        "w": 358,
+        "h": 474
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 185,
+      "r": 374,
+      "b": 659,
+      "w": 358,
+      "h": 474
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 185,
+      "r": 374,
+      "b": 659,
+      "w": 358,
+      "h": 474
+     }
+    },
+    "bounce": {
+     "cycles": [
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 177,
+        "r": 374,
+        "b": 667,
+        "w": 358,
+        "h": 490
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 177,
+      "r": 374,
+      "b": 667,
+      "w": 358,
+      "h": 490
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 177,
+      "r": 374,
+      "b": 667,
+      "w": 358,
+      "h": 490
+     }
+    },
+    "receipt": {
+     "cycles": [
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 97,
+        "r": 374,
+        "b": 747,
+        "w": 358,
+        "h": 650
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 97,
+      "r": 374,
+      "b": 747,
+      "w": 358,
+      "h": 650
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 97,
+      "r": 374,
+      "b": 747,
+      "w": 358,
+      "h": 650
+     }
+    }
+   },
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-390x844.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "568x320",
+   "deep": true,
+   "problems": [],
+   "swipes": [
+    "568x320:cancel:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:cancel:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:bounce:c2:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c1:back-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:slow-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:med-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:fast-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:down:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:slow-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:med-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:fast-up-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:to-bottom:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:to-bottom-2:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:back-up:scrollX=0:drift=0:bgY=0->0",
+    "568x320:receipt:c2:back-up-2:scrollX=0:drift=0:bgY=0->0"
+   ],
+   "dialogs": {
+    "cancel": {
+     "cycles": [
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "cancel",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     }
+    },
+    "bounce": {
+     "cycles": [
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "bounce",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     }
+    },
+    "receipt": {
+     "cycles": [
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 1,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "down",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "slow-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "med-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "fast-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "to-bottom-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "back-up-2",
+       "scrollX": 0,
+       "bgScrollY": 0,
+       "panelRect": {
+        "l": 16,
+        "t": 16,
+        "r": 552,
+        "b": 304,
+        "w": 536,
+        "h": 288
+       },
+       "drift": 0,
+       "bodyOverflow": "hidden",
+       "newErrors": 0
+      },
+      {
+       "dialog": "receipt",
+       "cycle": 2,
+       "gesture": "close-reopen-check",
+       "closedOk": true
+      }
+     ],
+     "problems": [],
+     "cycle1_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     },
+     "cycle2_opened": {
+      "l": 16,
+      "t": 16,
+      "r": 552,
+      "b": 304,
+      "w": 536,
+      "h": 288
+     }
+    }
+   },
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 345,
+      "r": 417,
+      "t": 172,
+      "b": 204,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 345,
+      "r": 417,
+      "t": 172,
+      "b": 204,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 425,
+      "r": 549,
+      "t": 172,
+      "b": 204,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-568x320.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "360x640",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-360x640.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "375x667",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-375x667.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "412x915",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-412x915.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "844x390",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 24,
+      "r": 156,
+      "t": 182,
+      "b": 214,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 164,
+      "r": 217,
+      "t": 182,
+      "b": 214,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 164,
+      "r": 217,
+      "t": 182,
+      "b": 214,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 225,
+      "r": 345,
+      "t": 182,
+      "b": 214,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 353,
+      "r": 425,
+      "t": 182,
+      "b": 214,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 353,
+      "r": 425,
+      "t": 182,
+      "b": 214,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 433,
+      "r": 557,
+      "t": 182,
+      "b": 214,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-844x390.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "360x720",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-360x720.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "393x852",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-393x852.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "430x932",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 148,
+      "t": 172,
+      "b": 204,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 156,
+      "r": 209,
+      "t": 172,
+      "b": 204,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 217,
+      "r": 337,
+      "t": 172,
+      "b": 204,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 16,
+      "r": 88,
+      "t": 212,
+      "b": 244,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 96,
+      "r": 220,
+      "t": 212,
+      "b": 244,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-430x932.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "640x360",
+   "deep": false,
+   "problems": [],
+   "swipes": [],
+   "dialogs": {},
+   "actions": [
+    {
+     "text": "Generate Receipt",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 24,
+      "r": 156,
+      "t": 182,
+      "b": 214,
+      "w": 132,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 164,
+      "r": 217,
+      "t": 182,
+      "b": 214,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Edit",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 164,
+      "r": 217,
+      "t": 182,
+      "b": 214,
+      "w": 53,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Bounce cheque",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 225,
+      "r": 345,
+      "t": 182,
+      "b": 214,
+      "w": 120,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "A",
+     "disabled": false,
+     "rect": {
+      "l": 353,
+      "r": 425,
+      "t": 182,
+      "b": 214,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Refund",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 353,
+      "r": 425,
+      "t": 182,
+      "b": 214,
+      "w": 72,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    },
+    {
+     "text": "Cancel payment",
+     "tag": "BUTTON",
+     "disabled": false,
+     "rect": {
+      "l": 433,
+      "r": 557,
+      "t": 182,
+      "b": 214,
+      "w": 124,
+      "h": 32
+     },
+     "inViewH": true,
+     "covered": false,
+     "hitTag": "BUTTON"
+    }
+   ],
+   "detailShot": "gate-detail-640x360.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  }
+ ],
+ "desktop": [
+  {
+   "viewport": "1280x720",
+   "problems": [],
+   "dialogRect": {
+    "l": 304,
+    "t": 143,
+    "r": 976,
+    "b": 577,
+    "w": 672,
+    "h": 434
+   },
+   "shot": "gate-desktop-1280x720.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "1280x800",
+   "problems": [],
+   "dialogRect": {
+    "l": 304,
+    "t": 183,
+    "r": 976,
+    "b": 617,
+    "w": 672,
+    "h": 434
+   },
+   "shot": "gate-desktop-1280x800.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "1536x864",
+   "problems": [],
+   "dialogRect": {
+    "l": 432,
+    "t": 215,
+    "r": 1104,
+    "b": 649,
+    "w": 672,
+    "h": 434
+   },
+   "shot": "gate-desktop-1536x864.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "1920x1080",
+   "problems": [],
+   "dialogRect": {
+    "l": 624,
+    "t": 323,
+    "r": 1296,
+    "b": 757,
+    "w": 672,
+    "h": 434
+   },
+   "shot": "gate-desktop-1920x1080.png",
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  }
+ ],
+ "uuid": {
+  "httpStatus": 200,
+  "has404": true,
+  "leaksPostgrest": false,
+  "pageErrs": [],
+  "consoleErrs": [],
+  "bad": [],
+  "bodyHead": "RE\n\nMeridian\n\nREAL ESTATE OS\n\nWORKSPACE\n\nDashboard\nCustomers\nBMR Accounts\nProperties\nProjects\n\nFINANCIAL\n\nPayments\nInstallments\nDevelopment Charges\nRegistration Charges\nRefunds\nSettlements\n\nOWNERSHIP & REGISTRATION\n\nLand Registration\n\nRECORDS\n\nDocuments\nActivity\nAudit Logs\nTrash\n\nSYSTEM\n\nSettings\n\nSigned in as Dev Admin\n\nSign out\n\nFINANCIAL\n\nPayments\n\nRecord Payment\n78\n404\nThis page could not be f"
+ },
+ "pagination": {
+  "hasErrorBoundary": false,
+  "has416": false,
+  "nav": "183 results · page 4 of 4 Previous 1 … 3 4",
+  "pageErrs": [],
+  "bad": [],
+  "consoleErrs": []
+ },
+ "regression": [
+  {
+   "viewport": "320x568",
+   "problems": [],
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "390x844",
+   "problems": [],
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  },
+  {
+   "viewport": "568x320",
+   "problems": [],
+   "ledger": {
+    "consoleErrs": [],
+    "pageErrs": [],
+    "bad": [],
+    "swipeErrs": []
+   }
+  }
+ ],
+ "finished": "2026-09-28T16:38:19.637Z"
+}

@@ -1,0 +1,2970 @@
+{
+ "320x568": {
+  "viewport": "320x568",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 568,
+     "h": 568,
+     "w": 320,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 568,
+     "h": 568,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 320,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 320,
+    "h": 568,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 11284,
+   "scrollTop": 10716,
+   "innerHeight": 568,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 344,
+    "bottom": 380,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "320x640": {
+  "viewport": "320x640",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 640,
+     "h": 640,
+     "w": 320,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 640,
+     "h": 640,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 320,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 320,
+    "h": 640,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 11284,
+   "scrollTop": 10644,
+   "innerHeight": 640,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 416,
+    "bottom": 452,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "360x640": {
+  "viewport": "360x640",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 640,
+     "h": 640,
+     "w": 360,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 640,
+     "h": 640,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 360,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 360,
+    "h": 640,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10946,
+   "scrollTop": 10306,
+   "innerHeight": 640,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 416,
+    "bottom": 452,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "360x720": {
+  "viewport": "360x720",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 720,
+     "h": 720,
+     "w": 360,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 720,
+     "h": 720,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 360,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 360,
+    "h": 720,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10946,
+   "scrollTop": 10226,
+   "innerHeight": 720,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 496,
+    "bottom": 532,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "360x780": {
+  "viewport": "360x780",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 780,
+     "h": 780,
+     "w": 360,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 780,
+     "h": 780,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 360,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 360,
+    "h": 780,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10946,
+   "scrollTop": 10166,
+   "innerHeight": 780,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 556,
+    "bottom": 592,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "360x800": {
+  "viewport": "360x800",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 800,
+     "h": 800,
+     "w": 360,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 800,
+     "h": 800,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 360,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 360,
+    "h": 800,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10946,
+   "scrollTop": 10146,
+   "innerHeight": 800,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 576,
+    "bottom": 612,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "375x667": {
+  "viewport": "375x667",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 667,
+     "h": 667,
+     "w": 375,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 667,
+     "h": 667,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 375,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 375,
+    "h": 667,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10852,
+   "scrollTop": 10185,
+   "innerHeight": 667,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 443,
+    "bottom": 479,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "375x812": {
+  "viewport": "375x812",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 812,
+     "h": 812,
+     "w": 375,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 812,
+     "h": 812,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 375,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 375,
+    "h": 812,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10852,
+   "scrollTop": 10040,
+   "innerHeight": 812,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 588,
+    "bottom": 624,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "390x844": {
+  "viewport": "390x844",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 844,
+     "h": 844,
+     "w": 390,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 844,
+     "h": 844,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 390,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 390,
+    "h": 844,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10759,
+   "scrollTop": 9915,
+   "innerHeight": 844,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 620,
+    "bottom": 656,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "393x852": {
+  "viewport": "393x852",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 852,
+     "h": 852,
+     "w": 393,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 852,
+     "h": 852,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 393,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 393,
+    "h": 852,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10759,
+   "scrollTop": 9907,
+   "innerHeight": 852,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 628,
+    "bottom": 664,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "393x873": {
+  "viewport": "393x873",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 873,
+     "h": 873,
+     "w": 393,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 873,
+     "h": 873,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 393,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 393,
+    "h": 873,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10759,
+   "scrollTop": 9886,
+   "innerHeight": 873,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 649,
+    "bottom": 685,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "400x800": {
+  "viewport": "400x800",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 800,
+     "h": 800,
+     "w": 400,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 800,
+     "h": 800,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 400,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 400,
+    "h": 800,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10590,
+   "scrollTop": 9790,
+   "innerHeight": 800,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 576,
+    "bottom": 612,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "412x869": {
+  "viewport": "412x869",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 869,
+     "h": 869,
+     "w": 412,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 869,
+     "h": 869,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 412,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 412,
+    "h": 869,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10590,
+   "scrollTop": 9721,
+   "innerHeight": 869,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 645,
+    "bottom": 681,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "412x915": {
+  "viewport": "412x915",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 915,
+     "h": 915,
+     "w": 412,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 915,
+     "h": 915,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 412,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 412,
+    "h": 915,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10590,
+   "scrollTop": 9675,
+   "innerHeight": 915,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 691,
+    "bottom": 727,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "414x896": {
+  "viewport": "414x896",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 896,
+     "h": 896,
+     "w": 414,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 896,
+     "h": 896,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 414,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 414,
+    "h": 896,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10590,
+   "scrollTop": 9694,
+   "innerHeight": 896,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 672,
+    "bottom": 708,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "428x926": {
+  "viewport": "428x926",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 926,
+     "h": 926,
+     "w": 428,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 926,
+     "h": 926,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 428,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 428,
+    "h": 926,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 9620,
+   "innerHeight": 926,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 702,
+    "bottom": 738,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "430x932": {
+  "viewport": "430x932",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 932,
+     "h": 932,
+     "w": 430,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 932,
+     "h": 932,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 430,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 430,
+    "h": 932,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 9614,
+   "innerHeight": 932,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 708,
+    "bottom": 744,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "480x854": {
+  "viewport": "480x854",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 854,
+     "h": 854,
+     "w": 480,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 854,
+     "h": 854,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 480,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 480,
+    "h": 854,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 9692,
+   "innerHeight": 854,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 630,
+    "bottom": 666,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "480x960": {
+  "viewport": "480x960",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 960,
+     "h": 960,
+     "w": 480,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 960,
+     "h": 960,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 480,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 480,
+    "h": 960,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 9586,
+   "innerHeight": 960,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 736,
+    "bottom": 772,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "540x960": {
+  "viewport": "540x960",
+  "orientation": "portrait",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 960,
+     "h": 960,
+     "w": 540,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 960,
+     "h": 960,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 540,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 540,
+    "h": 960,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 9586,
+   "innerHeight": 960,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 736,
+    "bottom": 772,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "568x320": {
+  "viewport": "568x320",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 320,
+     "h": 320,
+     "w": 568,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 320,
+     "h": 320,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 61,
+     "h": 61,
+     "w": 568,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 568,
+    "h": 320,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 10546,
+   "scrollTop": 10226,
+   "innerHeight": 320,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 96,
+    "bottom": 132,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "640x360": {
+  "viewport": "640x360",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 360,
+     "h": 360,
+     "w": 640,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 360,
+     "h": 360,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 640,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 640,
+    "h": 360,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8920,
+   "scrollTop": 8560,
+   "innerHeight": 360,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 137,
+    "bottom": 173,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "667x375": {
+  "viewport": "667x375",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 375,
+     "h": 375,
+     "w": 667,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 375,
+     "h": 375,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 667,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 667,
+    "h": 375,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8583,
+   "scrollTop": 8208,
+   "innerHeight": 375,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 151,
+    "bottom": 187,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "812x375": {
+  "viewport": "812x375",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 375,
+     "h": 375,
+     "w": 812,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 375,
+     "h": 375,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 812,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 812,
+    "h": 375,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8194,
+   "scrollTop": 7819,
+   "innerHeight": 375,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 183,
+    "bottom": 219,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "844x390": {
+  "viewport": "844x390",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 390,
+     "h": 390,
+     "w": 844,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 390,
+     "h": 390,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 844,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 844,
+    "h": 390,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8194,
+   "scrollTop": 7804,
+   "innerHeight": 390,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 198,
+    "bottom": 234,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "852x393": {
+  "viewport": "852x393",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 393,
+     "h": 393,
+     "w": 852,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 393,
+     "h": 393,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 852,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "New BMR",
+     "h": 32,
+     "w": 87
+    },
+    {
+     "tag": "BUTTON",
+     "text": "New BMR",
+     "h": 32,
+     "w": 87
+    },
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 852,
+    "h": 393,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8194,
+   "scrollTop": 7801,
+   "innerHeight": 393,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 201,
+    "bottom": 237,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "915x412": {
+  "viewport": "915x412",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 412,
+     "h": 412,
+     "w": 915,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 412,
+     "h": 412,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 915,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "New BMR",
+     "h": 32,
+     "w": 87
+    },
+    {
+     "tag": "BUTTON",
+     "text": "New BMR",
+     "h": 32,
+     "w": 87
+    },
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 915,
+    "h": 412,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8194,
+   "scrollTop": 7782,
+   "innerHeight": 412,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 220,
+    "bottom": 256,
+    "h": 36
+   }
+  },
+  "problems": []
+ },
+ "932x430": {
+  "viewport": "932x430",
+  "orientation": "landscape",
+  "rendered": true,
+  "h1": "BMR Accounts",
+  "cards": 50,
+  "tableVisible": false,
+  "m": {
+   "docOverflow": 0,
+   "siteOverflow": [],
+   "offscreenControls": [],
+   "clippedText": [],
+   "clippedControls": [],
+   "scrolledContainers": [],
+   "fixedSticky": [
+    {
+     "tag": "DIV",
+     "pos": "fixed",
+     "cls": "fixed inset-0 z-40 lg:hidden pointer-events-none",
+     "top": 0,
+     "bottom": 430,
+     "h": 430,
+     "w": 932,
+     "z": "40"
+    },
+    {
+     "tag": "ASIDE",
+     "pos": "fixed",
+     "cls": "drawer-layer fixed inset-y-0 left-0 z-10 flex w-[260px] flex",
+     "top": 0,
+     "bottom": 430,
+     "h": 430,
+     "w": 260,
+     "z": "10"
+    },
+    {
+     "tag": "HEADER",
+     "pos": "sticky",
+     "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+     "top": 0,
+     "bottom": 67,
+     "h": 67,
+     "w": 932,
+     "z": "20"
+    }
+   ],
+   "smallTargets": [
+    {
+     "tag": "A",
+     "text": "All",
+     "h": 28,
+     "w": 39
+    },
+    {
+     "tag": "A",
+     "text": "Active",
+     "h": 28,
+     "w": 58
+    },
+    {
+     "tag": "A",
+     "text": "Cancelled",
+     "h": 28,
+     "w": 78
+    },
+    {
+     "tag": "A",
+     "text": "BMR 315",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 314",
+     "h": 19,
+     "w": 59
+    },
+    {
+     "tag": "A",
+     "text": "BMR 313",
+     "h": 19,
+     "w": 59
+    }
+   ],
+   "h1UnderHeader": false,
+   "vv": {
+    "w": 932,
+    "h": 430,
+    "offsetTop": 0,
+    "scale": 1
+   }
+  },
+  "scroll": {
+   "scrollHeight": 8194,
+   "scrollTop": 7764,
+   "innerHeight": 430,
+   "atBottom": true,
+   "lastOpenHit": "self",
+   "lastOpenRect": {
+    "top": 238,
+    "bottom": 274,
+    "h": 36
+   }
+  },
+  "problems": []
+ }
+}

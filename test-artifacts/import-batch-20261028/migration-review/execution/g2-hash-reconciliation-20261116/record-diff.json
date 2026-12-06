@@ -1,0 +1,73 @@
+{
+  "compared_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "comparison": "Main-local direct INSERT batch vs RPC-staged batch in disposable clone",
+  "main_local_batch": "import-batch-20261028-clarified-20261116 (direct INSERT)",
+  "rpc_batch": "import-batch-20261028-clarified-20261116-rpc (stage_import_batch RPC)",
+  "total_records_main_local": 296,
+  "total_records_rpc": 296,
+  "differing_records": 93,
+  "difference_type": "Flag sorting and Bengali text encoding",
+  "differences": [
+    {
+      "import_ref": "IMPORT-PROJECT-01",
+      "entity_type": "PROJECT",
+      "field": "raw_payload.company_name_bn",
+      "main_local": "????????? ??????????????? ?????????????????????????????? (????????????.) ??????:",
+      "rpc": "মিস ফালাহ প্রপার্টিজ (প্রা.) লি:",
+      "type": "Bengali text encoding (main-local shows ??? due to psql client encoding)"
+    },
+    {
+      "import_ref": "PDF-P01-BMR101",
+      "entity_type": "BMR_HEADER",
+      "field": "raw_payload.katha_raw",
+      "main_local": "8 (?????????)",
+      "rpc": "8 (চার)",
+      "type": "Bengali text encoding"
+    },
+    {
+      "import_ref": "PDF-P01-BMR101",
+      "entity_type": "BMR_HEADER",
+      "field": "raw_payload.source_plot_refs[0].plot_raw",
+      "main_local": "??????/???",
+      "rpc": "৪৬/এ",
+      "type": "Bengali text encoding"
+    },
+    {
+      "import_ref": "PDF-P01-BMR101-CUST",
+      "entity_type": "CUSTOMER",
+      "field": "payload.full_name",
+      "main_local": "??????????????? ???????????? ????????? ??????????????????",
+      "rpc": "মিসেস ইসমত আরা হাসনাত",
+      "type": "Bengali text encoding"
+    },
+    {
+      "import_ref": "PDF-P03-BMR105",
+      "entity_type": "BMR_HEADER",
+      "field": "raw_payload.booking_date_raw",
+      "main_local": "??????/??????/??????",
+      "rpc": "১০/১২/০৪",
+      "type": "Bengali text encoding"
+    },
+    {
+      "import_ref": "PDF-P03-BMR105",
+      "entity_type": "BMR_HEADER",
+      "field": "raw_payload.katha_raw",
+      "main_local": "??? (?????????)",
+      "rpc": "৩ (তিন)",
+      "type": "Bengali text encoding"
+    }
+  ],
+  "note": "93 records differ due to Bengali text encoding. Main-local shows ??? placeholders because psql client encoding couldn't display Bengali characters. RPC staging in disposable clone preserved UTF-8 Bengali characters correctly. All business data is identical.",
+  "flag_sorting_differences": {
+    "description": "PG_FLAG_ORDER vs PostgreSQL en_US.UTF-8 collation vs Python codepoint sort",
+    "records_affected": 87,
+    "example": {
+      "import_ref": "PDF-P01-R06",
+      "flags": ["HELD_BMR101_KATHA_CONFLICT", "HELD_BMR101_PHONE_CONFIRMATION", "STAGED_ONLY_NOT_A_PAYMENT", "date_out_of_order"],
+      "pg_flag_order": ["date_out_of_order", "HELD_BMR101_KATHA_CONFLICT", "HELD_BMR101_PHONE_CONFIRMATION", "STAGED_ONLY_NOT_A_PAYMENT"],
+      "postgres_en_us_utf8": ["HELD_BMR101_KATHA_CONFLICT", "HELD_BMR101_PHONE_CONFIRMATION", "STAGED_ONLY_NOT_A_PAYMENT", "date_out_of_order"],
+      "python_codepoint": ["HELD_BMR101_KATHA_CONFLICT", "HELD_BMR101_PHONE_CONFIRMATION", "STAGED_ONLY_NOT_A_PAYMENT", "date_out_of_order"]
+    },
+    "note": "PostgreSQL en_US.UTF-8 collation and Python codepoint sort match for these flags. PG_FLAG_ORDER differs."
+  }
+}

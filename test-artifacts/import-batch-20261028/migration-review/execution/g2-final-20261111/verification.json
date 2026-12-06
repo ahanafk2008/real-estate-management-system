@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-11-13T11:21:41.4653865+06:00",
+  "database": "g2_final_20261111",
+  "database_kind": "disposable clone; remote database never touched",
+  "actor_id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+  "migration": {
+    "file": "supabase/migrations/00088_import_account_level_booking_amount.sql",
+    "sha256": "8D53B531D761B696CB1129528AD55B16A717D00A089B52A1D4E0A6AC2D99302A",
+    "recorded_version": "00088",
+    "rerun_idempotent": true,
+    "account_column": "public.bmr_accounts.booking_money_amount",
+    "plot_allocation_column": "public.bmr_properties.booking_money_amount",
+    "ledger_columns": [
+      "booking_money_account_amount",
+      "booking_money_model",
+      "booking_money_allocated",
+      "booking_money_unallocated"
+    ],
+    "helper_functions": [
+      "bmr_booking_money_payable(uuid)",
+      "bmr_booking_money_allocated(uuid)",
+      "bmr_booking_money_unallocated(uuid)",
+      "edit_bmr_booking_money(...)"
+    ]
+  },
+  "account_model": {
+    "bmr_115": {
+      "bmr_id": "3fdc4fdf-57ac-41ae-887e-97437e68eec8",
+      "bmr_number": "115",
+      "booking_money_account_amount": 30000,
+      "plot_links": [
+        {
+          "link_id": "0a118085-74ac-4036-b17d-fe61b50c551a",
+          "plot_number": "এ/402",
+          "booking_money_amount": null,
+          "booking_money_received": 0,
+          "status": "ACTIVE"
+        },
+        {
+          "link_id": "e0930425-4399-477e-acee-a8b4841d28ae",
+          "plot_number": "এ/403",
+          "booking_money_amount": null,
+          "booking_money_received": 0,
+          "status": "ACTIVE"
+        }
+      ],
+      "ledger_rows": 1,
+      "booking_money_model": "ACCOUNT",
+      "booking_money_allocated": 0,
+      "booking_money_unallocated": 30000,
+      "booking_money_payable": 30000,
+      "total_payable": 30000,
+      "helper_payable": 30000,
+      "counted_once": true
+    },
+    "legacy_example_bmr_105": {
+      "bmr_id": "aedcaf95-61e3-4989-ab82-2c9d7c32319f",
+      "booking_money_account_amount": null,
+      "booking_money_model": "PLOT",
+      "plot_booking_money_amount": 15000,
+      "booking_money_payable": 15000
+    },
+    "model_counts": {
+      "ACCOUNT": 1,
+      "PLOT": 65,
+      "legacy_bmrs_with_account_amount_outside_bmr_115": 0
+    },
+    "rollback_only_payment_test": {
+      "payment_accepted": 25000,
+      "booking_money_paid_after_payment": 25000,
+      "remaining_after_payment": 5000,
+      "second_payment_rejected": 6000,
+      "rejection_message": "apply_allocation_plan: booking money over-allocated for BMR 3fdc4fdf-57ac-41ae-887e-97437e68eec8 (paid 25000.00 of account total 30000.00)",
+      "ledger_unchanged_after_rejection": true,
+      "payment_rows_after_rejection": 1,
+      "rolled_back": true,
+      "post_rollback_paid": 0,
+      "post_rollback_remaining": 30000
+    },
+    "imported_8_aggregate": {
+      "canonical_ledger_sum": 145000,
+      "reconstructed_sum": 145000,
+      "naive_link_coalesce_sum": 175000,
+      "interpretation": "naive link coalesce double-counts the 30000 account amount; canonical and reconstructed totals count it once"
+    }
+  },
+  "customers_only_import": {
+    "batch_id": "import-batch-20261028",
+    "run_id": "3e920eae-879c-41a2-81fb-5f5970887fb8",
+    "mode": "APPLY_CUSTOMERS_ONLY",
+    "status": "PASSED",
+    "applied_this_run": 8,
+    "created_this_run": 8,
+    "reused_this_run": 0,
+    "held_this_run": 0,
+    "customers_before": 70,
+    "customers_after": 78,
+    "customer_phone_rows_before": 21,
+    "customer_phone_rows_after": 26,
+    "business_rows_created": {
+      "projects": 0,
+      "properties": 0,
+      "bmr_accounts": 0,
+      "bmr_properties": 0,
+      "bookings": 0,
+      "installments": 0,
+      "payments": 0,
+      "payment_allocations": 0
+    },
+    "imported_customers": [
+      {
+        "import_ref": "PDF-P03-BMR105-CUST",
+        "customer_id": "9f785e64-0115-46a6-89cc-c49e5b471ab8"
+      },
+      {
+        "import_ref": "PDF-P05-BMR107-CUST",
+        "customer_id": "d49569f8-6d6d-4608-a9c8-ca49948ffce4"
+      },
+      {
+        "import_ref": "PDF-P07-BMR113-CUST",
+        "customer_id": "4a01083e-41b5-48cc-a321-67e9e6893787"
+      },
+      {
+        "import_ref": "PDF-P08-BMR114-CUST",
+        "customer_id": "c2005a81-dbf8-4c76-9822-22abd9fedf00"
+      },
+      {
+        "import_ref": "PDF-P09-BMR115-CUST",
+        "customer_id": "a5cc4f21-b4ea-4be8-a975-85e2cc29ec8d"
+      },
+      {
+        "import_ref": "PDF-P10-BMR126-CUST",
+        "customer_id": "67ca7f2a-d18a-41db-a1e7-e7866f55f8b7"
+      },
+      {
+        "import_ref": "PDF-P11-BMR127-CUST",
+        "customer_id": "1541c4bb-d625-4168-b291-9a5e4987aea9"
+      },
+      {
+        "import_ref": "PDF-P12-BMR147-CUST",
+        "customer_id": "032bd43e-d08a-4209-9997-935133dd1669"
+      }
+    ],
+    "held_customers": [
+      "PDF-P01-BMR101-CUST",
+      "PDF-P06-BMR111-CUST",
+      "PDF-P13-BMR315-TMR1908-CUST",
+      "PDF-P14-BMR155-TMR1912-CUST",
+      "PDF-P15-BMR1929-CUST"
+    ],
+    "held_count": 5,
+    "held_records_unchanged": true,
+    "held_records_updated_at": "2026-11-10T04:34:20.792645Z"
+  },
+  "normal_path_import": {
+    "batch_id": "g2-derived-normal-20261113-01",
+    "batch_status": "IMPORTED",
+    "derived_from": "import-batch-20261028",
+    "source_records_copied": 204,
+    "synthetic_project_records": 1,
+    "record_count": 205,
+    "preview_hash": "442437f8e079ddc73f86d49f48e70f4cc88ad286ba86dd09debe5610c637db04",
+    "blocking_errors": 0,
+    "synthetic_project_name": "G2 DISPOSABLE SYNTHETIC PROJECT 20261113-01",
+    "actual_g2_payload_modified": false,
+    "customer_records": 8,
+    "customer_records_reused": 8,
+    "customer_records_same_id": 8,
+    "customer_records_mismatched": 0,
+    "duplicate_customer_rows": 0,
+    "counts_unchanged": {
+      "customers": 78,
+      "customer_phone_numbers": 26,
+      "installments": 3610,
+      "payments": 183,
+      "payment_allocations": 1280
+    },
+    "counts_created": {
+      "projects": 1,
+      "properties": 9,
+      "bmr_accounts": 8,
+      "bmr_properties": 9
+    }
+  },
+  "main_batch_safety": {
+    "batch_id": "import-batch-20261028",
+    "status": "DRAFT",
+    "approved_by": null,
+    "approved_at": null,
+    "approved_payload_hash": null,
+    "record_count": 300,
+    "customer_records_imported": 8,
+    "customer_records_held": 5,
+    "runs_by_mode": {
+      "DRY_RUN": 2,
+      "APPLY_CUSTOMERS_ONLY": 1,
+      "APPLY": 0,
+      "APPROVE": 0,
+      "ROLLBACK": 0
+    },
+    "full_apply_performed": false,
+    "approval_performed": false,
+    "rollback_performed": false
+  },
+  "final_snapshot": {
+    "log": "logs/13_final_safety_check.log",
+    "taken_after_all_tests": true,
+    "matches_pre_test_state": true,
+    "counts": {
+      "customers": 78,
+      "projects": 16,
+      "properties": 104,
+      "bmr_accounts": 66,
+      "bmr_properties": 51,
+      "installments": 3610,
+      "payments": 183,
+      "payment_allocations": 1280
+    },
+    "bmr_115": {
+      "booking_money_amount": 30000,
+      "links": 2,
+      "null_links": 2,
+      "booking_money_model": "ACCOUNT",
+      "booking_money_payable": 30000,
+      "booking_money_paid": 0,
+      "remaining": 30000,
+      "payment_rows": 0
+    }
+  },
+  "app_validation": {
+    "typecheck": "passed",
+    "production_build": "passed",
+    "lint": "failed only on pre-existing _tmp_*.cjs and tests/* require() violations; no touched file reported"
+  }
+}

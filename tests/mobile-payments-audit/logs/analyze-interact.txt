@@ -1,0 +1,35 @@
+== sweep-interact-results.json: 28 viewports, 3 problem records, generated 2026-09-28T08:10:44.137Z
+ledger totals: consoleErrors=0 pageErrors=6 http>=400=0
+320x568: 
+360x640: 
+390x844: 
+430x932: 
+844x390: 
+320x640: 
+360x720: 
+360x780: 
+360x800: 
+375x667: 
+375x812: 
+393x852: 
+393x873: 
+400x800: 
+412x869: 
+412x915: 
+414x896: 
+428x926: 
+480x854: 
+480x960: 
+540x960: 
+568x320: 
+640x360: 
+667x375: 
+812x375: 
+852x393: 
+915x412: 
+932x430: 
+
+-- problems --
+390x844: ledger:pageerror:invalid input syntax for type uuid: "not-a-uuid" | Requested range not satisfiable
+568x320: ledger:pageerror:invalid input syntax for type uuid: "not-a-uuid" | Requested range not satisfiable
+844x390: ledger:pageerror:invalid input syntax for type uuid: "not-a-uuid" | Requested range not satisfiable

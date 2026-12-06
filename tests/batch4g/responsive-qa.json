@@ -1,0 +1,41 @@
+{
+  "batch": "4G",
+  "date": "2026-09-17",
+  "method": "DOM bounding boxes (getBoundingClientRect) on the running app at each viewport; horizontal overflow = documentElement.scrollWidth > clientWidth; clipping = any control rect outside the viewport; overlap = intersecting rects of adjacent controls.",
+  "challengePage": {
+    "url": "/auth/mfa-challenge",
+    "note": "Pending-MFA (aal1) session is legitimate for this page; the challenge page was reachable and fully testable. Deeper authenticated MFA verification is NOT AUDITED - legitimate MFA credential unavailable.",
+    "viewports": [
+      { "viewport": "1280x800", "class": "desktop", "verify": { "w": 384, "h": 36 }, "toggle": { "w": 207.3, "h": 28 }, "signOut": { "w": 185.7, "h": 28 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "clipped": false, "overlap": false, "wrapping": false, "screenshot": "tests/batch4g/after-mfa-1280.png" },
+      { "viewport": "1024x768", "class": "desktop", "verify": { "w": 384, "h": 36, "top": 413 }, "toggle": { "w": 207.3, "h": 28, "top": 465 }, "signOut": { "w": 185.7, "h": 28, "top": 517 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "clipped": false, "overlap": false, "wrapping": false, "screenshot": "tests/batch4g/after-mfa-1024x768.png" },
+      { "viewport": "390x844", "class": "mobile", "verify": { "w": 358, "h": 36 }, "toggle": { "x": 16, "y": 503, "w": 207.3, "h": 28 }, "signOut": { "x": 102.2, "y": 555, "w": 185.7, "h": 28 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false, "wrapping": false, "screenshot": "tests/batch4g/after-mfa-390.png" },
+      { "viewport": "320x690", "class": "mobile", "verify": { "w": 288, "h": 36 }, "toggle": { "x": 16, "y": 426, "w": 207.3, "h": 28 }, "signOut": { "x": 67.2, "y": 478, "w": 185.7, "h": 28 }, "gapVerifyToTogglePx": 16, "gapToggleToSignOutPx": 24, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false, "wrapping": false, "screenshot": "tests/batch4g/after-mfa-320.png" },
+      { "viewport": "1280x430", "class": "constrained", "codeInput": { "w": 384, "h": 46, "top": 182, "bottom": 228 }, "verify": { "w": 384, "h": 36, "top": 244, "bottom": 280 }, "toggle": { "w": 207.3, "h": 28, "top": 296, "bottom": 324 }, "signOut": { "w": 185.7, "h": 28, "top": 348, "bottom": 376 }, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false, "screenshot": "tests/batch4g/after-mfa-1280x430.png" },
+      { "viewport": "1024x500", "class": "constrained", "verify": { "w": 384, "h": 36, "top": 279, "bottom": 315 }, "toggle": { "w": 207.3, "h": 28, "top": 331, "bottom": 359 }, "signOut": { "w": 185.7, "h": 28, "top": 383, "bottom": 411 }, "hOverflow": false, "vScroll": false, "clipped": false, "overlap": false }
+    ]
+  },
+  "loginPage": {
+    "url": "/login",
+    "viewports": [
+      { "viewport": "1280x800", "class": "desktop", "forgot": { "w": 97, "h": 28, "top": 387.4, "bottom": 415.4 }, "create": { "w": 115.8, "h": 28, "top": 533.4, "bottom": 561.4 }, "hOverflow": false, "screenshot": "tests/batch4g/after-login-1280.png" },
+      { "viewport": "1024x768", "class": "desktop", "forgot": { "w": 97, "h": 28 }, "create": { "w": 115.8, "h": 28 }, "hOverflow": false },
+      { "viewport": "390x844", "class": "mobile", "forgot": { "w": 97, "h": 28, "top": 387.4, "bottom": 415.4 }, "create": { "w": 115.8, "h": 28, "top": 533.4, "bottom": 561.4 }, "hOverflow": false, "vScroll": false, "screenshot": "tests/batch4g/after-login-390.png" },
+      { "viewport": "320x690", "class": "mobile", "forgot": { "w": 97, "h": 28, "top": 387.4, "bottom": 415.4 }, "create": { "w": 115.8, "h": 28, "top": 533.4, "bottom": 561.4 }, "hOverflow": false, "vScroll": false, "screenshot": "tests/batch4g/after-login-320.png" }
+    ],
+    "verticalCollisionCheck1280": {
+      "email": { "top": 333.4, "bottom": 371.4 },
+      "forgot": { "top": 387.4, "bottom": 415.4 },
+      "password": { "top": 419.4, "bottom": 457.4 },
+      "signIn": { "top": 473.4, "bottom": 509.4 },
+      "create": { "top": 533.4, "bottom": 561.4 },
+      "gapsPx": { "emailToForgot": 16, "forgotToPassword": 4, "passwordToSignIn": 16, "signInToCreate": 24 },
+      "overlap": false,
+      "note": "The 4px forgot-to-password gap is the pre-existing spacing; the taller link grew into already-empty space, so nothing collides."
+    },
+    "horizontalCenteringProof": {
+      "390": "sign-out x=102.2 + 185.7/2 = 195 = 390/2 -> still centred",
+      "320": "sign-out x=67.2 + 185.7/2 = 160 = 320/2 -> still centred"
+    }
+  },
+  "conclusion": "Confirmed: no horizontal overflow, no clipping, no overlap, no unexpected wrapping, controls remain visible/tappable and the layout stays centred and visually consistent at all six tested viewports (1280x800, 1024x768, 390x844, 320x690, 1280x430, 1024x500)."
+}

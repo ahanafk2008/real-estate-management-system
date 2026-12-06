@@ -1,0 +1,25 @@
+logged in
+  PASS console: clean at login
+using BMR 100 (0dedbafb-1a51-46bf-8de1-a3ef4af90ff2) installment #23 amount=2800.0
+  PASS A: allocation step accepts a partial amount (no 'Exceeds available'): Record Payment BMR 100 · Asif Rahman (fake) · Fake Alpha Residential TOTAL PAYABLE ৳2,70,000 TOTAL PAID ৳1,01,600 TOTAL OUTSTANDING BALANCE ৳1,68,400 
+  PASS A: review lists the single partial allocation: Record Payment BMR 100 · Asif Rahman (fake) · Fake Alpha Residential TOTAL PAYABLE ৳2,70,000 TOTAL PAID ৳1,01,600 TOTAL OUTSTANDING BALANCE ৳1,68,400 
+  PASS A: redirect to payment detail: 7120eb44-4bcd-451b-9604-218a03942cc5
+  PASS A: payment detail renders the partial allocation
+  PASS A: DB stores the partial payment ACTIVE: {'amount': 1000.0, 'status': 'ACTIVE'}
+  PASS A: exactly one ACTIVE allocation of the partial amount: [{'amount': 1000.0, 'status': 'ACTIVE', 'allocation_type': 'INSTALLMENT'}]
+  PASS A: installment cache holds exactly the partial payment: {'amount': 2800.0, 'paid_amount': 1000.0, 'status': 'ACTIVE'}
+  PASS A: view keeps the partially funded installment UNPAID with the exact remainder: {'paid_amount': 1000.0, 'outstanding': 1800.0, 'payment_state': 'UNPAID'}
+  PASS A: ledger counts the partial as paid money: paid 101600.0->102600.0 remaining 168400.0->167400.0
+  PASS A: Installments tab shows Paid / Remaining / Unpaid for the partial: ['23', '৳2,800', '৳1,000', '৳1,800', 'Unpaid']
+  PASS B: the remaining balance of the same installment is allocatable: Record Payment BMR 100 · Asif Rahman (fake) · Fake Alpha Residential TOTAL PAYABLE ৳2,70,000 TOTAL PAID ৳1,02,600 TOTAL OUTSTANDING BALANCE ৳1,67,400 
+  PASS B: redirect to payment detail (completion): 0805d17d-9f1f-4056-b075-13ad84f8f5d9
+  PASS B: the same installment now holds TWO ACTIVE allocations (00078 unblocked the follow-up): [{'amount': 1000.0, 'status': 'ACTIVE'}, {'amount': 1800.0, 'status': 'ACTIVE'}]
+  PASS B: installment cache is fully funded: {'amount': 2800.0, 'paid_amount': 2800.0, 'status': 'ACTIVE'}
+  PASS B: view reports PAID with ৳0 outstanding: {'paid_amount': 2800.0, 'outstanding': 0.0, 'payment_state': 'PAID'}
+  PASS B: ledger reflects both payments: paid 104400.0 remaining 165600.0
+  PASS B: Installments tab shows the full amount paid / ৳0 remaining / Paid: ['23', '৳2,800', '৳2,800', '৳0', 'Paid']
+  PASS C: the completed installment is not offered as an allocation target: offered=False
+  PASS C: the allocation list still offers the other unpaid targets: targets=31
+  PASS console: no errors during the workflow
+
+21/21 checks passed

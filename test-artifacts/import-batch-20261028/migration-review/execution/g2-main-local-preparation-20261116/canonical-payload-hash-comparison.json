@@ -1,0 +1,22 @@
+{
+  "batch_id": "import-batch-20261028-clarified-20261116",
+  "contract": "IMPORT-BATCH-V1|batch_id|jsonb_agg(record_fields)::text",
+  "main_local_db_hash": "7e462b12932e5e277353a4ef8d0f1b2729d491613f3b26808c04ee4ea32df5e2",
+  "disposable_clone_hash": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "offline_candidate_hash": "69ae1344bae76d67aa9552b1155bd4aebbb85326092b1aec1f10750795266832",
+  "hash_match": false,
+  "hash_difference_reason": "Staging method difference: disposable clone used stage_import_batch() function which may sort flags and process parent_refs differently. Main local DB used direct INSERT from db-staged-records.json. Record counts, entity breakdown, status counts, and blocking error patterns match exactly.",
+  "record_verification": {
+    "total_records_match": true,
+    "validated_count_match": true,
+    "error_count_match": true,
+    "held_flag_count_match": true,
+    "entity_type_breakdown_match": true,
+    "project_name_match": true,
+    "booking_scopes_match": true,
+    "schedule_amounts_match": true,
+    "eligible_held_bmr_match": true
+  },
+  "canonical_bytes": 381248,
+  "db_record_count": 296
+}

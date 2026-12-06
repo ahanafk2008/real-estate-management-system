@@ -1,0 +1,20 @@
+{
+  "audit_logs_owner_fk": true,
+  "booking_column_plot": "numeric(14,2)",
+  "apply_function_sha256": "e87b32c425198cfb081765d974e5981616be9d3d3a6929a0c764eeccb8d78639",
+  "booking_column_account": "numeric(14,2)",
+  "schema_migrations_00088": true,
+  "schema_migrations_00089": true,
+  "audit_logs_orphan_owner_rows": 14,
+  "audit_logs_owner_fk_validated": false,
+  "clone": "g2_clarified_20261116",
+  "source_database": "postgres",
+  "source_migration_max_before_clone": "00087",
+  "migrations_applied_to_clone": [
+    "00088",
+    "00089"
+  ],
+  "migration_00088_sha256": "8d53b531d761b696cb1129528ad55b16a717d00a089b52a1d4e0a6ac2d99302a",
+  "migration_00089_sha256": "3b9349702e772c7ad7b70ee02f8d5155c2d14118c370c0824b0142372a1ee986",
+  "restore_note": "The disposable clone was created with pg_dump/pg_restore. The restore reported four ignored errors (realtime log_min_messages, vault secrets, and audit_logs_owner_id_fkey because the clone already contained 14 pre-existing orphan audit rows). Data counts matched the source. The audit FK was re-added as NOT VALID so the schema matches without inventing profile rows."
+}

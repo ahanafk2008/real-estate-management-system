@@ -1,0 +1,97 @@
+{
+ "stage": "interact",
+ "base": {
+  "375x667": {
+   "viewport": "375x667",
+   "problems": [],
+   "searchUrl": "http://localhost:3000/properties?view=grid&q=DEMO-112",
+   "searchCards": 1,
+   "searchShot": "int-search-375x667.png",
+   "chipUrl": "http://localhost:3000/properties?q=DEMO-112&status=BOOKED&view=grid",
+   "chipPills": {
+    "count": 0,
+    "nonBooked": 0
+   },
+   "chipShot": "int-chip-375x667.png",
+   "toggleUrl": "http://localhost:3000/properties?view=list",
+   "listRows": 50,
+   "toggleShot": "int-toggle-375x667.png",
+   "page2Url": "http://localhost:3000/properties?q=&status=&page=2",
+   "backUrl": "http://localhost:3000/properties?q=&status=&page=1",
+   "pagShot": "int-pagination-375x667.png",
+   "dialogTyped": "999",
+   "dialogLeak": false,
+   "removeDlg": {
+    "open": true,
+    "title": "Remove this property?",
+    "buttons": [
+     "Cancel",
+     "Continue"
+    ]
+   },
+   "removeShot": "int-remove-375x667.png"
+  },
+  "390x844": {
+   "viewport": "390x844",
+   "problems": [],
+   "searchUrl": "http://localhost:3000/properties?view=grid&q=DEMO-112",
+   "searchCards": 1,
+   "searchShot": "int-search-390x844.png",
+   "chipUrl": "http://localhost:3000/properties?q=DEMO-112&status=BOOKED&view=grid",
+   "chipPills": {
+    "count": 0,
+    "nonBooked": 0
+   },
+   "chipShot": "int-chip-390x844.png",
+   "toggleUrl": "http://localhost:3000/properties?view=list",
+   "listRows": 50,
+   "toggleShot": "int-toggle-390x844.png",
+   "page2Url": "http://localhost:3000/properties?q=&status=&page=2",
+   "backUrl": "http://localhost:3000/properties?q=&status=&page=1",
+   "pagShot": "int-pagination-390x844.png",
+   "dialogTyped": "999",
+   "dialogLeak": false,
+   "removeDlg": {
+    "open": true,
+    "title": "Remove this property?",
+    "buttons": [
+     "Cancel",
+     "Continue"
+    ]
+   },
+   "removeShot": "int-remove-390x844.png"
+  },
+  "568x320": {
+   "viewport": "568x320",
+   "problems": [],
+   "searchUrl": "http://localhost:3000/properties?view=grid&q=DEMO-112",
+   "searchCards": 1,
+   "searchShot": "int-search-568x320.png",
+   "chipUrl": "http://localhost:3000/properties?q=DEMO-112&status=BOOKED&view=grid",
+   "chipPills": {
+    "count": 0,
+    "nonBooked": 0
+   },
+   "chipShot": "int-chip-568x320.png",
+   "toggleUrl": "http://localhost:3000/properties?view=list",
+   "listRows": 50,
+   "toggleShot": "int-toggle-568x320.png",
+   "page2Url": "http://localhost:3000/properties?q=&status=&page=2",
+   "backUrl": "http://localhost:3000/properties?q=&status=&page=1",
+   "pagShot": "int-pagination-568x320.png",
+   "dialogTyped": "999",
+   "dialogLeak": false,
+   "removeDlg": {
+    "open": true,
+    "title": "Remove this property?",
+    "buttons": [
+     "Cancel",
+     "Continue"
+    ]
+   },
+   "removeShot": "int-remove-568x320.png"
+  }
+ },
+ "problems": [],
+ "generatedAt": "2026-09-27T18:43:09.512Z"
+}

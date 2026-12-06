@@ -1,0 +1,41 @@
+BATCH 4G — BROWSER CONSOLE RECORD
+Date: 2026-09-17
+Server: existing `next dev` on http://localhost:3000 (started before this batch; not restarted).
+
+METHOD
+------
+Playwright MCP `browser_console_messages` with `all: true`, run after fresh navigations to each
+tested route. Framework/HMR informational messages are enumerated but are NOT counted as
+application errors (per Batch 4G §11).
+
+RESULTS — AUTH PAGES
+--------------------
+/auth/mfa-challenge (fresh load, 1280x800, during the pending-MFA aal1 session)
+  Total messages: 2  | Errors: 0 | Warnings: 0
+  Messages (all informational):
+    [LOG]  [HMR] connected
+    [INFO] Download the React DevTools for a better development experience
+
+/auth/mfa-challenge (session-long cumulative log, incl. HMR Fast Refresh from this batch's 4 edits)
+  Total messages: 182 | Errors: 0 | Warnings: 0
+  Informational only: "[HMR] connected", "[Fast Refresh] rebuilding/done in x ms",
+  "Download the React DevTools ...". No application-originated errors or warnings.
+  The Fast Refresh entries appear because the running dev server recompiled the 4 edited files —
+  expected dev-server behavior, not an application error.
+
+/login (fresh load, 1280x800, 390x844, 320x690)
+  Errors: 0 | Warnings: 0
+
+RESULTS — AUTHENTICATED REGRESSION ROUTES (fresh DOM loads, staff session)
+-------------------------------------------------------------------------
+/financial/payments, /financial/installments, /financial/dev-charges,
+/financial/registration-charges, /financial/refunds, /financial/settlements
+/dashboard, /bmrs, /search
+  Errors: 0 | Warnings: 0
+
+NOTES
+-----
+- No console error was suppressed, filtered, or silenced; nothing was added to the app to
+  alter console output.
+- No React hydration warning, act() warning, key warning, or accessibility warning was observed
+  on any tested route.

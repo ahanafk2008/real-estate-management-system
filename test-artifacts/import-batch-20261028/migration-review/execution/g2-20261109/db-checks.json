@@ -1,0 +1,424 @@
+{
+  "batch_id": "import-batch-20261028",
+  "verified_at_utc": "2026-11-09T05:30:27.666505+00:00",
+  "authoritative_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "independent_python_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "offline_candidate_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "offline_recomputed_hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+  "canonical_bytes": 369534,
+  "checks": [
+    {
+      "id": "D01",
+      "name": "whole-DB business baseline unchanged",
+      "expected": "identical",
+      "actual": "identical",
+      "status": "PASS"
+    },
+    {
+      "id": "D02",
+      "name": "target tenant business counts unchanged",
+      "expected": "bmr_accounts|0\nbmr_properties|0\ncustomer_phone_numbers|0\ncustomers|0\ninstallments|0\npayment_allocations|0\npayments|0\nprojects|0\nproperties|0",
+      "actual": "bmr_accounts|0\nbmr_properties|0\ncustomer_phone_numbers|0\ncustomers|0\ninstallments|0\npayment_allocations|0\npayments|0\nprojects|0\nproperties|0",
+      "status": "PASS"
+    },
+    {
+      "id": "D03",
+      "name": "created_entity_id is null on every staged record",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "D04",
+      "name": "batch status remains DRAFT",
+      "expected": "DRAFT",
+      "actual": "DRAFT",
+      "status": "PASS"
+    },
+    {
+      "id": "D05",
+      "name": "batch approved_by is null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "D06",
+      "name": "batch approved_at is null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "D07",
+      "name": "batch approved_payload_hash is null",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "id": "D08",
+      "name": "staged record count",
+      "expected": 300,
+      "actual": 300,
+      "status": "PASS"
+    },
+    {
+      "id": "D09",
+      "name": "VALIDATED records",
+      "expected": 204,
+      "actual": 204,
+      "status": "PASS"
+    },
+    {
+      "id": "D10",
+      "name": "ERROR records",
+      "expected": 96,
+      "actual": 96,
+      "status": "PASS"
+    },
+    {
+      "id": "D11",
+      "name": "held-flag records",
+      "expected": 95,
+      "actual": 95,
+      "status": "PASS"
+    },
+    {
+      "id": "D12",
+      "name": "project record error",
+      "expected": "project name is missing (decision a)",
+      "actual": "project name is missing (decision a)",
+      "status": "PASS"
+    },
+    {
+      "id": "D13",
+      "name": "one DRY_RUN run",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "D14",
+      "name": "dry-run run status",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "status": "PASS"
+    },
+    {
+      "id": "D15",
+      "name": "dry-run blocking errors",
+      "expected": 96,
+      "actual": 96,
+      "status": "PASS"
+    },
+    {
+      "id": "D16",
+      "name": "schedule view rows",
+      "expected": 243,
+      "actual": 243,
+      "status": "PASS"
+    },
+    {
+      "id": "D17",
+      "name": "schedule view amount sum",
+      "expected": "1296785",
+      "actual": "1296785",
+      "status": "PASS"
+    },
+    {
+      "id": "D18",
+      "name": "DB hash equals independent Python recomputation",
+      "expected": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+      "actual": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+      "status": "PASS"
+    },
+    {
+      "id": "D19",
+      "name": "DB canonical text equals corrected offline canonical text",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D20",
+      "name": "staged records equal approved preview records",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D21",
+      "name": "offline candidate equals DB hash",
+      "expected": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+      "actual": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+      "status": "PASS"
+    },
+    {
+      "id": "D22",
+      "name": "audit actions: batch create",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "D23",
+      "name": "audit actions: staged records",
+      "expected": 300,
+      "actual": 300,
+      "status": "PASS"
+    },
+    {
+      "id": "D24",
+      "name": "audit actions: dry run",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "D25",
+      "name": "blocking-error categories",
+      "expected": {
+        "project name is missing (decision a)": 1,
+        "record is gated by an unresolved source decision": 95
+      },
+      "actual": {
+        "record is gated by an unresolved source decision": 95,
+        "project name is missing (decision a)": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D26",
+      "name": "per-entity status split",
+      "expected": {
+        "PROJECT": {
+          "ERROR": 1
+        },
+        "CUSTOMER": {
+          "VALIDATED": 8,
+          "ERROR": 5
+        },
+        "PROPERTY": {
+          "VALIDATED": 9,
+          "ERROR": 8
+        },
+        "BMR_HEADER": {
+          "VALIDATED": 8,
+          "ERROR": 5
+        },
+        "BOOKING": {
+          "VALIDATED": 8,
+          "ERROR": 5
+        },
+        "SCHEDULE_ROW": {
+          "VALIDATED": 171,
+          "ERROR": 72
+        }
+      },
+      "actual": {
+        "BOOKING": {
+          "ERROR": 5,
+          "VALIDATED": 8
+        },
+        "PROJECT": {
+          "ERROR": 1
+        },
+        "CUSTOMER": {
+          "ERROR": 5,
+          "VALIDATED": 8
+        },
+        "PROPERTY": {
+          "ERROR": 8,
+          "VALIDATED": 9
+        },
+        "BMR_HEADER": {
+          "ERROR": 5,
+          "VALIDATED": 8
+        },
+        "SCHEDULE_ROW": {
+          "ERROR": 72,
+          "VALIDATED": 171
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D27",
+      "name": "audit rows total",
+      "expected": 302,
+      "actual": 302,
+      "status": "PASS"
+    },
+    {
+      "id": "D28",
+      "name": "only DRY_RUN runs (no APPROVE/APPLY run)",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D29",
+      "name": "batch source metadata matches approved source",
+      "expected": {
+        "source_filename": "CamScanner 10-27-2026 00.12.pdf",
+        "source_sha256": "e39e6b159cb09712ef2a34471cd38adee38dde1d239779de74b73da4fc7b8fd2",
+        "source_pages": 15
+      },
+      "actual": {
+        "source_filename": "CamScanner 10-27-2026 00.12.pdf",
+        "source_sha256": "e39e6b159cb09712ef2a34471cd38adee38dde1d239779de74b73da4fc7b8fd2",
+        "source_pages": 15
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D30",
+      "name": "every staged record owner/company is the target",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D31",
+      "name": "every staged record has valid page/row provenance",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D32",
+      "name": "project payload name is null (decision a)",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D33",
+      "name": "unique staged import_refs",
+      "expected": 300,
+      "actual": 300,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  },
+  "blocking_error_categories": {
+    "record is gated by an unresolved source decision": 95,
+    "project name is missing (decision a)": 1
+  },
+  "blocking_error_refs": [
+    "IMPORT-PROJECT-01",
+    "PDF-P01-BMR101",
+    "PDF-P01-BMR101-BOOKING",
+    "PDF-P01-BMR101-CUST",
+    "PDF-P01-BMR101-PLOT-1",
+    "PDF-P01-R01",
+    "PDF-P01-R02",
+    "PDF-P01-R03",
+    "PDF-P01-R04",
+    "PDF-P01-R05",
+    "PDF-P01-R06",
+    "PDF-P01-R07",
+    "PDF-P01-R08",
+    "PDF-P01-R09",
+    "PDF-P01-R10",
+    "PDF-P01-R11",
+    "PDF-P01-R12",
+    "PDF-P01-R13",
+    "PDF-P01-R14",
+    "PDF-P01-R15",
+    "PDF-P01-R16",
+    "PDF-P01-R17",
+    "PDF-P01-R18",
+    "PDF-P01-R19",
+    "PDF-P01-R20",
+    "PDF-P01-R21",
+    "PDF-P01-R22",
+    "PDF-P02-R01",
+    "PDF-P02-R02",
+    "PDF-P02-R03",
+    "PDF-P02-R04",
+    "PDF-P02-R05",
+    "PDF-P02-R06",
+    "PDF-P02-R07",
+    "PDF-P02-R08",
+    "PDF-P02-R09",
+    "PDF-P02-R10",
+    "PDF-P02-R11",
+    "PDF-P02-R12",
+    "PDF-P02-R13",
+    "PDF-P02-R14",
+    "PDF-P02-R15",
+    "PDF-P02-R16",
+    "PDF-P02-R17",
+    "PDF-P02-R18",
+    "PDF-P02-R19",
+    "PDF-P02-R20",
+    "PDF-P06-BMR111",
+    "PDF-P06-BMR111-BOOKING",
+    "PDF-P06-BMR111-CUST",
+    "PDF-P06-BMR111-PLOT-1",
+    "PDF-P06-BMR111-PLOT-2",
+    "PDF-P06-BMR111-PLOT-3",
+    "PDF-P06-R01",
+    "PDF-P06-R02",
+    "PDF-P06-R03",
+    "PDF-P06-R04",
+    "PDF-P06-R05",
+    "PDF-P06-R06",
+    "PDF-P06-R07",
+    "PDF-P06-R08",
+    "PDF-P06-R09",
+    "PDF-P06-R10",
+    "PDF-P06-R11",
+    "PDF-P13-BMR315-TMR1908",
+    "PDF-P13-BMR315-TMR1908-BOOKING",
+    "PDF-P13-BMR315-TMR1908-CUST",
+    "PDF-P13-BMR315-TMR1908-PLOT-1",
+    "PDF-P13-BMR315-TMR1908-PLOT-2",
+    "PDF-P13-R01",
+    "PDF-P13-R02",
+    "PDF-P13-R03",
+    "PDF-P14-BMR155-TMR1912",
+    "PDF-P14-BMR155-TMR1912-BOOKING",
+    "PDF-P14-BMR155-TMR1912-CUST",
+    "PDF-P14-BMR155-TMR1912-PLOT-1",
+    "PDF-P14-R01",
+    "PDF-P14-R02",
+    "PDF-P14-R03",
+    "PDF-P14-R04",
+    "PDF-P15-BMR1929",
+    "PDF-P15-BMR1929-BOOKING",
+    "PDF-P15-BMR1929-CUST",
+    "PDF-P15-BMR1929-PLOT-1",
+    "PDF-P15-R01",
+    "PDF-P15-R02",
+    "PDF-P15-R03",
+    "PDF-P15-R04",
+    "PDF-P15-R05",
+    "PDF-P15-R06",
+    "PDF-P15-R07",
+    "PDF-P15-R08",
+    "PDF-P15-R09",
+    "PDF-P15-R10",
+    "PDF-P15-R11",
+    "PDF-P15-R12"
+  ],
+  "offline_checks": {
+    "total": 48,
+    "passed": 48,
+    "failed": 0
+  },
+  "reconciliation_checks": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "hash_verification_note": "The first staging run produced authoritative hash 02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa. The initial offline candidate was 1c9f1a52adc5b2cf2a06ef2e59549ec9dcedef95629b3c1c640947b25e705f20 because it ordered the canonical flags array by Python codepoint, while PostgreSQL orders it under the en_US.UTF-8 database collation. The offline canonicalizer was corrected to the database's exact 76-flag order and rebuilt. The corrected canonical text is byte-identical to the database export, so all three hashes now match. No staged or business data changed.",
+  "initial_offline_candidate_hash": "1c9f1a52adc5b2cf2a06ef2e59549ec9dcedef95629b3c1c640947b25e705f20",
+  "initial_checks_file": "db-checks-initial-offline-order.json"
+}

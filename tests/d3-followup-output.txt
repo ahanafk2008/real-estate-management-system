@@ -1,0 +1,14 @@
+width 320: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 360: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 375: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 390: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 393: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 402: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 412: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+width 1280: boxes=45 heading->Prev=48 heading->Cont=49 overflowX=False console=none
+FOCUS-VISIBLE probe at 390 (real Tab into each control):
+  stop 1: {'tag': 'BUTTON', 'type': 'button', 'aria': '', 'fv': True, 'border': 'rgb(38, 50, 41)', 'ring': 'none', 'outline': 'solid/2px'}
+  stop 2: {'tag': 'INPUT', 'type': 'checkbox', 'aria': 'Allocate to Installment 6', 'fv': True, 'border': 'rgb(236, 237, 230)', 'ring': 'none', 'outline': 'auto/1px'}
+  stop 3: {'tag': 'INPUT', 'type': 'number', 'aria': 'Amount for Installment 6', 'fv': True, 'border': 'rgb(76, 139, 106)', 'ring': 'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0', 'outline': 'none/1px'}
+  stop 4: {'tag': 'INPUT', 'type': 'checkbox', 'aria': 'Allocate to Installment 7', 'fv': True, 'border': 'rgb(236, 237, 230)', 'ring': 'none', 'outline': 'auto/1px'}
+screenshot tests/d3-390-alloc.png bytes=80052

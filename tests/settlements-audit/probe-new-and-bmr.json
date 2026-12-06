@@ -1,0 +1,49 @@
+{
+ "cases": [
+  {
+   "url": "/financial/settlements/new?bmr=abc",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit L",
+   "mainExists": true,
+   "hasErrorBoundary": false,
+   "badResponses": []
+  },
+  {
+   "url": "/financial/settlements/new?bmr=123e4567-e89b-12d3-a456-426614174000",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit L",
+   "mainExists": true,
+   "hasErrorBoundary": false,
+   "badResponses": []
+  },
+  {
+   "url": "/financial/settlements/new?bmr=00000000-0000-0000-0000-000000000000",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit L",
+   "mainExists": true,
+   "hasErrorBoundary": false,
+   "badResponses": []
+  },
+  {
+   "url": "/financial/settlements/new?bmr=",
+   "status": 200,
+   "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit L",
+   "mainExists": true,
+   "hasErrorBoundary": false,
+   "badResponses": []
+  }
+ ],
+ "bmr227": {
+  "h1": "BMR 227Kamrul Hasan",
+  "subtitle": "BMR · Meridian Lakeview",
+  "settlementLinks": [],
+  "paymentLinks": 15,
+  "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Documents Activity Audit Logs Trash SYSTEM Settings INTERNAL WORKSPACE Signed in as Dev Admin BMR FILE BMR Account Ctrl K 78 DA Dev Admin ADMINISTRATOR BMR Accounts Generate PDF More COMPLETED FILE BMR · MERIDIAN LAKEVIEW BMR 227Kamrul Hasan Opened Sep 10, 2026 · 50 installments Completed CONTRACT VALUE ৳50,00,000 PAID TO DATE ৳50,00,000 OUTSTANDING NOW ৳0 PROGRESS 100% JUMP TO BMR 316 · ABDUL BMR 315 · Abdul BMR 314 · Shirin BMR 313 · Mizanur BMR 312 · Rownak BMR 311 · Jashim BMR 310 · Salma BMR 309 · Kamrul BMR 308 · Kamrul BMR 307 · Mahmuda BMR 306 · Belal BMR 305 · Tania BMR 304 · Anisur BMR 303 · Shahanara BMR 302 · Rafiqul BMR 301 · Ayesha BMR 300 · Mi",
+  "tabs": [
+   "Generate PDF",
+   "More",
+   "Edit Financials"
+  ],
+  "httpStatus": 200
+ }
+}

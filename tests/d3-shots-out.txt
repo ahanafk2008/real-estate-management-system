@@ -1,0 +1,6 @@
+logged in
+wrote tests/d3-390-alloc-top.png bytes=69108
+wrote tests/d3-390-focus-first-checkbox.png bytes=82544
+wrote tests/d3-390-focus-amount-input.png bytes=82368
+wrote tests/d3-390-focus-continue.png bytes=70996
+console: none

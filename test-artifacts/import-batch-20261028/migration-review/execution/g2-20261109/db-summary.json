@@ -1,0 +1,574 @@
+{
+  "runs": [
+    {
+      "id": "c5558939-c108-4935-b410-26802bff73d8",
+      "mode": "DRY_RUN",
+      "errors": [
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R04"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R05"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R06"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R07"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R08"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R09"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R10"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R11"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R12"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R13"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R14"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R15"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R16"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R17"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R18"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R19"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R20"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R21"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-R22"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R04"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R05"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R06"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R07"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R08"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R09"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R10"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R11"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R12"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R13"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R14"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R15"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R16"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R17"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R18"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R19"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P02-R20"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R04"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R05"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R06"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R07"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R08"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R09"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R10"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-R11"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-R04"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R02"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R03"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R04"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R05"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R06"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R07"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R08"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R09"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R10"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R11"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-R12"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-BMR101"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-BMR1929"
+        },
+        {
+          "error": "project name is missing (decision a)",
+          "import_ref": "IMPORT-PROJECT-01"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-BMR101-CUST"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111-CUST"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-BMR1929-CUST"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-BMR101-PLOT-1"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111-PLOT-1"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111-PLOT-2"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111-PLOT-3"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P01-BMR101-BOOKING"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P06-BMR111-BOOKING"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-BMR315-TMR1908"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-BMR155-TMR1912"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-BMR1929-PLOT-1"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P15-BMR1929-BOOKING"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-BMR315-TMR1908-CUST"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-BMR155-TMR1912-CUST"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-BMR315-TMR1908-PLOT-1"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-BMR315-TMR1908-PLOT-2"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-BMR155-TMR1912-PLOT-1"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P13-BMR315-TMR1908-BOOKING"
+        },
+        {
+          "error": "record is gated by an unresolved source decision",
+          "import_ref": "PDF-P14-BMR155-TMR1912-BOOKING"
+        }
+      ],
+      "status": "FAILED",
+      "summary": {
+        "hash": "02584f53e2f7f1bc35f62555eeaf5c13610b45aba0f4d8414092d3315f3cc2aa",
+        "record_count": 300,
+        "blocking_errors": {
+          "PDF-P01-R01": "record is gated by an unresolved source decision",
+          "PDF-P01-R02": "record is gated by an unresolved source decision",
+          "PDF-P01-R03": "record is gated by an unresolved source decision",
+          "PDF-P01-R04": "record is gated by an unresolved source decision",
+          "PDF-P01-R05": "record is gated by an unresolved source decision",
+          "PDF-P01-R06": "record is gated by an unresolved source decision",
+          "PDF-P01-R07": "record is gated by an unresolved source decision",
+          "PDF-P01-R08": "record is gated by an unresolved source decision",
+          "PDF-P01-R09": "record is gated by an unresolved source decision",
+          "PDF-P01-R10": "record is gated by an unresolved source decision",
+          "PDF-P01-R11": "record is gated by an unresolved source decision",
+          "PDF-P01-R12": "record is gated by an unresolved source decision",
+          "PDF-P01-R13": "record is gated by an unresolved source decision",
+          "PDF-P01-R14": "record is gated by an unresolved source decision",
+          "PDF-P01-R15": "record is gated by an unresolved source decision",
+          "PDF-P01-R16": "record is gated by an unresolved source decision",
+          "PDF-P01-R17": "record is gated by an unresolved source decision",
+          "PDF-P01-R18": "record is gated by an unresolved source decision",
+          "PDF-P01-R19": "record is gated by an unresolved source decision",
+          "PDF-P01-R20": "record is gated by an unresolved source decision",
+          "PDF-P01-R21": "record is gated by an unresolved source decision",
+          "PDF-P01-R22": "record is gated by an unresolved source decision",
+          "PDF-P02-R01": "record is gated by an unresolved source decision",
+          "PDF-P02-R02": "record is gated by an unresolved source decision",
+          "PDF-P02-R03": "record is gated by an unresolved source decision",
+          "PDF-P02-R04": "record is gated by an unresolved source decision",
+          "PDF-P02-R05": "record is gated by an unresolved source decision",
+          "PDF-P02-R06": "record is gated by an unresolved source decision",
+          "PDF-P02-R07": "record is gated by an unresolved source decision",
+          "PDF-P02-R08": "record is gated by an unresolved source decision",
+          "PDF-P02-R09": "record is gated by an unresolved source decision",
+          "PDF-P02-R10": "record is gated by an unresolved source decision",
+          "PDF-P02-R11": "record is gated by an unresolved source decision",
+          "PDF-P02-R12": "record is gated by an unresolved source decision",
+          "PDF-P02-R13": "record is gated by an unresolved source decision",
+          "PDF-P02-R14": "record is gated by an unresolved source decision",
+          "PDF-P02-R15": "record is gated by an unresolved source decision",
+          "PDF-P02-R16": "record is gated by an unresolved source decision",
+          "PDF-P02-R17": "record is gated by an unresolved source decision",
+          "PDF-P02-R18": "record is gated by an unresolved source decision",
+          "PDF-P02-R19": "record is gated by an unresolved source decision",
+          "PDF-P02-R20": "record is gated by an unresolved source decision",
+          "PDF-P06-R01": "record is gated by an unresolved source decision",
+          "PDF-P06-R02": "record is gated by an unresolved source decision",
+          "PDF-P06-R03": "record is gated by an unresolved source decision",
+          "PDF-P06-R04": "record is gated by an unresolved source decision",
+          "PDF-P06-R05": "record is gated by an unresolved source decision",
+          "PDF-P06-R06": "record is gated by an unresolved source decision",
+          "PDF-P06-R07": "record is gated by an unresolved source decision",
+          "PDF-P06-R08": "record is gated by an unresolved source decision",
+          "PDF-P06-R09": "record is gated by an unresolved source decision",
+          "PDF-P06-R10": "record is gated by an unresolved source decision",
+          "PDF-P06-R11": "record is gated by an unresolved source decision",
+          "PDF-P13-R01": "record is gated by an unresolved source decision",
+          "PDF-P13-R02": "record is gated by an unresolved source decision",
+          "PDF-P13-R03": "record is gated by an unresolved source decision",
+          "PDF-P14-R01": "record is gated by an unresolved source decision",
+          "PDF-P14-R02": "record is gated by an unresolved source decision",
+          "PDF-P14-R03": "record is gated by an unresolved source decision",
+          "PDF-P14-R04": "record is gated by an unresolved source decision",
+          "PDF-P15-R01": "record is gated by an unresolved source decision",
+          "PDF-P15-R02": "record is gated by an unresolved source decision",
+          "PDF-P15-R03": "record is gated by an unresolved source decision",
+          "PDF-P15-R04": "record is gated by an unresolved source decision",
+          "PDF-P15-R05": "record is gated by an unresolved source decision",
+          "PDF-P15-R06": "record is gated by an unresolved source decision",
+          "PDF-P15-R07": "record is gated by an unresolved source decision",
+          "PDF-P15-R08": "record is gated by an unresolved source decision",
+          "PDF-P15-R09": "record is gated by an unresolved source decision",
+          "PDF-P15-R10": "record is gated by an unresolved source decision",
+          "PDF-P15-R11": "record is gated by an unresolved source decision",
+          "PDF-P15-R12": "record is gated by an unresolved source decision",
+          "PDF-P01-BMR101": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111": "record is gated by an unresolved source decision",
+          "PDF-P15-BMR1929": "record is gated by an unresolved source decision",
+          "IMPORT-PROJECT-01": "project name is missing (decision a)",
+          "PDF-P01-BMR101-CUST": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111-CUST": "record is gated by an unresolved source decision",
+          "PDF-P15-BMR1929-CUST": "record is gated by an unresolved source decision",
+          "PDF-P01-BMR101-PLOT-1": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111-PLOT-1": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111-PLOT-2": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111-PLOT-3": "record is gated by an unresolved source decision",
+          "PDF-P01-BMR101-BOOKING": "record is gated by an unresolved source decision",
+          "PDF-P06-BMR111-BOOKING": "record is gated by an unresolved source decision",
+          "PDF-P13-BMR315-TMR1908": "record is gated by an unresolved source decision",
+          "PDF-P14-BMR155-TMR1912": "record is gated by an unresolved source decision",
+          "PDF-P15-BMR1929-PLOT-1": "record is gated by an unresolved source decision",
+          "PDF-P15-BMR1929-BOOKING": "record is gated by an unresolved source decision",
+          "PDF-P13-BMR315-TMR1908-CUST": "record is gated by an unresolved source decision",
+          "PDF-P14-BMR155-TMR1912-CUST": "record is gated by an unresolved source decision",
+          "PDF-P13-BMR315-TMR1908-PLOT-1": "record is gated by an unresolved source decision",
+          "PDF-P13-BMR315-TMR1908-PLOT-2": "record is gated by an unresolved source decision",
+          "PDF-P14-BMR155-TMR1912-PLOT-1": "record is gated by an unresolved source decision",
+          "PDF-P13-BMR315-TMR1908-BOOKING": "record is gated by an unresolved source decision",
+          "PDF-P14-BMR155-TMR1912-BOOKING": "record is gated by an unresolved source decision"
+        }
+      },
+      "actor_id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+      "started_at": "2026-11-09T05:24:29.430121+00:00",
+      "finished_at": "2026-11-09T05:24:29.430121+00:00"
+    }
+  ],
+  "batch": {
+    "notes": {
+      "phase": "G2",
+      "approved": false,
+      "preview_only": true
+    },
+    "status": "DRAFT",
+    "batch_id": "import-batch-20261028",
+    "owner_id": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+    "company_id": "bbb0618c-60f7-4f16-8d1d-66c7b1e0008c",
+    "created_at": "2026-11-09T05:24:29.270701+00:00",
+    "created_by": "9bcc66d6-997a-4672-8f7a-0d0f55630472",
+    "updated_at": "2026-11-09T05:24:29.430121+00:00",
+    "approved_at": null,
+    "approved_by": null,
+    "source_pages": 15,
+    "source_sha256": "e39e6b159cb09712ef2a34471cd38adee38dde1d239779de74b73da4fc7b8fd2",
+    "source_filename": "CamScanner 10-27-2026 00.12.pdf",
+    "approved_payload_hash": null
+  },
+  "audit_counts": {
+    "IMPORT_STAGE": 300,
+    "IMPORT_DRY_RUN": 1,
+    "IMPORT_BATCH_CREATE": 1
+  },
+  "error_records": 96,
+  "record_counts": {
+    "BOOKING": 13,
+    "PROJECT": 1,
+    "CUSTOMER": 13,
+    "PROPERTY": 17,
+    "BMR_HEADER": 13,
+    "SCHEDULE_ROW": 243
+  },
+  "schedule_view": {
+    "rows": 243,
+    "amount_sum": 1296785.0
+  },
+  "status_counts": {
+    "ERROR": 96,
+    "VALIDATED": 204
+  },
+  "project_record": {
+    "error": "project name is missing (decision a)",
+    "flags": [],
+    "status": "ERROR"
+  },
+  "held_flag_records": 95,
+  "entity_status_counts": {
+    "BOOKING": {
+      "ERROR": 5,
+      "VALIDATED": 8
+    },
+    "PROJECT": {
+      "ERROR": 1
+    },
+    "CUSTOMER": {
+      "ERROR": 5,
+      "VALIDATED": 8
+    },
+    "PROPERTY": {
+      "ERROR": 8,
+      "VALIDATED": 9
+    },
+    "BMR_HEADER": {
+      "ERROR": 5,
+      "VALIDATED": 8
+    },
+    "SCHEDULE_ROW": {
+      "ERROR": 72,
+      "VALIDATED": 171
+    }
+  },
+  "created_entity_nonnull": 0
+}

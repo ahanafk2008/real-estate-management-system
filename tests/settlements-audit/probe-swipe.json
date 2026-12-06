@@ -1,0 +1,161 @@
+{
+ "start": {
+  "docOverflow": 0,
+  "bodyScrollWidth": 320,
+  "scrollY": 0,
+  "scrollX": 0,
+  "tableScrollLeft": [
+   0
+  ],
+  "tableBoxes": [
+   {
+    "left": 17,
+    "right": 303,
+    "cw": 286,
+    "sw": 382
+   }
+  ],
+  "locked": ""
+ },
+ "steps": [
+  {
+   "gesture": "table-swipe-left-1",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 2292,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "table-swipe-left-2",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 2292,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "table-swipe-left-3",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 2292,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "page-swipe-up",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 309,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "page-swipe-left-background",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 309,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "table-swipe-left-again",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 309,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  },
+  {
+   "gesture": "table-swipe-right",
+   "docOverflow": 0,
+   "bodyScrollWidth": 320,
+   "scrollY": 309,
+   "scrollX": 0,
+   "tableScrollLeft": [
+    0
+   ],
+   "tableBoxes": [
+    {
+     "left": 17,
+     "right": 303,
+     "cw": 286,
+     "sw": 382
+    }
+   ],
+   "locked": ""
+  }
+ ],
+ "box": {
+  "x": 160,
+  "y": 60,
+  "top": -1257,
+  "height": 3082
+ }
+}

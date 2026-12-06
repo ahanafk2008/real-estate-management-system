@@ -1,0 +1,38 @@
+{
+ "218": {
+  "http": 200,
+  "status": 1,
+  "settlementLinks": [],
+  "settlementSection": true,
+  "textSnippet": "",
+  "hasFalsePositiveHint": false
+ },
+ "230": {
+  "http": 200,
+  "status": 1,
+  "settlementLinks": [],
+  "settlementSection": true,
+  "textSnippet": "",
+  "hasFalsePositiveHint": false
+ },
+ "243": {
+  "http": 200,
+  "status": 1,
+  "settlementLinks": [
+   "/financial/settlements/168078c2-1911-4418-9a07-f0dd24da553f"
+  ],
+  "settlementSection": true,
+  "textSnippet": "",
+  "hasFalsePositiveHint": false
+ },
+ "307": {
+  "http": 200,
+  "status": 1,
+  "settlementLinks": [
+   "/financial/settlements/77feecc7-edfb-4eb3-a39c-aec0025786ba"
+  ],
+  "settlementSection": true,
+  "textSnippet": "",
+  "hasFalsePositiveHint": false
+ }
+}

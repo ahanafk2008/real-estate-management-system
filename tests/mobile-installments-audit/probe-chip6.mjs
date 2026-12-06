@@ -1,0 +1,27 @@
+// Repro 414x896 unpaid.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, login, mobileCtx, settle, OUT } from './lib.mjs';
+const COOKIE_FILE = path.join(OUT, '_cookies.json');
+const HEADLESS = process.env.HEADLESS !== '0';
+const browser = await chromium.launch({ headless: HEADLESS });
+let cookies = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf8'));
+const ctx = await mobileCtx(browser, cookies, 414, 896);
+const page = await ctx.newPage();
+await page.goto(BASE + '/financial/installments', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await settle(page, 'Installments');
+await page.waitForTimeout(800);
+const u = page.locator('main a[href*="paymentState=UNPAID"]').first();
+console.log('href ' + await u.getAttribute('href'));
+await u.scrollIntoViewIfNeeded();
+await u.click({ timeout: 10000 });
+await settle(page, 'Installments');
+await page.waitForTimeout(1500);
+console.log('after click ' + page.url());
+await page.evaluate(() => { const a = [...document.querySelectorAll('main a')].find((x) => (x.getAttribute('href') || '').includes('paymentState=UNPAID')); if (a) a.click(); });
+await settle(page, 'Installments');
+await page.waitForTimeout(1500);
+console.log('after eval ' + page.url());
+await ctx.close();
+await browser.close();

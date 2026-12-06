@@ -1,0 +1,1453 @@
+[
+ {
+  "viewport": "320x568",
+  "steps": [
+   {
+    "step": "active-list",
+    "innerWidth": 320,
+    "innerHeight": 568,
+    "docScrollWidth": 320,
+    "docClientWidth": 320,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": true,
+    "detailsLinks": 32,
+    "h1": "Settlements",
+    "subtitle": "16 active settlements · completed BMRs",
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details",
+     "BMR 305 CUSTOMER Tania Akther TOTAL PAID (NET) ৳3,09,000 TOTAL PAYABLE ৳3,09,000 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "cancelled-list",
+    "innerWidth": 320,
+    "innerHeight": 568,
+    "docScrollWidth": 320,
+    "docClientWidth": 320,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 10,
+    "h1": "Settlements",
+    "subtitle": "5 cancelled settlements",
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "detail-largest",
+    "status": 200,
+    "innerWidth": 320,
+    "innerHeight": 568,
+    "docScrollWidth": 320,
+    "docClientWidth": 320,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 1Installment৳1,00,000ActiveInstallment 2Installm",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 1Installment৳1,00,000Active",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 67,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "h-[5px] w-[5px] rounded-full bg-accent",
+      "text": "",
+      "rightOver": 20,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 2Installment৳1,00,000Active",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 79,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 67,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 205,
+    "moneyCells": [
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement",
+    "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+    "rowText": [],
+    "bodyScrollLocked": "",
+    "wrappers": [
+     {
+      "clientWidth": 286,
+      "scrollWidth": 382,
+      "scrollable": true
+     }
+    ],
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Docume"
+   },
+   {
+    "step": "detail-cancelled",
+    "status": 200,
+    "innerWidth": 320,
+    "innerHeight": 568,
+    "docScrollWidth": 320,
+    "docClientWidth": 320,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 25Installment৳3,000ReversedInstallment 28Install",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 25Installment৳3,000Reversed",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 83,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "h-[5px] w-[5px] rounded-full bg-muted",
+      "text": "",
+      "rightOver": 21,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 28Installment৳3,000Reversed",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 95,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 83,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 189,
+    "moneyCells": [
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement (Cancelled)",
+    "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+    "rowText": [],
+    "bodyScrollLocked": ""
+   }
+  ]
+ },
+ {
+  "viewport": "360x640",
+  "steps": [
+   {
+    "step": "active-list",
+    "innerWidth": 360,
+    "innerHeight": 640,
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": true,
+    "detailsLinks": 32,
+    "h1": "Settlements",
+    "subtitle": "16 active settlements · completed BMRs",
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details",
+     "BMR 305 CUSTOMER Tania Akther TOTAL PAID (NET) ৳3,09,000 TOTAL PAYABLE ৳3,09,000 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "cancelled-list",
+    "innerWidth": 360,
+    "innerHeight": 640,
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 10,
+    "h1": "Settlements",
+    "subtitle": "5 cancelled settlements",
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "detail-largest",
+    "status": 200,
+    "innerWidth": 360,
+    "innerHeight": 640,
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 1Installment৳1,00,000ActiveInstallment 2Installm",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 1Installment৳1,00,000Active",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 27,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 2Installment৳1,00,000Active",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 27,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 3Installment৳1,00,000Active",
+      "rightOver": 39,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 155,
+    "moneyCells": [
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement",
+    "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+    "rowText": [],
+    "bodyScrollLocked": "",
+    "wrappers": [
+     {
+      "clientWidth": 326,
+      "scrollWidth": 382,
+      "scrollable": true
+     }
+    ],
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Docume"
+   },
+   {
+    "step": "detail-cancelled",
+    "status": 200,
+    "innerWidth": 360,
+    "innerHeight": 640,
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 25Installment৳3,000ReversedInstallment 28Install",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 25Installment৳3,000Reversed",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 43,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 28Installment৳3,000Reversed",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 43,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 8Installment৳3,000Reversed",
+      "rightOver": 55,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 143,
+    "moneyCells": [
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement (Cancelled)",
+    "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+    "rowText": [],
+    "bodyScrollLocked": ""
+   }
+  ]
+ },
+ {
+  "viewport": "375x667",
+  "steps": [
+   {
+    "step": "active-list",
+    "innerWidth": 375,
+    "innerHeight": 667,
+    "docScrollWidth": 375,
+    "docClientWidth": 375,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": true,
+    "detailsLinks": 32,
+    "h1": "Settlements",
+    "subtitle": "16 active settlements · completed BMRs",
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details",
+     "BMR 305 CUSTOMER Tania Akther TOTAL PAID (NET) ৳3,09,000 TOTAL PAYABLE ৳3,09,000 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "cancelled-list",
+    "innerWidth": 375,
+    "innerHeight": 667,
+    "docScrollWidth": 375,
+    "docClientWidth": 375,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 10,
+    "h1": "Settlements",
+    "subtitle": "5 cancelled settlements",
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "detail-largest",
+    "status": 200,
+    "innerWidth": 375,
+    "innerHeight": 667,
+    "docScrollWidth": 375,
+    "docClientWidth": 375,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 1Installment৳1,00,000ActiveInstallment 2Installm",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 1Installment৳1,00,000Active",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 12,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 2Installment৳1,00,000Active",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Active",
+      "rightOver": 12,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 3Installment৳1,00,000Active",
+      "rightOver": 24,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 155,
+    "moneyCells": [
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement",
+    "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+    "rowText": [],
+    "bodyScrollLocked": "",
+    "wrappers": [
+     {
+      "clientWidth": 341,
+      "scrollWidth": 382,
+      "scrollable": true
+     }
+    ],
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Docume"
+   },
+   {
+    "step": "detail-cancelled",
+    "status": 200,
+    "innerWidth": 375,
+    "innerHeight": 667,
+    "docScrollWidth": 375,
+    "docClientWidth": 375,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 25Installment৳3,000ReversedInstallment 28Install",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 25Installment৳3,000Reversed",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 28,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 28Installment৳3,000Reversed",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 28,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 8Installment৳3,000Reversed",
+      "rightOver": 40,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 143,
+    "moneyCells": [
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement (Cancelled)",
+    "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+    "rowText": [],
+    "bodyScrollLocked": ""
+   }
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "steps": [
+   {
+    "step": "active-list",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "docClientWidth": 390,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": true,
+    "detailsLinks": 32,
+    "h1": "Settlements",
+    "subtitle": "16 active settlements · completed BMRs",
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details",
+     "BMR 305 CUSTOMER Tania Akther TOTAL PAID (NET) ৳3,09,000 TOTAL PAYABLE ৳3,09,000 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "cancelled-list",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "docClientWidth": 390,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 10,
+    "h1": "Settlements",
+    "subtitle": "5 cancelled settlements",
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "detail-largest",
+    "status": 200,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "docClientWidth": 390,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 1Installment৳1,00,000Activ",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 1Installment৳1,00,000ActiveInstallment 2Installm",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 1Installment৳1,00,000Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 2Installment৳1,00,000Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 3Installment৳1,00,000Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "text": "Installment 4Installment৳1,00,000Active",
+      "rightOver": 9,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 105,
+    "moneyCells": [
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     },
+     {
+      "t": "Active",
+      "right": 399
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement",
+    "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+    "rowText": [],
+    "bodyScrollLocked": "",
+    "wrappers": [
+     {
+      "clientWidth": 356,
+      "scrollWidth": 382,
+      "scrollable": true
+     }
+    ],
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Docume"
+   },
+   {
+    "step": "detail-cancelled",
+    "status": 200,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "docClientWidth": 390,
+    "pageOverflow": 0,
+    "offenders": [
+     {
+      "tag": "table",
+      "cls": "w-full text-sm",
+      "text": "TargetTypeAmountStatusInstallment 25Installment৳3,000Reverse",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "thead",
+      "cls": "",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "border-b border-edge bg-surface-muted text-left text-xs uppercase tracking-wide text-muted",
+      "text": "TargetTypeAmountStatus",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "th",
+      "cls": "px-3 py-2",
+      "text": "Status",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tbody",
+      "cls": "divide-y divide-edge",
+      "text": "Installment 25Installment৳3,000ReversedInstallment 28Install",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 25Installment৳3,000Reversed",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 13,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 28Installment৳3,000Reversed",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "td",
+      "cls": "px-3 py-2.5",
+      "text": "Reversed",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "span",
+      "cls": "inline-flex items-center gap-[5px] rounded-full px-2.5 py-0.5 text-[11px] font-medium lead",
+      "text": "Reversed",
+      "rightOver": 13,
+      "selfOver": 0,
+      "overflowX": "visible"
+     },
+     {
+      "tag": "tr",
+      "cls": "bg-rose-wash/30",
+      "text": "Installment 8Installment৳3,000Reversed",
+      "rightOver": 25,
+      "selfOver": 0,
+      "overflowX": "visible"
+     }
+    ],
+    "offenderCount": 143,
+    "moneyCells": [
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     },
+     {
+      "t": "Reversed",
+      "right": 415
+     }
+    ],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement (Cancelled)",
+    "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+    "rowText": [],
+    "bodyScrollLocked": ""
+   }
+  ]
+ },
+ {
+  "viewport": "414x896",
+  "steps": [
+   {
+    "step": "active-list",
+    "innerWidth": 414,
+    "innerHeight": 896,
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": true,
+    "detailsLinks": 32,
+    "h1": "Settlements",
+    "subtitle": "16 active settlements · completed BMRs",
+    "rowText": [
+     "BMR 307 CUSTOMER Mahmuda Khatun TOTAL PAID (NET) ৳2,46,500 TOTAL PAYABLE ৳2,46,500 Details",
+     "BMR 301 CUSTOMER Ayesha Siddiqua TOTAL PAID (NET) ৳3,33,000 TOTAL PAYABLE ৳3,33,000 Details",
+     "BMR 305 CUSTOMER Tania Akther TOTAL PAID (NET) ৳3,09,000 TOTAL PAYABLE ৳3,09,000 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "cancelled-list",
+    "innerWidth": 414,
+    "innerHeight": 896,
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 10,
+    "h1": "Settlements",
+    "subtitle": "5 cancelled settlements",
+    "rowText": [
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 23, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details",
+     "BMR 230 CUSTOMER Nusrat Jahan SETTLEMENT DATE Sep 21, 2026 CANCELLED Sep 21, 2026 Details"
+    ],
+    "bodyScrollLocked": ""
+   },
+   {
+    "step": "detail-largest",
+    "status": 200,
+    "innerWidth": 414,
+    "innerHeight": 896,
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement",
+    "subtitle": "BMR 227 · Kamrul Hasan · Meridian Lakeview",
+    "rowText": [],
+    "bodyScrollLocked": "",
+    "wrappers": [
+     {
+      "clientWidth": 380,
+      "scrollWidth": 382,
+      "scrollable": true
+     }
+    ],
+    "bodyText": "RE Meridian REAL ESTATE OS WORKSPACE Dashboard Customers BMR Accounts Properties Projects FINANCIAL Payments Installments Development Charges Registration Charges Refunds Settlements OWNERSHIP & REGISTRATION Land Registration RECORDS Docume"
+   },
+   {
+    "step": "detail-cancelled",
+    "status": 200,
+    "innerWidth": 414,
+    "innerHeight": 896,
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "pageOverflow": 0,
+    "offenders": [],
+    "offenderCount": 0,
+    "moneyCells": [],
+    "pagerExists": false,
+    "createLink": false,
+    "detailsLinks": 0,
+    "h1": "Settlement (Cancelled)",
+    "subtitle": "BMR 218 · Mahmud Hasan · DEMO Riverside ExtensionSettlement cancelled — BMR reopened",
+    "rowText": [],
+    "bodyScrollLocked": ""
+   }
+  ]
+ }
+]

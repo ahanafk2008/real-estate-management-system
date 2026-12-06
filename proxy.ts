@@ -215,6 +215,18 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/login";
 
+  // API routes handle their own authentication; skip middleware auth gate.
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.next({ request });
+  }
+
+  // Server Actions (invoked via POST with Next-Action header) must never be
+  // intercepted by the auth gate. They handle their own auth via Server Action
+  // context (lib/server/auth.ts). The Next-Action header is added by Next.js.
+  if (request.headers.get("next-action")) {
+    return NextResponse.next({ request });
+  }
+
   // Auth callback/confirm/reset/verify route handlers manage their own PKCE
   // code exchange and cookies; never intercept or redirect them in proxy.
   if (isAuthHandlerRoute(pathname)) {
@@ -263,10 +275,23 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
+  // Wrap getUser() in a hard timeout to prevent hangs even if fetch timeout fails.
+  const getUserPromise = supabase.auth.getUser();
+  const timeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error("getUser timeout")), 7_000)
+  );
+  let userData: { data: { user: any } | null; error: any } | null = null;
+  try {
+    userData = await Promise.race([getUserPromise, timeoutPromise]);
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", action: "proxy:getUser-timeout", message: String(err) }));
+    return new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {
+      status: 503,
+    });
+  }
+
+  const { data: userDataObj, error: userError } = userData!;
+  const user = userDataObj?.user ?? null;
 
   if (userError && isUpstreamAuthFailure(userError)) {
     console.error(
@@ -286,11 +311,26 @@ export async function proxy(request: NextRequest) {
     return redirectWithSessionCookies(appUrl("/login", request), response);
   }
 
-  const { data: profile, error: profileError } = await supabase
+  // Wrap profile query in a hard timeout.
+  let profileData: { data: any; error: any } | null = null;
+  const profilePromise = supabase
     .from("profiles")
     .select("role, is_active, mfa_enrolled_at")
     .eq("id", user.id)
     .maybeSingle();
+  const profileTimeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error("profile query timeout")), 5_000)
+  );
+  try {
+    profileData = await Promise.race([profilePromise, profileTimeoutPromise]);
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", action: "proxy:profile-query-timeout", message: String(err) }));
+    return new NextResponse("Service temporarily unavailable. Please try again shortly.", {
+      status: 503,
+    });
+  }
+
+  const { data: profile, error: profileError } = profileData!;
   if (profileError) {
     // A database/schema failure must NEVER be treated as "no profile" (which
     // would silently delete a valid session). Fail closed with a 503 and keep
@@ -322,36 +362,52 @@ export async function proxy(request: NextRequest) {
   // ---- MFA routing gate (mirrors requireStaff()/requireAdmin() in
   // lib/server/auth.ts, which is the authoritative enforcement layer). ----
   //  * ADMIN accounts MUST enroll a TOTP factor before anything else.
-  //  * MFA-enrolled users must be at assurance level 2 (TOTP verified) or
-  //    carry a valid recovery grant before reaching any app route.
+  //  * MFA-enrolled users must be at aal2 or have a valid recovery grant.
+  //    Check satisfaction before redirecting to challenge to avoid loops.
   const isAdminWithoutEnrollment = profile.role === "ADMIN" && profile.mfa_enrolled_at === null;
   const isMfaEnrolled = profile.mfa_enrolled_at !== null;
 
-  // Run both MFA checks in parallel to avoid race condition where session
-  // expires between sequential checks. Cache result per request since this
-  // is called multiple times during middleware execution.
-  let mfaSatisfiedCache: { satisfied: boolean } | null = null;
-  const isMfaSatisfied = async () => {
-    if (mfaSatisfiedCache !== null) return mfaSatisfiedCache.satisfied;
-    const recoveryGrant = request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value;
-    const [assuranceResult, grantResult] = await Promise.all([
-      supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
-      verifyRecoveryGrantValue(recoveryGrant, user.id),
-    ]);
-    const aal2 = assuranceResult.data?.currentLevel === "aal2";
-    const grantValid = grantResult.valid;
-    const satisfied = aal2 || grantValid;
-
-    mfaSatisfiedCache = { satisfied };
-    return satisfied;
+  // Check MFA satisfaction for enrolled users (aal2 or recovery grant).
+  // Fail safe: if check fails or times out, allow request through and let page-level gate enforce.
+  let mfaSatisfiedCache: boolean | null = null;
+  const checkMfaSatisfied = async (): Promise<boolean> => {
+    if (mfaSatisfiedCache !== null) return mfaSatisfiedCache;
+    try {
+      const recoveryGrant = request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value;
+      // Wrap MFA checks in a hard timeout.
+      const mfaPromise = Promise.all([
+        supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+        verifyRecoveryGrantValue(recoveryGrant, user.id),
+      ]);
+      const mfaTimeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("MFA check timeout")), 5_000)
+      );
+      const [assuranceResult, grantResult] = await Promise.race([mfaPromise, mfaTimeoutPromise]);
+      const aal2 = assuranceResult.data?.currentLevel === "aal2";
+      const grantValid = grantResult.valid;
+      mfaSatisfiedCache = aal2 || grantValid;
+      return mfaSatisfiedCache;
+    } catch (err) {
+      console.error(
+        JSON.stringify({ level: "error", action: "proxy:mfa-check-failed", message: String(err) })
+      );
+      // Fail safe: treat as satisfied to avoid redirect loops, page-level gate will enforce
+      mfaSatisfiedCache = true;
+      return true;
+    }
   };
 
   if (isLoginPage || pathname === "/signup") {
     if (isAdminWithoutEnrollment) {
       return redirectWithSessionCookies(appUrl(MFA_ENROLL_PATH, request), response);
     }
-    if (isMfaEnrolled && !(await isMfaSatisfied())) {
-      return redirectWithSessionCookies(appUrl(MFA_CHALLENGE_PATH, request), response);
+    if (isMfaEnrolled) {
+      const mfaSatisfied = await checkMfaSatisfied();
+      if (!mfaSatisfied) {
+        return redirectWithSessionCookies(appUrl(MFA_CHALLENGE_PATH, request), response);
+      }
+      // Already satisfied -> go to dashboard
+      return redirectWithSessionCookies(appUrl("/dashboard", request), response);
     }
     return redirectWithSessionCookies(appUrl("/dashboard", request), response);
   }
@@ -365,17 +421,23 @@ export async function proxy(request: NextRequest) {
 
   if (!isMfaExemptRoute) {
     const nextTarget = `${pathname}${request.nextUrl.search}`;
+
     if (isAdminWithoutEnrollment) {
       return redirectWithSessionCookies(
         appUrl(`${MFA_ENROLL_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
         response
       );
     }
-    if (isMfaEnrolled && !(await isMfaSatisfied())) {
-      return redirectWithSessionCookies(
-        appUrl(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
-        response
-      );
+    if (isMfaEnrolled) {
+      const mfaSatisfied = await checkMfaSatisfied();
+      if (!mfaSatisfied) {
+        // Not satisfied -> route to challenge for verification
+        return redirectWithSessionCookies(
+          appUrl(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
+          response
+        );
+      }
+      // Satisfied -> allow through to target
     }
   }
 

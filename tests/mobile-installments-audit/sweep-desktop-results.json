@@ -1,0 +1,2548 @@
+{
+ "stage": "desktop",
+ "base": {
+  "1280x720": {
+   "viewport": "1280x720",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ],
+   "base": {
+    "facts": {
+     "vw": 1280,
+     "vh": 720,
+     "scrollH": 1888,
+     "url": "/financial/installments",
+     "h1": "Installments",
+     "summaryCards": [
+      "Total3460",
+      "Active2200",
+      "Cancelled1260",
+      "No.BMRCustomerAmountPaidOutstandingStatusPayment state#3BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#4BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#5BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#6BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#7BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#8BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#9BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#10BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#11BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#12BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#13BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#14BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#15BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#16BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#17BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#18BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#19BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#20BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#21BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#22BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#23BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#24BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#25BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#26BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#27BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#28BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#29BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#30BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#31BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#32BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#4ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#5ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#6ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#7ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#8ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#9ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#10ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#11ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#12ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#13ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#14ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#15ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#16ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#17ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#18ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#19ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#20ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#21ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#22ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#23ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#24ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#25ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#26ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#27ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#28ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#29ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#30ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#31ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#32ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details3460 results · page 1 of 11612…116Next"
+     ],
+     "summaryText": [
+      "Financial",
+      "Total",
+      "3460",
+      "Active",
+      "2200",
+      "Cancelled",
+      "1260"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 293,
+       "r": 619,
+       "b": 329,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 877,
+        "t": 297,
+        "r": 915,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 919,
+        "t": 297,
+        "r": 978,
+        "b": 325,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 982,
+        "t": 297,
+        "r": 1060,
+        "b": 325,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1074,
+        "t": 297,
+        "r": 1113,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1117,
+        "t": 297,
+        "r": 1165,
+        "b": 325,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1169,
+        "t": 297,
+        "r": 1232,
+        "b": 325,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?&sort=paid_amount&sortDir=asc",
+       "rect": {
+        "l": 850,
+        "t": 369,
+        "r": 920,
+        "b": 385,
+        "w": 69,
+        "h": 16
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1337,
+       "b": 1760,
+       "w": 1050,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "tableWrap": {
+      "display": "block",
+      "overflowX": "auto",
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1247,
+       "b": 1760,
+       "w": 960,
+       "h": 1401
+      },
+      "visible": true
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "detailsBtns": [
+       "#3",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+       "rect": {
+        "l": 416,
+        "t": 409,
+        "r": 475,
+        "b": 427,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "3460 results · page 1 of 116 1 2 … 116 Next",
+      "rect": {
+       "l": 287,
+       "t": 1760,
+       "r": 1247,
+       "b": 1807,
+       "w": 960,
+       "h": 47
+      },
+      "visible": true
+     },
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1248,
+       "b": 172,
+       "w": 962,
+       "h": 73
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [
+      {
+       "tag": "A",
+       "label": "Payment state",
+       "left": 1204,
+       "right": 1317,
+       "clippedByAncestor": true
+      }
+     ],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [
+      {
+       "tag": "DIV",
+       "cls": "hidden overflow-x-auto lg:block",
+       "scrollW": 1050,
+       "clientW": 960
+      }
+     ],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 720,
+       "h": 720,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1026,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Unpaid",
+       "h": 28,
+       "w": 63
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1280,
+      "h": 720,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1280x720.png"
+   },
+   "sort": {
+    "url": "http://localhost:3000/financial/installments?&sort=installment_no&sortDir=asc"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1280,
+     "vh": 720,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Installment Details#1 · BMR 228"
+      }
+     ],
+     "state": "open",
+     "title": "Installment Details#1 · BMR 228",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1280,
+      "b": 720,
+      "w": 1280,
+      "h": 720
+     },
+     "panelRect": {
+      "l": 384,
+      "t": 53,
+      "r": 896,
+      "b": 667,
+      "w": 512,
+      "h": 614
+     },
+     "panel": {
+      "scrollH": 612,
+      "clientH": 612,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 385,
+       "t": 111,
+       "r": 895,
+       "b": 666,
+       "w": 510,
+       "h": 555
+      },
+      "scrollH": 555,
+      "clientH": 555,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Installment Details#1 · BMR 228",
+      "ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000",
+      "BMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PM",
+      "BMRBMR 228",
+      "CustomerMahmuda Khatun",
+      "ProjectShapla Residential Park",
+      "Position#1 of 50",
+      "RecordedSep 10, 2026, 09:04 PM",
+      "Schedule generatedSep 10, 2026, 09:04 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Installment Details#1 · BMR 228ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000"
+     },
+     "recordBtn": null,
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 855,
+        "t": 66,
+        "r": 887,
+        "b": 98,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 228",
+       "href": "/bmrs/71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+       "rect": {
+        "l": 804,
+        "t": 299,
+        "r": 862,
+        "b": 317,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mahmuda Khatun",
+       "href": "/customers/9b2c342f-6b19-40cb-b994-1f588df4e07d",
+       "rect": {
+        "l": 749,
+        "t": 341,
+        "r": 862,
+        "b": 359,
+        "w": 113,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Shapla Residential Park",
+       "href": "/projects/d5daa87f-5477-4b3c-9694-603c3312b729",
+       "rect": {
+        "l": 710,
+        "t": 383,
+        "r": 862,
+        "b": 401,
+        "w": 152,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Payment",
+       "href": "/financial/payments/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+       "rect": {
+        "l": 418,
+        "t": 598,
+        "r": 471,
+        "b": 615,
+        "w": 53,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "tabCount": 5,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1280x720.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1280,
+     "vh": 720,
+     "scrollH": 720,
+     "url": "/financial/installments?q=zzz-no-such-installment-999",
+     "h1": "Installments",
+     "summaryCards": [],
+     "summaryText": [
+      "Financial"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 207,
+       "r": 619,
+       "b": 243,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": "zzz-no-such-installment-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 877,
+        "t": 211,
+        "r": 915,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 919,
+        "t": 211,
+        "r": 978,
+        "b": 239,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 982,
+        "t": 211,
+        "r": 1060,
+        "b": 239,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1074,
+        "t": 211,
+        "r": 1113,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1117,
+        "t": 211,
+        "r": 1165,
+        "b": 239,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1169,
+        "t": 211,
+        "r": 1232,
+        "b": 239,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": false
+     },
+     "tableWrap": null,
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "FinancialInstallmentsManage scheduled customer installment paymentsAllActiveCancelledAllPaidUnpaidNo matching installmentsNo installments found for “zzz-no-such-installment-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1248,
+       "b": 178,
+       "w": 962,
+       "h": 73
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/installments?page=999999",
+    "h1": null
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 1,
+    "bad": []
+   }
+  },
+  "1280x800": {
+   "viewport": "1280x800",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ],
+   "base": {
+    "facts": {
+     "vw": 1280,
+     "vh": 800,
+     "scrollH": 1888,
+     "url": "/financial/installments",
+     "h1": "Installments",
+     "summaryCards": [
+      "Total3460",
+      "Active2200",
+      "Cancelled1260",
+      "No.BMRCustomerAmountPaidOutstandingStatusPayment state#3BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#4BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#5BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#6BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#7BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#8BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#9BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#10BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#11BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#12BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#13BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#14BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#15BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#16BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#17BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#18BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#19BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#20BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#21BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#22BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#23BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#24BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#25BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#26BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#27BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#28BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#29BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#30BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#31BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#32BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#4ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#5ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#6ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#7ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#8ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#9ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#10ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#11ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#12ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#13ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#14ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#15ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#16ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#17ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#18ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#19ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#20ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#21ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#22ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#23ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#24ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#25ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#26ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#27ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#28ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#29ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#30ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#31ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#32ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details3460 results · page 1 of 11612…116Next"
+     ],
+     "summaryText": [
+      "Financial",
+      "Total",
+      "3460",
+      "Active",
+      "2200",
+      "Cancelled",
+      "1260"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 293,
+       "r": 619,
+       "b": 329,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 877,
+        "t": 297,
+        "r": 915,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 919,
+        "t": 297,
+        "r": 978,
+        "b": 325,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 982,
+        "t": 297,
+        "r": 1060,
+        "b": 325,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1074,
+        "t": 297,
+        "r": 1113,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1117,
+        "t": 297,
+        "r": 1165,
+        "b": 325,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1169,
+        "t": 297,
+        "r": 1232,
+        "b": 325,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?&sort=paid_amount&sortDir=asc",
+       "rect": {
+        "l": 850,
+        "t": 369,
+        "r": 920,
+        "b": 385,
+        "w": 69,
+        "h": 16
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1337,
+       "b": 1760,
+       "w": 1050,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "tableWrap": {
+      "display": "block",
+      "overflowX": "auto",
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1247,
+       "b": 1760,
+       "w": 960,
+       "h": 1401
+      },
+      "visible": true
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "detailsBtns": [
+       "#3",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+       "rect": {
+        "l": 416,
+        "t": 409,
+        "r": 475,
+        "b": 427,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "3460 results · page 1 of 116 1 2 … 116 Next",
+      "rect": {
+       "l": 287,
+       "t": 1760,
+       "r": 1247,
+       "b": 1807,
+       "w": 960,
+       "h": 47
+      },
+      "visible": true
+     },
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1248,
+       "b": 172,
+       "w": 962,
+       "h": 73
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [
+      {
+       "tag": "A",
+       "label": "Payment state",
+       "left": 1204,
+       "right": 1317,
+       "clippedByAncestor": true
+      }
+     ],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [
+      {
+       "tag": "DIV",
+       "cls": "hidden overflow-x-auto lg:block",
+       "scrollW": 1050,
+       "clientW": 960
+      }
+     ],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 800,
+       "h": 800,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1026,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Unpaid",
+       "h": 28,
+       "w": 63
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1280,
+      "h": 800,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1280x800.png"
+   },
+   "sort": {
+    "url": "http://localhost:3000/financial/installments?&sort=installment_no&sortDir=asc"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1280,
+     "vh": 800,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Installment Details#1 · BMR 228"
+      }
+     ],
+     "state": "open",
+     "title": "Installment Details#1 · BMR 228",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1280,
+      "b": 800,
+      "w": 1280,
+      "h": 800
+     },
+     "panelRect": {
+      "l": 384,
+      "t": 93,
+      "r": 896,
+      "b": 707,
+      "w": 512,
+      "h": 614
+     },
+     "panel": {
+      "scrollH": 612,
+      "clientH": 612,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 385,
+       "t": 151,
+       "r": 895,
+       "b": 706,
+       "w": 510,
+       "h": 555
+      },
+      "scrollH": 555,
+      "clientH": 555,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Installment Details#1 · BMR 228",
+      "ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000",
+      "BMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PM",
+      "BMRBMR 228",
+      "CustomerMahmuda Khatun",
+      "ProjectShapla Residential Park",
+      "Position#1 of 50",
+      "RecordedSep 10, 2026, 09:04 PM",
+      "Schedule generatedSep 10, 2026, 09:04 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Installment Details#1 · BMR 228ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000"
+     },
+     "recordBtn": null,
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 855,
+        "t": 106,
+        "r": 887,
+        "b": 138,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 228",
+       "href": "/bmrs/71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+       "rect": {
+        "l": 804,
+        "t": 339,
+        "r": 862,
+        "b": 357,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mahmuda Khatun",
+       "href": "/customers/9b2c342f-6b19-40cb-b994-1f588df4e07d",
+       "rect": {
+        "l": 749,
+        "t": 381,
+        "r": 862,
+        "b": 399,
+        "w": 113,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Shapla Residential Park",
+       "href": "/projects/d5daa87f-5477-4b3c-9694-603c3312b729",
+       "rect": {
+        "l": 710,
+        "t": 423,
+        "r": 862,
+        "b": 441,
+        "w": 152,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Payment",
+       "href": "/financial/payments/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+       "rect": {
+        "l": 418,
+        "t": 638,
+        "r": 471,
+        "b": 655,
+        "w": 53,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "tabCount": 5,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1280x800.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1280,
+     "vh": 800,
+     "scrollH": 800,
+     "url": "/financial/installments?q=zzz-no-such-installment-999",
+     "h1": "Installments",
+     "summaryCards": [],
+     "summaryText": [
+      "Financial"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 201,
+       "r": 619,
+       "b": 237,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": "zzz-no-such-installment-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 877,
+        "t": 205,
+        "r": 915,
+        "b": 233,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 919,
+        "t": 205,
+        "r": 978,
+        "b": 233,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 982,
+        "t": 205,
+        "r": 1060,
+        "b": 233,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1074,
+        "t": 205,
+        "r": 1113,
+        "b": 233,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1117,
+        "t": 205,
+        "r": 1165,
+        "b": 233,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1169,
+        "t": 205,
+        "r": 1232,
+        "b": 233,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": false
+     },
+     "tableWrap": null,
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "FinancialInstallmentsManage scheduled customer installment paymentsAllActiveCancelledAllPaidUnpaidNo matching installmentsNo installments found for “zzz-no-such-installment-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1248,
+       "b": 172,
+       "w": 962,
+       "h": 73
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/installments?page=999999",
+    "h1": null
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 1,
+    "bad": []
+   }
+  },
+  "1536x864": {
+   "viewport": "1536x864",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ],
+   "base": {
+    "facts": {
+     "vw": 1536,
+     "vh": 864,
+     "scrollH": 1888,
+     "url": "/financial/installments",
+     "h1": "Installments",
+     "summaryCards": [
+      "Total3460",
+      "Active2200",
+      "Cancelled1260",
+      "No.BMRCustomerAmountPaidOutstandingStatusPayment state#3BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#4BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#5BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#6BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#7BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#8BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#9BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#10BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#11BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#12BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#13BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#14BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#15BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#16BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#17BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#18BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#19BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#20BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#21BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#22BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#23BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#24BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#25BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#26BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#27BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#28BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#29BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#30BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#31BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#32BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#4ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#5ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#6ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#7ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#8ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#9ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#10ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#11ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#12ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#13ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#14ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#15ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#16ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#17ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#18ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#19ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#20ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#21ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#22ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#23ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#24ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#25ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#26ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#27ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#28ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#29ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#30ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#31ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#32ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details3460 results · page 1 of 11612…116Next"
+     ],
+     "summaryText": [
+      "Financial",
+      "Total",
+      "3460",
+      "Active",
+      "2200",
+      "Cancelled",
+      "1260"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 293,
+       "r": 619,
+       "b": 329,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1133,
+        "t": 297,
+        "r": 1171,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 1175,
+        "t": 297,
+        "r": 1234,
+        "b": 325,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 1238,
+        "t": 297,
+        "r": 1316,
+        "b": 325,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1330,
+        "t": 297,
+        "r": 1369,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1373,
+        "t": 297,
+        "r": 1421,
+        "b": 325,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1425,
+        "t": 297,
+        "r": 1488,
+        "b": 325,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?&sort=paid_amount&sortDir=asc",
+       "rect": {
+        "l": 936,
+        "t": 369,
+        "r": 1023,
+        "b": 385,
+        "w": 87,
+        "h": 16
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1503,
+       "b": 1760,
+       "w": 1216,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "tableWrap": {
+      "display": "block",
+      "overflowX": "auto",
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1503,
+       "b": 1760,
+       "w": 1216,
+       "h": 1401
+      },
+      "visible": true
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "detailsBtns": [
+       "#3",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+       "rect": {
+        "l": 434,
+        "t": 409,
+        "r": 492,
+        "b": 427,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "3460 results · page 1 of 116 1 2 … 116 Next",
+      "rect": {
+       "l": 287,
+       "t": 1760,
+       "r": 1503,
+       "b": 1807,
+       "w": 1216,
+       "h": 47
+      },
+      "visible": true
+     },
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1504,
+       "b": 172,
+       "w": 1218,
+       "h": 73
+      },
+      "scrollW": 1218,
+      "clientW": 1218
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 864,
+       "h": 864,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1282,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Unpaid",
+       "h": 28,
+       "w": 63
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1536,
+      "h": 864,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1536x864.png"
+   },
+   "sort": {
+    "url": "http://localhost:3000/financial/installments?&sort=installment_no&sortDir=asc"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1536,
+     "vh": 864,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Installment Details#1 · BMR 228"
+      }
+     ],
+     "state": "open",
+     "title": "Installment Details#1 · BMR 228",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1536,
+      "b": 864,
+      "w": 1536,
+      "h": 864
+     },
+     "panelRect": {
+      "l": 512,
+      "t": 125,
+      "r": 1024,
+      "b": 739,
+      "w": 512,
+      "h": 614
+     },
+     "panel": {
+      "scrollH": 612,
+      "clientH": 612,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 513,
+       "t": 183,
+       "r": 1023,
+       "b": 738,
+       "w": 510,
+       "h": 555
+      },
+      "scrollH": 555,
+      "clientH": 555,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Installment Details#1 · BMR 228",
+      "ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000",
+      "BMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PM",
+      "BMRBMR 228",
+      "CustomerMahmuda Khatun",
+      "ProjectShapla Residential Park",
+      "Position#1 of 50",
+      "RecordedSep 10, 2026, 09:04 PM",
+      "Schedule generatedSep 10, 2026, 09:04 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Installment Details#1 · BMR 228ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000"
+     },
+     "recordBtn": null,
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 983,
+        "t": 138,
+        "r": 1015,
+        "b": 170,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 228",
+       "href": "/bmrs/71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+       "rect": {
+        "l": 932,
+        "t": 371,
+        "r": 990,
+        "b": 389,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mahmuda Khatun",
+       "href": "/customers/9b2c342f-6b19-40cb-b994-1f588df4e07d",
+       "rect": {
+        "l": 877,
+        "t": 413,
+        "r": 990,
+        "b": 431,
+        "w": 113,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Shapla Residential Park",
+       "href": "/projects/d5daa87f-5477-4b3c-9694-603c3312b729",
+       "rect": {
+        "l": 838,
+        "t": 455,
+        "r": 990,
+        "b": 473,
+        "w": 152,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Payment",
+       "href": "/financial/payments/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+       "rect": {
+        "l": 546,
+        "t": 670,
+        "r": 599,
+        "b": 687,
+        "w": 53,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "tabCount": 5,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1536x864.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1536,
+     "vh": 864,
+     "scrollH": 864,
+     "url": "/financial/installments?q=zzz-no-such-installment-999",
+     "h1": "Installments",
+     "summaryCards": [],
+     "summaryText": [
+      "Financial"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 207,
+       "r": 619,
+       "b": 243,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": "zzz-no-such-installment-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1133,
+        "t": 211,
+        "r": 1171,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 1175,
+        "t": 211,
+        "r": 1234,
+        "b": 239,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 1238,
+        "t": 211,
+        "r": 1316,
+        "b": 239,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1330,
+        "t": 211,
+        "r": 1369,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1373,
+        "t": 211,
+        "r": 1421,
+        "b": 239,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1425,
+        "t": 211,
+        "r": 1488,
+        "b": 239,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": false
+     },
+     "tableWrap": null,
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "FinancialInstallmentsManage scheduled customer installment paymentsAllActiveCancelledAllPaidUnpaidNo matching installmentsNo installments found for “zzz-no-such-installment-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1504,
+       "b": 178,
+       "w": 1218,
+       "h": 73
+      },
+      "scrollW": 1218,
+      "clientW": 1218
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/installments?page=999999",
+    "h1": null
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 1,
+    "bad": []
+   }
+  },
+  "1920x1080": {
+   "viewport": "1920x1080",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ],
+   "base": {
+    "facts": {
+     "vw": 1920,
+     "vh": 1080,
+     "scrollH": 1888,
+     "url": "/financial/installments",
+     "h1": "Installments",
+     "summaryCards": [
+      "Total3460",
+      "Active2200",
+      "Cancelled1260",
+      "No.BMRCustomerAmountPaidOutstandingStatusPayment state#3BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#4BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#5BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#6BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#7BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#8BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#9BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#10BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#11BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#12BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#13BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#14BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#15BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#16BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#17BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#18BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#19BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#20BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#21BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#22BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#23BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#24BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#25BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#26BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#27BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#28BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#29BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#30BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#31BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#32BMR 232Tanvir Ahmed৳1,10,000৳0৳1,10,000ActiveUnpaid#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#4ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#5ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#6ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#7ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#8ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#9ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#10ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#11ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#12ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#13ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#14ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#15ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#16ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#17ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#18ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#19ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#20ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#21ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#22ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#23ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#24ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#25ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#26ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#27ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#28ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#29ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#30ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#31ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details#32ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details3460 results · page 1 of 11612…116Next"
+     ],
+     "summaryText": [
+      "Financial",
+      "Total",
+      "3460",
+      "Active",
+      "2200",
+      "Cancelled",
+      "1260"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 293,
+       "r": 619,
+       "b": 329,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1517,
+        "t": 297,
+        "r": 1555,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 1559,
+        "t": 297,
+        "r": 1618,
+        "b": 325,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 1622,
+        "t": 297,
+        "r": 1700,
+        "b": 325,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?sortDir=asc",
+       "rect": {
+        "l": 1714,
+        "t": 297,
+        "r": 1753,
+        "b": 325,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1757,
+        "t": 297,
+        "r": 1805,
+        "b": 325,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1809,
+        "t": 297,
+        "r": 1872,
+        "b": 325,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?&sort=paid_amount&sortDir=asc",
+       "rect": {
+        "l": 1135,
+        "t": 369,
+        "r": 1262,
+        "b": 385,
+        "w": 127,
+        "h": 16
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1887,
+       "b": 1760,
+       "w": 1600,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "tableWrap": {
+      "display": "block",
+      "overflowX": "auto",
+      "rect": {
+       "l": 287,
+       "t": 359,
+       "r": 1887,
+       "b": 1760,
+       "w": 1600,
+       "h": 1401
+      },
+      "visible": true
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "#3ActiveUnpaidBMRBMR 232CustomerTanvir AhmedAmount৳1,10,000Paid৳0Outstanding৳1,10,000Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "detailsBtns": [
+       "#3",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/4379910b-f0a6-4798-a46b-778d2da375a8",
+       "rect": {
+        "l": 474,
+        "t": 409,
+        "r": 532,
+        "b": 427,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "3460 results · page 1 of 116 1 2 … 116 Next",
+      "rect": {
+       "l": 287,
+       "t": 1760,
+       "r": 1887,
+       "b": 1807,
+       "w": 1600,
+       "h": 47
+      },
+      "visible": true
+     },
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1888,
+       "b": 172,
+       "w": 1602,
+       "h": 73
+      },
+      "scrollW": 1602,
+      "clientW": 1602
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 1080,
+       "h": 1080,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1666,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Unpaid",
+       "h": 28,
+       "w": 63
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1920,
+      "h": 1080,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1920x1080.png"
+   },
+   "sort": {
+    "url": "http://localhost:3000/financial/installments?&sort=installment_no&sortDir=asc"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1920,
+     "vh": 1080,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Installment Details#1 · BMR 228"
+      }
+     ],
+     "state": "open",
+     "title": "Installment Details#1 · BMR 228",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1920,
+      "b": 1080,
+      "w": 1920,
+      "h": 1080
+     },
+     "panelRect": {
+      "l": 704,
+      "t": 233,
+      "r": 1216,
+      "b": 847,
+      "w": 512,
+      "h": 614
+     },
+     "panel": {
+      "scrollH": 612,
+      "clientH": 612,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 705,
+       "t": 291,
+       "r": 1215,
+       "b": 846,
+       "w": 510,
+       "h": 555
+      },
+      "scrollH": 555,
+      "clientH": 555,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Installment Details#1 · BMR 228",
+      "ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000",
+      "BMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PM",
+      "BMRBMR 228",
+      "CustomerMahmuda Khatun",
+      "ProjectShapla Residential Park",
+      "Position#1 of 50",
+      "RecordedSep 10, 2026, 09:04 PM",
+      "Schedule generatedSep 10, 2026, 09:04 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Installment Details#1 · BMR 228ActivePaidAmount৳65,000Paid৳65,000Outstanding৳0ContextBMRBMR 228CustomerMahmuda KhatunProjectShapla Residential ParkPosition#1 of 50RecordedSep 10, 2026, 09:04 PMSchedule generatedSep 10, 2026, 09:04 PMPayment historyPaymentSep 11, 2026Cash৳65,000"
+     },
+     "recordBtn": null,
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 1175,
+        "t": 246,
+        "r": 1207,
+        "b": 278,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 228",
+       "href": "/bmrs/71eb9f75-8107-498d-9f8e-b5a70c4aa429",
+       "rect": {
+        "l": 1124,
+        "t": 479,
+        "r": 1182,
+        "b": 497,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mahmuda Khatun",
+       "href": "/customers/9b2c342f-6b19-40cb-b994-1f588df4e07d",
+       "rect": {
+        "l": 1069,
+        "t": 521,
+        "r": 1182,
+        "b": 539,
+        "w": 113,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Shapla Residential Park",
+       "href": "/projects/d5daa87f-5477-4b3c-9694-603c3312b729",
+       "rect": {
+        "l": 1030,
+        "t": 563,
+        "r": 1182,
+        "b": 581,
+        "w": 152,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Payment",
+       "href": "/financial/payments/ccdcff21-b2eb-47e1-b890-fdbebfc0ab83",
+       "rect": {
+        "l": 738,
+        "t": 778,
+        "r": 791,
+        "b": 795,
+        "w": 53,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "tabCount": 5,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1920x1080.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1920,
+     "vh": 1080,
+     "scrollH": 1080,
+     "url": "/financial/installments?q=zzz-no-such-installment-999",
+     "h1": "Installments",
+     "summaryCards": [],
+     "summaryText": [
+      "Financial"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 299,
+       "t": 207,
+       "r": 619,
+       "b": 243,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "Search BMR number or customer…",
+      "value": "zzz-no-such-installment-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1517,
+        "t": 211,
+        "r": 1555,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": "true"
+      },
+      {
+       "label": "Active",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=ACTIVE&sortDir=asc",
+       "rect": {
+        "l": 1559,
+        "t": 211,
+        "r": 1618,
+        "b": 239,
+        "w": 58,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&status=CANCELLED&sortDir=asc",
+       "rect": {
+        "l": 1622,
+        "t": 211,
+        "r": 1700,
+        "b": 239,
+        "w": 78,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "All",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&sortDir=asc",
+       "rect": {
+        "l": 1714,
+        "t": 211,
+        "r": 1753,
+        "b": 239,
+        "w": 39,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=PAID&sortDir=asc",
+       "rect": {
+        "l": 1757,
+        "t": 211,
+        "r": 1805,
+        "b": 239,
+        "w": 48,
+        "h": 28
+       },
+       "current": null
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/installments?q=zzz-no-such-installment-999&paymentState=UNPAID&sortDir=asc",
+       "rect": {
+        "l": 1809,
+        "t": 211,
+        "r": 1872,
+        "b": 239,
+        "w": 63,
+        "h": 28
+       },
+       "current": null
+      }
+     ],
+     "desktopTable": {
+      "present": false
+     },
+     "tableWrap": null,
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "FinancialInstallmentsManage scheduled customer installment paymentsAllActiveCancelledAllPaidUnpaidNo matching installmentsNo installments found for “zzz-no-such-installment-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "notFound": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1888,
+       "b": 178,
+       "w": 1602,
+       "h": 73
+      },
+      "scrollW": 1602,
+      "clientW": 1602
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/installments?page=999999",
+    "h1": null
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 1,
+    "bad": []
+   }
+  }
+ },
+ "problems": [
+  {
+   "viewport": "1280x720",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ]
+  },
+  {
+   "viewport": "1280x800",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ]
+  },
+  {
+   "viewport": "1536x864",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ]
+  },
+  {
+   "viewport": "1920x1080",
+   "orientation": "desktop",
+   "problems": [
+    "desktop:edge-huge-no-h1 (blank/error boundary)",
+    "ledger:pageerror:Requested range not satisfiable"
+   ]
+  }
+ ],
+ "ledgers": [
+  {
+   "viewport": "1280x720",
+   "ce": 0,
+   "pe": 1,
+   "bad": []
+  },
+  {
+   "viewport": "1280x800",
+   "ce": 0,
+   "pe": 1,
+   "bad": []
+  },
+  {
+   "viewport": "1536x864",
+   "ce": 0,
+   "pe": 1,
+   "bad": []
+  },
+  {
+   "viewport": "1920x1080",
+   "ce": 0,
+   "pe": 1,
+   "bad": []
+  }
+ ],
+ "generatedAt": "2026-09-28T17:52:59.732Z"
+}

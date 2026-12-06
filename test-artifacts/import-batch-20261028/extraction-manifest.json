@@ -1,0 +1,5455 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "import-batch-20261028",
+  "status": "DRAFT_PENDING_APPROVAL",
+  "generated_at": "2026-10-27T21:18:26.652587+00:00",
+  "source": {
+    "file_name": "CamScanner 10-27-2026 00.12.pdf",
+    "sha256": "e39e6b159cb09712ef2a34471cd38adee38dde1d239779de74b73da4fc7b8fd2",
+    "page_count": 15,
+    "text_layer": "absent (CamScanner scan; 10-character watermark only)",
+    "extraction_method": "page rendering + visual transcription; Windows OCR only supports en-US, so no automated Bengali OCR was used"
+  },
+  "document": {
+    "company_name_bn": "মিস ফালাহ প্রপার্টিজ (প্রা.) লি:",
+    "company_name_en": "MIS FALAH PROPERTIES (PVT.) LTD.",
+    "address_bn": "প্রধান কার্যালয় কুম নং-০১, ৪র্থ তলা শাহ আমানত সিটি, কপোর্স সুপার মার্কেট, জুবলী রোড, চট্টগ্রাম। ফোন:- ৬১৪০৬৩",
+    "registration_bn": "রেজিস্ট্রেশন নং-চট্ট নং ৫৩০৯ অব ২০০৫ ইং",
+    "document_types": [
+      "প্রথম প্যাকেজের হিসাব দাখিলা (First package account statement)",
+      "টোলফার কৃত প্লটের হিসাব দাখিলা (Transferred plot account statement)",
+      "ট্রান্সফারকৃত প্লটের হিসাব দাখিলা (Transferred plot account statement)"
+    ],
+    "statement_year_context": "2004-2010 (dates printed as DD/MM/YY; two-digit years normalized only where unambiguous)"
+  },
+  "counts": {
+    "pages_processed": 15,
+    "distinct_customers": 13,
+    "distinct_bmr_accounts": 13,
+    "standard_first_package_accounts": 10,
+    "transferred_or_cancelled_accounts": 3,
+    "property_references": 17,
+    "unambiguous_plots": 16,
+    "ambiguous_plot_references": 1,
+    "bookings": 13,
+    "payment_table_rows": 243,
+    "installment_rows_excluding_adjustments": 236,
+    "covered_installment_units": "419.0",
+    "uncertainty_flags": 226,
+    "uncertain_rows": 120,
+    "same_name_not_merged_pairs": 1,
+    "potential_duplicate_references": 4,
+    "shared_imr_values_across_accounts": 4
+  },
+  "financial_summary": {
+    "booking_amount_total_bdt": "315000",
+    "installment_amount_total_bdt": "1177355",
+    "outside_table_cheque_notes_total_bdt": "94000",
+    "forfeiture_total_bdt": "2350",
+    "refund_total_bdt": "23080",
+    "all_extracted_amount_rows_total_bdt": "1296785",
+    "note": "These are sums of amounts written on the pages, not confirmed cash received. Grouped rows, uncertain handwritten amounts, forfeiture and refund entries are included only as indicated. Source-printed totals are kept separately per account."
+  },
+  "accounts": [
+    {
+      "import_ref": "PDF-P01-BMR101",
+      "source_pages": [
+        1,
+        2
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মিসেস ইসমত আরা হাসনাত",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "আবু হাসনাত শহীদ",
+        "address_bn": "ফিরিঙ্গী বাজার, চট্টগ্রাম",
+        "phone_raw": "638638"
+      },
+      "bmr": {
+        "printed_bmr": "101",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "01/12/04",
+        "booking_amount_bdt": "20000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "৪৬/এ",
+          "plot_number": "46",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "8 (চার)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2080773",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "01/01/05",
+          "imr_raw": "01",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2080873",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "01/02/05",
+          "imr_raw": "12",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2080979",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/03/05",
+          "imr_raw": "50",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2281409",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "23/08/05",
+          "imr_raw": "88",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2281508",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/09/05",
+          "imr_raw": "165",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2281675",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "08/06/05",
+          "imr_raw": "299",
+          "source_page": 1,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2281762",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "08/07/05",
+          "imr_raw": "420",
+          "source_page": 1,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2408865",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "28/03/05",
+          "imr_raw": "487",
+          "source_page": 1,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0240849",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/09/05",
+          "imr_raw": "628",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "02403070",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "08/10/05",
+          "imr_raw": "1016",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "11",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2403149",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/11/05",
+          "imr_raw": "1199",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "12",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2403238",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/12/05",
+          "imr_raw": "1409",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "13",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2403334",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/01/06",
+          "imr_raw": "1602",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "14",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "06/02/06",
+          "imr_raw": "1795",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "15",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2490118",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "08/03/06",
+          "imr_raw": "1963",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "16",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2492215",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/08/06",
+          "imr_raw": "2158",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "17",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2492340",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "30/08/06",
+          "imr_raw": "2326",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "18",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2610019",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "06/06/06",
+          "imr_raw": "2526",
+          "source_page": 1,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "19",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2610140",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/07/06",
+          "imr_raw": "2668",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "20",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2610169",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "07/08/06",
+          "imr_raw": "2872",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "21",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2781305",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/09/06",
+          "imr_raw": "2956",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "22",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2781397",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "03/10/06",
+          "imr_raw": "3112",
+          "source_page": 1,
+          "flags": []
+        },
+        {
+          "installment_range": "23",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "3711706",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/11/06",
+          "imr_raw": "3281",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "24",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "02/12/06",
+          "imr_raw": "3376",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "25",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": null,
+          "imr_raw": "3405",
+          "source_page": 2,
+          "flags": [
+            "missing_date"
+          ]
+        },
+        {
+          "installment_range": "26-29",
+          "amount_bdt": "11200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2942649",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": null,
+          "imr_raw": "3622",
+          "source_page": 2,
+          "flags": [
+            "grouped_range",
+            "missing_date"
+          ]
+        },
+        {
+          "installment_range": "30-31",
+          "amount_bdt": "5600",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "16/06/07",
+          "imr_raw": "4108",
+          "source_page": 2,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "32-34",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "1/08/07",
+          "imr_raw": "4231",
+          "source_page": 2,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "35",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "03/11/07",
+          "imr_raw": "4318",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "36",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "24/01/08",
+          "imr_raw": "4458",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "37",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "23/02/08",
+          "imr_raw": "4486",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "38",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "03/05/08",
+          "imr_raw": "4576",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "39",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "05/07/08",
+          "imr_raw": "4575",
+          "source_page": 2,
+          "flags": [
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "40",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "30/08/08",
+          "imr_raw": "4725",
+          "source_page": 2,
+          "flags": []
+        },
+        {
+          "installment_range": "41",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "5120",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        },
+        {
+          "installment_range": "42",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "6444",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        },
+        {
+          "installment_range": "43",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "6486",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        },
+        {
+          "installment_range": "44",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "7082",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        },
+        {
+          "installment_range": "45",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "7186",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        },
+        {
+          "installment_range": "46-47",
+          "amount_bdt": "4200",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "7296",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "48-49",
+          "amount_bdt": "4200",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "7480",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "50",
+          "amount_bdt": "2600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "7609",
+          "source_page": 2,
+          "flags": [
+            "handwritten",
+            "bengali_digits",
+            "amount_differs_from_2800"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": "280800",
+      "extra": {
+        "booking_date_interpretation": "01/12/2004 (4-digit year not printed)",
+        "katha_conflict": "Printed Western digit looks like 8, but the Bengali word reads চার (four).",
+        "source_total_note": "Handwritten total ২৮০,৮০০ does not equal the extracted installment sum ১৩৬,০০০; it is likely the total contract price, not money received."
+      },
+      "payment_row_count": 42,
+      "installment_rows": 42,
+      "covered_installments": "50",
+      "extracted_amount_total_bdt": "136000",
+      "installment_amount_total_bdt": "136000",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 17,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P03-BMR105",
+      "source_pages": [
+        3,
+        4
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মো: রমজান আলী",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "হাজী সোলতান আহমদ",
+        "address_bn": "ও আর নিজাম রোড, চট্টগ্রাম",
+        "phone_raw": "01819626778"
+      },
+      "bmr": {
+        "printed_bmr": "105",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "১০/১২/০৪",
+        "booking_amount_bdt": "15000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "৩২৯/এ",
+          "plot_number": "329",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "৩ (তিন)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/12/08",
+          "imr_raw": "06",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/02/09",
+          "imr_raw": "19",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "18/03/09",
+          "imr_raw": "49",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/08/09",
+          "imr_raw": "111",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/09/09",
+          "imr_raw": "205",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/05/09",
+          "imr_raw": "304",
+          "source_page": 3,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/06/09",
+          "imr_raw": "424",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "23/08/09",
+          "imr_raw": "724",
+          "source_page": 3,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/09/09",
+          "imr_raw": "938",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/10/09",
+          "imr_raw": "1129",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "11",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/11/09",
+          "imr_raw": "1306",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "12",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/12/09",
+          "imr_raw": "1481",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "13",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "31/01/10",
+          "imr_raw": "1650",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "14",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/02/10",
+          "imr_raw": "1809",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "15",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/03/10",
+          "imr_raw": "2102",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "16",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/08/10",
+          "imr_raw": "2268",
+          "source_page": 3,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "17",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/09/10",
+          "imr_raw": "2471",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "18",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/05/10",
+          "imr_raw": "2685",
+          "source_page": 3,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "19",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/07/10",
+          "imr_raw": "2815",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "20",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "31/08/10",
+          "imr_raw": "2945",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "21",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/09/10",
+          "imr_raw": "3079",
+          "source_page": 3,
+          "flags": []
+        },
+        {
+          "installment_range": "22",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "31/10/07",
+          "imr_raw": "3219",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "23",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/11/07",
+          "imr_raw": "3367",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "24",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/12/07",
+          "imr_raw": "3499",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "25",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/01/08",
+          "imr_raw": "3617",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "26",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/02/08",
+          "imr_raw": "3713",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "27",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/03/08",
+          "imr_raw": "3835",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "28",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/04/08",
+          "imr_raw": "3935",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "29",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "31/05/08",
+          "imr_raw": "4004",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "30",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/06/08",
+          "imr_raw": "4147",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "31",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/07/08",
+          "imr_raw": "4198",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "32",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "01/09/08",
+          "imr_raw": "4233",
+          "source_page": 4,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "33",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "06/10/08",
+          "imr_raw": "4280",
+          "source_page": 4,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "34",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/11/08",
+          "imr_raw": "4337",
+          "source_page": 4,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "35-36",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/03/08",
+          "imr_raw": "4419",
+          "source_page": 4,
+          "flags": [
+            "grouped_range",
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "37",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/02/08",
+          "imr_raw": "4451",
+          "source_page": 4,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "38",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "1/03/08",
+          "imr_raw": "4517",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "39",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/08/08",
+          "imr_raw": "4572",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "40",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/04/08",
+          "imr_raw": "4599",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "41",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/04/08",
+          "imr_raw": "4615",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "42",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/07/08",
+          "imr_raw": "4670",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "43",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/04/08",
+          "imr_raw": "4690",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "44",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "11/10/08",
+          "imr_raw": "4791",
+          "source_page": 4,
+          "flags": []
+        },
+        {
+          "installment_range": "45",
+          "amount_bdt": "11",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29.??.??",
+          "imr_raw": "5017",
+          "source_page": 4,
+          "flags": [
+            "handwritten",
+            "amount_illegible",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "46",
+          "amount_bdt": "11",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "20.2.??",
+          "imr_raw": "2444",
+          "source_page": 4,
+          "flags": [
+            "handwritten",
+            "amount_illegible",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "47",
+          "amount_bdt": "11",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.6.??",
+          "imr_raw": "622",
+          "source_page": 4,
+          "flags": [
+            "handwritten",
+            "amount_illegible",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "48",
+          "amount_bdt": "11",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28.4.??",
+          "imr_raw": "1720",
+          "source_page": 4,
+          "flags": [
+            "handwritten",
+            "amount_illegible",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "49",
+          "amount_bdt": "11",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "4.10.??",
+          "imr_raw": "2035",
+          "source_page": 4,
+          "flags": [
+            "handwritten",
+            "amount_illegible",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows 1-49 are present; installment 50 is absent.",
+        "booking_amount_note": "Header reads ১৫,০০০ (15,000); an earlier working note said 12,000 and is corrected here."
+      },
+      "payment_row_count": 48,
+      "installment_rows": 48,
+      "covered_installments": "49",
+      "extracted_amount_total_bdt": "92455",
+      "installment_amount_total_bdt": "92455",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 14,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P05-BMR107",
+      "source_pages": [
+        5
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মো: মহসীন",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "ওয়াকিল আহমদ",
+        "address_bn": "দ: রাজানগর, দামাইর হাট",
+        "phone_raw": null
+      },
+      "bmr": {
+        "printed_bmr": "107",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "11/12/04",
+        "booking_amount_bdt": "15000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "৩৮৮/এ",
+          "plot_number": "388",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "৩ (তিন)",
+      "payment_rows": [
+        {
+          "installment_range": "01-03",
+          "amount_bdt": "6000",
+          "method_raw": "CHEQUE",
+          "reference_raw": "3509300",
+          "bank_raw": "Agrani Bank New Market",
+          "date_raw": "07/02/05",
+          "imr_raw": "16",
+          "source_page": 5,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "3000",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/03/05",
+          "imr_raw": "52",
+          "source_page": 5,
+          "flags": []
+        },
+        {
+          "installment_range": "05-17",
+          "amount_bdt": "27000",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "01/08/05",
+          "imr_raw": "595",
+          "source_page": 5,
+          "flags": [
+            "grouped_range",
+            "amount_not_divisible_by_2100"
+          ]
+        },
+        {
+          "installment_range": "18-26",
+          "amount_bdt": "19000",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/07/07",
+          "imr_raw": "4151",
+          "source_page": 5,
+          "flags": [
+            "grouped_range",
+            "amount_not_divisible_by_2100"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Only rows 1-26 appear; installments 27-50 are absent.",
+        "amount_note": "Installment amounts are variable (6000/3000/27000/19000), incompatible with REMS's one fixed installment_amount per BMR."
+      },
+      "payment_row_count": 4,
+      "installment_rows": 4,
+      "covered_installments": "26",
+      "extracted_amount_total_bdt": "55000",
+      "installment_amount_total_bdt": "55000",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 3,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P06-BMR111",
+      "source_pages": [
+        6
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "আবুল হাশেম আজিজ",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মো: আদ্দুর রহমান",
+        "address_bn": "রাঙ্গুনিয়া, কদমতলী, চট্টগ্রাম",
+        "phone_raw": "৬৬০৯৫২"
+      },
+      "bmr": {
+        "printed_bmr": "111",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "13/12/04",
+        "booking_amount_bdt": "30000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৩৯৮/৩৯৯/এ",
+          "plot_number": "398, 399 (third 'এ' ambiguous)",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৬ (ছয়)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "1644962",
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "12/01/05",
+          "imr_raw": "05",
+          "source_page": 6,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "1694963",
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "28/02/05",
+          "imr_raw": "45",
+          "source_page": 6,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "06/08/05",
+          "imr_raw": "95",
+          "source_page": 6,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "16/05/05",
+          "imr_raw": "200",
+          "source_page": 6,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "09/08/05",
+          "imr_raw": "533",
+          "source_page": 6,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": null,
+          "imr_raw": null,
+          "source_page": 6,
+          "flags": [
+            "missing_date",
+            "missing_imr"
+          ]
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": null,
+          "imr_raw": null,
+          "source_page": 6,
+          "flags": [
+            "missing_date",
+            "missing_imr"
+          ]
+        },
+        {
+          "installment_range": "08-10",
+          "amount_bdt": "12600",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "20/11/05",
+          "imr_raw": "1276",
+          "source_page": 6,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "11-13",
+          "amount_bdt": "12600",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "12/03/06",
+          "imr_raw": "2082",
+          "source_page": 6,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "14-16",
+          "amount_bdt": "12600",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "27/06/06",
+          "imr_raw": "2699/2708",
+          "source_page": 6,
+          "flags": [
+            "grouped_range",
+            "imr_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "17-50",
+          "amount_bdt": "54600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": "ইসলামী ব্যাংক সি.এড",
+          "date_raw": "07/12/10",
+          "imr_raw": "3095",
+          "source_page": 6,
+          "flags": [
+            "grouped_range",
+            "range_amount_inconsistent",
+            "amount_not_divisible_by_4200"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "property_note": "Plot field 'এ/৩৯৮/৩৯৯/এ' contains two clear plot numbers and a trailing ambiguous 'এ'.",
+        "range_note": "17-50 is 34 installments but 54,600 equals only 13 x 4,200; the range is inconsistent."
+      },
+      "payment_row_count": 11,
+      "installment_rows": 11,
+      "covered_installments": "50",
+      "extracted_amount_total_bdt": "121800",
+      "installment_amount_total_bdt": "121800",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 6,
+      "property_count": 3,
+      "ambiguous_plot_units": 1
+    },
+    {
+      "import_ref": "PDF-P07-BMR113",
+      "source_pages": [
+        7
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মো: আনোয়ারুল আলম চৌধুরী",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মৃত শাহআলম চৌধুরী",
+        "address_bn": "রাজানগর, দামাইরহাট, রাঙ্গুনিয়া",
+        "phone_raw": "01818-017603"
+      },
+      "bmr": {
+        "printed_bmr": "113",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "14/12/04",
+        "booking_amount_bdt": "15000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৪১২",
+          "plot_number": "412",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/01/05",
+          "imr_raw": "09",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/02/05",
+          "imr_raw": "36",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/03/05",
+          "imr_raw": "83",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/04/05",
+          "imr_raw": "133",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/05/05",
+          "imr_raw": "261",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/07/05",
+          "imr_raw": "516",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/07/05",
+          "imr_raw": "517",
+          "source_page": 7,
+          "flags": [
+            "duplicate_date"
+          ]
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "22/08/05",
+          "imr_raw": "712",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/09/05",
+          "imr_raw": "923",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/10/05",
+          "imr_raw": "1126",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "11-12",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/01/06",
+          "imr_raw": "1296",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "13-15",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/03/06",
+          "imr_raw": "2112",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "16-18",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/08/06",
+          "imr_raw": "2273",
+          "source_page": 7,
+          "flags": [
+            "grouped_range",
+            "range_amount_inconsistent"
+          ]
+        },
+        {
+          "installment_range": "19",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/08/06",
+          "imr_raw": "2589",
+          "source_page": 7,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "20",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/09/06",
+          "imr_raw": "5052",
+          "source_page": 7,
+          "flags": [
+            "imr_jump"
+          ]
+        },
+        {
+          "installment_range": "21",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/10/06",
+          "imr_raw": "5133",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "22",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "31/12/06",
+          "imr_raw": "5310",
+          "source_page": 7,
+          "flags": []
+        },
+        {
+          "installment_range": "23-24",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "25/01/07",
+          "imr_raw": "5610",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "25-26",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/02/07",
+          "imr_raw": "6922",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "27-29",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "18/06/07",
+          "imr_raw": "8226",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "30-31",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/02/08",
+          "imr_raw": "8886",
+          "source_page": 7,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "32-34",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/06/08",
+          "imr_raw": "8540",
+          "source_page": 7,
+          "flags": [
+            "grouped_range",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "35-38",
+          "amount_bdt": "8400",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "25/12/??",
+          "imr_raw": "9679",
+          "source_page": 7,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "39-42",
+          "amount_bdt": "8400",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/12/??",
+          "imr_raw": "9084",
+          "source_page": 7,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "CHEQUE-NOTE-1",
+          "amount_bdt": "25000",
+          "method_raw": "CHEQUE",
+          "reference_raw": "9226483",
+          "bank_raw": "UCBL",
+          "date_raw": "25/12/??",
+          "imr_raw": null,
+          "source_page": 7,
+          "flags": [
+            "outside_table",
+            "handwritten",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "CHEQUE-NOTE-2",
+          "amount_bdt": "25000",
+          "method_raw": "CHEQUE",
+          "reference_raw": "02828482",
+          "bank_raw": "UCBL",
+          "date_raw": "02/02/08",
+          "imr_raw": null,
+          "source_page": 7,
+          "flags": [
+            "outside_table",
+            "handwritten"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows stop at 42; installments 43-50 are absent.",
+        "cheque_note": "Two separate UCBL cheques of 25,000 each are written below the table; their relationship to installment rows is not stated."
+      },
+      "payment_row_count": 26,
+      "installment_rows": 24,
+      "covered_installments": "42",
+      "extracted_amount_total_bdt": "140300",
+      "installment_amount_total_bdt": "90300",
+      "extra_amount_total_bdt": "50000",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 15,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P08-BMR114",
+      "source_pages": [
+        8
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মিসেস ছেনোয়ারা বেগম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "আলহাজ্ব জাহাঙ্গীর আলম",
+        "address_bn": "হালিমপুর, ঠাকুরছড়া, রাঙ্গুনিয়া",
+        "phone_raw": "01819-646547"
+      },
+      "bmr": {
+        "printed_bmr": "114",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "14/12/04",
+        "booking_amount_bdt": "15000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৪১১",
+          "plot_number": "411",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/01/05",
+          "imr_raw": "10",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/02/05",
+          "imr_raw": "37",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/03/05",
+          "imr_raw": "84",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/04/05",
+          "imr_raw": "135",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "30/05/05",
+          "imr_raw": "262",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/07/05",
+          "imr_raw": "518",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/07/05",
+          "imr_raw": "519",
+          "source_page": 8,
+          "flags": [
+            "duplicate_date"
+          ]
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "22/08/05",
+          "imr_raw": "716",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/09/05",
+          "imr_raw": "960",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/10/05",
+          "imr_raw": "1129",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "11-12",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/01/06",
+          "imr_raw": "1297",
+          "source_page": 8,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "13-15",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/03/06",
+          "imr_raw": "2113",
+          "source_page": 8,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "16-18",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/08/06",
+          "imr_raw": "2273",
+          "source_page": 8,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "19",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "09/05/06",
+          "imr_raw": "2589",
+          "source_page": 8,
+          "flags": [
+            "date_out_of_order",
+            "imr_shared_with_BMR113"
+          ]
+        },
+        {
+          "installment_range": "20",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/08/06",
+          "imr_raw": "2688",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "21",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/09/06",
+          "imr_raw": "6053",
+          "source_page": 8,
+          "flags": [
+            "imr_jump"
+          ]
+        },
+        {
+          "installment_range": "22",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/10/06",
+          "imr_raw": "6138",
+          "source_page": 8,
+          "flags": []
+        },
+        {
+          "installment_range": "23-24",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "25/01/07",
+          "imr_raw": "6611",
+          "source_page": 8,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "25-26",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/02/07",
+          "imr_raw": "4123",
+          "source_page": 8,
+          "flags": [
+            "grouped_range",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "27-29",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "18/06/07",
+          "imr_raw": "4117",
+          "source_page": 8,
+          "flags": [
+            "grouped_range",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "30-31",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/02/08",
+          "imr_raw": "4851",
+          "source_page": 8,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "32-34",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28/06/08",
+          "imr_raw": "4561",
+          "source_page": 8,
+          "flags": [
+            "grouped_range",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "35-36",
+          "amount_bdt": "8400",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "25/12/??",
+          "imr_raw": "290",
+          "source_page": 8,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "range_amount_inconsistent",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "37-45",
+          "amount_bdt": "25600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/06/10",
+          "imr_raw": "2278",
+          "source_page": 8,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "amount_not_divisible_by_2100"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows 1-45 are present; installments 46-50 are absent.",
+        "range_note": "35-36 with 8,400 is internally inconsistent; the range may actually be 35-38."
+      },
+      "payment_row_count": 24,
+      "installment_rows": 24,
+      "covered_installments": "45",
+      "extracted_amount_total_bdt": "105400",
+      "installment_amount_total_bdt": "105400",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 13,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P09-BMR115",
+      "source_pages": [
+        9
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "মো: খোরশেদ আলম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মাষ্টার নবীর হোসেন",
+        "address_bn": "রাজানগর, রাঙ্গুনিয়া, দামাইরহাট",
+        "phone_raw": "01819-336142"
+      },
+      "bmr": {
+        "printed_bmr": "115",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "14/12/04",
+        "booking_amount_bdt": "30000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৪০২,৪০৩",
+          "plot_number": "402, 403",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৬ (ছয়)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "026339",
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "12/01/05",
+          "imr_raw": "04",
+          "source_page": 9,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2851861",
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "28/02/05",
+          "imr_raw": "43",
+          "source_page": 9,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "28/02/05",
+          "imr_raw": "43",
+          "source_page": 9,
+          "flags": [
+            "duplicate_imr",
+            "duplicate_date",
+            "missing_cheque"
+          ]
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "11/05/05",
+          "imr_raw": "171",
+          "source_page": 9,
+          "flags": [
+            "missing_cheque"
+          ]
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2851863",
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "12/06/05",
+          "imr_raw": "321",
+          "source_page": 9,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "7899402",
+          "bank_raw": "বাংলাদেশ কৃষি ব্যাংক",
+          "date_raw": "10/07/05",
+          "imr_raw": "456",
+          "source_page": 9,
+          "flags": []
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "4200",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": "সোনালী ব্যাংক",
+          "date_raw": "11/10/05",
+          "imr_raw": "1060",
+          "source_page": 9,
+          "flags": [
+            "missing_cheque"
+          ]
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "14/12/05",
+          "imr_raw": "1481",
+          "source_page": 9,
+          "flags": []
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "18/12/05",
+          "imr_raw": "1481",
+          "source_page": 9,
+          "flags": [
+            "duplicate_imr"
+          ]
+        },
+        {
+          "installment_range": "10-11",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "03/05/06",
+          "imr_raw": "2324",
+          "source_page": 9,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "12-15",
+          "amount_bdt": "16800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "03/09/07",
+          "imr_raw": "4234",
+          "source_page": 9,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "16-17",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/09/08",
+          "imr_raw": "4549",
+          "source_page": 9,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "18-20",
+          "amount_bdt": "12600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "8.10.10",
+          "imr_raw": "3636",
+          "source_page": 9,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "21-30",
+          "amount_bdt": "82000",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28.10.10",
+          "imr_raw": "3682",
+          "source_page": 9,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "amount_not_divisible_by_4200"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows 1-30 are present; installments 31-50 are absent.",
+        "range_note": "21-30 totals 82,000, which is not a multiple of the 4,200 installment amount."
+      },
+      "payment_row_count": 14,
+      "installment_rows": 14,
+      "covered_installments": "30",
+      "extracted_amount_total_bdt": "166000",
+      "installment_amount_total_bdt": "166000",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 9,
+      "property_count": 2,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P10-BMR126",
+      "source_pages": [
+        10
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "আলহাজ্ব নুরুল হুদা",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মরহুম কোরবান আহমদ",
+        "address_bn": "উত্তর সত্তা, রাউজান",
+        "phone_raw": null
+      },
+      "bmr": {
+        "printed_bmr": "126",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "25/12/04",
+        "booking_amount_bdt": "20000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৮৫",
+          "plot_number": "85",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৪ (চার)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "17/02/05",
+          "imr_raw": "25",
+          "source_page": 10,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "22/04/05",
+          "imr_raw": "721",
+          "source_page": 10,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/03/06",
+          "imr_raw": "2080",
+          "source_page": 10,
+          "flags": []
+        },
+        {
+          "installment_range": "04-05",
+          "amount_bdt": "5600",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/06/06",
+          "imr_raw": "2680",
+          "source_page": 10,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "06-08",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/08/06",
+          "imr_raw": "2938",
+          "source_page": 10,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "09-11",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "22/01/07",
+          "imr_raw": "3602",
+          "source_page": 10,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "12-14",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/02/09",
+          "imr_raw": "3691",
+          "source_page": 10,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "15-17",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "26/05/09",
+          "imr_raw": "4009",
+          "source_page": 10,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "18-20",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "19/08/08",
+          "imr_raw": "4546",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "21-22",
+          "amount_bdt": "5600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "1.5.10",
+          "imr_raw": "7176",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "23",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "20.2.10",
+          "imr_raw": "8224",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "24-27",
+          "amount_bdt": "11200",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "8.2.10",
+          "imr_raw": "8248",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "28-30",
+          "amount_bdt": "8400",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "2.6.20",
+          "imr_raw": "8006",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "31",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12.10.20",
+          "imr_raw": "8762",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "32",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.2.??",
+          "imr_raw": "8902",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "33",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.8.??",
+          "imr_raw": "8940",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "34",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.10.??",
+          "imr_raw": "8468",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "35",
+          "amount_bdt": "2800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.10.??",
+          "imr_raw": "8462",
+          "source_page": 10,
+          "flags": [
+            "handwritten",
+            "date_illegible",
+            "imr_not_monotonic"
+          ]
+        },
+        {
+          "installment_range": "36-40",
+          "amount_bdt": "14000",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10.12.10",
+          "imr_raw": "948",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_ambiguous"
+          ]
+        },
+        {
+          "installment_range": "41-44",
+          "amount_bdt": "11200",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "??.??.??",
+          "imr_raw": "940",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "date_illegible"
+          ]
+        },
+        {
+          "installment_range": "45-50",
+          "amount_bdt": "16800",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "8.9.10",
+          "imr_raw": "906",
+          "source_page": 10,
+          "flags": [
+            "grouped_range",
+            "handwritten"
+          ]
+        },
+        {
+          "installment_range": "CHEQUE-NOTE-1",
+          "amount_bdt": "20000",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2680202",
+          "bank_raw": null,
+          "date_raw": "8.9.??",
+          "imr_raw": "906",
+          "source_page": 10,
+          "flags": [
+            "outside_table",
+            "handwritten",
+            "imr_shared_with_row_45_50"
+          ]
+        },
+        {
+          "installment_range": "CHEQUE-NOTE-2",
+          "amount_bdt": "20000",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2680203",
+          "bank_raw": null,
+          "date_raw": "9.10.??",
+          "imr_raw": "957",
+          "source_page": 10,
+          "flags": [
+            "outside_table",
+            "handwritten"
+          ]
+        },
+        {
+          "installment_range": "35-DUPLICATE",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12.9.??",
+          "imr_raw": "8190",
+          "source_page": 10,
+          "flags": [
+            "duplicate_installment_label",
+            "handwritten"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "dense_handwriting": "Rows 21-50 and the two 20,000 cheques are handwritten and contain several ambiguous dates.",
+        "duplicate_note": "Installment 35 appears twice (printed 2,800 cash plus a later handwritten 2,800). The two cheque notes share IMR 906 with row 45-50."
+      },
+      "payment_row_count": 24,
+      "installment_rows": 22,
+      "covered_installments": "50",
+      "extracted_amount_total_bdt": "182800",
+      "installment_amount_total_bdt": "142800",
+      "extra_amount_total_bdt": "40000",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 21,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P11-BMR127",
+      "source_pages": [
+        11
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "আব্দুল মালেক",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মরহুম হাজী সোলতান আহমদ",
+        "address_bn": "রাজানগর, ধামাইরহাট, রাঙ্গুনিয়া",
+        "phone_raw": null
+      },
+      "bmr": {
+        "printed_bmr": "127",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "29/12/04",
+        "booking_amount_bdt": "15000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/৩৮৪",
+          "plot_number": "384",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৩ (তিন)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/02/05",
+          "imr_raw": "41",
+          "source_page": 11,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "05/04/05",
+          "imr_raw": "94",
+          "source_page": 11,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "14/05/05",
+          "imr_raw": "192",
+          "source_page": 11,
+          "flags": []
+        },
+        {
+          "installment_range": "04-05",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "27/07/05",
+          "imr_raw": "542",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "06-07",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "12/09/05",
+          "imr_raw": "860",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "08-09",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "24/12/05",
+          "imr_raw": "1523",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/02/06",
+          "imr_raw": "1805",
+          "source_page": 11,
+          "flags": []
+        },
+        {
+          "installment_range": "11-12",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/04/06",
+          "imr_raw": "2105",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "13-14",
+          "amount_bdt": "4200",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "06/06/06",
+          "imr_raw": "2543",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "15-17",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "10/09/06",
+          "imr_raw": "3001",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "18",
+          "amount_bdt": "2100",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "17/10/06",
+          "imr_raw": "3197",
+          "source_page": 11,
+          "flags": []
+        },
+        {
+          "installment_range": "19-21",
+          "amount_bdt": "8400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "06/03/07",
+          "imr_raw": "3736",
+          "source_page": 11,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "22-25",
+          "amount_bdt": "6300",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "13/06/07",
+          "imr_raw": "4102",
+          "source_page": 11,
+          "flags": [
+            "grouped_range",
+            "range_amount_inconsistent"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows 1-25 are present; installments 26-50 are absent.",
+        "range_note": "22-25 is four installments but the amount 6,300 equals only three."
+      },
+      "payment_row_count": 13,
+      "installment_rows": 13,
+      "covered_installments": "25",
+      "extracted_amount_total_bdt": "52500",
+      "installment_amount_total_bdt": "52500",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 8,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P12-BMR147",
+      "source_pages": [
+        12
+      ],
+      "document_type": "FIRST_PACKAGE_STATEMENT",
+      "customer": {
+        "full_name_bn": "কুলসুমা বেগম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মোশতাক",
+        "address_bn": "বাড়ি-৫৬৫ রোড-০৪, ব্লক-বি, চাঁদগাঁও আ/এ",
+        "phone_raw": "011212167"
+      },
+      "bmr": {
+        "printed_bmr": "147",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "06/01/05",
+        "booking_amount_bdt": "20000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "এ/১৭৮",
+          "plot_number": "178",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৪ (চার)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "3382905",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "24/02/05",
+          "imr_raw": "55",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "3382907",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "22/03/05",
+          "imr_raw": "81",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "5543523",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "12/05/05",
+          "imr_raw": null,
+          "source_page": 12,
+          "flags": [
+            "missing_imr"
+          ]
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "04/07/05",
+          "imr_raw": "181",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "05-06",
+          "amount_bdt": "5600",
+          "method_raw": "CHEQUE",
+          "reference_raw": "5543527",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "02/08/05",
+          "imr_raw": "430",
+          "source_page": 12,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "5543528",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "18/09/05",
+          "imr_raw": "601",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "6131961",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "09/10/05",
+          "imr_raw": "884",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "05/12/05",
+          "imr_raw": "1053",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/01/06",
+          "imr_raw": "1360",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "11",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "15/03/06",
+          "imr_raw": "1634",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "12-13",
+          "amount_bdt": "5600",
+          "method_raw": "CHEQUE",
+          "reference_raw": "9623797",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "13/08/06",
+          "imr_raw": "2096",
+          "source_page": 12,
+          "flags": [
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "14-15",
+          "amount_bdt": "5600",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0902171",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "31/05/06",
+          "imr_raw": "2219",
+          "source_page": 12,
+          "flags": [
+            "grouped_range",
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "16",
+          "amount_bdt": "2800",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0902174",
+          "bank_raw": "ইসলামী ব্যাংক - সি টি এ",
+          "date_raw": "08/07/06",
+          "imr_raw": "2497",
+          "source_page": 12,
+          "flags": []
+        },
+        {
+          "installment_range": "17",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "08/07/06",
+          "imr_raw": "2687",
+          "source_page": 12,
+          "flags": [
+            "duplicate_date"
+          ]
+        },
+        {
+          "installment_range": "18",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "11/02/09",
+          "imr_raw": "3633",
+          "source_page": 12,
+          "flags": [
+            "date_out_of_order"
+          ]
+        },
+        {
+          "installment_range": "26-28",
+          "amount_bdt": "8500",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28.10.10",
+          "imr_raw": "8687",
+          "source_page": 12,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "amount_not_divisible_by_2800",
+            "missing_range_19_25"
+          ]
+        },
+        {
+          "installment_range": "29-30",
+          "amount_bdt": "3600",
+          "method_raw": "UNSPECIFIED",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28.10.10",
+          "imr_raw": "982",
+          "source_page": 12,
+          "flags": [
+            "grouped_range",
+            "handwritten",
+            "amount_not_divisible_by_2800"
+          ]
+        },
+        {
+          "installment_range": "CHEQUE-NOTE",
+          "amount_bdt": "4000",
+          "method_raw": "CHEQUE",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "28.10.10",
+          "imr_raw": "982",
+          "source_page": 12,
+          "flags": [
+            "outside_table",
+            "handwritten",
+            "duplicate_imr"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "missing_installments": "Rows 1-18 and handwritten rows 26-30 are present; installments 19-25 are absent.",
+        "duplicate_note": "The 3,600 row and the 4,000 cheque note both use IMR 982."
+      },
+      "payment_row_count": 18,
+      "installment_rows": 17,
+      "covered_installments": "23",
+      "extracted_amount_total_bdt": "66500",
+      "installment_amount_total_bdt": "62500",
+      "extra_amount_total_bdt": "4000",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 9,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P13-BMR315-TMR1908",
+      "source_pages": [
+        13
+      ],
+      "document_type": "TRANSFERRED_ACCOUNT_STATEMENT",
+      "customer": {
+        "full_name_bn": "আব্দুল মালেক",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মৃত আতার মিঞা",
+        "address_bn": "ফটিকছড়ি",
+        "phone_raw": "01819394708"
+      },
+      "bmr": {
+        "printed_bmr": "315",
+        "printed_tmr": "1908",
+        "printed_combined_raw": "315/1908"
+      },
+      "booking": {
+        "booking_date_raw": "28/08/05",
+        "booking_amount_bdt": "80000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "৩৫৯,৩৬০/এ",
+          "plot_number": "359, 360",
+          "block_raw": "এ",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৮ (আট)",
+      "payment_rows": [
+        {
+          "installment_range": "01-04.5",
+          "amount_bdt": "25200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "1561533",
+          "bank_raw": "ইউ সি বি এল ব্যাংক লিমিটেড",
+          "date_raw": "18/08/06",
+          "imr_raw": "695",
+          "source_page": 13,
+          "flags": [
+            "fractional_installment",
+            "grouped_range"
+          ]
+        },
+        {
+          "installment_range": "05-06.5",
+          "amount_bdt": "33400",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "2369",
+          "source_page": 13,
+          "flags": [
+            "fractional_installment",
+            "grouped_range",
+            "missing_date"
+          ]
+        },
+        {
+          "installment_range": "12-20",
+          "amount_bdt": "50000",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": null,
+          "imr_raw": "3952",
+          "source_page": 13,
+          "flags": [
+            "grouped_range",
+            "missing_range_7_11",
+            "source_note_400_short"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "document_title": "টোলফার কৃত প্লটের হিসাব দাখিলা",
+        "range_note": "Rows use fractional installment ranges (1-4.5, 5-6.5); the table itself notes that 12-20 is 400 short.",
+        "do_not_merge": "Same name as BMR 127 but different father, address, phone, plot and account; must remain a separate customer."
+      },
+      "payment_row_count": 3,
+      "installment_rows": 3,
+      "covered_installments": "15.0",
+      "extracted_amount_total_bdt": "108600",
+      "installment_amount_total_bdt": "108600",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 3,
+      "property_count": 2,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P14-BMR155-TMR1912",
+      "source_pages": [
+        14
+      ],
+      "document_type": "CANCELLED_TRANSFERRED_STATEMENT",
+      "customer": {
+        "full_name_bn": "মোঃ আফজুর রহমান",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মৃত মতিউর রহমান",
+        "address_bn": "রাঙ্গুনিয়া",
+        "phone_raw": "01817-852869"
+      },
+      "bmr": {
+        "printed_bmr": "155",
+        "printed_tmr": "1912",
+        "printed_combined_raw": "155/1912"
+      },
+      "booking": {
+        "booking_date_raw": "10/08/05",
+        "booking_amount_bdt": "20000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "২১৩/এ",
+          "plot_number": "213",
+          "block_raw": "এ",
+          "status_raw": "CANCELLED (বাতিল stamp)"
+        }
+      ],
+      "katha_raw": "8 (চার)",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "02/05/06",
+          "imr_raw": "2321",
+          "source_page": 14,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "2800",
+          "method_raw": "CASH",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "07/06/06",
+          "imr_raw": "2549",
+          "source_page": 14,
+          "flags": []
+        },
+        {
+          "installment_range": "FORFEITURE",
+          "amount_bdt": "2350",
+          "method_raw": "ADJUSTMENT",
+          "reference_raw": null,
+          "bank_raw": null,
+          "date_raw": "29/3/??",
+          "imr_raw": null,
+          "source_page": 14,
+          "flags": [
+            "not_a_receipt",
+            "handwritten",
+            "20_percent_forfeiture"
+          ]
+        },
+        {
+          "installment_range": "REFUND",
+          "amount_bdt": "23080",
+          "method_raw": "REFUND",
+          "reference_raw": "7272608",
+          "bank_raw": null,
+          "date_raw": "29/3/??",
+          "imr_raw": null,
+          "source_page": 14,
+          "flags": [
+            "not_a_receipt",
+            "handwritten",
+            "voucher_or_cheque"
+          ]
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "cancelled": true,
+        "cancellation_note": "Page carries a বাতিল stamp and handwritten date 29/3/??; 20% forfeiture 2,350 and refund 23,080 are written in the table.",
+        "arithmetic_note": "Extracted inflows 5,600 + booking 20,000 = 25,600. A 20% forfeiture would be 5,120, not 2,350; refund 23,080 also does not reconcile to a single obvious base. Needs manual review.",
+        "katha_conflict": "Printed Western 8 with Bengali চার (four), same ambiguity as BMR 101."
+      },
+      "payment_row_count": 4,
+      "installment_rows": 2,
+      "covered_installments": "2",
+      "extracted_amount_total_bdt": "31030",
+      "installment_amount_total_bdt": "5600",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "2350",
+      "refund_total_bdt": "23080",
+      "uncertain_row_count": 2,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    },
+    {
+      "import_ref": "PDF-P15-BMR1929",
+      "source_pages": [
+        15
+      ],
+      "document_type": "TRANSFERRED_ACCOUNT_STATEMENT",
+      "customer": {
+        "full_name_bn": "মোহাম্মদ আবদুল করিম",
+        "relation_label_raw": "স্বামী/পিতা",
+        "relation_name_bn": "মোহাম্মদ জয়নাল আবেদীন",
+        "address_bn": "আল আমিন বাড়ীয়া মাদ্রাসা, থানা-চাঁদগাঁও, চট্টগ্রাম",
+        "phone_raw": null
+      },
+      "bmr": {
+        "printed_bmr": "1929",
+        "printed_tmr": null,
+        "printed_combined_raw": null
+      },
+      "booking": {
+        "booking_date_raw": "25/07/2005",
+        "booking_amount_bdt": "20000",
+        "payment_method_raw": null,
+        "bank_raw": null,
+        "cheque_raw": null
+      },
+      "properties": [
+        {
+          "plot_raw": "৮২/বি",
+          "plot_number": "82",
+          "block_raw": "বি",
+          "status_raw": null
+        }
+      ],
+      "katha_raw": "০৪ কাঠা",
+      "payment_rows": [
+        {
+          "installment_range": "01",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "8161036",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "19/07/2005",
+          "imr_raw": "495",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "02",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0265451",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "25/08/2005",
+          "imr_raw": "739",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "03",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0265458",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "29/09/2005",
+          "imr_raw": "980",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "04",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "0265459",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "31/10/2005",
+          "imr_raw": "1190",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "05",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "9055312",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "22/11/2005",
+          "imr_raw": "1298",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "06",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "9055315",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "29/12/2005",
+          "imr_raw": "1561",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "07",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "9055319",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "29/01/2006",
+          "imr_raw": "1725",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "08",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2842322",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "28/02/2006",
+          "imr_raw": "1933",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "09",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2842326",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "29/03/2006",
+          "imr_raw": "2120",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "10",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "2842330",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "29/04/2006",
+          "imr_raw": "2282",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "11",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "8683343",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "28/05/2006",
+          "imr_raw": "2482",
+          "source_page": 15,
+          "flags": []
+        },
+        {
+          "installment_range": "12",
+          "amount_bdt": "3200",
+          "method_raw": "CHEQUE",
+          "reference_raw": "8683346",
+          "bank_raw": "জনতা ব্যাংক",
+          "date_raw": "28/06/2006",
+          "imr_raw": "2630",
+          "source_page": 15,
+          "flags": []
+        }
+      ],
+      "source_printed_total_bdt": null,
+      "extra": {
+        "document_title": "ট্রান্সফারকৃত প্লটের হিসাব দাখিলা",
+        "missing_installments": "Only 12 installment rows are present; no booking-money row or total is printed."
+      },
+      "payment_row_count": 12,
+      "installment_rows": 12,
+      "covered_installments": "12",
+      "extracted_amount_total_bdt": "38400",
+      "installment_amount_total_bdt": "38400",
+      "extra_amount_total_bdt": "0",
+      "forfeiture_total_bdt": "0",
+      "refund_total_bdt": "0",
+      "uncertain_row_count": 0,
+      "property_count": 1,
+      "ambiguous_plot_units": 0
+    }
+  ],
+  "uncertainties": [
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 1,
+      "installment_range": "06",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P01-BMR101-ROW-06"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 1,
+      "installment_range": "07",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P01-BMR101-ROW-07"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 1,
+      "installment_range": "08",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P01-BMR101-ROW-08"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 1,
+      "installment_range": "18",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P01-BMR101-ROW-18"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "25",
+      "flag": "missing_date",
+      "import_ref": "PDF-P01-BMR101-ROW-25"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "26-29",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P01-BMR101-ROW-26-29"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "26-29",
+      "flag": "missing_date",
+      "import_ref": "PDF-P01-BMR101-ROW-26-29"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "30-31",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P01-BMR101-ROW-30-31"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "32-34",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P01-BMR101-ROW-32-34"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "39",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P01-BMR101-ROW-39"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "41",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-41"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "41",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-41"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "41",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-41"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "42",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-42"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "42",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-42"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "42",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-42"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "43",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-43"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "43",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-43"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "43",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-43"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "44",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-44"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "44",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-44"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "44",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-44"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "45",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-45"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "45",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-45"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "45",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-45"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "46-47",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-46-47"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "46-47",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-46-47"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "46-47",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P01-BMR101-ROW-46-47"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "48-49",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-48-49"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "48-49",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-48-49"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "48-49",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P01-BMR101-ROW-48-49"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "50",
+      "flag": "handwritten",
+      "import_ref": "PDF-P01-BMR101-ROW-50"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "50",
+      "flag": "bengali_digits",
+      "import_ref": "PDF-P01-BMR101-ROW-50"
+    },
+    {
+      "account": "PDF-P01-BMR101",
+      "source_page": 2,
+      "installment_range": "50",
+      "flag": "amount_differs_from_2800",
+      "import_ref": "PDF-P01-BMR101-ROW-50"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 3,
+      "installment_range": "06",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-06"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 3,
+      "installment_range": "08",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-08"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 3,
+      "installment_range": "16",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-16"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 3,
+      "installment_range": "18",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-18"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "32",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-32"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "33",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-33"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "34",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-34"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "35-36",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P03-BMR105-ROW-35-36"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "35-36",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-35-36"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "37",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P03-BMR105-ROW-37"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "45",
+      "flag": "handwritten",
+      "import_ref": "PDF-P03-BMR105-ROW-45"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "45",
+      "flag": "amount_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-45"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "45",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-45"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "46",
+      "flag": "handwritten",
+      "import_ref": "PDF-P03-BMR105-ROW-46"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "46",
+      "flag": "amount_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-46"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "46",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-46"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "46",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P03-BMR105-ROW-46"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "47",
+      "flag": "handwritten",
+      "import_ref": "PDF-P03-BMR105-ROW-47"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "47",
+      "flag": "amount_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-47"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "47",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-47"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "47",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P03-BMR105-ROW-47"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "48",
+      "flag": "handwritten",
+      "import_ref": "PDF-P03-BMR105-ROW-48"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "48",
+      "flag": "amount_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-48"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "48",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-48"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "48",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P03-BMR105-ROW-48"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "49",
+      "flag": "handwritten",
+      "import_ref": "PDF-P03-BMR105-ROW-49"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "49",
+      "flag": "amount_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-49"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "49",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P03-BMR105-ROW-49"
+    },
+    {
+      "account": "PDF-P03-BMR105",
+      "source_page": 4,
+      "installment_range": "49",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P03-BMR105-ROW-49"
+    },
+    {
+      "account": "PDF-P05-BMR107",
+      "source_page": 5,
+      "installment_range": "01-03",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P05-BMR107-ROW-01-03"
+    },
+    {
+      "account": "PDF-P05-BMR107",
+      "source_page": 5,
+      "installment_range": "05-17",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P05-BMR107-ROW-05-17"
+    },
+    {
+      "account": "PDF-P05-BMR107",
+      "source_page": 5,
+      "installment_range": "05-17",
+      "flag": "amount_not_divisible_by_2100",
+      "import_ref": "PDF-P05-BMR107-ROW-05-17"
+    },
+    {
+      "account": "PDF-P05-BMR107",
+      "source_page": 5,
+      "installment_range": "18-26",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P05-BMR107-ROW-18-26"
+    },
+    {
+      "account": "PDF-P05-BMR107",
+      "source_page": 5,
+      "installment_range": "18-26",
+      "flag": "amount_not_divisible_by_2100",
+      "import_ref": "PDF-P05-BMR107-ROW-18-26"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "06",
+      "flag": "missing_date",
+      "import_ref": "PDF-P06-BMR111-ROW-06"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "06",
+      "flag": "missing_imr",
+      "import_ref": "PDF-P06-BMR111-ROW-06"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "07",
+      "flag": "missing_date",
+      "import_ref": "PDF-P06-BMR111-ROW-07"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "07",
+      "flag": "missing_imr",
+      "import_ref": "PDF-P06-BMR111-ROW-07"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "08-10",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P06-BMR111-ROW-08-10"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "11-13",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P06-BMR111-ROW-11-13"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "14-16",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P06-BMR111-ROW-14-16"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "14-16",
+      "flag": "imr_ambiguous",
+      "import_ref": "PDF-P06-BMR111-ROW-14-16"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "17-50",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P06-BMR111-ROW-17-50"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "17-50",
+      "flag": "range_amount_inconsistent",
+      "import_ref": "PDF-P06-BMR111-ROW-17-50"
+    },
+    {
+      "account": "PDF-P06-BMR111",
+      "source_page": 6,
+      "installment_range": "17-50",
+      "flag": "amount_not_divisible_by_4200",
+      "import_ref": "PDF-P06-BMR111-ROW-17-50"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "07",
+      "flag": "duplicate_date",
+      "import_ref": "PDF-P07-BMR113-ROW-07"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "11-12",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-11-12"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "13-15",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-13-15"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "16-18",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-16-18"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "16-18",
+      "flag": "range_amount_inconsistent",
+      "import_ref": "PDF-P07-BMR113-ROW-16-18"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "19",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P07-BMR113-ROW-19"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "20",
+      "flag": "imr_jump",
+      "import_ref": "PDF-P07-BMR113-ROW-20"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "23-24",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-23-24"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "25-26",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-25-26"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "27-29",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-27-29"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "30-31",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-30-31"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "32-34",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-32-34"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "32-34",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P07-BMR113-ROW-32-34"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "35-38",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-35-38"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "35-38",
+      "flag": "handwritten",
+      "import_ref": "PDF-P07-BMR113-ROW-35-38"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "35-38",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P07-BMR113-ROW-35-38"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "39-42",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P07-BMR113-ROW-39-42"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "39-42",
+      "flag": "handwritten",
+      "import_ref": "PDF-P07-BMR113-ROW-39-42"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "39-42",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P07-BMR113-ROW-39-42"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "39-42",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P07-BMR113-ROW-39-42"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "outside_table",
+      "import_ref": "PDF-P07-BMR113-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "handwritten",
+      "import_ref": "PDF-P07-BMR113-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P07-BMR113-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "CHEQUE-NOTE-2",
+      "flag": "outside_table",
+      "import_ref": "PDF-P07-BMR113-ROW-CHEQUE-NOTE-2"
+    },
+    {
+      "account": "PDF-P07-BMR113",
+      "source_page": 7,
+      "installment_range": "CHEQUE-NOTE-2",
+      "flag": "handwritten",
+      "import_ref": "PDF-P07-BMR113-ROW-CHEQUE-NOTE-2"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "07",
+      "flag": "duplicate_date",
+      "import_ref": "PDF-P08-BMR114-ROW-07"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "11-12",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-11-12"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "13-15",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-13-15"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "16-18",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-16-18"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "19",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P08-BMR114-ROW-19"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "19",
+      "flag": "imr_shared_with_BMR113",
+      "import_ref": "PDF-P08-BMR114-ROW-19"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "21",
+      "flag": "imr_jump",
+      "import_ref": "PDF-P08-BMR114-ROW-21"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "23-24",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-23-24"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "25-26",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-25-26"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "25-26",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P08-BMR114-ROW-25-26"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "27-29",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-27-29"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "27-29",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P08-BMR114-ROW-27-29"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "30-31",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-30-31"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "32-34",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-32-34"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "32-34",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P08-BMR114-ROW-32-34"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "35-36",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-35-36"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "35-36",
+      "flag": "handwritten",
+      "import_ref": "PDF-P08-BMR114-ROW-35-36"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "35-36",
+      "flag": "range_amount_inconsistent",
+      "import_ref": "PDF-P08-BMR114-ROW-35-36"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "35-36",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P08-BMR114-ROW-35-36"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "37-45",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P08-BMR114-ROW-37-45"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "37-45",
+      "flag": "handwritten",
+      "import_ref": "PDF-P08-BMR114-ROW-37-45"
+    },
+    {
+      "account": "PDF-P08-BMR114",
+      "source_page": 8,
+      "installment_range": "37-45",
+      "flag": "amount_not_divisible_by_2100",
+      "import_ref": "PDF-P08-BMR114-ROW-37-45"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "03",
+      "flag": "duplicate_imr",
+      "import_ref": "PDF-P09-BMR115-ROW-03"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "03",
+      "flag": "duplicate_date",
+      "import_ref": "PDF-P09-BMR115-ROW-03"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "03",
+      "flag": "missing_cheque",
+      "import_ref": "PDF-P09-BMR115-ROW-03"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "04",
+      "flag": "missing_cheque",
+      "import_ref": "PDF-P09-BMR115-ROW-04"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "07",
+      "flag": "missing_cheque",
+      "import_ref": "PDF-P09-BMR115-ROW-07"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "09",
+      "flag": "duplicate_imr",
+      "import_ref": "PDF-P09-BMR115-ROW-09"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "10-11",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P09-BMR115-ROW-10-11"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "12-15",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P09-BMR115-ROW-12-15"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "16-17",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P09-BMR115-ROW-16-17"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "18-20",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P09-BMR115-ROW-18-20"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "18-20",
+      "flag": "handwritten",
+      "import_ref": "PDF-P09-BMR115-ROW-18-20"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "18-20",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P09-BMR115-ROW-18-20"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "21-30",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P09-BMR115-ROW-21-30"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "21-30",
+      "flag": "handwritten",
+      "import_ref": "PDF-P09-BMR115-ROW-21-30"
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "source_page": 9,
+      "installment_range": "21-30",
+      "flag": "amount_not_divisible_by_4200",
+      "import_ref": "PDF-P09-BMR115-ROW-21-30"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "04-05",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-04-05"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "06-08",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-06-08"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "09-11",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-09-11"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "12-14",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-12-14"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "15-17",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-15-17"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "18-20",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-18-20"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "18-20",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P10-BMR126-ROW-18-20"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "21-22",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-21-22"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "21-22",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-21-22"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "21-22",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-21-22"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "23",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-23"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "23",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-23"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "24-27",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-24-27"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "24-27",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-24-27"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "24-27",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-24-27"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "28-30",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-28-30"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "28-30",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-28-30"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "28-30",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-28-30"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "31",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-31"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "31",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-31"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "32",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-32"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "32",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P10-BMR126-ROW-32"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "33",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-33"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "33",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P10-BMR126-ROW-33"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "34",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-34"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "34",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P10-BMR126-ROW-34"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "34",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P10-BMR126-ROW-34"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "35",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-35"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "35",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P10-BMR126-ROW-35"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "35",
+      "flag": "imr_not_monotonic",
+      "import_ref": "PDF-P10-BMR126-ROW-35"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "36-40",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-36-40"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "36-40",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-36-40"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "36-40",
+      "flag": "date_ambiguous",
+      "import_ref": "PDF-P10-BMR126-ROW-36-40"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "41-44",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-41-44"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "41-44",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-41-44"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "41-44",
+      "flag": "date_illegible",
+      "import_ref": "PDF-P10-BMR126-ROW-41-44"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "45-50",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P10-BMR126-ROW-45-50"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "45-50",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-45-50"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "outside_table",
+      "import_ref": "PDF-P10-BMR126-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "CHEQUE-NOTE-1",
+      "flag": "imr_shared_with_row_45_50",
+      "import_ref": "PDF-P10-BMR126-ROW-CHEQUE-NOTE-1"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "CHEQUE-NOTE-2",
+      "flag": "outside_table",
+      "import_ref": "PDF-P10-BMR126-ROW-CHEQUE-NOTE-2"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "CHEQUE-NOTE-2",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-CHEQUE-NOTE-2"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "35-DUPLICATE",
+      "flag": "duplicate_installment_label",
+      "import_ref": "PDF-P10-BMR126-ROW-35-DUPLICATE"
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "source_page": 10,
+      "installment_range": "35-DUPLICATE",
+      "flag": "handwritten",
+      "import_ref": "PDF-P10-BMR126-ROW-35-DUPLICATE"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "04-05",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-04-05"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "06-07",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-06-07"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "08-09",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-08-09"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "11-12",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-11-12"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "13-14",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-13-14"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "15-17",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-15-17"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "19-21",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-19-21"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "22-25",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P11-BMR127-ROW-22-25"
+    },
+    {
+      "account": "PDF-P11-BMR127",
+      "source_page": 11,
+      "installment_range": "22-25",
+      "flag": "range_amount_inconsistent",
+      "import_ref": "PDF-P11-BMR127-ROW-22-25"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "03",
+      "flag": "missing_imr",
+      "import_ref": "PDF-P12-BMR147-ROW-03"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "05-06",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P12-BMR147-ROW-05-06"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "12-13",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P12-BMR147-ROW-12-13"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "14-15",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P12-BMR147-ROW-14-15"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "14-15",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P12-BMR147-ROW-14-15"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "17",
+      "flag": "duplicate_date",
+      "import_ref": "PDF-P12-BMR147-ROW-17"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "18",
+      "flag": "date_out_of_order",
+      "import_ref": "PDF-P12-BMR147-ROW-18"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "26-28",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P12-BMR147-ROW-26-28"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "26-28",
+      "flag": "handwritten",
+      "import_ref": "PDF-P12-BMR147-ROW-26-28"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "26-28",
+      "flag": "amount_not_divisible_by_2800",
+      "import_ref": "PDF-P12-BMR147-ROW-26-28"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "26-28",
+      "flag": "missing_range_19_25",
+      "import_ref": "PDF-P12-BMR147-ROW-26-28"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "29-30",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P12-BMR147-ROW-29-30"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "29-30",
+      "flag": "handwritten",
+      "import_ref": "PDF-P12-BMR147-ROW-29-30"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "29-30",
+      "flag": "amount_not_divisible_by_2800",
+      "import_ref": "PDF-P12-BMR147-ROW-29-30"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "CHEQUE-NOTE",
+      "flag": "outside_table",
+      "import_ref": "PDF-P12-BMR147-ROW-CHEQUE-NOTE"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "CHEQUE-NOTE",
+      "flag": "handwritten",
+      "import_ref": "PDF-P12-BMR147-ROW-CHEQUE-NOTE"
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "source_page": 12,
+      "installment_range": "CHEQUE-NOTE",
+      "flag": "duplicate_imr",
+      "import_ref": "PDF-P12-BMR147-ROW-CHEQUE-NOTE"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "01-04.5",
+      "flag": "fractional_installment",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-01-04.5"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "01-04.5",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-01-04.5"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "05-06.5",
+      "flag": "fractional_installment",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-05-06.5"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "05-06.5",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-05-06.5"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "05-06.5",
+      "flag": "missing_date",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-05-06.5"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "12-20",
+      "flag": "grouped_range",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-12-20"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "12-20",
+      "flag": "missing_range_7_11",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-12-20"
+    },
+    {
+      "account": "PDF-P13-BMR315-TMR1908",
+      "source_page": 13,
+      "installment_range": "12-20",
+      "flag": "source_note_400_short",
+      "import_ref": "PDF-P13-BMR315-TMR1908-ROW-12-20"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "FORFEITURE",
+      "flag": "not_a_receipt",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-FORFEITURE"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "FORFEITURE",
+      "flag": "handwritten",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-FORFEITURE"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "FORFEITURE",
+      "flag": "20_percent_forfeiture",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-FORFEITURE"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "REFUND",
+      "flag": "not_a_receipt",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-REFUND"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "REFUND",
+      "flag": "handwritten",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-REFUND"
+    },
+    {
+      "account": "PDF-P14-BMR155-TMR1912",
+      "source_page": 14,
+      "installment_range": "REFUND",
+      "flag": "voucher_or_cheque",
+      "import_ref": "PDF-P14-BMR155-TMR1912-ROW-REFUND"
+    }
+  ],
+  "duplicate_references": [
+    {
+      "account": "PDF-P09-BMR115",
+      "type": "IMR",
+      "value": "43",
+      "rows": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "account": "PDF-P09-BMR115",
+      "type": "IMR",
+      "value": "1481",
+      "rows": [
+        "08",
+        "09"
+      ]
+    },
+    {
+      "account": "PDF-P10-BMR126",
+      "type": "IMR",
+      "value": "906",
+      "rows": [
+        "45-50",
+        "CHEQUE-NOTE-1"
+      ]
+    },
+    {
+      "account": "PDF-P12-BMR147",
+      "type": "IMR",
+      "value": "982",
+      "rows": [
+        "29-30",
+        "CHEQUE-NOTE"
+      ]
+    }
+  ],
+  "shared_imr_values_across_accounts": {
+    "1129": [
+      "PDF-P03-BMR105",
+      "PDF-P08-BMR114"
+    ],
+    "1481": [
+      "PDF-P03-BMR105",
+      "PDF-P09-BMR115"
+    ],
+    "2273": [
+      "PDF-P07-BMR113",
+      "PDF-P08-BMR114"
+    ],
+    "2589": [
+      "PDF-P07-BMR113",
+      "PDF-P08-BMR114"
+    ]
+  },
+  "unsupported_or_high_risk_fields": [
+    {
+      "field": "legacy BMR/TMR number",
+      "reason": "REMS generates bmr_number from a sequence and has no legacy/external reference field."
+    },
+    {
+      "field": "variable installment amount",
+      "reason": "REMS stores one installment_amount for all 50 installments per BMR."
+    },
+    {
+      "field": "grouped installment ranges",
+      "reason": "One source row can cover several installments; REMS allocates payments to individual installments."
+    },
+    {
+      "field": "fractional installment ranges",
+      "reason": "BMR/TMR 315 has ranges such as 1-4.5; REMS installment_no is an integer 1-50."
+    },
+    {
+      "field": "refund / 20% forfeiture / cancelled account",
+      "reason": "REMS models refunds and cancellations, but the source arithmetic does not reconcile and the cancellation date is incomplete."
+    },
+    {
+      "field": "booking cheque / bank",
+      "reason": "Header booking fields are blank or cash; REMS booking-money allocation requires a payment method and receipt."
+    },
+    {
+      "field": "plot block",
+      "reason": "REMS properties store a single plot_number and project; block is not a separate column. Block must be encoded into plot_number or a project."
+    },
+    {
+      "field": "spouse relation",
+      "reason": "Source label is স্বামী/পিতা; REMS customers has father_name but no spouse_name or relation-type field."
+    },
+    {
+      "field": "project name",
+      "reason": "The PDF names the company and package but not a REMS project. All 15 pages must map to a project that does not yet exist."
+    },
+    {
+      "field": "IMR reference",
+      "reason": "REMS payments has receipt_number/cheque_number/transaction_reference but no dedicated IMR field; IMR must be stored in notes or receipt_number with a documented convention."
+    },
+    {
+      "field": "source page / row provenance",
+      "reason": "No generic source-page/import-reference columns exist on business tables; an import batch table or notes convention is required."
+    }
+  ]
+}

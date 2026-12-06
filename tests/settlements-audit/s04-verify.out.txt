@@ -1,0 +1,14 @@
+(plain) -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=1 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=2 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=999999 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=abc -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page= -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=0 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=-1 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=1.9 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?page=2.9 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?status=active&page=999999 -> 200 | sub="16 active settlements · completed BMRs" | rows=16/16 | pager=null | empty=null | ROWS
+?status=cancelled -> 200 | sub="5 cancelled settlements" | rows=5/5 | pager=null | empty=null | ROWS
+?status=cancelled&page=2 -> 200 | sub="5 cancelled settlements" | rows=5/5 | pager=null | empty=null | ROWS
+?status=cancelled&page=999999 -> 200 | sub="5 cancelled settlements" | rows=5/5 | pager=null | empty=null | ROWS

@@ -1,0 +1,127 @@
+{
+ "320": {
+  "matches": [
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-5 lg:grid-cols-3",
+    "parentCls": "space-y-5",
+    "parentContainerType": "normal",
+    "columns": 1,
+    "width": 288,
+    "childCount": 2,
+    "hasKvRows": true
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-3 @sm:grid-cols-3",
+    "parentCls": "@container",
+    "parentContainerType": "inline-size",
+    "columns": 1,
+    "width": 254,
+    "childCount": 3,
+    "hasKvRows": true
+   }
+  ],
+  "allGridCount": 2
+ },
+ "768": {
+  "matches": [
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-5 lg:grid-cols-3",
+    "parentCls": "space-y-5",
+    "parentContainerType": "normal",
+    "columns": 1,
+    "width": 720,
+    "childCount": 2,
+    "hasKvRows": true
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-3 @sm:grid-cols-3",
+    "parentCls": "@container",
+    "parentContainerType": "inline-size",
+    "columns": 3,
+    "width": 678,
+    "childCount": 3,
+    "hasKvRows": true
+   }
+  ],
+  "allGridCount": 2
+ },
+ "1024": {
+  "matches": [
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-5 lg:grid-cols-3",
+    "parentCls": "space-y-5",
+    "parentContainerType": "normal",
+    "columns": 3,
+    "width": 706,
+    "childCount": 2,
+    "hasKvRows": true
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-3 @sm:grid-cols-3",
+    "parentCls": "@container",
+    "parentContainerType": "inline-size",
+    "columns": 1,
+    "width": 180,
+    "childCount": 3,
+    "hasKvRows": true
+   }
+  ],
+  "allGridCount": 2
+ },
+ "1280": {
+  "matches": [
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-5 lg:grid-cols-3",
+    "parentCls": "space-y-5",
+    "parentContainerType": "normal",
+    "columns": 3,
+    "width": 962,
+    "childCount": 2,
+    "hasKvRows": true
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-3 @sm:grid-cols-3",
+    "parentCls": "@container",
+    "parentContainerType": "inline-size",
+    "columns": 1,
+    "width": 265,
+    "childCount": 3,
+    "hasKvRows": true
+   }
+  ],
+  "allGridCount": 2
+ },
+ "1536": {
+  "matches": [
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-5 lg:grid-cols-3",
+    "parentCls": "space-y-5",
+    "parentContainerType": "normal",
+    "columns": 3,
+    "width": 1218,
+    "childCount": 2,
+    "hasKvRows": true
+   },
+   {
+    "tag": "DIV",
+    "cls": "grid grid-cols-1 gap-3 @sm:grid-cols-3",
+    "parentCls": "@container",
+    "parentContainerType": "inline-size",
+    "columns": 1,
+    "width": 351,
+    "childCount": 3,
+    "hasKvRows": true
+   }
+  ],
+  "allGridCount": 2
+ }
+}

@@ -1,0 +1,3311 @@
+{
+ "stage": "desktop",
+ "base": {
+  "1280x720": {
+   "viewport": "1280x720",
+   "orientation": "desktop",
+   "problems": [],
+   "base": {
+    "facts": {
+     "vw": 1280,
+     "vh": 720,
+     "scrollH": 2240,
+     "url": "/financial/dev-charges",
+     "h1": "Development Charges",
+     "subtitle": [
+      "33 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 173,
+       "r": 606,
+       "b": 209,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 230,
+       "r": 1247,
+       "b": 2112,
+       "w": 960,
+       "h": 1882
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "Road DevelopmentPaidBMRBMR 313CustomerMizanur Rahman MollahDateSep 24, 2026Amount৳24,000Paid৳24,000Outstanding৳0Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "btns": [
+       "Road Development",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 551,
+        "t": 278,
+        "r": 580,
+        "b": 316,
+        "w": 29,
+        "h": 38
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "33 results · page 1 of 2 1 2 Next",
+      "rect": {
+       "l": 287,
+       "t": 2112,
+       "r": 1247,
+       "b": 2159,
+       "w": 960,
+       "h": 47
+      },
+      "visible": true
+     },
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1248,
+       "b": 153,
+       "w": 962,
+       "h": 54
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 720,
+       "h": 720,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1026,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Partially paid",
+       "h": 28,
+       "w": 96
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1280,
+      "h": 720,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1280x720.png"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1280,
+     "vh": 720,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Development Charge DetailsRoad Development · BMR 313"
+      }
+     ],
+     "state": "open",
+     "title": "Development Charge DetailsRoad Development · BMR 313",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1280,
+      "b": 720,
+      "w": 1280,
+      "h": 720
+     },
+     "panelRect": {
+      "l": 384,
+      "t": 16,
+      "r": 896,
+      "b": 704,
+      "w": 512,
+      "h": 688
+     },
+     "panel": {
+      "scrollH": 686,
+      "clientH": 686,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 385,
+       "t": 74,
+       "r": 895,
+       "b": 703,
+       "w": 510,
+       "h": 629
+      },
+      "scrollH": 646,
+      "clientH": 629,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Development Charge DetailsRoad Development · BMR 313",
+      "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+      "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+      "BMRBMR 313",
+      "CustomerMizanur Rahman Mollah",
+      "ProjectDEMO Riverside Extension",
+      "Property / plot—",
+      "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+      "ChargeRoad Development",
+      "RecordedSep 24, 2026, 06:02 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 855,
+        "t": 29,
+        "r": 887,
+        "b": 61,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 313",
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 804,
+        "t": 262,
+        "r": 862,
+        "b": 280,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mizanur Rahman Mollah",
+       "href": "/customers/00000000-0000-4000-8000-de0000000224",
+       "rect": {
+        "l": 708,
+        "t": 304,
+        "r": 862,
+        "b": 322,
+        "w": 154,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO Riverside Extension",
+       "href": "/projects/00000000-0000-4000-8000-de0000000003",
+       "rect": {
+        "l": 693,
+        "t": 346,
+        "r": 862,
+        "b": 364,
+        "w": 169,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO-RCP-0139",
+       "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+       "rect": {
+        "l": 418,
+        "t": 652,
+        "r": 521,
+        "b": 669,
+        "w": 103,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "closeBtn": {
+      "rect": {
+       "l": 855,
+       "t": 29,
+       "r": 887,
+       "b": 61,
+       "w": 32,
+       "h": 32
+      },
+      "inViewH": true,
+      "inViewV": true
+     },
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "focusTag": "BUTTON:",
+     "scrollers": [
+      {
+       "cls": "min-h-0 flex-1 overflow-y-auto px-4 py-4",
+       "scrollH": 646,
+       "clientH": 629
+      }
+     ]
+    },
+    "shot": "desktop-dialog-1280x720.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1280,
+     "vh": 720,
+     "scrollH": 720,
+     "url": "/financial/dev-charges?q=zzz-no-such-charge-999",
+     "h1": "Development Charges",
+     "subtitle": [
+      "0 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 179,
+       "r": 606,
+       "b": 215,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": "zzz-no-such-charge-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": false
+     },
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "Development Charges0 chargesAllActiveCancelledAllPaidPartially paidUnpaidNo matching development chargesNo development charges found for “zzz-no-such-charge-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1248,
+       "b": 159,
+       "w": 962,
+       "h": 54
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/dev-charges?page=999999",
+    "h1": "Development Charges"
+   },
+   "edgeStatus": {
+    "url": "http://localhost:3000/financial/dev-charges?status=BOGUS",
+    "h1": "Development Charges"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "1280x800": {
+   "viewport": "1280x800",
+   "orientation": "desktop",
+   "problems": [],
+   "base": {
+    "facts": {
+     "vw": 1280,
+     "vh": 800,
+     "scrollH": 2240,
+     "url": "/financial/dev-charges",
+     "h1": "Development Charges",
+     "subtitle": [
+      "33 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 173,
+       "r": 606,
+       "b": 209,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 230,
+       "r": 1247,
+       "b": 2112,
+       "w": 960,
+       "h": 1882
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "Road DevelopmentPaidBMRBMR 313CustomerMizanur Rahman MollahDateSep 24, 2026Amount৳24,000Paid৳24,000Outstanding৳0Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "btns": [
+       "Road Development",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 551,
+        "t": 278,
+        "r": 580,
+        "b": 316,
+        "w": 29,
+        "h": 38
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "33 results · page 1 of 2 1 2 Next",
+      "rect": {
+       "l": 287,
+       "t": 2112,
+       "r": 1247,
+       "b": 2159,
+       "w": 960,
+       "h": 47
+      },
+      "visible": true
+     },
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1248,
+       "b": 153,
+       "w": 962,
+       "h": 54
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 800,
+       "h": 800,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1026,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Partially paid",
+       "h": 28,
+       "w": 96
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1280,
+      "h": 800,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1280x800.png"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1280,
+     "vh": 800,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Development Charge DetailsRoad Development · BMR 313"
+      }
+     ],
+     "state": "open",
+     "title": "Development Charge DetailsRoad Development · BMR 313",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1280,
+      "b": 800,
+      "w": 1280,
+      "h": 800
+     },
+     "panelRect": {
+      "l": 384,
+      "t": 48,
+      "r": 896,
+      "b": 752,
+      "w": 512,
+      "h": 705
+     },
+     "panel": {
+      "scrollH": 703,
+      "clientH": 703,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 385,
+       "t": 106,
+       "r": 895,
+       "b": 751,
+       "w": 510,
+       "h": 646
+      },
+      "scrollH": 646,
+      "clientH": 646,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Development Charge DetailsRoad Development · BMR 313",
+      "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+      "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+      "BMRBMR 313",
+      "CustomerMizanur Rahman Mollah",
+      "ProjectDEMO Riverside Extension",
+      "Property / plot—",
+      "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+      "ChargeRoad Development",
+      "RecordedSep 24, 2026, 06:02 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 855,
+        "t": 61,
+        "r": 887,
+        "b": 93,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 313",
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 804,
+        "t": 294,
+        "r": 862,
+        "b": 312,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mizanur Rahman Mollah",
+       "href": "/customers/00000000-0000-4000-8000-de0000000224",
+       "rect": {
+        "l": 708,
+        "t": 336,
+        "r": 862,
+        "b": 354,
+        "w": 154,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO Riverside Extension",
+       "href": "/projects/00000000-0000-4000-8000-de0000000003",
+       "rect": {
+        "l": 693,
+        "t": 378,
+        "r": 862,
+        "b": 396,
+        "w": 169,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO-RCP-0139",
+       "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+       "rect": {
+        "l": 418,
+        "t": 684,
+        "r": 521,
+        "b": 701,
+        "w": 103,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "closeBtn": {
+      "rect": {
+       "l": 855,
+       "t": 61,
+       "r": 887,
+       "b": 93,
+       "w": 32,
+       "h": 32
+      },
+      "inViewH": true,
+      "inViewV": true
+     },
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1280x800.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1280,
+     "vh": 800,
+     "scrollH": 800,
+     "url": "/financial/dev-charges?q=zzz-no-such-charge-999",
+     "h1": "Development Charges",
+     "subtitle": [
+      "0 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 179,
+       "r": 606,
+       "b": 215,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": "zzz-no-such-charge-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": false
+     },
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "Development Charges0 chargesAllActiveCancelledAllPaidPartially paidUnpaidNo matching development chargesNo development charges found for “zzz-no-such-charge-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1248,
+       "b": 159,
+       "w": 962,
+       "h": 54
+      },
+      "scrollW": 962,
+      "clientW": 962
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/dev-charges?page=999999",
+    "h1": "Development Charges"
+   },
+   "edgeStatus": {
+    "url": "http://localhost:3000/financial/dev-charges?status=BOGUS",
+    "h1": "Development Charges"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "1536x864": {
+   "viewport": "1536x864",
+   "orientation": "desktop",
+   "problems": [],
+   "base": {
+    "facts": {
+     "vw": 1536,
+     "vh": 864,
+     "scrollH": 1759,
+     "url": "/financial/dev-charges",
+     "h1": "Development Charges",
+     "subtitle": [
+      "33 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 173,
+       "r": 606,
+       "b": 209,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 230,
+       "r": 1503,
+       "b": 1631,
+       "w": 1216,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "Road DevelopmentPaidBMRBMR 313CustomerMizanur Rahman MollahDateSep 24, 2026Amount৳24,000Paid৳24,000Outstanding৳0Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "btns": [
+       "Road Development",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 583,
+        "t": 280,
+        "r": 641,
+        "b": 298,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "33 results · page 1 of 2 1 2 Next",
+      "rect": {
+       "l": 287,
+       "t": 1631,
+       "r": 1503,
+       "b": 1678,
+       "w": 1216,
+       "h": 47
+      },
+      "visible": true
+     },
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1504,
+       "b": 153,
+       "w": 1218,
+       "h": 54
+      },
+      "scrollW": 1218,
+      "clientW": 1218
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 864,
+       "h": 864,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1282,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Partially paid",
+       "h": 28,
+       "w": 96
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1536,
+      "h": 864,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1536x864.png"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1536,
+     "vh": 864,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Development Charge DetailsRoad Development · BMR 313"
+      }
+     ],
+     "state": "open",
+     "title": "Development Charge DetailsRoad Development · BMR 313",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1536,
+      "b": 864,
+      "w": 1536,
+      "h": 864
+     },
+     "panelRect": {
+      "l": 512,
+      "t": 80,
+      "r": 1024,
+      "b": 784,
+      "w": 512,
+      "h": 705
+     },
+     "panel": {
+      "scrollH": 703,
+      "clientH": 703,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 513,
+       "t": 138,
+       "r": 1023,
+       "b": 783,
+       "w": 510,
+       "h": 646
+      },
+      "scrollH": 646,
+      "clientH": 646,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Development Charge DetailsRoad Development · BMR 313",
+      "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+      "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+      "BMRBMR 313",
+      "CustomerMizanur Rahman Mollah",
+      "ProjectDEMO Riverside Extension",
+      "Property / plot—",
+      "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+      "ChargeRoad Development",
+      "RecordedSep 24, 2026, 06:02 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 983,
+        "t": 93,
+        "r": 1015,
+        "b": 125,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 313",
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 932,
+        "t": 326,
+        "r": 990,
+        "b": 344,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mizanur Rahman Mollah",
+       "href": "/customers/00000000-0000-4000-8000-de0000000224",
+       "rect": {
+        "l": 836,
+        "t": 368,
+        "r": 990,
+        "b": 386,
+        "w": 154,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO Riverside Extension",
+       "href": "/projects/00000000-0000-4000-8000-de0000000003",
+       "rect": {
+        "l": 821,
+        "t": 410,
+        "r": 990,
+        "b": 428,
+        "w": 169,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO-RCP-0139",
+       "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+       "rect": {
+        "l": 546,
+        "t": 716,
+        "r": 649,
+        "b": 733,
+        "w": 103,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "closeBtn": {
+      "rect": {
+       "l": 983,
+       "t": 93,
+       "r": 1015,
+       "b": 125,
+       "w": 32,
+       "h": 32
+      },
+      "inViewH": true,
+      "inViewV": true
+     },
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1536x864.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1536,
+     "vh": 864,
+     "scrollH": 864,
+     "url": "/financial/dev-charges?q=zzz-no-such-charge-999",
+     "h1": "Development Charges",
+     "subtitle": [
+      "0 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 179,
+       "r": 606,
+       "b": 215,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": "zzz-no-such-charge-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": false
+     },
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "Development Charges0 chargesAllActiveCancelledAllPaidPartially paidUnpaidNo matching development chargesNo development charges found for “zzz-no-such-charge-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1504,
+       "b": 159,
+       "w": 1218,
+       "h": 54
+      },
+      "scrollW": 1218,
+      "clientW": 1218
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/dev-charges?page=999999",
+    "h1": "Development Charges"
+   },
+   "edgeStatus": {
+    "url": "http://localhost:3000/financial/dev-charges?status=BOGUS",
+    "h1": "Development Charges"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  },
+  "1920x1080": {
+   "viewport": "1920x1080",
+   "orientation": "desktop",
+   "problems": [],
+   "base": {
+    "facts": {
+     "vw": 1920,
+     "vh": 1080,
+     "scrollH": 1759,
+     "url": "/financial/dev-charges",
+     "h1": "Development Charges",
+     "subtitle": [
+      "33 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 173,
+       "r": 606,
+       "b": 209,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": ""
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 177,
+        "r": 718,
+        "b": 205,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 177,
+        "r": 800,
+        "b": 205,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 617,
+        "t": 177,
+        "r": 656,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?",
+       "rect": {
+        "l": 814,
+        "t": 177,
+        "r": 853,
+        "b": 205,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 177,
+        "r": 905,
+        "b": 205,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 177,
+        "r": 1006,
+        "b": 205,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 177,
+        "r": 1073,
+        "b": 205,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": true,
+      "visible": true,
+      "rect": {
+       "l": 287,
+       "t": 230,
+       "r": 1887,
+       "b": 1631,
+       "w": 1600,
+       "h": 1401
+      },
+      "cols": 8,
+      "rows": 30
+     },
+     "cards": 30,
+     "cardSample": {
+      "text": "Road DevelopmentPaidBMRBMR 313CustomerMizanur Rahman MollahDateSep 24, 2026Amount৳24,000Paid৳24,000Outstanding৳0Details",
+      "rect": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "btns": [
+       "Road Development",
+       "Details"
+      ]
+     },
+     "bmrLinks": {
+      "count": 60,
+      "visible": 30,
+      "first": {
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 672,
+        "t": 280,
+        "r": 730,
+        "b": 298,
+        "w": 58,
+        "h": 18
+       }
+      }
+     },
+     "emptyState": false,
+     "emptyText": null,
+     "paginationText": {
+      "text": "33 results · page 1 of 2 1 2 Next",
+      "rect": {
+       "l": 287,
+       "t": 1631,
+       "r": 1887,
+       "b": 1678,
+       "w": 1600,
+       "h": 47
+      },
+      "visible": true
+     },
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 99,
+       "r": 1888,
+       "b": 153,
+       "w": 1602,
+       "h": 54
+      },
+      "scrollW": 1602,
+      "clientW": 1602
+     }
+    },
+    "m": {
+     "docOverflow": 0,
+     "siteOverflow": [],
+     "offscreenControls": [],
+     "clippedText": [],
+     "clippedControls": [],
+     "scrolledContainers": [],
+     "fixedSticky": [
+      {
+       "tag": "ASIDE",
+       "pos": "fixed",
+       "cls": "fixed inset-y-0 left-0 z-30 hidden w-[254px] flex-col border",
+       "top": 0,
+       "bottom": 1080,
+       "h": 1080,
+       "w": 254,
+       "z": "30"
+      },
+      {
+       "tag": "HEADER",
+       "pos": "sticky",
+       "cls": "sticky top-0 z-20 flex items-center gap-1.5 border-b border-",
+       "top": 0,
+       "bottom": 71,
+       "h": 71,
+       "w": 1666,
+       "z": "20"
+      }
+     ],
+     "smallTargets": [
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Active",
+       "h": 28,
+       "w": 58
+      },
+      {
+       "tag": "A",
+       "text": "Cancelled",
+       "h": 28,
+       "w": 78
+      },
+      {
+       "tag": "A",
+       "text": "All",
+       "h": 28,
+       "w": 39
+      },
+      {
+       "tag": "A",
+       "text": "Paid",
+       "h": 28,
+       "w": 48
+      },
+      {
+       "tag": "A",
+       "text": "Partially paid",
+       "h": 28,
+       "w": 96
+      }
+     ],
+     "h1UnderHeader": false,
+     "vv": {
+      "w": 1920,
+      "h": 1080,
+      "offsetTop": 0,
+      "scale": 1
+     }
+    },
+    "shot": "desktop-list-1920x1080.png"
+   },
+   "dialog": {
+    "f": {
+     "vw": 1920,
+     "vh": 1080,
+     "open": true,
+     "count": 3,
+     "allDialogs": [
+      {
+       "state": null,
+       "inert": true,
+       "title": ""
+      },
+      {
+       "state": null,
+       "inert": false,
+       "title": ""
+      },
+      {
+       "state": "open",
+       "inert": false,
+       "title": "Development Charge DetailsRoad Development · BMR 313"
+      }
+     ],
+     "state": "open",
+     "title": "Development Charge DetailsRoad Development · BMR 313",
+     "overlayRect": {
+      "l": 0,
+      "t": 0,
+      "r": 1920,
+      "b": 1080,
+      "w": 1920,
+      "h": 1080
+     },
+     "panelRect": {
+      "l": 704,
+      "t": 188,
+      "r": 1216,
+      "b": 892,
+      "w": 512,
+      "h": 705
+     },
+     "panel": {
+      "scrollH": 703,
+      "clientH": 703,
+      "scrollW": 510,
+      "clientW": 510,
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "maxWidth": "512px"
+     },
+     "bodyBox": {
+      "rect": {
+       "l": 705,
+       "t": 246,
+       "r": 1215,
+       "b": 891,
+       "w": 510,
+       "h": 646
+      },
+      "scrollH": 646,
+      "clientH": 646,
+      "scrollTop": 0,
+      "overflowY": "auto"
+     },
+     "pills": [
+      "Active",
+      "Paid"
+     ],
+     "summaryLabels": [
+      "Amount",
+      "Paid",
+      "Outstanding"
+     ],
+     "kvRows": [
+      "Development Charge DetailsRoad Development · BMR 313",
+      "ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000",
+      "BMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—",
+      "BMRBMR 313",
+      "CustomerMizanur Rahman Mollah",
+      "ProjectDEMO Riverside Extension",
+      "Property / plot—",
+      "ChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PM",
+      "ChargeRoad Development",
+      "RecordedSep 24, 2026, 06:02 PM"
+     ],
+     "paymentHistory": {
+      "empty": false,
+      "items": 1,
+      "text": "Development Charge DetailsRoad Development · BMR 313ActivePaidAmount৳24,000Paid৳24,000Outstanding৳0ContextBMRBMR 313CustomerMizanur Rahman MollahProjectDEMO Riverside ExtensionProperty / plot—Charge detailsChargeRoad DevelopmentRecordedSep 24, 2026, 06:02 PMLast updatedSep 24, 2026, 06:02 PMPayment historyDEMO-RCP-0139Jun 06, 2026Bank৳24,000"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "rect": {
+        "l": 1175,
+        "t": 201,
+        "r": 1207,
+        "b": 233,
+        "w": 32,
+        "h": 32
+       },
+       "inView": true
+      }
+     ],
+     "links": [
+      {
+       "text": "BMR 313",
+       "href": "/bmrs/34cb76b8-a669-4f73-b002-288fe0d2cc4d",
+       "rect": {
+        "l": 1124,
+        "t": 434,
+        "r": 1182,
+        "b": 452,
+        "w": 58,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "Mizanur Rahman Mollah",
+       "href": "/customers/00000000-0000-4000-8000-de0000000224",
+       "rect": {
+        "l": 1028,
+        "t": 476,
+        "r": 1182,
+        "b": 494,
+        "w": 154,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO Riverside Extension",
+       "href": "/projects/00000000-0000-4000-8000-de0000000003",
+       "rect": {
+        "l": 1013,
+        "t": 518,
+        "r": 1182,
+        "b": 536,
+        "w": 169,
+        "h": 18
+       },
+       "inView": true
+      },
+      {
+       "text": "DEMO-RCP-0139",
+       "href": "/financial/payments/cb678b37-2a88-4665-823e-23769ed1b5af",
+       "rect": {
+        "l": 738,
+        "t": 824,
+        "r": 841,
+        "b": 841,
+        "w": 103,
+        "h": 17
+       },
+       "inView": true
+      }
+     ],
+     "closeBtn": {
+      "rect": {
+       "l": 1175,
+       "t": 201,
+       "r": 1207,
+       "b": 233,
+       "w": 32,
+       "h": 32
+      },
+      "inViewH": true,
+      "inViewV": true
+     },
+     "footer": null,
+     "overflowX": 0,
+     "inViewportH": true,
+     "panelOutsideV": false,
+     "bodyOverflow": "hidden",
+     "loading": false,
+     "error": false,
+     "focusTag": "BUTTON:",
+     "scrollers": []
+    },
+    "shot": "desktop-dialog-1920x1080.png"
+   },
+   "miss": {
+    "facts": {
+     "vw": 1920,
+     "vh": 1080,
+     "scrollH": 1080,
+     "url": "/financial/dev-charges?q=zzz-no-such-charge-999",
+     "h1": "Development Charges",
+     "subtitle": [
+      "0 charges"
+     ],
+     "searchBox": {
+      "rect": {
+       "l": 286,
+       "t": 179,
+       "r": 606,
+       "b": 215,
+       "w": 320,
+       "h": 36
+      },
+      "placeholder": "BMR number or customer…",
+      "value": "zzz-no-such-charge-999"
+     },
+     "chips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "statusChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Active",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=ACTIVE",
+       "rect": {
+        "l": 660,
+        "t": 183,
+        "r": 718,
+        "b": 211,
+        "w": 58,
+        "h": 28
+       }
+      },
+      {
+       "label": "Cancelled",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&status=CANCELLED",
+       "rect": {
+        "l": 722,
+        "t": 183,
+        "r": 800,
+        "b": 211,
+        "w": 78,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      }
+     ],
+     "payChips": [
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 617,
+        "t": 183,
+        "r": 656,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "All",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999",
+       "rect": {
+        "l": 814,
+        "t": 183,
+        "r": 853,
+        "b": 211,
+        "w": 39,
+        "h": 28
+       }
+      },
+      {
+       "label": "Paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PAID",
+       "rect": {
+        "l": 857,
+        "t": 183,
+        "r": 905,
+        "b": 211,
+        "w": 48,
+        "h": 28
+       }
+      },
+      {
+       "label": "Partially paid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=PARTIALLY_PAID",
+       "rect": {
+        "l": 909,
+        "t": 183,
+        "r": 1006,
+        "b": 211,
+        "w": 96,
+        "h": 28
+       }
+      },
+      {
+       "label": "Unpaid",
+       "href": "/financial/dev-charges?q=zzz-no-such-charge-999&paymentState=UNPAID",
+       "rect": {
+        "l": 1010,
+        "t": 183,
+        "r": 1073,
+        "b": 211,
+        "w": 63,
+        "h": 28
+       }
+      }
+     ],
+     "payGroupVisible": true,
+     "desktopTable": {
+      "present": false
+     },
+     "cards": 0,
+     "cardSample": null,
+     "bmrLinks": {
+      "count": 0,
+      "visible": 0,
+      "first": null
+     },
+     "emptyState": true,
+     "emptyText": "Development Charges0 chargesAllActiveCancelledAllPaidPartially paidUnpaidNo matching development chargesNo development charges found for “zzz-no-such-charge-999”. Try a BMR number or customer name.Clear search",
+     "paginationText": null,
+     "filterBar": {
+      "rect": {
+       "l": 286,
+       "t": 105,
+       "r": 1888,
+       "b": 159,
+       "w": 1602,
+       "h": 54
+      },
+      "scrollW": 1602,
+      "clientW": 1602
+     }
+    }
+   },
+   "edgeHuge": {
+    "url": "http://localhost:3000/financial/dev-charges?page=999999",
+    "h1": "Development Charges"
+   },
+   "edgeStatus": {
+    "url": "http://localhost:3000/financial/dev-charges?status=BOGUS",
+    "h1": "Development Charges"
+   },
+   "ledger": {
+    "ce": 0,
+    "pe": 0,
+    "bad": []
+   }
+  }
+ },
+ "problems": [],
+ "ledgers": [
+  {
+   "viewport": "1280x720",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "1280x800",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "1536x864",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  },
+  {
+   "viewport": "1920x1080",
+   "ce": 0,
+   "pe": 0,
+   "bad": []
+  }
+ ],
+ "generatedAt": "2026-09-29T06:12:00.100Z"
+}

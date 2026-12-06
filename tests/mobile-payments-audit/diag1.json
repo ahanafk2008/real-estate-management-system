@@ -1,0 +1,336 @@
+{
+ "rows": {
+  "liACount": 150,
+  "liCount": 50,
+  "first3": [
+   {
+    "href": "/financial/payments/04968346-a7e3-433d-87d6-fe24ea36badf",
+    "cls": "min-w-0 break-words font-medium leading-snug text-foreground hover:und",
+    "rect": {
+     "l": 33,
+     "t": 258,
+     "w": 173,
+     "h": 19
+    }
+   },
+   {
+    "href": "/bmrs/75ce5feb-7d2b-4460-acca-cee25867bed6",
+    "cls": "text-foreground hover:underline",
+    "rect": {
+     "l": 33,
+     "t": 312,
+     "w": 52,
+     "h": 16
+    }
+   },
+   {
+    "href": "/financial/payments/04968346-a7e3-433d-87d6-fe24ea36badf",
+    "cls": "inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bord",
+    "rect": {
+     "l": 276,
+     "t": 448,
+     "w": 81,
+     "h": 36
+    }
+   }
+  ],
+  "elementAtFirstCenter": {
+   "tag": "A",
+   "cls": "min-w-0 break-words font-medium leading-snug text-foreground hover:und",
+   "role": null,
+   "related": true
+  },
+  "liHtml": "<li class=\"px-4 py-3 sm:px-5\"><div class=\"flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5\"><a class=\"min-w-0 break-words font-medium leading-snug text-foreground hover:underline\" href=\"/financial/payments/04968346-a7e3-433d-87d6-fe24ea36badf\">NT-PROD-1790440046-P1</a><div class=\"flex shrink-0 flex-wrap items-center gap-1.5\"><span class=\"inline-flex items-center gap-[5px] rounded-full ",
+  "clickResult": "ok",
+  "urlAfterClick": "http://localhost:3000/financial/payments"
+ },
+ "dlgBaseline": {
+  "vw": 549,
+  "vh": 1189,
+  "open": false,
+  "count": 2,
+  "allDialogs": [
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": true,
+    "title": null
+   },
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": false,
+    "title": null
+   }
+  ]
+ },
+ "dlgOpen": {
+  "vw": 549,
+  "vh": 1189,
+  "open": true,
+  "count": 3,
+  "allDialogs": [
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": true,
+    "title": null
+   },
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": false,
+    "title": null
+   },
+   {
+    "role": "dialog",
+    "state": "open",
+    "inert": false,
+    "title": "Bounce this cheque?"
+   }
+  ],
+  "state": "open",
+  "ariaModal": "true",
+  "inert": false,
+  "title": "Bounce this cheque?",
+  "overlayRect": {
+   "l": 0,
+   "t": 0,
+   "r": 549,
+   "b": 1189,
+   "w": 549,
+   "h": 1189
+  },
+  "panelRect": {
+   "l": 16,
+   "t": 367,
+   "r": 533,
+   "b": 822,
+   "w": 517,
+   "h": 454
+  },
+  "panel": {
+   "scrollH": 452,
+   "clientH": 452,
+   "overflowY": "hidden"
+  },
+  "scrollers": [],
+  "bodyOverflow": "hidden",
+  "buttons": [
+   {
+    "tag": "TEXTAREA",
+    "text": "",
+    "disabled": false,
+    "rect": {
+     "l": 33,
+     "t": 655,
+     "r": 516,
+     "b": 739,
+     "w": 483,
+     "h": 84
+    },
+    "inView": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Cancel",
+    "disabled": false,
+    "rect": {
+     "l": 309,
+     "t": 773,
+     "r": 378,
+     "b": 809,
+     "w": 70,
+     "h": 36
+    },
+    "inView": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Mark as bounced",
+    "disabled": true,
+    "rect": {
+     "l": 386,
+     "t": 773,
+     "r": 516,
+     "b": 809,
+     "w": 130,
+     "h": 36
+    },
+    "inView": true
+   }
+  ],
+  "footer": [
+   {
+    "text": "Cancel",
+    "rect": {
+     "l": 309,
+     "t": 773,
+     "r": 378,
+     "b": 809,
+     "w": 70,
+     "h": 36
+    },
+    "disabled": false
+   },
+   {
+    "text": "Mark as bounced",
+    "rect": {
+     "l": 386,
+     "t": 773,
+     "r": 516,
+     "b": 809,
+     "w": 130,
+     "h": 36
+    },
+    "disabled": true
+   }
+  ],
+  "overflowX": 0,
+  "inViewportH": true,
+  "tabCount": 2,
+  "focusTag": "TEXTAREA:",
+  "changeBlocks": [
+   "CurrentACTIVE",
+   "AfterBOUNCED"
+  ]
+ },
+ "dlgAfterEscape": {
+  "vw": 549,
+  "vh": 1189,
+  "open": false,
+  "count": 2,
+  "allDialogs": [
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": true,
+    "title": null
+   },
+   {
+    "role": "dialog",
+    "state": null,
+    "inert": false,
+    "title": null
+   }
+  ]
+ },
+ "dlgVisibleAfterEscape": [
+  {
+   "state": null,
+   "inert": true,
+   "ariaHidden": null,
+   "w": 549
+  }
+ ],
+ "listboxCandidates": [
+  {
+   "i": 0,
+   "role": "menu",
+   "aria": null,
+   "id": "",
+   "inMain": false,
+   "display": "block",
+   "ariaHidden": "true",
+   "rect": {
+    "l": 0,
+    "t": 0,
+    "w": 0,
+    "h": 0
+   },
+   "li": 0,
+   "opt": 0,
+   "texts": []
+  },
+  {
+   "i": 1,
+   "role": "listbox",
+   "aria": "Method options",
+   "id": "_R_3inebn5ritrknelb_-listbox",
+   "inMain": false,
+   "display": "block",
+   "ariaHidden": null,
+   "rect": {
+    "l": 37,
+    "t": 466,
+    "w": 316,
+    "h": 186
+   },
+   "li": 0,
+   "opt": 4,
+   "texts": [
+    "Cash",
+    "Cheque",
+    "Bank",
+    "Mobile Banking"
+   ]
+  }
+ ],
+ "probeListbox": {
+  "rect": {
+   "l": 0,
+   "t": 0,
+   "r": 0,
+   "b": 0,
+   "w": 0,
+   "h": 0
+  },
+  "options": [],
+  "scrollH": 0,
+  "clientH": 0,
+  "maxH": "none",
+  "position": "absolute",
+  "inView": true
+ },
+ "landscape640": {
+  "stepNav": null,
+  "stepList": {
+   "items": [
+    "1Payment information",
+    "2Method details",
+    "3Allocation",
+    "4Review"
+   ],
+   "rect": {
+    "l": 45,
+    "t": 489,
+    "r": 595,
+    "b": 517,
+    "w": 550,
+    "h": 28
+   },
+   "scrollW": 550,
+   "clientW": 550
+  },
+  "stepHeading": "Step 1 of 4: Payment information",
+  "headings": [
+   {
+    "tag": "H2",
+    "text": "Step 1 of 4: Payment information",
+    "rect": {
+     "l": 45,
+     "t": 541,
+     "r": 595,
+     "b": 561,
+     "w": 550,
+     "h": 20
+    }
+   }
+  ],
+  "ariaStepEls": [
+   {
+    "tag": "BUTTON",
+    "aria": "Step 1 of 4: Payment information. Expand step list.",
+    "display": "flex",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "olTexts": [
+   {
+    "display": "flex",
+    "text": "1 Payment information 2 Method details 3 Allocation 4 Review"
+   }
+  ]
+ }
+}

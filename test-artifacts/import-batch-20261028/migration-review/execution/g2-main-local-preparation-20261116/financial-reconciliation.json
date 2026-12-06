@@ -1,0 +1,65 @@
+{
+  "reconciled_at_utc": "2026-11-16T15:30:00.000000+00:00",
+  "batch_id": "import-batch-20261028-clarified-20261116",
+  "booking_terms": {
+    "eligible_bdt": 175000,
+    "held_bdt": 140000,
+    "total_bdt": 315000,
+    "by_scope": {
+      "ACCOUNT": {
+        "bmrs": ["111", "115"],
+        "total_bdt": 60000,
+        "details": [
+          { "bmr": "111", "amount": 30000, "scope": "ACCOUNT" },
+          { "bmr": "115", "amount": 30000, "scope": "ACCOUNT" }
+        ]
+      },
+      "PLOT": {
+        "bmrs": ["105", "107", "113", "114", "126", "127", "147"],
+        "total_bdt": 115000,
+        "details": [
+          { "bmr": "105", "amount": 15000, "scope": "PLOT" },
+          { "bmr": "107", "amount": 15000, "scope": "PLOT" },
+          { "bmr": "113", "amount": 15000, "scope": "PLOT" },
+          { "bmr": "114", "amount": 15000, "scope": "PLOT" },
+          { "bmr": "126", "amount": 20000, "scope": "PLOT" },
+          { "bmr": "127", "amount": 15000, "scope": "PLOT" },
+          { "bmr": "147", "amount": 20000, "scope": "PLOT" }
+        ]
+      }
+    },
+    "held_details": [
+      { "bmr": "101", "amount": 20000, "scope": "PLOT", "reason": "katha conflict + phone confirmation" },
+      { "bmr": "315/1908", "amount": 80000, "scope": "ACCOUNT", "reason": "transferred ownership unresolved" },
+      { "bmr": "155/1912", "amount": 20000, "scope": "PLOT", "reason": "cancelled + arithmetic mismatch + katha conflict" },
+      { "bmr": "1929", "amount": 20000, "scope": "PLOT", "reason": "transferred ownership unresolved" }
+    ]
+  },
+  "schedule_rows": {
+    "total_rows": 243,
+    "eligible_rows": 182,
+    "held_rows": 61,
+    "eligible_amount_bdt": 982700,
+    "held_amount_bdt": 314030,
+    "total_amount_bdt": 1296730,
+    "reconciliation_checks": [
+      { "id": "R1", "name": "booking terms: eligible + held = all", "expected": "315000", "actual": "315000", "status": "PASS" },
+      { "id": "R2", "name": "schedule row amounts: eligible + held = all", "expected": "1296730", "actual": "1296730", "status": "PASS" },
+      { "id": "R3", "name": "eligible schedule rows + held schedule rows = total schedule rows", "expected": "243", "actual": "243", "status": "PASS" }
+    ]
+  },
+  "payable_booking_terms": {
+    "account_level_bdt": 60000,
+    "plot_level_bdt": 115000,
+    "total_bdt": 175000,
+    "eligible_bmrs": 9
+  },
+  "verification": {
+    "no_payments_created": true,
+    "no_installments_created": true,
+    "no_allocations_created": true,
+    "no_refunds_created": true,
+    "no_settlements_created": true,
+    "schedule_rows_staging_only": true
+  }
+}

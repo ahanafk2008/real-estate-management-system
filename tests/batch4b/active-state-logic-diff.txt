@@ -1,0 +1,49 @@
+Batch 4B — isItemActive behavioural diff (BEFORE line33=startsWith('/financial/') vs AFTER line33=startsWith('/financial/payments'))
+nav items evaluated: 16 | corpus paths: 29
+
+PASS -> PASS  /dashboard                             expected=Dashboard             before=["Dashboard"] after=["Dashboard"]
+ PASS -> PASS  /customers                             expected=Customers             before=["Customers"] after=["Customers"]
+ PASS -> PASS  /customers/abc                         expected=Customers             before=["Customers"] after=["Customers"]
+ PASS -> PASS  /bmrs                                  expected=BMR Accounts          before=["BMR Accounts"] after=["BMR Accounts"]
+ PASS -> PASS  /bmrs/123                              expected=BMR Accounts          before=["BMR Accounts"] after=["BMR Accounts"]
+ PASS -> PASS  /properties                            expected=Properties            before=["Properties"] after=["Properties"]
+ PASS -> PASS  /properties/new                        expected=Properties            before=["Properties"] after=["Properties"]
+ PASS -> PASS  /projects                              expected=Projects              before=["Projects"] after=["Projects"]
+ PASS -> PASS  /financial/payments                    expected=Payments              before=["Payments"] after=["Payments"]
+ PASS -> PASS  /financial/payments/new                expected=Payments              before=["Payments"] after=["Payments"]
+ PASS -> PASS  /financial/payments/9f1c               expected=Payments              before=["Payments"] after=["Payments"]
+ PASS -> PASS  /financial/payments/9f1c/edit          expected=Payments              before=["Payments"] after=["Payments"]
+ PASS -> PASS  /financial/payments?status=ACTIVE      expected=Payments              before=["Payments"] after=["Payments"]
+ FAIL -> PASS  /financial/installments                expected=Installments          before=["Payments","Installments"] after=["Installments"]
+ FAIL -> PASS  /financial/installments/any-nested     expected=Installments          before=["Payments","Installments"] after=["Installments"]
+ FAIL -> PASS  /financial/dev-charges                 expected=Development Charges   before=["Payments","Development Charges"] after=["Development Charges"]
+ FAIL -> PASS  /financial/dev-charges/any-nested      expected=Development Charges   before=["Payments","Development Charges"] after=["Development Charges"]
+ FAIL -> PASS  /financial/registration-charges        expected=Registration Charges  before=["Payments","Registration Charges"] after=["Registration Charges"]
+ FAIL -> FAIL  /financial/registration-charges/any-nested expected=Registration Charges  before=["Payments"] after=[]
+ FAIL -> PASS  /financial/refunds                     expected=Refunds               before=["Payments","Refunds"] after=["Refunds"]
+ FAIL -> PASS  /financial/refunds/abc                 expected=Refunds               before=["Payments","Refunds"] after=["Refunds"]
+ FAIL -> PASS  /financial/settlements                 expected=Settlements           before=["Payments","Settlements"] after=["Settlements"]
+ FAIL -> PASS  /financial/settlements/abc             expected=Settlements           before=["Payments","Settlements"] after=["Settlements"]
+ PASS -> PASS  /land-registration                     expected=Land Registration     before=["Land Registration"] after=["Land Registration"]
+ PASS -> PASS  /documents                             expected=Documents             before=["Documents"] after=["Documents"]
+ PASS -> PASS  /audit-logs                            expected=Audit Logs            before=["Audit Logs"] after=["Audit Logs"]
+ PASS -> PASS  /trash                                 expected=Trash                 before=["Trash"] after=["Trash"]
+ PASS -> PASS  /settings                              expected=Settings              before=["Settings"] after=["Settings"]
+ PASS -> PASS  /settings/notifications                expected=Settings              before=["Settings"] after=["Settings"]
+
+paths where behaviour changed: 10
+  CHANGED /financial/installments before= ["Payments","Installments"] after= ["Installments"]
+  CHANGED /financial/installments/any-nested before= ["Payments","Installments"] after= ["Installments"]
+  CHANGED /financial/dev-charges before= ["Payments","Development Charges"] after= ["Development Charges"]
+  CHANGED /financial/dev-charges/any-nested before= ["Payments","Development Charges"] after= ["Development Charges"]
+  CHANGED /financial/registration-charges before= ["Payments","Registration Charges"] after= ["Registration Charges"]
+  CHANGED /financial/registration-charges/any-nested before= ["Payments"] after= []
+  CHANGED /financial/refunds before= ["Payments","Refunds"] after= ["Refunds"]
+  CHANGED /financial/refunds/abc before= ["Payments","Refunds"] after= ["Refunds"]
+  CHANGED /financial/settlements before= ["Payments","Settlements"] after= ["Settlements"]
+  CHANGED /financial/settlements/abc before= ["Payments","Settlements"] after= ["Settlements"]
+
+BEFORE: failing paths = 10 / 29
+AFTER : failing paths = 1 / 29
+
+Non-Payments items with changed behaviour: NONE (only Payments entries differ)
