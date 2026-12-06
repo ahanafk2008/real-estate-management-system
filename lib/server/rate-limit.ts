@@ -60,6 +60,19 @@ function ipInCidr(ip: string, cidr: string): boolean {
   return (ipNum & mask) === (rangeNum & mask);
 }
 
+/** Validate IPv4 address format. */
+function isValidIpv4(ip: string): boolean {
+  const parts = ip.split(".");
+  if (parts.length !== 4) return false;
+  for (const part of parts) {
+    const num = parseInt(part, 10);
+    if (isNaN(num) || num < 0 || num > 255) return false;
+    // Reject leading zeros (e.g., "01.2.3.4")
+    if (part.length > 1 && part[0] === "0") return false;
+  }
+  return true;
+}
+
 /**
  * Extract and validate client IP from request headers.
  * Only trusts x-forwarded-for/x-real-ip when the request comes from a configured trusted proxy.
@@ -93,7 +106,10 @@ export function getClientIdentifier(request: Request): string {
   // This header is added by Vercel's edge network and cannot be influenced by the client.
   const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
   if (vercelForwarded) {
-    return vercelForwarded.split(",")[0].trim();
+    const ip = vercelForwarded.split(",")[0].trim();
+    if (isValidIpv4(ip)) {
+      return ip;
+    }
   }
 
   // In production or when trusted proxies are configured, validate the proxy chain

@@ -26,6 +26,7 @@ import {
   upsertPendingRecoveryEmail,
 } from "@/lib/server/pending-recovery-email";
 import { buildRecoveryEmailVerificationHtml, sendEmail } from "@/lib/server/email";
+import { isEmailEnabled } from "@/lib/server/pending-recovery-email";
 
 /** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
 const PASSWORD_VERIFY_PATH = "/auth/password-verify";
@@ -260,6 +261,10 @@ export async function requestRecoveryEmailAction(
   try {
     const session = await requireStaff();
 
+    if (!isEmailEnabled()) {
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
+
     const rawEmail = formData.get("recoveryEmail");
     const recoveryEmail = typeof rawEmail === "string" ? rawEmail.trim() : "";
     const primaryEmail = session.user.email?.toLowerCase();
@@ -320,6 +325,10 @@ export async function resendRecoveryEmailAction(): Promise<ActionResult<undefine
   const logger = createLogger(requestId);
   try {
     const session = await requireStaff();
+
+    if (!isEmailEnabled()) {
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     const eligibility = await findResendEligibleRecoveryRequest(session.user.id);
     if (!eligibility.eligible) {
