@@ -26,6 +26,7 @@ import {
   upsertPendingRecoveryEmail,
 } from "@/lib/server/pending-recovery-email";
 import { buildRecoveryEmailVerificationHtml, sendEmail } from "@/lib/server/email";
+import { isEmailEnabled } from "@/lib/server/pending-recovery-email";
 
 /** Route that completes a verified password change; must be allow-listed in the Supabase dashboard redirect list. */
 const PASSWORD_VERIFY_PATH = "/auth/password-verify";
@@ -260,6 +261,10 @@ export async function requestRecoveryEmailAction(
   try {
     const session = await requireStaff();
 
+    if (!isEmailEnabled()) {
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
+
     const rawEmail = formData.get("recoveryEmail");
     const recoveryEmail = typeof rawEmail === "string" ? rawEmail.trim() : "";
     const primaryEmail = session.user.email?.toLowerCase();
@@ -292,11 +297,16 @@ export async function requestRecoveryEmailAction(
     // Send the verification email via SMTP (Mailpit in local dev).
     const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), pending.token);
     const html = buildRecoveryEmailVerificationHtml(verifyUrl);
-    await sendEmail({
+    const emailResult = await sendEmail({
       to: recoveryEmail,
       subject: "Verify your recovery email",
       html,
     });
+
+    if (!emailResult.sent) {
+      logger.warn("recovery-email-disabled", { actorId: session.user.id, reason: emailResult.reason });
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     logger.info("recovery-email-requested", { actorId: session.user.id });
     return ok({ sentToEmail: recoveryEmail });
@@ -315,6 +325,10 @@ export async function resendRecoveryEmailAction(): Promise<ActionResult<undefine
   const logger = createLogger(requestId);
   try {
     const session = await requireStaff();
+
+    if (!isEmailEnabled()) {
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     const eligibility = await findResendEligibleRecoveryRequest(session.user.id);
     if (!eligibility.eligible) {
@@ -347,11 +361,16 @@ export async function resendRecoveryEmailAction(): Promise<ActionResult<undefine
 
     const verifyUrl = buildRecoveryEmailVerifyRedirectUrl(await getAppOrigin(), rotated.token);
     const html = buildRecoveryEmailVerificationHtml(verifyUrl);
-    await sendEmail({
+    const emailResult = await sendEmail({
       to: pendingEmail,
       subject: "Verify your recovery email",
       html,
     });
+
+    if (!emailResult.sent) {
+      logger.warn("recovery-email-disabled", { actorId: session.user.id, reason: emailResult.reason });
+      return fail(new AuthError("Email delivery is disabled in this environment"));
+    }
 
     logger.info("recovery-email-verification-resent", { actorId: session.user.id });
     return ok(undefined);

@@ -3,6 +3,8 @@ import "server-only";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createServiceClient } from "@/lib/supabase/service";
 
+const EMAIL_ENABLED = process.env.EMAIL_ENABLED === "true";
+
 /**
  * Server-only helpers for the email-link verified recovery-email flow
  * (Account Settings → Privacy & Security → Recovery Email).
@@ -50,6 +52,10 @@ function safeTokenEqual(a: string, b: string): boolean {
 
 export function generatePendingToken(): string {
   return randomBytes(32).toString("base64url");
+}
+
+export function isEmailEnabled(): boolean {
+  return EMAIL_ENABLED;
 }
 
 // ---------------------------------------------------------------------------
@@ -102,6 +108,10 @@ export async function upsertPendingRecoveryEmail(
   userId: string,
   email: string
 ): Promise<CreatePendingResult> {
+  if (!EMAIL_ENABLED) {
+    return { ok: false, cooldownActiveForMs: 0 };
+  }
+
   await purgeExpired();
 
   const existing = await listRow(userId);
@@ -155,6 +165,10 @@ export async function findResendEligibleRequest(
 
 /** Rotate the link token for an existing pending request (resend flow). */
 export async function rotatePendingToken(userId: string): Promise<CreatePendingResult> {
+  if (!EMAIL_ENABLED) {
+    return { ok: false };
+  }
+
   const row = await listRow(userId);
   if (!row || row.consumed_at) return { ok: false };
   if (new Date(row.expires_at).getTime() <= Date.now()) return { ok: false };

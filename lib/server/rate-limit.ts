@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isIP } from "node:net";
 import { createServiceClient } from "@/lib/supabase/service";
 
 /**
@@ -60,6 +61,12 @@ function ipInCidr(ip: string, cidr: string): boolean {
   return (ipNum & mask) === (rangeNum & mask);
 }
 
+/** Validate IP address format (IPv4 or IPv6). */
+function isValidIp(ip: string): boolean {
+  // isIP returns 4 for IPv4, 6 for IPv6, 0 for invalid
+  return isIP(ip) !== 0;
+}
+
 /**
  * Extract and validate client IP from request headers.
  * Only trusts x-forwarded-for/x-real-ip when the request comes from a configured trusted proxy.
@@ -87,6 +94,16 @@ export function getClientIdentifier(request: Request): string {
       return `dev:${realIp}`;
     }
     return "dev:localhost";
+  }
+
+  // Vercel sets x-vercel-forwarded-for with the client IP as the first entry.
+  // This header is added by Vercel's edge network and cannot be influenced by the client.
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const ip = vercelForwarded.split(",")[0].trim();
+    if (isValidIp(ip)) {
+      return ip;
+    }
   }
 
   // In production or when trusted proxies are configured, validate the proxy chain
