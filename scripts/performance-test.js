@@ -54,43 +54,9 @@ async function measurePage(context, page, url, name, isCold = true) {
           }
         });
       });
-      const obs1 = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'navigation') {
-            metrics.ttfb = entry.responseStart - entry.requestStart;
-            metrics.domContentLoaded = entry.domContentLoadedEventEnd - entry.navigationStart;
-            metrics.loadComplete = entry.loadEventEnd - entry.navigationStart;
-          }
-        });
-      });
-      const obs2 = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'paint' && entry.name === 'first-contentful-paint') {
-            metrics.fcp = entry.startTime;
-          }
-        });
-      });
-      const obs3_1 = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'largest-contentful-paint') {
-            metrics.lcp = entry.startTime;
-          }
-        });
-      });
       obs1.observe({ type: 'navigation', buffered: true });
       obs2.observe({ type: 'paint', buffered: true });
-      const obs3_1 = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'largest-contentful-paint') {
-            metrics.lcp = entry.startTime;
-          }
-        });
-      });
-      obs3_1.observe({ type: 'largest-contentful-paint', buffered: true });
+      obs3.observe({ type: 'largest-contentful-paint', buffered: true });
       // Give it a moment to collect entries
       setTimeout(() => {
         resolve(metrics);
