@@ -1,0 +1,15 @@
+{
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "middleware": [
+    {
+      "source": "/(.*)",
+      "destination": "/middleware"
+    }
+  ]
+}
