@@ -18,8 +18,6 @@ async function measurePage(context, page, url, name, isCold = true) {
   // Clear cache for cold load
   if (isCold) {
     await context.clearCookies();
-    // Note: Cache API (caches) is not available in page context, so we skip cache clearing
-    // The cookie clearing is sufficient for auth-related cold loads
   }
 
   const navigationStart = Date.now();
@@ -30,37 +28,27 @@ async function measurePage(context, page, url, name, isCold = true) {
   const metrics = await page.evaluate(() => {
     return new Promise((resolve) => {
       const metrics = {};
-      const observer = new PerformanceObserver((list) => {
+      const obs1 = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach(entry => {
           if (entry.entryType === 'navigation') {
             metrics.ttfb = entry.responseStart - entry.requestStart;
             metrics.domContentLoaded = entry.domContentLoadedEventEnd - entry.navigationStart;
             metrics.loadComplete = entry.loadEventEnd - entry.navigationStart;
-          }
-          if (entry.entryType === 'paint') {
-            if (entry.name === 'first-contentful-paint') {
-              metrics.fcp = entry.startTime;
-            }
-          }
-          if (entry.entryType === 'largest-contentful-paint') {
-            metrics.lcp = entry.startTime;
           }
         });
       });
-      const observer = new PerformanceObserver((list) => {
+      const obs2 = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach(entry => {
-          if (entry.entryType === 'navigation') {
-            metrics.ttfb = entry.responseStart - entry.requestStart;
-            metrics.domContentLoaded = entry.domContentLoadedEventEnd - entry.navigationStart;
-            metrics.loadComplete = entry.loadEventEnd - entry.navigationStart;
+          if (entry.entryType === 'paint' && entry.name === 'first-contentful-paint') {
+            metrics.fcp = entry.startTime;
           }
-          if (entry.entryType === 'paint') {
-            if (entry.name === 'first-contentful-paint') {
-              metrics.fcp = entry.startTime;
-            }
-          }
+        });
+      });
+      const obs3 = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
           if (entry.entryType === 'largest-contentful-paint') {
             metrics.lcp = entry.startTime;
           }
@@ -84,7 +72,7 @@ async function measurePage(context, page, url, name, isCold = true) {
           }
         });
       });
-      const obs3 = new PerformanceObserver((list) => {
+      const obs3_1 = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach(entry => {
           if (entry.entryType === 'largest-contentful-paint') {
