@@ -14,14 +14,12 @@ const ROUTES = [
   { name: 'Documents', path: '/documents' },
 ];
 
-async function measurePage(page, url, name, isCold = true) {
-  const startTime = Date.now();
-  
+async function measurePage(context, page, url, name, isCold = true) {
   // Clear cache for cold load
   if (isCold) {
-    await page.context().clearCookies();
+    await context.clearCookies();
     await page.evaluate(() => {
-      caches.keys().then(names => names.forEach(name => caches.delete(name)));
+      return caches.keys().then(names => names.forEach(name => caches.delete(name)));
     });
   }
 
@@ -32,9 +30,9 @@ async function measurePage(page, url, name, isCold = true) {
   // Get Web Vitals
   const metrics = await page.evaluate(() => {
     return new Promise((resolve) => {
-      new PerformanceObserver((list) => {
+      const metrics = {};
+      const observer = new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        const metrics = {};
         entries.forEach(entry => {
           if (entry.entryType === 'navigation') {
             metrics.ttfb = entry.responseStart - entry.requestStart;
@@ -50,25 +48,15 @@ async function measurePage(page, url, name, isCold = true) {
             metrics.lcp = entry.startTime;
           }
         });
-        // Give it a moment to collect entries
-        setTimeout(() => resolve(metrics), 1000);
-      }).observe({ type: 'navigation', buffered: true });
-      new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'paint' && entry.name === 'first-contentful-paint') {
-            // Already captured above
-          }
-        });
-      }).observe({ type: 'paint', buffered: true });
-      new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        entries.forEach(entry => {
-          if (entry.entryType === 'largest-contentful-paint') {
-            // Already captured above
-          }
-        });
-      }).observe({ type: 'largest-contentful-paint', buffered: true });
+      });
+      observer.observe({ type: 'navigation', buffered: true });
+      observer.observe({ type: 'paint', buffered: true });
+      observer.observe({ type: 'largest-contentful-paint', buffered: true });
+      // Give it a moment to collect entries
+      setTimeout(() => {
+        observer.disconnect();
+        resolve(metrics);
+      }, 1500);
     });
   });
 
@@ -83,16 +71,15 @@ async function measurePage(page, url, name, isCold = true) {
     }));
   });
 
-  const totalDuration = navigationEnd - navigationStart;
+  const totalDuration = Date.now() - navigationStart;
   const ttfb = metrics.ttfb || 0;
   const fcp = metrics.fcp || 0;
   const lcp = metrics.lcp || 0;
 
-  // JS execution time
-  const jsTime = await page.evaluate(() => {
-    const entries = performance.getEntriesByType('script');
-    return entries.reduce((sum, s) => sum + s.duration, 0);
-  });
+  // JS execution time (approximate from script resources)
+  const jsTime = resources
+    .filter(r => r.type === 'script')
+    .reduce((sum, r) => sum + r.duration, 0);
 
   return {
     name,
@@ -104,7 +91,7 @@ async function measurePage(page, url, name, isCold = true) {
     lcp: Math.round(lcp),
     domContentLoaded: Math.round(metrics.domContentLoaded || 0),
     loadComplete: Math.round(metrics.loadComplete || 0),
-    totalNavigation: totalDuration,
+    totalNavigation: Math.round(totalDuration),
     jsExecutionTime: Math.round(jsTime),
     resourceCount: resources.length,
     totalResourceSize: resources.reduce((sum, r) => sum + r.size, 0),
@@ -119,7 +106,8 @@ async function runTests() {
   console.log(`Bypass secret configured: ${!!BYPASS_SECRET}`);
 
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({
+  const context = await chromium.launchPersistentContext('', {
+    headless: true,
     extraHTTPHeaders: {
       'x-vercel-protection-bypass': BYPASS_SECRET || '',
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
@@ -136,18 +124,18 @@ async function runTests() {
 
     // Cold load
     console.log('  Cold load...');
-    const coldResult = await measurePage(context, url, route.name, true);
+    const coldResult = await measurePage(context, page, url, route.name, true);
     results.push(coldResult);
     console.log(`  Cold: TTFB=${coldResult.ttfb}ms, FCP=${coldResult.fcp}ms, LCP=${coldResult.lcp}ms, Total=${coldResult.totalNavigation}ms`);
 
     // Warm load (second visit)
     console.log('  Warm load...');
-    const warmResult = await measurePage(context, url, route.name, false);
+    const warmResult = await measurePage(context, page, url, route.name, false);
     results.push(warmResult);
     console.log(`  Warm: TTFB=${warmResult.ttfb}ms, FCP=${warmResult.fcp}ms, LCP=${warmResult.lcp}ms, Total=${warmResult.totalNavigation}ms`);
   }
 
-  await browser.close();
+  await context.close();
 
   // Save results
   const report = {
