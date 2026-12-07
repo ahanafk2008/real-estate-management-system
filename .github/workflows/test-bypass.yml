@@ -17,6 +17,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Diagnostic page test (renders through root layout)
+        shell: pwsh
+        run: |
+          Write-Host "=== Test 1: Diagnostic page (renders through root layout) ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/csp-diagnostic" -Headers $headers -UseBasicParsing
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "Response: $($response.Content)"
+
       - name: Run CSP Header Tests
         shell: pwsh
         run: |
@@ -25,7 +37,7 @@ jobs:
             "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
           }
 
-          Write-Host "=== Test 1: Login page (no redirect) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 2: Login page (no redirect) ===" -ForegroundColor Cyan
           $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
           $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
           if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
@@ -38,14 +50,14 @@ jobs:
           $global:loginNonce = $nonceHeader
           $global:loginHtml = $response.Content
 
-          Write-Host "`n=== Test 2: Second login request (nonce uniqueness) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 3: Second login request (nonce uniqueness) ===" -ForegroundColor Cyan
           $response2 = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
           $nonce2 = $response2.Headers['x-csp-nonce']
           Write-Host "First nonce:  $global:loginNonce"
           Write-Host "Second nonce: $nonce2"
           Write-Host "Unique: $(if ($global:loginNonce -ne $nonce2) { 'YES' } else { 'NO' })"
 
-          Write-Host "`n=== Test 3: CSP report endpoint (valid) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 4: CSP report endpoint (valid) ===" -ForegroundColor Cyan
           $reportBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"https://evil.com"}}'
           try {
             $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $reportBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
@@ -57,7 +69,7 @@ jobs:
             Write-Host "Response: $($response.Content)"
           }
 
-          Write-Host "`n=== Test 4: CSP report endpoint (malformed) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 5: CSP report endpoint (malformed) ===" -ForegroundColor Cyan
           try {
             $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body 'not-json' -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
             Write-Host "Status: $($response.StatusCode)"
@@ -68,7 +80,7 @@ jobs:
             Write-Host "Response: $($response.Content)"
           }
 
-          Write-Host "`n=== Test 5: CSP report endpoint (oversized) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 6: CSP report endpoint (oversized) ===" -ForegroundColor Cyan
           $largeBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"' + ("x" * 15000) + '"}}'
           try {
             $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $largeBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
@@ -83,7 +95,7 @@ jobs:
       - name: Verify nonce in rendered HTML (login page)
         shell: pwsh
         run: |
-          Write-Host "`n=== Test 6: Nonce in HTML scripts (login page) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 7: Nonce in HTML scripts (login page) ===" -ForegroundColor Cyan
           if ($global:loginHtml -match 'nonce="([^"]+)"') {
             $htmlNonce = $matches[1]
             Write-Host "Found nonce in HTML: $htmlNonce"
@@ -97,12 +109,9 @@ jobs:
             Write-Host "No nonce attribute found in HTML scripts ❌"
           }
 
-          Write-Host "`n=== Test 7: Theme inline script nonce ===" -ForegroundColor Cyan
-          # The themeInitScript is rendered via InlineScript component at layout level
-          # Search for the script content pattern that themeInitScript generates
+          Write-Host "`n=== Test 8: Theme inline script nonce ===" -ForegroundColor Cyan
           if ($global:loginHtml -match 'localStorage\.getItem\("theme"\)') {
             Write-Host "Theme init script found in HTML"
-            # Check if it's inside a script tag with nonce
             if ($global:loginHtml -match '(?s)<script[^>]*nonce="([^"]+)"[^>]*>.*localStorage\.getItem\("theme"\).*</script>') {
               Write-Host "Theme script has nonce attribute: $($matches[1]) ✅"
             } else {
@@ -112,10 +121,10 @@ jobs:
             Write-Host "Theme init script not found in HTML (may be in different format)"
           }
 
-      - name: Capture raw 307 redirect headers using curl
+      - name: Capture raw 307 redirect headers using curl (ignore non-zero exit on 307)
         shell: pwsh
         run: |
-          Write-Host "`n=== Test 8: Raw redirect response (/) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 9: Raw redirect response (/) ===" -ForegroundColor Cyan
           $curlArgs = @(
             "-s", "-D", "-", "-o", "/dev/null",
             "-H", "x-vercel-protection-bypass: $env:VERCEL_BYPASS_SECRET",
@@ -124,10 +133,12 @@ jobs:
             "$env:BASE_URL/"
           )
           $output = & curl.exe $curlArgs 2>&1
+          $exitCode = $LASTEXITCODE
+          Write-Host "Exit code: $exitCode (307 expected)"
           Write-Host "Raw response headers:"
           Write-Host $output
 
-          Write-Host "`n=== Test 9: Raw redirect response (/dashboard) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 10: Raw redirect response (/dashboard) ===" -ForegroundColor Cyan
           $curlArgs = @(
             "-s", "-D", "-", "-o", "/dev/null",
             "-H", "x-vercel-protection-bypass: $env:VERCEL_BYPASS_SECRET",
@@ -136,13 +147,15 @@ jobs:
             "$env:BASE_URL/dashboard"
           )
           $output = & curl.exe $curlArgs 2>&1
+          $exitCode = $LASTEXITCODE
+          Write-Host "Exit code: $exitCode (307 expected)"
           Write-Host "Raw response headers:"
           Write-Host $output
 
-      - name: Test Supabase cookies on login page (info only, not failure)
+      - name: Test Supabase cookies on login page (info only)
         shell: pwsh
         run: |
-          Write-Host "`n=== Test 10: Cookies on login page (info only) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 11: Cookies on login page (info only) ===" -ForegroundColor Cyan
           $headers = @{
             "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
             "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"

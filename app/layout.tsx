@@ -50,19 +50,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const h = await headers();
-  const nonce = h.get("x-csp-nonce") ?? "";
-  const cspHeader = h.get("content-security-policy") || h.get("content-security-policy-report-only");
-  if (process.env.NODE_ENV !== "production") {
-    console.log(JSON.stringify({
-      level: "debug",
-      action: "layout:headers",
-      xCspNoncePresent: !!nonce,
-      xCspNonceLength: nonce.length,
-      cspHeaderPresent: !!cspHeader,
-      cspHeaderLength: cspHeader?.length ?? 0,
-    }));
-  }
+  const nonce = (await headers()).get("x-csp-nonce") ?? "";
   const { locale, messages } = await getMessages();
   return (
     <html
