@@ -23,10 +23,9 @@ function generateCspNonce(): string {
 }
 
 /**
- * Builds the CSP header value with the given nonce.
- * Report-Only mode for safe rollout.
+ * Builds the strict CSP header value for Report-Only monitoring.
  */
-function buildCspHeader(nonce: string): string {
+function buildReportOnlyCspHeader(nonce: string): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}'`,
@@ -43,19 +42,23 @@ function buildCspHeader(nonce: string): string {
 }
 
 /**
- * Builds the full CSP header value including both the policy and nonce.
+ * Builds a minimal enforced CSP header for Next.js automatic nonce injection.
+ * Next.js only extracts nonces from Content-Security-Policy (enforced), not Report-Only.
+ * This header is permissive and only provides the nonce for injection.
  */
-function buildFullCspHeader(nonce: string): string {
-  return buildCspHeader(nonce);
+function buildEnforcedCspHeader(nonce: string): string {
+  return `script-src 'self' 'nonce-${nonce}'`;
 }
 
 /**
- * Applies CSP headers (Report-Only) and nonce to a response.
+ * Applies both CSP headers: enforced (for Next.js nonce injection) and Report-Only (for monitoring).
  */
 function applyCspHeaders(response: NextResponse, nonce: string): NextResponse {
-  const cspHeader = buildFullCspHeader(nonce);
+  const reportOnlyHeader = buildReportOnlyCspHeader(nonce);
+  const enforcedHeader = buildEnforcedCspHeader(nonce);
   response.headers.set("x-csp-nonce", nonce);
-  response.headers.set("Content-Security-Policy-Report-Only", cspHeader);
+  response.headers.set("Content-Security-Policy-Report-Only", reportOnlyHeader);
+  response.headers.set("Content-Security-Policy", enforcedHeader);
   return response;
 }
 
@@ -85,10 +88,8 @@ function redirectWithCsp(
     redirect.cookies.set(cookie);
   }
   redirect.headers.set("x-csp-nonce", nonce);
-  redirect.headers.set(
-    "Content-Security-Policy-Report-Only",
-    buildFullCspHeader(nonce)
-  );
+  redirect.headers.set("Content-Security-Policy-Report-Only", buildReportOnlyCspHeader(nonce));
+  redirect.headers.set("Content-Security-Policy", buildEnforcedCspHeader(nonce));
   return redirect;
 }
 
@@ -464,10 +465,8 @@ export default async function proxy(request: NextRequest) {
     for (const name of sessionCookieNames) redirect.cookies.delete(name);
     // Apply CSP headers to redirect response
     redirect.headers.set("x-csp-nonce", cspNonce);
-    redirect.headers.set(
-      "Content-Security-Policy-Report-Only",
-      buildCspHeader(cspNonce)
-    );
+    redirect.headers.set("Content-Security-Policy-Report-Only", buildReportOnlyCspHeader(cspNonce));
+    redirect.headers.set("Content-Security-Policy", buildEnforcedCspHeader(cspNonce));
     return redirect;
   }
 
