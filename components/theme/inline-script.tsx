@@ -18,9 +18,10 @@
  * silent); `suppressHydrationWarning` accepts the intentional attribute
  * mismatch between the server HTML and the client render.
  */
-export function InlineScript({ html }: { html: string }) {
+export function InlineScript({ html, nonce }: { html: string; nonce?: string }) {
   return (
     <script
+      nonce={nonce}
       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
       suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: html }}

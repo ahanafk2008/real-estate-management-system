@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Libre_Caslon_Text, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -49,6 +50,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get("x-csp-nonce") ?? "";
   const { locale, messages } = await getMessages();
   return (
     <html
@@ -57,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       suppressHydrationWarning
     >
       <head>
-        <InlineScript html={themeInitScript()} />
+        <InlineScript nonce={nonce} html={themeInitScript()} />
       </head>
       <body className="min-h-full bg-background text-foreground">
         <LocaleProvider locale={locale} messages={messages}>
