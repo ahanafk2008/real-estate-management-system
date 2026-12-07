@@ -224,6 +224,47 @@ function hasLocallyValidSessionCookie(request: NextRequest): boolean {
   return expiresAt * 1000 - Date.now() >= SESSION_EXPIRY_MARGIN_MS;
 }
 
+// Server-side timing instrumentation
+interface TimingEntry {
+  label: string;
+  start: number;
+  end: number;
+  duration: number;
+}
+
+function createTimer() {
+  const entries: TimingEntry[] = [];
+  const startTime = Date.now();
+  
+  return {
+    start: (label: string) => {
+      entries.push({ label, start: Date.now(), end: 0, duration: 0 });
+      return entries.length - 1;
+    },
+    end: (index: number) => {
+      if (index >= 0 && index < entries.length) {
+        entries[index].end = Date.now();
+        entries[index].duration = entries[index].end - entries[index].start;
+      }
+    },
+    getEntries: () => entries,
+    getTotal: () => Date.now() - startTime,
+  };
+}
+
+function logTiming(pathname: string, timer: ReturnType<typeof createTimer>) {
+  const entries = timer.getEntries();
+  const total = timer.getTotal();
+  const parts = entries.map(e => `${e.label}=${e.duration}ms`).join(" ");
+  console.log(JSON.stringify({
+    level: "info",
+    action: "proxy:timing",
+    pathname,
+    totalMs: total,
+    breakdown: entries,
+  }));
+}
+
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/login";
@@ -235,8 +276,14 @@ export default async function proxy(request: NextRequest) {
   // Create modified request headers with CSP nonce and policy for Next.js middleware forwarding.
   const requestHeaders = createRequestHeadersWithCsp(request, cspNonce);
 
+  // Initialize timer
+  const timer = createTimer();
+  timer.start("middleware_entry");
+
   // API routes handle their own authentication; skip middleware auth gate.
   if (pathname.startsWith("/api/")) {
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       NextResponse.next({ request: { headers: requestHeaders } }),
       cspNonce
@@ -247,6 +294,8 @@ export default async function proxy(request: NextRequest) {
   // intercepted by the auth gate. They handle their own auth via Server Action
   // context (lib/server/auth.ts). The Next-Action header is added by Next.js.
   if (request.headers.get("next-action")) {
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       NextResponse.next({ request: { headers: requestHeaders } }),
       cspNonce
@@ -256,6 +305,8 @@ export default async function proxy(request: NextRequest) {
   // Auth callback/confirm/reset/verify route handlers manage their own PKCE
   // code exchange and cookies; never intercept or redirect them in proxy.
   if (isAuthHandlerRoute(pathname)) {
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       NextResponse.next({ request: { headers: requestHeaders } }),
       cspNonce
@@ -269,7 +320,14 @@ export default async function proxy(request: NextRequest) {
   // requests whose session cookie is still locally valid. Everything else
   // renders immediately. Auth handlers were already returned above; the MFA
   // pages under /auth/* deliberately fall through to the session gate.
-  if (isPublicAuthRoute(pathname) && !hasLocallyValidSessionCookie(request)) {
+  const fastPathCheck = timer.start("fast_path_check");
+  const hasValidCookie = hasLocallyValidSessionCookie(request);
+  const isPublicRoute = isPublicAuthRoute(pathname);
+  timer.end(fastPathCheck);
+
+  if (isPublicRoute && !hasValidCookie) {
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       NextResponse.next({ request: { headers: requestHeaders } }),
       cspNonce
@@ -279,7 +337,9 @@ export default async function proxy(request: NextRequest) {
   // Skip proxy auth/profile roundtrips on router prefetches when a locally
   // valid session cookie is present; page/layout DAL gates still enforce
   // authoritative auth and role checks server-side.
-  if (isPrefetchRequest(request) && hasLocallyValidSessionCookie(request)) {
+  if (isPrefetchRequest(request) && hasValidCookie) {
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       NextResponse.next({ request: { headers: requestHeaders } }),
       cspNonce
@@ -347,6 +407,7 @@ export default async function proxy(request: NextRequest) {
   );
 
   // Wrap getUser() in a hard timeout to prevent hangs even if fetch timeout fails.
+  const getUserIdx = timer.start("getUser");
   const getUserPromise = supabase.auth.getUser();
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(() => reject(new Error("getUser timeout")), 7_000)
@@ -359,6 +420,7 @@ export default async function proxy(request: NextRequest) {
   try {
     userData = await Promise.race([getUserPromise, timeoutPromise]);
   } catch (err) {
+    timer.end(getUserIdx);
     console.error(JSON.stringify({ level: "error", action: "proxy:getUser-timeout", message: String(err) }));
     return applyCspHeaders(
       new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {
@@ -367,6 +429,7 @@ export default async function proxy(request: NextRequest) {
       cspNonce
     );
   }
+  timer.end(getUserIdx);
 
   const { data: userDataObj, error: userError } = userData!;
   const user = userDataObj?.user ?? null;
@@ -380,6 +443,8 @@ export default async function proxy(request: NextRequest) {
     console.error(
       JSON.stringify({ level: "error", action: "proxy:auth-get-user", message: userError.message })
     );
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {
         status: 503,
@@ -393,11 +458,18 @@ export default async function proxy(request: NextRequest) {
     // session turns out to be unusable server-side (e.g. it was revoked between
     // the cookie read and this verification) must still render, not redirect to
     // itself. Anonymous public requests never get here (fast path above).
-    if (isPublicAuthRoute(pathname)) return response;
+    if (isPublicRoute) {
+      timer.end(0);
+      logTiming(pathname, timer);
+      return response;
+    }
+    timer.end(0);
+    logTiming(pathname, timer);
     return redirectWithCsp(appUrl("/login", request), response, cspNonce);
   }
 
   // Wrap profile query in a hard timeout.
+  const profileIdx = timer.start("profile_query");
   interface ProfileDataResponse {
     data: { role: string; is_active: boolean; mfa_enrolled_at: string | null } | null;
     error: { code: string; message: string } | null;
@@ -414,6 +486,7 @@ export default async function proxy(request: NextRequest) {
   try {
     profileData = await Promise.race([profilePromise, profileTimeoutPromise]);
   } catch (err) {
+    timer.end(profileIdx);
     console.error(JSON.stringify({ level: "error", action: "proxy:profile-query-timeout", message: String(err) }));
     return applyCspHeaders(
       new NextResponse("Service temporarily unavailable. Please try again shortly.", {
@@ -422,6 +495,7 @@ export default async function proxy(request: NextRequest) {
       cspNonce
     );
   }
+  timer.end(profileIdx);
 
   const { data: profile, error: profileError } = profileData!;
   if (profileError) {
@@ -431,6 +505,8 @@ export default async function proxy(request: NextRequest) {
     console.error(
       JSON.stringify({ level: "error", action: "proxy:profile-query", code: profileError.code, message: profileError.message })
     );
+    timer.end(0);
+    logTiming(pathname, timer);
     return applyCspHeaders(
       new NextResponse("Service temporarily unavailable. Please try again shortly.", {
         status: 503,
@@ -455,6 +531,8 @@ export default async function proxy(request: NextRequest) {
     // Apply CSP headers to redirect response
     redirect.headers.set("x-csp-nonce", cspNonce);
     redirect.headers.set("Content-Security-Policy-Report-Only", buildCspHeader(cspNonce));
+    timer.end(0);
+    logTiming(pathname, timer);
     return redirect;
   }
 
@@ -474,6 +552,7 @@ export default async function proxy(request: NextRequest) {
     try {
       const recoveryGrant = request.cookies.get(MFA_RECOVERY_COOKIE_NAME)?.value;
       // Wrap MFA checks in a hard timeout.
+      const mfaIdx = timer.start("mfa_check");
       const mfaPromise = Promise.all([
         supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
         verifyRecoveryGrantValue(recoveryGrant, user.id),
@@ -482,6 +561,7 @@ export default async function proxy(request: NextRequest) {
         setTimeout(() => reject(new Error("MFA check timeout")), 5_000)
       );
       const [assuranceResult, grantResult] = await Promise.race([mfaPromise, mfaTimeoutPromise]);
+      timer.end(mfaIdx);
       const aal2 = assuranceResult.data?.currentLevel === "aal2";
       const grantValid = grantResult.valid;
       mfaSatisfiedCache = aal2 || grantValid;
@@ -498,16 +578,24 @@ export default async function proxy(request: NextRequest) {
 
   if (isLoginPage || pathname === "/signup") {
     if (isAdminWithoutEnrollment) {
+      timer.end(0);
+      logTiming(pathname, timer);
       return redirectWithCsp(appUrl(MFA_ENROLL_PATH, request), response, cspNonce);
     }
     if (isMfaEnrolled) {
       const mfaSatisfied = await checkMfaSatisfied();
       if (!mfaSatisfied) {
+        timer.end(0);
+        logTiming(pathname, timer);
         return redirectWithCsp(appUrl(MFA_CHALLENGE_PATH, request), response, cspNonce);
       }
       // Already satisfied -> go to dashboard
+      timer.end(0);
+      logTiming(pathname, timer);
       return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);
     }
+    timer.end(0);
+    logTiming(pathname, timer);
     return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);
   }
 
@@ -522,6 +610,8 @@ export default async function proxy(request: NextRequest) {
     const nextTarget = `${pathname}${request.nextUrl.search}`;
 
     if (isAdminWithoutEnrollment) {
+      timer.end(0);
+      logTiming(pathname, timer);
       return redirectWithCsp(
         appUrl(`${MFA_ENROLL_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
         response,
@@ -532,6 +622,8 @@ export default async function proxy(request: NextRequest) {
       const mfaSatisfied = await checkMfaSatisfied();
       if (!mfaSatisfied) {
         // Not satisfied -> route to challenge for verification
+        timer.end(0);
+        logTiming(pathname, timer);
         return redirectWithCsp(
           appUrl(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(nextTarget)}`, request),
           response,
@@ -543,6 +635,8 @@ export default async function proxy(request: NextRequest) {
   }
 
   if (pathname === "/") {
+    timer.end(0);
+    logTiming(pathname, timer);
     return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);
   }
 
@@ -551,19 +645,18 @@ export default async function proxy(request: NextRequest) {
       ADMIN_ONLY_PATHS.some((path) => pathname.startsWith(path)) ||
       ADMIN_ONLY_DYNAMIC_PATHS.some((pattern) => pattern.test(pathname));
     if (isAdminOnly) {
+      timer.end(0);
+      logTiming(pathname, timer);
       return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);
     }
   }
 
   // Apply CSP headers to final response if not already applied
+  timer.end(0);
+  logTiming(pathname, timer);
   return applyCspHeaders(response, cspNonce);
 }
 
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };
-// Force redeploy: 12/7/2026 2:06:04 PM
-
-// Force redeploy: 12/7/2026 3:01:49 PM
-
-// Force rebuild: 12/7/2026 4:05:03 PM
