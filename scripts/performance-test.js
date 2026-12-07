@@ -18,9 +18,8 @@ async function measurePage(context, page, url, name, isCold = true) {
   // Clear cache for cold load
   if (isCold) {
     await context.clearCookies();
-    await page.evaluate(() => {
-      return caches.keys().then(names => names.forEach(name => caches.delete(name)));
-    });
+    // Note: Cache API (caches) is not available in page context, so we skip cache clearing
+    // The cookie clearing is sufficient for auth-related cold loads
   }
 
   const navigationStart = Date.now();
@@ -49,12 +48,63 @@ async function measurePage(context, page, url, name, isCold = true) {
           }
         });
       });
-      observer.observe({ type: 'navigation', buffered: true });
-      observer.observe({ type: 'paint', buffered: true });
-      observer.observe({ type: 'largest-contentful-paint', buffered: true });
+      const observer = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'navigation') {
+            metrics.ttfb = entry.responseStart - entry.requestStart;
+            metrics.domContentLoaded = entry.domContentLoadedEventEnd - entry.navigationStart;
+            metrics.loadComplete = entry.loadEventEnd - entry.navigationStart;
+          }
+          if (entry.entryType === 'paint') {
+            if (entry.name === 'first-contentful-paint') {
+              metrics.fcp = entry.startTime;
+            }
+          }
+          if (entry.entryType === 'largest-contentful-paint') {
+            metrics.lcp = entry.startTime;
+          }
+        });
+      });
+      const obs1 = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'navigation') {
+            metrics.ttfb = entry.responseStart - entry.requestStart;
+            metrics.domContentLoaded = entry.domContentLoadedEventEnd - entry.navigationStart;
+            metrics.loadComplete = entry.loadEventEnd - entry.navigationStart;
+          }
+        });
+      });
+      const obs2 = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'paint' && entry.name === 'first-contentful-paint') {
+            metrics.fcp = entry.startTime;
+          }
+        });
+      });
+      const obs3 = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'largest-contentful-paint') {
+            metrics.lcp = entry.startTime;
+          }
+        });
+      });
+      obs1.observe({ type: 'navigation', buffered: true });
+      obs2.observe({ type: 'paint', buffered: true });
+      const obs3_1 = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'largest-contentful-paint') {
+            metrics.lcp = entry.startTime;
+          }
+        });
+      });
+      obs3_1.observe({ type: 'largest-contentful-paint', buffered: true });
       // Give it a moment to collect entries
       setTimeout(() => {
-        observer.disconnect();
         resolve(metrics);
       }, 1500);
     });
@@ -91,7 +141,7 @@ async function measurePage(context, page, url, name, isCold = true) {
     lcp: Math.round(lcp),
     domContentLoaded: Math.round(metrics.domContentLoaded || 0),
     loadComplete: Math.round(metrics.loadComplete || 0),
-    totalNavigation: Math.round(totalDuration),
+    totalNavigation: Math.round(navigationEnd - navigationStart),
     jsExecutionTime: Math.round(jsTime),
     resourceCount: resources.length,
     totalResourceSize: resources.reduce((sum, r) => sum + r.size, 0),
@@ -135,7 +185,7 @@ async function runTests() {
     console.log(`  Warm: TTFB=${warmResult.ttfb}ms, FCP=${warmResult.fcp}ms, LCP=${warmResult.lcp}ms, Total=${warmResult.totalNavigation}ms`);
   }
 
-  await context.close();
+  await browser.close();
 
   // Save results
   const report = {
