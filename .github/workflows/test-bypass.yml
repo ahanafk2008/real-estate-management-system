@@ -1,0 +1,152 @@
+name: Test Vercel Bypass
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_BYPASS_SECRET: ${{ secrets.VERCEL_BYPASS_SECRET }}
+  BASE_URL: https://meridian-demo-git-security-phase1-baseline-headers-ahanafk2008.vercel.app
+
+jobs:
+  test-bypass:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run CSP Header Tests
+        shell: pwsh
+        run: |
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+
+          Write-Host "=== Test 1: Home page ===" -ForegroundColor Cyan
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          if (-not $cspHeader) { $cspHeader = 'MISSING' }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          if (-not $nonceHeader) { $nonceHeader = 'MISSING' }
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Header: $cspHeader"
+          Write-Host "Nonce Header: $nonceHeader"
+          $global:nonce1 = $nonceHeader
+          $global:homeHtml = $response.Content
+
+          Write-Host "`n=== Test 2: Dashboard (should redirect) ===" -ForegroundColor Cyan
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/dashboard" -Headers $headers -UseBasicParsing -MaximumRedirection 0 -ErrorAction SilentlyContinue
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          if (-not $cspHeader) { $cspHeader = 'MISSING' }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          if (-not $nonceHeader) { $nonceHeader = 'MISSING' }
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "Location: $($response.Headers['Location'] ?? 'N/A')"
+          Write-Host "CSP Header: $cspHeader"
+          Write-Host "Nonce Header: $nonceHeader"
+
+          Write-Host "`n=== Test 3: Login page ===" -ForegroundColor Cyan
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          if (-not $cspHeader) { $cspHeader = 'MISSING' }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          if (-not $nonceHeader) { $nonceHeader = 'MISSING' }
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Header: $cspHeader"
+          Write-Host "Nonce Header: $nonceHeader"
+          $global:loginHtml = $response.Content
+
+          Write-Host "`n=== Test 4: Second request (nonce uniqueness) ===" -ForegroundColor Cyan
+          $response2 = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing
+          $nonce2 = $response2.Headers['x-csp-nonce']
+          Write-Host "First nonce:  $global:nonce1"
+          Write-Host "Second nonce: $nonce2"
+          Write-Host "Unique: $(if ($global:nonce1 -ne $nonce2) { 'YES' } else { 'NO' })"
+
+          Write-Host "`n=== Test 5: CSP report endpoint (valid) ===" -ForegroundColor Cyan
+          $reportBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"https://evil.com"}}'
+          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $reportBody -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "Response: $($response.Content)"
+
+          Write-Host "`n=== Test 6: CSP report endpoint (malformed) ===" -ForegroundColor Cyan
+          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body 'not-json' -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
+          Write-Host "Status: $($response.StatusCode)"
+
+          Write-Host "`n=== Test 7: CSP report endpoint (oversized) ===" -ForegroundColor Cyan
+          $largeBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"' + ("x" * 15000) + '"}}'
+          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $largeBody -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
+          Write-Host "Status: $($response.StatusCode)"
+
+      - name: Check nonce in HTML scripts
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 8: Nonce in Next.js scripts ===" -ForegroundColor Cyan
+          if ($global:homeHtml -match 'nonce="([^"]+)"') {
+            Write-Host "Found nonce in HTML: $($matches[1])"
+            if ($matches[1] -eq $global:nonce1) {
+              Write-Host "MATCHES x-csp-nonce header: YES"
+            } else {
+              Write-Host "MATCHES x-csp-nonce header: NO"
+            }
+          } else {
+            Write-Host "No nonce attribute found in HTML scripts"
+          }
+
+          Write-Host "`n=== Test 9: Nonce in theme inline script ===" -ForegroundColor Cyan
+          if ($global:homeHtml -match 'InlineScript.*nonce') {
+            Write-Host "InlineScript component detected with nonce"
+          } else {
+            Write-Host "InlineScript pattern not found in home page"
+          }
+          if ($global:loginHtml -match 'InlineScript.*nonce') {
+            Write-Host "InlineScript component detected with nonce on login page"
+          } else {
+            Write-Host "InlineScript pattern not found in login page"
+          }
+
+      - name: Test redirect CSP preservation
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 10: Redirect preserves CSP ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing -MaximumRedirection 0 -ErrorAction SilentlyContinue
+          if ($response.StatusCode -eq 307 -or $response.StatusCode -eq 302 -or $response.StatusCode -eq 301) {
+            $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+            if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+            $nonceHeader = $response.Headers['x-csp-nonce']
+            Write-Host "Redirect Status: $($response.StatusCode)"
+            Write-Host "Location: $($response.Headers['Location'])"
+            Write-Host "CSP Header on redirect: $($cspHeader ?? 'MISSING')"
+            Write-Host "Nonce on redirect: $($nonceHeader ?? 'MISSING')"
+          } else {
+            Write-Host "Home page did not redirect (status: $($response.StatusCode)) - checking if already authenticated"
+          }
+
+      - name: Test Supabase cookie handling
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 11: Supabase cookies present ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing
+          $cookies = $response.Headers['Set-Cookie']
+          if ($cookies) {
+            $sbCookies = $cookies | Where-Object { $_ -like '*sb-*' }
+            Write-Host "Set-Cookie headers: $($cookies.Count)"
+            Write-Host "Supabase cookies: $($sbCookies.Count)"
+            $sbCookies | ForEach-Object { Write-Host "  $_" }
+          } else {
+            Write-Host "No Set-Cookie headers"
+          }
