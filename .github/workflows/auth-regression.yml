@@ -1,0 +1,160 @@
+name: Authentication Regression Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_BYPASS_SECRET: ${{ secrets.VERCEL_BYPASS_SECRET }}
+  BASE_URL: https://meridian-demo-git-security-phase1-baseline-headers-ahanafk2008.vercel.app
+
+jobs:
+  auth-regression:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test 1 - Login page loads with CSP
+        shell: pwsh
+        run: |
+          Write-Host "=== Test 1: Login page loads with CSP ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Report-Only present: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
+          Write-Host "Nonce header present: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
+          if ($cspHeader -like "*script-src*") { Write-Host "CSP has script-src: YES" } else { Write-Host "CSP has script-src: NO" }
+
+      - name: Test 2 - Protected route redirects unauthenticated with CSP
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 2: Protected route (/dashboard) redirects unauthenticated ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          try {
+            $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/dashboard" -Headers $headers -UseBasicParsing -MaximumRedirection 0
+          } catch {
+            $response = $_.Exception.Response
+          }
+          $status = [int]$response.StatusCode
+          $location = $response.Headers['Location']
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          Write-Host "Status: $status"
+          Write-Host "Location: $($location ?? 'N/A')"
+          Write-Host "CSP Report-Only on redirect: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
+          Write-Host "Nonce on redirect: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
+          if ($status -eq 307 -and $location -like "*login*") { Write-Host "Redirect to login: YES" } else { Write-Host "Redirect to login: NO" }
+
+      - name: Test 3 - CSP report endpoint functional
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 3: CSP report endpoint ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          # Valid report
+          $reportBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"https://evil.com"}}'
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $reportBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Valid report - Status: $($response.StatusCode) (expected 200)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Valid report - Status: $([int]$response.StatusCode) (expected 200)"
+          }
+          # Malformed report
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body 'not-json' -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Malformed report - Status: $($response.StatusCode) (expected 400)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Malformed report - Status: $([int]$response.StatusCode) (expected 400)"
+          }
+          # Oversized report
+          $largeBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"' + ("x" * 15000) + '"}}'
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $largeBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Oversized report - Status: $($response.StatusCode) (expected 413)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Oversized report - Status: $([int]$response.StatusCode) (expected 413)"
+          }
+
+      - name: Test 4 - Nonce uniqueness across requests
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 4: Nonce uniqueness ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $nonces = @()
+          for ($i = 1; $i -le 5; $i++) {
+            $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
+            $nonce = $response.Headers['x-csp-nonce']
+            $nonces += $nonce
+            Write-Host "Request $i nonce: $nonce"
+          }
+          $unique = ($nonces | Select-Object -Unique).Count -eq $nonces.Count
+          Write-Host "All 5 nonces unique: $unique"
+
+      - name: Test 5 - Auth callback route accessible
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 5: Auth callback route (/auth/callback) ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/auth/callback" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Report-Only present: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
+          Write-Host "Nonce header present: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
+
+      - name: Test 6 - Signup page loads with CSP
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 6: Signup page (/signup) ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/signup" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Report-Only present: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
+          Write-Host "Nonce header present: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
+
+      - name: Test 7 - Forgot password page loads with CSP
+        shell: pwsh
+        run: |
+          Write-Host "`n=== Test 7: Forgot password page (/forgot-password) ===" -ForegroundColor Cyan
+          $headers = @{
+            "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
+            "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          }
+          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/forgot-password" -Headers $headers -UseBasicParsing
+          $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
+          if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
+          $nonceHeader = $response.Headers['x-csp-nonce']
+          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "CSP Report-Only present: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
+          Write-Host "Nonce header present: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
