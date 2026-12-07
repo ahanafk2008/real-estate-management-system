@@ -576,3 +576,4 @@ export default async function middleware(request: NextRequest) {
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };
+// Force redeploy: 12/7/2026 2:06:04 PM
