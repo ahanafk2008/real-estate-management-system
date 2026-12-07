@@ -60,14 +60,13 @@ function applyCspHeaders(response: NextResponse, nonce: string): NextResponse {
 }
 
 /**
- * Creates modified request headers with CSP nonce and policy for Next.js middleware forwarding.
+ * Creates modified request headers with CSP nonce for Next.js middleware forwarding.
  * This is the correct Next.js 16 pattern for forwarding modified headers to the next handler.
+ * Only x-csp-nonce is forwarded as a request header; Content-Security-Policy is a response header.
  */
 function createRequestHeadersWithCsp(request: NextRequest, nonce: string): Headers {
   const requestHeaders = new Headers(request.headers);
-  const cspHeader = buildFullCspHeader(nonce);
   requestHeaders.set("x-csp-nonce", nonce);
-  requestHeaders.set("Content-Security-Policy", cspHeader);
   return requestHeaders;
 }
 
