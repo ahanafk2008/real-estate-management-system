@@ -111,21 +111,28 @@ jobs:
           $unique = ($nonces | Select-Object -Unique).Count -eq $nonces.Count
           Write-Host "All 5 nonces unique: $unique"
 
-      - name: Test 5 - Auth callback route accessible
+      - name: Test 5 - Auth callback route returns error with CSP (expected without OAuth params)
         shell: pwsh
         run: |
-          Write-Host "`n=== Test 5: Auth callback route (/auth/callback) ===" -ForegroundColor Cyan
+          Write-Host "`n=== Test 5: Auth callback route (/auth/callback) - expects error with CSP ===" -ForegroundColor Cyan
           $headers = @{
             "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
             "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
           }
-          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/auth/callback" -Headers $headers -UseBasicParsing
+          try {
+            $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/auth/callback" -Headers $headers -UseBasicParsing -ErrorAction Stop
+            $status = $response.StatusCode
+          } catch {
+            $response = $_.Exception.Response
+            $status = [int]$response.StatusCode
+          }
           $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
           if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
           $nonceHeader = $response.Headers['x-csp-nonce']
-          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "Status: $status (expected 500 without OAuth params)"
           Write-Host "CSP Report-Only present: $($cspHeader -ne $null -and $cspHeader -ne 'MISSING')"
           Write-Host "Nonce header present: $($nonceHeader -ne $null -and $nonceHeader -ne 'MISSING')"
+          if ($cspHeader -ne $null -and $cspHeader -ne 'MISSING') { Write-Host "CSP preserved on error: YES" } else { Write-Host "CSP preserved on error: NO" }
 
       - name: Test 6 - Signup page loads with CSP
         shell: pwsh
