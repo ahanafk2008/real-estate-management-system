@@ -282,7 +282,7 @@ function hasLocallyValidSessionCookie(request: NextRequest): boolean {
   return expiresAt * 1000 - Date.now() >= SESSION_EXPIRY_MARGIN_MS;
 }
 
-export async function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/login";
 
