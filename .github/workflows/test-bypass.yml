@@ -49,8 +49,10 @@ jobs:
           if (-not $cspHeader) { $cspHeader = 'MISSING' }
           $nonceHeader = $response.Headers['x-csp-nonce']
           if (-not $nonceHeader) { $nonceHeader = 'MISSING' }
+          $locationHeader = $response.Headers['Location']
+          if (-not $locationHeader) { $locationHeader = 'MISSING' }
           Write-Host "Status: $([int]$response.StatusCode)"
-          Write-Host "Location: $($response.Headers['Location'] ?? 'N/A')"
+          Write-Host "Location: $locationHeader"
           Write-Host "CSP Header: $cspHeader"
           Write-Host "Nonce Header: $nonceHeader"
           $global:dashHtml = if ($response.Content) { $response.Content } else { "" }
@@ -76,18 +78,38 @@ jobs:
 
           Write-Host "`n=== Test 5: CSP report endpoint (valid) ===" -ForegroundColor Cyan
           $reportBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"https://evil.com"}}'
-          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $reportBody -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
-          Write-Host "Status: $($response.StatusCode)"
-          Write-Host "Response: $($response.Content)"
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $reportBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Status: $($response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Status: $([int]$response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          }
 
           Write-Host "`n=== Test 6: CSP report endpoint (malformed) ===" -ForegroundColor Cyan
-          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body 'not-json' -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
-          Write-Host "Status: $($response.StatusCode)"
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body 'not-json' -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Status: $($response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Status: $([int]$response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          }
 
           Write-Host "`n=== Test 7: CSP report endpoint (oversized) ===" -ForegroundColor Cyan
           $largeBody = '{"csp-report":{"document-uri":"https://example.com/test","violated-directive":"script-src","blocked-uri":"' + ("x" * 15000) + '"}}'
-          $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $largeBody -ContentType "application/json" -UseBasicParsing -ErrorAction SilentlyContinue
-          Write-Host "Status: $($response.StatusCode)"
+          try {
+            $response = Invoke-WebRequest -Method Post -Uri "$env:BASE_URL/api/csp-report" -Headers $headers -Body $largeBody -ContentType "application/json" -UseBasicParsing -ErrorAction Stop
+            Write-Host "Status: $($response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          } catch {
+            $response = $_.Exception.Response
+            Write-Host "Status: $([int]$response.StatusCode)"
+            Write-Host "Response: $($response.Content)"
+          }
 
       - name: Check nonce in HTML scripts
         shell: pwsh
@@ -133,8 +155,9 @@ jobs:
             $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
             if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
             $nonceHeader = $response.Headers['x-csp-nonce']
+            $locationHeader = $response.Headers['Location']
             Write-Host "Redirect Status: $([int]$response.StatusCode)"
-            Write-Host "Location: $($response.Headers['Location'])"
+            Write-Host "Location: $($locationHeader ?? 'MISSING')"
             Write-Host "CSP Header on redirect: $($cspHeader ?? 'MISSING')"
             Write-Host "Nonce on redirect: $($nonceHeader ?? 'MISSING')"
           } else {
