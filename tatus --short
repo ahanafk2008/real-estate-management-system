@@ -1,0 +1,462 @@
+warning: in the working copy of 'app/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'proxy.ts', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/app/layout.tsx b/app/layout.tsx[m
+[1mindex 575ef42..21ca097 100644[m
+[1m--- a/app/layout.tsx[m
+[1m+++ b/app/layout.tsx[m
+[36m@@ -1,4 +1,5 @@[m
+ import type { Metadata } from "next";[m
+[32m+[m[32mimport { headers } from "next/headers";[m
+ import { Libre_Caslon_Text, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";[m
+ import localFont from "next/font/local";[m
+ import { ThemeProvider } from "@/components/theme/theme-provider";[m
+[36m@@ -49,6 +50,7 @@[m [mexport const metadata: Metadata = {[m
+ };[m
+ [m
+ export default async function RootLayout({ children }: { children: React.ReactNode }) {[m
+[32m+[m[32m  const nonce = (await headers()).get("x-csp-nonce") ?? "";[m
+   const { locale, messages } = await getMessages();[m
+   return ([m
+     <html[m
+[36m@@ -57,7 +59,7 @@[m [mexport default async function RootLayout({ children }: { children: React.ReactNo[m
+       suppressHydrationWarning[m
+     >[m
+       <head>[m
+[31m-        <InlineScript html={themeInitScript()} />[m
+[32m+[m[32m        <InlineScript nonce={nonce} html={themeInitScript()} />[m
+       </head>[m
+       <body className="min-h-full bg-background text-foreground">[m
+         <LocaleProvider locale={locale} messages={messages}>[m
+[1mdiff --git a/components/theme/inline-script.tsx b/components/theme/inline-script.tsx[m
+[1mindex f2f6959..e4ff2df 100644[m
+[1m--- a/components/theme/inline-script.tsx[m
+[1m+++ b/components/theme/inline-script.tsx[m
+[36m@@ -18,9 +18,10 @@[m
+  * silent); `suppressHydrationWarning` accepts the intentional attribute[m
+  * mismatch between the server HTML and the client render.[m
+  */[m
+[31m-export function InlineScript({ html }: { html: string }) {[m
+[32m+[m[32mexport function InlineScript({ html, nonce }: { html: string; nonce?: string }) {[m
+   return ([m
+     <script[m
+[32m+[m[32m      nonce={nonce}[m
+       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}[m
+       suppressHydrationWarning[m
+       dangerouslySetInnerHTML={{ __html: html }}[m
+[1mdiff --git a/proxy.ts b/proxy.ts[m
+[1mindex 47383b8..6623d0c 100644[m
+[1m--- a/proxy.ts[m
+[1m+++ b/proxy.ts[m
+[36m@@ -8,6 +8,90 @@[m [mimport type { Database } from "@/lib/supabase/types";[m
+ [m
+ const proxyFetch = createTimeoutFetch(8_000);[m
+ [m
+[32m+[m[32m/**[m
+[32m+[m[32m * Generates a cryptographically secure, base64url-encoded nonce for CSP.[m
+[32m+[m[32m * 32 bytes = 256 bits of entropy.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction generateCspNonce(): string {[m
+[32m+[m[32m  const bytes = new Uint8Array(32);[m
+[32m+[m[32m  crypto.getRandomValues(bytes);[m
+[32m+[m[32m  // base64url encode without padding[m
+[32m+[m[32m  return btoa(String.fromCharCode(...bytes))[m
+[32m+[m[32m    .replace(/\+/g, "-")[m
+[32m+[m[32m    .replace(/\//g, "_")[m
+[32m+[m[32m    .replace(/=/g, "");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/**[m
+[32m+[m[32m * Builds the CSP header value with the given nonce.[m
+[32m+[m[32m * Report-Only mode for safe rollout.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction buildCspHeader(nonce: string): string {[m
+[32m+[m[32m  return [[m
+[32m+[m[32m    "default-src 'self'",[m
+[32m+[m[32m    `script-src 'self' 'nonce-${nonce}'`,[m
+[32m+[m[32m    "style-src 'self'",[m
+[32m+[m[32m    "img-src 'self' data:",[m
+[32m+[m[32m    "connect-src 'self' https://lxjwldhxjuxwqqdpbcut.supabase.co",[m
+[32m+[m[32m    "font-src 'self'",[m
+[32m+[m[32m    "frame-ancestors 'none'",[m
+[32m+[m[32m    "base-uri 'self'",[m
+[32m+[m[32m    "form-action 'self'",[m
+[32m+[m[32m    "report-uri /api/csp-report",[m
+[32m+[m[32m  ].join("; ");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/**[m
+[32m+[m[32m * Builds the full CSP header value including both the policy and nonce.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction buildFullCspHeader(nonce: string): string {[m
+[32m+[m[32m  return buildCspHeader(nonce);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/**[m
+[32m+[m[32m * Applies CSP headers (Report-Only) and nonce to a response.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction applyCspHeaders(response: NextResponse, nonce: string): NextResponse {[m
+[32m+[m[32m  const cspHeader = buildFullCspHeader(nonce);[m
+[32m+[m[32m  response.headers.set("x-csp-nonce", nonce);[m
+[32m+[m[32m  response.headers.set("Content-Security-Policy-Report-Only", cspHeader);[m
+[32m+[m[32m  return response;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/**[m
+[32m+[m[32m * Creates modified request headers with CSP nonce and policy for Next.js middleware forwarding.[m
+[32m+[m[32m * This is the correct Next.js 16 pattern for forwarding modified headers to the next handler.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction createRequestHeadersWithCsp(request: NextRequest, nonce: string): Headers {[m
+[32m+[m[32m  const requestHeaders = new Headers(request.headers);[m
+[32m+[m[32m  const cspHeader = buildFullCspHeader(nonce);[m
+[32m+[m[32m  requestHeaders.set("x-csp-nonce", nonce);[m
+[32m+[m[32m  requestHeaders.set("Content-Security-Policy", cspHeader);[m
+[32m+[m[32m  return requestHeaders;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/**[m
+[32m+[m[32m * Redirect helper that preserves CSP headers and nonce on redirect responses.[m
+[32m+[m[32m * Does NOT forward response headers into the destination request (that would be incorrect).[m
+[32m+[m[32m * Instead, the redirect response carries its own CSP headers and nonce.[m
+[32m+[m[32m */[m
+[32m+[m[32mfunction redirectWithCsp([m
+[32m+[m[32m  url: URL,[m
+[32m+[m[32m  response: NextResponse,[m
+[32m+[m[32m  nonce: string[m
+[32m+[m[32m): NextResponse {[m
+[32m+[m[32m  const redirect = NextResponse.redirect(url);[m
+[32m+[m[32m  for (const cookie of response.cookies.getAll()) {[m
+[32m+[m[32m    redirect.cookies.set(cookie);[m
+[32m+[m[32m  }[m
+[32m+[m[32m  redirect.headers.set("x-csp-nonce", nonce);[m
+[32m+[m[32m  redirect.headers.set([m
+[32m+[m[32m    "Content-Security-Policy-Report-Only",[m
+[32m+[m[32m    buildFullCspHeader(nonce)[m
+[32m+[m[32m  );[m
+[32m+[m[32m  return redirect;[m
+[32m+[m[32m}[m
+[32m+[m
+ /**[m
+  * Canonical application origin for proxy redirects. Redirecting with[m
+  * `new URL(path, request.url)` trusts the request Host header, which is not a[m
+[36m@@ -96,20 +180,6 @@[m [mfunction isPublicAuthRoute(pathname: string): boolean {[m
+   );[m
+ }[m
+ [m
+[31m-/**[m
+[31m- * Copies any cookies refreshed by getUser()/getAuthenticatorAssuranceLevel()[m
+[31m- * onto a redirect response. Without this, a proxy redirect (login → dashboard,[m
+[31m- * MFA gate, role gate, …) silently drops the rotated session cookie and the[m
+[31m- * next request refreshes it again.[m
+[31m- */[m
+[31m-function redirectWithSessionCookies(url: URL, response: NextResponse): NextResponse {[m
+[31m-  const redirect = NextResponse.redirect(url);[m
+[31m-  for (const cookie of response.cookies.getAll()) {[m
+[31m-    redirect.cookies.set(cookie);[m
+[31m-  }[m
+[31m-  return redirect;[m
+[31m-}[m
+[31m-[m
+ function isPrefetchRequest(request: NextRequest): boolean {[m
+   return ([m
+     request.headers.get("next-router-prefetch") === "1" ||[m
+[36m@@ -215,22 +285,38 @@[m [mexport async function proxy(request: NextRequest) {[m
+   const { pathname } = request.nextUrl;[m
+   const isLoginPage = pathname === "/login";[m
+ [m
+[32m+[m[32m  // Generate a cryptographically secure nonce for CSP on every HTML page request.[m
+[32m+[m[32m  // This is done early so it can be applied to all HTML responses including early returns.[m
+[32m+[m[32m  const cspNonce = generateCspNonce();[m
+[32m+[m
+[32m+[m[32m  // Create modified request headers with CSP nonce and policy for Next.js middleware forwarding.[m
+[32m+[m[32m  const requestHeaders = createRequestHeadersWithCsp(request, cspNonce);[m
+[32m+[m
+   // API routes handle their own authentication; skip middleware auth gate.[m
+   if (pathname.startsWith("/api/")) {[m
+[31m-    return NextResponse.next({ request });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   // Server Actions (invoked via POST with Next-Action header) must never be[m
+   // intercepted by the auth gate. They handle their own auth via Server Action[m
+   // context (lib/server/auth.ts). The Next-Action header is added by Next.js.[m
+   if (request.headers.get("next-action")) {[m
+[31m-    return NextResponse.next({ request });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   // Auth callback/confirm/reset/verify route handlers manage their own PKCE[m
+   // code exchange and cookies; never intercept or redirect them in proxy.[m
+   if (isAuthHandlerRoute(pathname)) {[m
+[31m-    return NextResponse.next({ request });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   // ---- Public auth routes: no Supabase client, no session verification ----[m
+[36m@@ -241,19 +327,28 @@[m [mexport async function proxy(request: NextRequest) {[m
+   // renders immediately. Auth handlers were already returned above; the MFA[m
+   // pages under /auth/* deliberately fall through to the session gate.[m
+   if (isPublicAuthRoute(pathname) && !hasLocallyValidSessionCookie(request)) {[m
+[31m-    return NextResponse.next({ request });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   // Skip proxy auth/profile roundtrips on router prefetches when a locally[m
+   // valid session cookie is present; page/layout DAL gates still enforce[m
+   // authoritative auth and role checks server-side.[m
+   if (isPrefetchRequest(request) && hasLocallyValidSessionCookie(request)) {[m
+[31m-    return NextResponse.next({ request });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   const env = getEnv();[m
+ [m
+[31m-  let response = NextResponse.next({ request });[m
+[32m+[m[32m  let response = applyCspHeaders([m
+[32m+[m[32m    NextResponse.next({ request: { headers: requestHeaders } }),[m
+[32m+[m[32m    cspNonce[m
+[32m+[m[32m  );[m
+ [m
+   const supabase = createServerClient<Database>([m
+     env.NEXT_PUBLIC_SUPABASE_URL,[m
+[36m@@ -267,9 +362,33 @@[m [mexport async function proxy(request: NextRequest) {[m
+           return request.cookies.getAll();[m
+         },[m
+         setAll(cookiesToSet) {[m
+[31m-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));[m
+[31m-          response = NextResponse.next({ request });[m
+[31m-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));[m
+[32m+[m[32m          // Apply cookies to the request cookie store first.[m
+[32m+[m[32m          for (const { name, value } of cookiesToSet) {[m
+[32m+[m[32m            request.cookies.set(name, value);[m
+[32m+[m[32m          }[m
+[32m+[m
+[32m+[m[32m          // Rebuild request headers with updated Cookie header after cookie mutations.[m
+[32m+[m[32m          // requestHeaders was cloned before cookie refresh; we must forward the new cookies.[m
+[32m+[m[32m          // This callback may run multiple times (once per Supabase cookie batch), so we[m
+[32m+[m[32m          // always read from the current request.cookies state to avoid losing updates.[m
+[32m+[m[32m          // Use RequestCookies.toString() (from @edge-runtime/cookies) which is the[m
+[32m+[m[32m          // supported API for serializing the Cookie header. See[m
+[32m+[m[32m          // node_modules/next/dist/compiled/@edge-runtime/cookies/index.d.ts:165[m
+[32m+[m[32m          const updatedHeaders = new Headers(requestHeaders);[m
+[32m+[m[32m          const cookieHeader = request.cookies.toString();[m
+[32m+[m[32m          if (cookieHeader) {[m
+[32m+[m[32m            updatedHeaders.set("cookie", cookieHeader);[m
+[32m+[m[32m          } else {[m
+[32m+[m[32m            updatedHeaders.delete("cookie");[m
+[32m+[m[32m          }[m
+[32m+[m
+[32m+[m[32m          // Forward updated headers downstream; preserve CSP nonce/policy headers.[m
+[32m+[m[32m          response = NextResponse.next({ request: { headers: updatedHeaders } });[m
+[32m+[m
+[32m+[m[32m          // Apply response cookies with full options (path, maxAge, httpOnly, etc.).[m
+[32m+[m[32m          for (const { name, value, options } of cookiesToSet) {[m
+[32m+[m[32m            response.cookies.set(name, value, options);[m
+[32m+[m[32m          }[m
+         },[m
+       },[m
+     }[m
+[36m@@ -280,43 +399,62 @@[m [mexport async function proxy(request: NextRequest) {[m
+   const timeoutPromise = new Promise<never>((_, reject) =>[m
+     setTimeout(() => reject(new Error("getUser timeout")), 7_000)[m
+   );[m
+[31m-  let userData: { data: { user: any } | null; error: any } | null = null;[m
+[32m+[m[32m  interface UserDataResponse {[m
+[32m+[m[32m    data: { user: { id: string } | null } | null;[m
+[32m+[m[32m    error: { message: string } | null;[m
+[32m+[m[32m  }[m
+[32m+[m[32m  let userData: UserDataResponse | null = null;[m
+   try {[m
+     userData = await Promise.race([getUserPromise, timeoutPromise]);[m
+   } catch (err) {[m
+     console.error(JSON.stringify({ level: "error", action: "proxy:getUser-timeout", message: String(err) }));[m
+[31m-    return new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {[m
+[31m-      status: 503,[m
+[31m-    });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {[m
+[32m+[m[32m        status: 503,[m
+[32m+[m[32m      }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   const { data: userDataObj, error: userError } = userData!;[m
+   const user = userDataObj?.user ?? null;[m
+ [m
+[32m+[m[32m  // Type guard for user object with id[m
+[32m+[m[32m  const userId = user && typeof user === "object" && "id" in user ? (user as { id: string }).id : null;[m
+[32m+[m
+[32m+[m[32m  // Upstream auth failures (network, timeout, 5xx) must be handled FIRST —[m
+[32m+[m[32m  // they indicate Supabase Auth is unreachable, not that the session is invalid.[m
+   if (userError && isUpstreamAuthFailure(userError)) {[m
+     console.error([m
+       JSON.stringify({ level: "error", action: "proxy:auth-get-user", message: userError.message })[m
+     );[m
+[31m-    return new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {[m
+[31m-      status: 503,[m
+[31m-    });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      new NextResponse("Authentication service temporarily unavailable. Please try again shortly.", {[m
+[32m+[m[32m        status: 503,[m
+[32m+[m[32m      }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+[31m-  if (!user) {[m
+[32m+[m[32m  if (!user || !userId) {[m
+     // Safety net: a public auth route reached with a locally-valid cookie whose[m
+     // session turns out to be unusable server-side (e.g. it was revoked between[m
+     // the cookie read and this verification) must still render, not redirect to[m
+     // itself. Anonymous public requests never get here (fast path above).[m
+     if (isPublicAuthRoute(pathname)) return response;[m
+[31m-    return redirectWithSessionCookies(appUrl("/login", request), response);[m
+[32m+[m[32m    return redirectWithCsp(appUrl("/login", request), response, cspNonce);[m
+   }[m
+ [m
+   // Wrap profile query in a hard timeout.[m
+[31m-  let profileData: { data: any; error: any } | null = null;[m
+[32m+[m[32m  interface ProfileDataResponse {[m
+[32m+[m[32m    data: { role: string; is_active: boolean; mfa_enrolled_at: string | null } | null;[m
+[32m+[m[32m    error: { code: string; message: string } | null;[m
+[32m+[m[32m  }[m
+[32m+[m[32m  let profileData: ProfileDataResponse | null = null;[m
+   const profilePromise = supabase[m
+     .from("profiles")[m
+     .select("role, is_active, mfa_enrolled_at")[m
+[31m-    .eq("id", user.id)[m
+[32m+[m[32m    .eq("id", userId)[m
+     .maybeSingle();[m
+   const profileTimeoutPromise = new Promise<never>((_, reject) =>[m
+     setTimeout(() => reject(new Error("profile query timeout")), 5_000)[m
+[36m@@ -325,9 +463,12 @@[m [mexport async function proxy(request: NextRequest) {[m
+     profileData = await Promise.race([profilePromise, profileTimeoutPromise]);[m
+   } catch (err) {[m
+     console.error(JSON.stringify({ level: "error", action: "proxy:profile-query-timeout", message: String(err) }));[m
+[31m-    return new NextResponse("Service temporarily unavailable. Please try again shortly.", {[m
+[31m-      status: 503,[m
+[31m-    });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      new NextResponse("Service temporarily unavailable. Please try again shortly.", {[m
+[32m+[m[32m        status: 503,[m
+[32m+[m[32m      }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   const { data: profile, error: profileError } = profileData!;[m
+[36m@@ -338,9 +479,12 @@[m [mexport async function proxy(request: NextRequest) {[m
+     console.error([m
+       JSON.stringify({ level: "error", action: "proxy:profile-query", code: profileError.code, message: profileError.message })[m
+     );[m
+[31m-    return new NextResponse("Service temporarily unavailable. Please try again shortly.", {[m
+[31m-      status: 503,[m
+[31m-    });[m
+[32m+[m[32m    return applyCspHeaders([m
+[32m+[m[32m      new NextResponse("Service temporarily unavailable. Please try again shortly.", {[m
+[32m+[m[32m        status: 503,[m
+[32m+[m[32m      }),[m
+[32m+[m[32m      cspNonce[m
+[32m+[m[32m    );[m
+   }[m
+ [m
+   if (!profile || !profile.is_active) {[m
+[36m@@ -356,6 +500,12 @@[m [mexport async function proxy(request: NextRequest) {[m
+       if (cookie.name.startsWith("sb-")) sessionCookieNames.add(cookie.name);[m
+     }[m
+     for (const name of sessionCookieNames) redirect.cookies.delete(name);[m
+[32m+[m[32m    // Apply CSP headers to redirect response[m
+[32m+[m[32m    redirect.headers.set("x-csp-nonce", cspNonce);[m
+[32m+[m[32m    redirect.headers.set([m
+[32m+[m[32m      "Content-Security-Policy-Report-Only",[m
+[32m+[m[32m      buildCspHeader(cspNonce)[m
+[32m+[m[32m    );[m
+     return redirect;[m
+   }[m
+ [m
+[36m@@ -399,17 +549,17 @@[m [mexport async function proxy(request: NextRequest) {[m
+ [m
+   if (isLoginPage || pathname === "/signup") {[m
+     if (isAdminWithoutEnrollment) {[m
+[31m-      return redirectWithSessionCookies(appUrl(MFA_ENROLL_PATH, request), response);[m
+[32m+[m[32m      return redirectWithCsp(appUrl(MFA_ENROLL_PATH, request), response, cspNonce);[m
+     }[m
+     if (isMfaEnrolled) {[m
+       const mfaSatisfied = await checkMfaSatisfied();[m
+       if (!mfaSatisfied) {[m
+[31m-        return redirectWithSessionCookies(appUrl(MFA_CHALLENGE_PATH, request), response);[m
+[32m+[m[32m        return redirectWithCsp(appUrl(MFA_CHALLENGE_PATH, request), response, cspNonce);[m
+       }[m
+       // Already satisfied -> go to dashboard[m
+[31m-      return redirectWithSessionCookies(appUrl("/dashboard", request), response);[m
+[32m+[m[32m      return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);[m
+     }[m
+[31m-    return redirectWithSessionCookies(appUrl("/dashboard", request), response);[m
+[32m+[m[32m    return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);[m
+   }[m
+ [m
+   const isMfaExemptRoute =[m
+[36m@@ -423,18 +573,20 @@[m [mexport async function proxy(request: NextRequest) {[m
+     const nextTarget = `${pathname}${request.nextUrl.search}`;[m
+ [m
+     if (isAdminWithoutEnrollment) {[m
+[31m-      return redirectWithSessionCookies([m
+[32m+[m[32m      return redirectWithCsp([m
+         appUrl(`${MFA_ENROLL_PATH}?next=${encodeURIComponent(nextTarget)}`, request),[m
+[31m-        response[m
+[32m+[m[32m        response,[m
+[32m+[m[32m        cspNonce[m
+       );[m
+     }[m
+     if (isMfaEnrolled) {[m
+       const mfaSatisfied = await checkMfaSatisfied();[m
+       if (!mfaSatisfied) {[m
+         // Not satisfied -> route to challenge for verification[m
+[31m-        return redirectWithSessionCookies([m
+[32m+[m[32m        return redirectWithCsp([m
+           appUrl(`${MFA_CHALLENGE_PATH}?next=${encodeURIComponent(nextTarget)}`, request),[m
+[31m-          response[m
+[32m+[m[32m          response,[m
+[32m+[m[32m          cspNonce[m
+         );[m
+       }[m
+       // Satisfied -> allow through to target[m
+[36m@@ -442,7 +594,7 @@[m [mexport async function proxy(request: NextRequest) {[m
+   }[m
+ [m
+   if (pathname === "/") {[m
+[31m-    return redirectWithSessionCookies(appUrl("/dashboard", request), response);[m
+[32m+[m[32m    return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);[m
+   }[m
+ [m
+   if (profile.role !== "ADMIN") {[m
+[36m@@ -450,11 +602,12 @@[m [mexport async function proxy(request: NextRequest) {[m
+       ADMIN_ONLY_PATHS.some((path) => pathname.startsWith(path)) ||[m
+       ADMIN_ONLY_DYNAMIC_PATHS.some((pattern) => pattern.test(pathname));[m
+     if (isAdminOnly) {[m
+[31m-      return redirectWithSessionCookies(appUrl("/dashboard", request), response);[m
+[32m+[m[32m      return redirectWithCsp(appUrl("/dashboard", request), response, cspNonce);[m
+     }[m
+   }[m
+ [m
+[31m-  return response;[m
+[32m+[m[32m  // Apply CSP headers to final response if not already applied[m
+[32m+[m[32m  return applyCspHeaders(response, cspNonce);[m
+ }[m
+ [m
+ export const config = {[m

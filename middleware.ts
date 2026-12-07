@@ -121,33 +121,20 @@ function appUrl(path: string, request: NextRequest): URL {
 // and in the database (RLS + SECURITY DEFINER functions); the proxy never
 // makes money or authorization decisions.
 //
-// Batch 4W: normal company operations (create customer/BMR/property, record a
-// payment, early settlement, link a plot, land-registration creation) are
-// class A — STAFF and ADMIN — so they are NOT listed here. Only class B
-// (destructive / administrative) routes remain redirect targets.
 const ADMIN_ONLY_PATHS: string[] = [
   "/audit-logs",
   "/trash",
-  // The company-wide Activity feed is an ADMIN administration surface
-  // (record-level timelines remain visible to STAFF on each record page).
   "/activity",
-  // Refunds are destructive (refund_payment / cancel_refund keep
-  // require_admin() in the database).
   "/financial/refunds/new",
 ];
 
-// ADMIN-only dynamic mutation routes, e.g. /bmrs/{id}/cancel.
 const ADMIN_ONLY_DYNAMIC_PATHS: RegExp[] = [
   /^\/bmrs\/[^/]+\/cancel\/?$/,
 ];
 
-// MFA flow pages: exempt from the gate below so enrollment and challenges can
-// complete. The pages themselves re-check state server-side.
 const MFA_CHALLENGE_PATH = "/auth/mfa-challenge";
 const MFA_ENROLL_PATH = "/auth/mfa-enroll";
 
-// Route handlers that exchange one-time PKCE codes or bearer tokens must never
-// be intercepted or redirected by proxy session/MFA gates.
 const AUTH_HANDLER_PATHS = new Set([
   "/auth/callback",
   "/auth/confirm",
@@ -160,23 +147,11 @@ function isAuthHandlerRoute(pathname: string): boolean {
   return AUTH_HANDLER_PATHS.has(pathname);
 }
 
-/**
- * Routes that are reachable without a session at all. Serving them must never
- * depend on a call to Supabase Auth — see the fast path in proxy().
- *
- * Auth HANDLERS (/auth/callback, /auth/confirm, …) are handled by the early
- * isAuthHandlerRoute() return instead: they exchange one-time codes and manage
- * their own cookies. The MFA pages under /auth/* are NOT public — they need a
- * session — so they are deliberately absent here.
- */
 function isPublicAuthRoute(pathname: string): boolean {
   return (
     pathname === "/login" ||
     pathname === "/signup" ||
     pathname === "/forgot-password" ||
-    // Batch 4Z Phase 2: the invitation landing page is public — a recipient
-    // without an account must be able to view the safe invitation preview and
-    // choose an auth method. Only the invitation credential is in the URL.
     pathname === "/invite"
   );
 }
@@ -206,15 +181,8 @@ function isUpstreamAuthFailure(error: unknown): boolean {
   return false;
 }
 
-// Supabase session cookies as written by @supabase/ssr: `sb-<ref>-auth-token`,
-// chunked as `<name>.<n>` for large sessions, holding `base64-<base64url JSON>`
-// or plain JSON. The pattern deliberately ignores sibling keys such as
-// `<name>-code-verifier` and `<name>-flows-code-verifier`.
 const SUPABASE_SESSION_COOKIE_PATTERN = /^sb-.*-auth-token(\.\d+)?$/;
 const BASE64_COOKIE_PREFIX = "base64-";
-// @supabase/auth-js refreshes a session whose access token expires within this
-// margin (EXPIRY_MARGIN_MS). Mirrored so this fast path never disagrees with
-// the client about what "still valid locally" means.
 const SESSION_EXPIRY_MARGIN_MS = 90 * 1000;
 
 function decodeBase64Url(value: string): string | null {
@@ -228,12 +196,6 @@ function decodeBase64Url(value: string): string | null {
   }
 }
 
-/**
- * Access-token expiry (unix seconds) of the Supabase session cookie carried by
- * the request, read WITHOUT any network call. Returns null when no session
- * cookie is present or its value cannot be read as a session — the caller then
- * falls back to the authoritative server-side verification.
- */
 function readSessionExpirySeconds(request: NextRequest): number | null {
   const cookies = request.cookies
     .getAll()
@@ -267,22 +229,13 @@ function readSessionExpirySeconds(request: NextRequest): number | null {
   }
 }
 
-/**
- * True only when the request carries a Supabase session cookie whose access
- * token is still valid locally, i.e. a session that can identify the visitor
- * without contacting Supabase Auth. Any other cookie (missing, unreadable,
- * expired, inside auth-js's 90s refresh margin) is "not locally valid": for a
- * PUBLIC route that simply means "nothing to redirect here for", while every
- * protected route below keeps verifying the session server-side and is never
- * affected by this helper.
- */
 function hasLocallyValidSessionCookie(request: NextRequest): boolean {
   const expiresAt = readSessionExpirySeconds(request);
   if (expiresAt === null) return false;
   return expiresAt * 1000 - Date.now() >= SESSION_EXPIRY_MARGIN_MS;
 }
 
-export default async function proxy(request: NextRequest) {
+export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/login";
 
