@@ -39,16 +39,21 @@ jobs:
           $global:homeHtml = $response.Content
 
           Write-Host "`n=== Test 2: Dashboard (should redirect) ===" -ForegroundColor Cyan
-          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/dashboard" -Headers $headers -UseBasicParsing -MaximumRedirection 0 -ErrorAction SilentlyContinue
+          try {
+            $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/dashboard" -Headers $headers -UseBasicParsing -MaximumRedirection 0
+          } catch {
+            $response = $_.Exception.Response
+          }
           $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
           if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
           if (-not $cspHeader) { $cspHeader = 'MISSING' }
           $nonceHeader = $response.Headers['x-csp-nonce']
           if (-not $nonceHeader) { $nonceHeader = 'MISSING' }
-          Write-Host "Status: $($response.StatusCode)"
+          Write-Host "Status: $([int]$response.StatusCode)"
           Write-Host "Location: $($response.Headers['Location'] ?? 'N/A')"
           Write-Host "CSP Header: $cspHeader"
           Write-Host "Nonce Header: $nonceHeader"
+          $global:dashHtml = if ($response.Content) { $response.Content } else { "" }
 
           Write-Host "`n=== Test 3: Login page ===" -ForegroundColor Cyan
           $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/login" -Headers $headers -UseBasicParsing
@@ -119,17 +124,21 @@ jobs:
             "x-vercel-protection-bypass" = $env:VERCEL_BYPASS_SECRET
             "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
           }
-          $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing -MaximumRedirection 0 -ErrorAction SilentlyContinue
+          try {
+            $response = Invoke-WebRequest -Method Get -Uri "$env:BASE_URL/" -Headers $headers -UseBasicParsing -MaximumRedirection 0
+          } catch {
+            $response = $_.Exception.Response
+          }
           if ($response.StatusCode -eq 307 -or $response.StatusCode -eq 302 -or $response.StatusCode -eq 301) {
             $cspHeader = $response.Headers['Content-Security-Policy-Report-Only']
             if (-not $cspHeader) { $cspHeader = $response.Headers['Content-Security-Policy'] }
             $nonceHeader = $response.Headers['x-csp-nonce']
-            Write-Host "Redirect Status: $($response.StatusCode)"
+            Write-Host "Redirect Status: $([int]$response.StatusCode)"
             Write-Host "Location: $($response.Headers['Location'])"
             Write-Host "CSP Header on redirect: $($cspHeader ?? 'MISSING')"
             Write-Host "Nonce on redirect: $($nonceHeader ?? 'MISSING')"
           } else {
-            Write-Host "Home page did not redirect (status: $($response.StatusCode)) - checking if already authenticated"
+            Write-Host "Home page did not redirect (status: $([int]$response.StatusCode)) - checking if already authenticated"
           }
 
       - name: Test Supabase cookie handling
