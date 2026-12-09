@@ -32,6 +32,8 @@ const eslintConfig = defineConfig([
     "supabase/functions/**",
     // Playwright artifacts
     ".playwright-mcp/**",
+    // Investigation/test scripts (not application code)
+    "scripts/**",
   ]),
 ]);
 
