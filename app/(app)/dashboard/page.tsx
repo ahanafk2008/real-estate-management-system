@@ -94,29 +94,31 @@ export default async function DashboardPage() {
       ...ledgerRows.map((r) => r.customer_id),
     ]),
   ];
-  const [customers] = await Promise.all([getCustomersByIds(customerIds)]);
-  const customerMap = new Map(customers.map((c) => [c.id, c]));
-
   const paymentBmrIds = Array.from(
     new Set([
       ...paymentsResult.rows.map((p) => p.bmr_id),
       ...bouncedResult.rows.map((p) => p.bmr_id),
     ])
   );
-  const allLedgers = await getLedgersByIds(paymentBmrIds);
+
+  const [customers, allLedgers, auditProfiles] = await Promise.all([
+    getCustomersByIds(customerIds),
+    getLedgersByIds(paymentBmrIds),
+    isAdmin && auditResult
+      ? getProfilesByIds(auditResult.rows.map((a) => a.actor_id).filter(Boolean) as string[])
+      : Promise.resolve([]),
+  ]);
+
+  const auditActors = new Map(
+    auditProfiles.map((p) => [p.id, p])
+  );
+
+  const customerMap = new Map(customers.map((c) => [c.id, c]));
+
   const bmrLedgerById = new Map<string, typeof allLedgers[0]>();
   for (const l of allLedgers) {
     if (l) bmrLedgerById.set(l.bmr_id!, l);
   }
-
-  const auditActors =
-    isAdmin && auditResult
-      ? new Map(
-          (await getProfilesByIds(auditResult.rows.map((a) => a.actor_id).filter(Boolean) as string[])).map(
-            (p) => [p.id, p]
-          )
-        )
-      : null;
 
   // Requires Attention: ACTIVE BMRs with remaining > 0, ordered by remaining desc.
   const attentionRows = ledgerRows
@@ -126,7 +128,7 @@ export default async function DashboardPage() {
 
   // Bounced payments, with the BMR's customer name.
   const bouncedBmrIds = Array.from(new Set(bouncedResult.rows.map((p) => p.bmr_id)));
-  const bouncedLedgers = (await getLedgersByIds(bouncedBmrIds)).filter(Boolean);
+  const bouncedLedgers = allLedgers.filter((l): l is typeof allLedgers[0] => Boolean(l) && bouncedBmrIds.includes(l.bmr_id!));
   const customerByBmr = new Map(
     bouncedLedgers.map((l) => [l.bmr_id!, customerMap.get(l.customer_id!)?.full_name ?? "—"])
   );
