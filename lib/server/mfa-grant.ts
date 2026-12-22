@@ -192,7 +192,7 @@ export async function clearRecoveryGrantCookie(): Promise<void> {
   });
 }
 
-/** Revoke all active recovery grants for a user (security event: password change, MFA re-enroll, explicit logout). */
+/** Revoke all active recovery grants for a user (security event: password change, MFA re-enroll, recovery codes regenerated). */
 export async function revokeAllRecoveryGrants(userId: string, reason: string): Promise<void> {
   try {
     const service = createServiceClient();

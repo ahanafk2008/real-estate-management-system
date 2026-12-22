@@ -7,7 +7,11 @@ import { AuthError, MfaRequiredError, NotActiveError, NotAdminError, NotCompanyM
 import { getAppOrigin } from "@/lib/server/app-origin";
 import { safeAuthNextPath } from "@/lib/server/auth-redirect";
 import { hasSatisfiedMfa } from "@/lib/server/mfa";
-import { MFA_RECOVERY_COOKIE_NAME, revokeAllRecoveryGrants } from "@/lib/server/mfa-grant";
+import {
+  MFA_RECOVERY_COOKIE_NAME,
+  revokeAllRecoveryGrants,
+  revokeCurrentSessionRecoveryGrant,
+} from "@/lib/server/mfa-grant";
 import { consumeRecoveryGrantAfterVerify } from "@/lib/server/mfa";
 
 export type Profile = Pick<
@@ -176,14 +180,25 @@ export interface SignInResult {
   mfa: MfaLoginOutcome;
 }
 
-export async function signIn(email: string, password: string): Promise<SignInResult> {
+export interface SignInOptions {
+  /** Timeout for signInWithPassword in milliseconds. Default: 15000. Test-only override. */
+  signInTimeoutMs?: number;
+  /** Timeout for profile query in milliseconds. Default: 10000. Test-only override. */
+  profileTimeoutMs?: number;
+}
+
+export async function signIn(email: string, password: string, options: SignInOptions = {}): Promise<SignInResult> {
   const supabase = await createClient();
+
+  // Production defaults: 15s sign-in, 10s profile query.
+  const signInTimeoutMs = options.signInTimeoutMs ?? 15_000;
+  const profileTimeoutMs = options.profileTimeoutMs ?? 10_000;
 
   // Wrap signInWithPassword in a hard timeout.
   const signInPromise = supabase.auth.signInWithPassword({ email, password });
   let signInTimeoutId: ReturnType<typeof setTimeout>;
   const signInTimeoutPromise = new Promise<never>((_, reject) => {
-    signInTimeoutId = setTimeout(() => reject(new Error("signInWithPassword timeout")), 15_000);
+    signInTimeoutId = setTimeout(() => reject(new Error("signInWithPassword timeout")), signInTimeoutMs);
   });
   type SignInResponse = { data: { user: User | null; session: Session | null }; error: SupabaseAuthError | null };
   let signInData: SignInResponse | null = null;
@@ -199,7 +214,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
   const { data, error } = signInData!;
   if (error) throw new AuthError(mapAuthMessage(error.message, error));
   if (!data.user) {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     throw new AuthError("Sign-in failed: no user returned.");
   }
 
@@ -211,7 +226,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
     .maybeSingle();
   let profileTimeoutId: ReturnType<typeof setTimeout>;
   const profileTimeoutPromise = new Promise<never>((_, reject) => {
-    profileTimeoutId = setTimeout(() => reject(new Error("profile query timeout")), 10_000);
+    profileTimeoutId = setTimeout(() => reject(new Error("profile query timeout")), profileTimeoutMs);
   });
   type ProfileResponse = { data: Profile | null; error: PostgrestError | null };
   let profileData: ProfileResponse | null = null;
@@ -219,7 +234,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
     profileData = await Promise.race([profilePromise, profileTimeoutPromise]);
   } catch (err) {
     console.error(JSON.stringify({ level: "error", action: "signIn:profile-query-timeout", message: String(err) }));
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     throw new AuthError("Sign-in failed due to a temporary server error. Please try again.");
   } finally {
     clearTimeout(profileTimeoutId!);
@@ -230,15 +245,15 @@ export async function signIn(email: string, password: string): Promise<SignInRes
     // Same rule: a schema/database problem must not surface as "no staff
     // profile". Drop the half-established session and fail the sign-in.
     logProfileQueryError("signIn", profileError);
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     throw new AuthError("Sign-in failed due to a temporary server error. Please try again.");
   }
   if (!profile) {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     throw new AuthError("This account has no staff profile.");
   }
   if (!profile.is_active) {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     throw new NotActiveError("Your account has been deactivated.");
   }
 
@@ -464,36 +479,12 @@ export async function requestPasswordReset(email: string): Promise<void> {
  * (identical primitive to the email-link verified password change), then
  * sign out so the recovery session never becomes a full login.
  */
-export async function completePasswordReset(newPassword: string): Promise<void> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const { error } = await supabase.auth.updateUser({ password: newPassword });
-  if (error) throw new AuthError(mapAuthMessage(error.message, error));
-  if (user) {
-    await revokeAllRecoveryGrants(user.id, "password_reset");
-  }
-  await supabase.auth.signOut();
-}
-
-export async function signOut(): Promise<void> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  try {
-    await supabase.auth.signOut();
-  } catch {
-    // Even if the upstream GoTrue logout request fails (network outage / expired
-    // session), always clear local session cookies below so the user is never
-    // trapped in a broken signed-in state.
-  }
-  if (user) {
-    await revokeAllRecoveryGrants(user.id, "explicit_logout");
-  }
-  // Drop any recovery-grant marker and leftover Supabase cookies (ignored
-  // outside mutable-cookie contexts).
+/**
+ * Drop any recovery-grant marker and leftover Supabase session cookies.
+ * Safe to call outside a mutable-cookie context (the call is then ignored);
+ * callers still perform best-effort upstream cleanup first.
+ */
+async function clearLocalAuthCookies(): Promise<void> {
   try {
     const { cookies } = await import("next/headers");
     const cookieStore = await cookies();
@@ -513,6 +504,64 @@ export async function signOut(): Promise<void> {
     // Not in a request scope that allows cookie writes; proxy/session cleanup
     // already removed the Supabase cookies, and the grant expires on its own.
   }
+}
+
+export async function completePasswordReset(newPassword: string): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const { data: updated, error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw new AuthError(mapAuthMessage(error.message, error));
+  const userId = user?.id ?? updated.user?.id;
+  if (userId) {
+    // A password reset is a security event: invalidate every recovery grant,
+    // not just the recovery session that completed the reset.
+    await revokeAllRecoveryGrants(userId, "password_reset");
+  }
+  try {
+    // A password reset is intentionally account-wide: invalidate every other
+    // device session too (unlike ordinary local logout). Do not weaken this to
+    // scope: "local".
+    await supabase.auth.signOut({ scope: "global" });
+  } catch (err) {
+    console.error(
+      JSON.stringify({ level: "error", action: "password_reset:global-signout-failed", message: String(err) })
+    );
+  } finally {
+    // Never leave recovery-session cookies behind if upstream logout fails.
+    await clearLocalAuthCookies();
+  }
+}
+
+export async function signOut(): Promise<void> {
+  const supabase = await createClient();
+  let user: User | null = null;
+  try {
+    const {
+      data: { user: currentUser },
+    } = await supabase.auth.getUser();
+    user = currentUser;
+  } catch (err) {
+    // If session inspection fails (network outage), still attempt local
+    // sign-out and cookie cleanup below instead of leaving the session behind.
+    console.error(JSON.stringify({ level: "error", action: "signOut:getUser-failed", message: String(err) }));
+  }
+  if (user) {
+    // Revoke only THIS session's recovery grant. Other devices signed into
+    // the same account must keep their own sessions and grants.
+    await revokeCurrentSessionRecoveryGrant(user.id, "explicit_logout");
+  }
+  try {
+    // scope: "local" ends only this device's session. GoTrue's default
+    // ("global") would sign out every device on the account.
+    await supabase.auth.signOut({ scope: "local" });
+  } catch {
+    // Even if the upstream GoTrue logout request fails (network outage / expired
+    // session), always clear local session cookies below so the user is never
+    // trapped in a broken signed-in state.
+  }
+  await clearLocalAuthCookies();
 }
 
 function mapAuthMessage(message: string, error?: unknown): string {

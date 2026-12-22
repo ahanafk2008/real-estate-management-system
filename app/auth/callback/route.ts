@@ -113,9 +113,31 @@ export async function GET(request: Request) {
   }
 
   if (!profile || !profile.is_active) {
-    await supabase.auth.signOut();
+    let sessionCookieNames: string[] = [];
+    try {
+      sessionCookieNames = (await cookies())
+        .getAll()
+        .map((cookie) => cookie.name)
+        .filter((name) => name.startsWith("sb-"));
+    } catch {
+      // Cookie context unavailable; upstream local sign-out still clears its own store.
+    }
+    try {
+      await supabase.auth.signOut({ scope: "local" });
+    } catch {
+      // Fall through to explicit cookie cleanup on the redirect below.
+    }
     const reason = profile ? "deactivated" : "no-profile";
-    return NextResponse.redirect(new URL(`/login?error=${reason}`, origin));
+    const redirect = NextResponse.redirect(new URL(`/login?error=${reason}`, origin));
+    for (const name of sessionCookieNames) {
+      try {
+        (await cookies()).delete(name);
+      } catch {
+        // Best effort.
+      }
+      redirect.cookies.delete(name);
+    }
+    return redirect;
   }
 
   // Batch 4Z Phase 2: an OAuth sign-in reached through an invitation link
