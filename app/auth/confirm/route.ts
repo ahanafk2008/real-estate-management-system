@@ -48,7 +48,9 @@ export async function GET(request: Request) {
   // 2. The confirmation exchange established a session cookie; sign out so
   // the user explicitly signs in with their credentials next ("Check your
   // email" -> confirm -> sign in) instead of being silently logged in.
-  await supabase.auth.signOut();
+  // scope: "local" ends only this device's confirmation session. GoTrue's default
+  // ("global") would sign out every device on the account.
+  await supabase.auth.signOut({ scope: "local" });
 
   return NextResponse.redirect(new URL("/login?confirmed=1", origin));
 }

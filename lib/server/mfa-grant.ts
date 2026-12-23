@@ -192,7 +192,7 @@ export async function clearRecoveryGrantCookie(): Promise<void> {
   });
 }
 
-/** Revoke all active recovery grants for a user (security event: password change, MFA re-enroll, recovery codes regenerated). */
+/** Revoke all active recovery grants for a user (security event: password change, MFA re-enroll, explicit logout). */
 export async function revokeAllRecoveryGrants(userId: string, reason: string): Promise<void> {
   try {
     const service = createServiceClient();
@@ -200,6 +200,56 @@ export async function revokeAllRecoveryGrants(userId: string, reason: string): P
   } catch {
     // Log but don't throw; revocation is best-effort defense in depth
     console.error(JSON.stringify({ level: "error", action: "revoke_recovery_grants_failed", userId, reason }));
+  }
+}
+
+/**
+ * Revoke only the recovery grant bound to the caller's current verified session.
+ * Used for explicit logout: revokes only the current session's grant, preserving
+ * other devices' grants. Requires a verified session_id from JWT claims.
+ */
+export async function revokeCurrentSessionRecoveryGrant(
+  userId: string,
+  reason: string
+): Promise<void> {
+  const sessionId = await getVerifiedSessionId();
+  if (!sessionId) return;
+
+  try {
+    const service = createServiceClient();
+    // Update the grant row matching this user + session_id, where not already consumed/revoked
+    const { error } = await service
+      .from("mfa_recovery_grants")
+      .update({
+        revoked_at: new Date().toISOString(),
+        revoked_reason: reason,
+      })
+      .eq("user_id", userId)
+      .eq("session_id", sessionId)
+      .is("consumed_at", null)
+      .is("revoked_at", null);
+
+    if (error) {
+      console.error(
+        JSON.stringify({
+          level: "error",
+          action: "revoke_current_session_recovery_grant_failed",
+          userId,
+          reason,
+          error: error.message,
+        })
+      );
+    }
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        action: "revoke_current_session_recovery_grant_exception",
+        userId,
+        reason,
+        error: String(err),
+      })
+    );
   }
 }
 
